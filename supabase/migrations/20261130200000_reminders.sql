@@ -1,4 +1,4 @@
--- Daily reminders for Echo English.
+-- Daily reminders for Echo English (one row per phone).
 -- Each row is one phone that turned reminders on. No user accounts:
 -- a phone is identified by its push subscription.
 
