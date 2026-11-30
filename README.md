@@ -7,3 +7,7 @@
 - `sw.js` – עבודה גם בלי אינטרנט, והתראות תזכורת.
 
 האתר מתפרסם ב-GitHub Pages מהענף `main`.
+
+## תזכורות
+
+התזכורות היומיות רצות ב-Supabase: `supabase/migrations` (הטבלה והמשימה השעתית) ו-`supabase/functions` (הרשמה ושליחה). המפתח הסודי `VAPID_PRIVATE_KEY` נשמר רק בסודות של Supabase.
