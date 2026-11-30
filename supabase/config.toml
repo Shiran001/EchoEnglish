@@ -1,0 +1,10 @@
+# Supabase settings for Echo English (deployed by the Supabase GitHub integration)
+project_id = "yywexcsqvcsniopkpfgw"
+
+# Both functions are called without a user login: the app calls "reminders",
+# and the hourly database job calls "send-reminders".
+[functions.reminders]
+verify_jwt = false
+
+[functions.send-reminders]
+verify_jwt = false

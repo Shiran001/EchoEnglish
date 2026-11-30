@@ -236,6 +236,10 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gls{position:fixed;left:12px;right:12px;bottom:12px;z-index:8;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:up .25s}
 .gls[hidden]{display:none}.gls .w{font-size:22px;font-weight:800;direction:ltr}.gls .m{font-size:18px}.gls>div{flex:1}
 .gls .spk{background:var(--sun);color:#1d2b64}.gls .ib{color:var(--bg)}
+.remb{margin-top:20px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:16px}
+.remb h2{font-size:21px;display:flex;align-items:center;gap:8px}.remb p{margin:8px 0}.remb .btn{margin-top:10px}.remb .btn.ghost{margin-top:10px}
+.remh{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:10px}.remh select{font:inherit;font-size:17px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.remmsg{font-weight:600;color:var(--ok)}.remmsg.bad{color:var(--bad)}
 .inst{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px}.inst p{margin:8px 0 0}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,40,.55);display:grid;place-items:center;padding:16px}
 .modal .box{background:var(--card);border-radius:24px;padding:22px 18px;max-width:420px;width:100%;text-align:center;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
@@ -451,6 +455,7 @@ book:'<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path f
 play:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>',
 stop:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
 list:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/></svg>',
+bell:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6v3.5L4 15v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z"/></svg>',
 okc:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 xc:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'
 };
@@ -685,7 +690,51 @@ function finish(){
  if(k!=='abc')L.ex.forEach(e=>{if(e.w&&!e.w.abc)p.seen[e.w.en]=1;if(e.ws)e.ws.forEach(w=>p.seen[w.en]=1)});
  if(k==='review')p.hearts=Math.min(5,p.hearts+1);else p.done[L.id]=1;
  R={xp,kind:k,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
- save();V.screen='result';render(true);beep(true);celebrate();buzz([20,60,20]);
+ save();remStudied();V.screen='result';render(true);beep(true);celebrate();buzz([20,60,20]);
+}
+
+/* daily reminders (web push through the Supabase functions) */
+const FN='https://yywexcsqvcsniopkpfgw.supabase.co/functions/v1/reminders';
+const VAPID_PUB='BJS1qSV1avDtkqM_nveOC7K_Dy5ypWXvNTdlHx2joxrdHky5XmuHbLE5sOI_yuzvDHcL7Z2V1iAycunYPKJeWG0';
+if(!S.rem)S.rem={on:false,hour:17};
+const isoDay=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const myTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem'}catch(e){return 'Asia/Jerusalem'}};
+const studiedToday=()=>S.profiles.some(p=>p.lastDay===day());
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function remApi(body){const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+async function getSub(create){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub&&create)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)});return sub}
+async function remSave(sub){const j=sub.toJSON();await remApi({action:'subscribe',endpoint:j.endpoint,keys:j.keys,hour:S.rem.hour,tz:myTz(),names:S.profiles.map(p=>p.name).join(', ').slice(0,80),last_study:studiedToday()?isoDay():null})}
+function remMsg(t,bad){V.remMsg=t;V.remBad=!!bad;V.remBusy=false;if(V.screen==='settings')render()}
+async function remOn(){
+ if(!pushOK())return remMsg('הדפדפן הזה לא תומך בתזכורות.',true);
+ V.remBusy=true;V.remMsg='מפעילים…';render();
+ try{
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted')return remMsg('לא התקבל אישור להתראות. אפשר לאשר בהגדרות הטלפון ולנסות שוב.',true);
+  const sub=await getSub(true);await remSave(sub);
+  S.rem.on=true;save();remMsg(`מעולה! אקו יזכיר כל יום ב-${S.rem.hour}:00, אם עוד לא למדתם באותו יום.`);
+ }catch(e){remMsg('משהו השתבש בהפעלה: '+(e&&e.message||e),true)}
+}
+async function remOff(){
+ V.remBusy=true;render();
+ try{const sub=await getSub(false);if(sub){const ep=sub.endpoint;await sub.unsubscribe().catch(()=>{});await remApi({action:'unsubscribe',endpoint:ep}).catch(()=>{})}}catch(e){}
+ S.rem.on=false;save();remMsg('התזכורות כובו.');
+}
+async function remHour(h){S.rem.hour=h;save();if(!S.rem.on)return render();V.remBusy=true;render();try{const sub=await getSub(false);if(sub)await remSave(sub);remMsg(`השעה עודכנה ל-${h}:00.`)}catch(e){remMsg('לא הצלחנו לעדכן את השעה: '+(e&&e.message||e),true)}}
+async function remTest(){V.remBusy=true;V.remMsg='שולחים…';render();try{const sub=await getSub(false);if(!sub)throw new Error('אין הרשמה בטלפון הזה');await remApi({action:'test',endpoint:sub.endpoint});remMsg('נשלחה תזכורת לבדיקה. היא אמורה להופיע תוך כמה שניות.')}catch(e){remMsg('הבדיקה נכשלה: '+(e&&e.message||e),true)}}
+function remStudied(){if(!S.rem||!S.rem.on||!pushOK())return;getSub(false).then(sub=>{if(sub)return remApi({action:'studied',endpoint:sub.endpoint,date:isoDay()})}).catch(()=>{})}
+function vRem(){
+ let b;
+ if(isIOS()&&!isStandalone())b=`<p>באייפון, תזכורות עובדות רק כשאקו מותקן במסך הבית. מוסיפים אותו לפי ההסבר למטה, פותחים מהאייקון החדש, וחוזרים לכאן.</p>`;
+ else if(!pushOK())b=`<p>הדפדפן הזה לא תומך בתזכורות. נסו לפתוח את האפליקציה ב-Chrome או ב-Safari.</p>`;
+ else{
+  const hrs=[];for(let h=7;h<=22;h++)hrs.push(`<option value="${h}"${S.rem.hour===h?' selected':''}>${h}:00</option>`);
+  b=`<p>${S.rem.on?'התזכורות פועלות בטלפון הזה.':'אקו ישלח התראה פעם ביום, רק אם עוד לא למדתם באותו יום.'}</p><label class="remh" for="remh">באיזו שעה? <select id="remh" ${V.remBusy?'disabled':''}>${hrs.join('')}</select></label><button class="btn ${S.rem.on?'ghost':'sun'}" data-a="${S.rem.on?'remoff':'remon'}" ${V.remBusy?'disabled':''}>${S.rem.on?'כיבוי התזכורות':'הפעלת תזכורות'}</button>${S.rem.on?`<button class="btn ghost" data-a="remtest" ${V.remBusy?'disabled':''}>שליחת תזכורת לבדיקה</button>`:''}`;
+ }
+ return `<div class="remb"><h2>${IC.bell} תזכורות יומיות</h2>${b}${V.remMsg?`<p class="remmsg${V.remBad?' bad':''}" role="status">${esc(V.remMsg)}</p>`:''}</div>`;
 }
 
 /* views */
@@ -728,7 +777,7 @@ function vPath(){
 }
 function vSettings(){
  const p=P();
- return subHead('הגדרות','home')+`<div class="wrap"><div class="set" style="margin-top:20px"><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">ההתקדמות נשמרת בדפדפן של המכשיר הזה.</p></div>`;
+ return subHead('הגדרות','home')+`<div class="wrap">${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">ההתקדמות נשמרת בדפדפן של המכשיר הזה.</p></div>`;
 }
 function vAbc(){
  const p=P();
@@ -919,7 +968,7 @@ function endSpeed(){
  const p=P(),xp=Math.max(1,Math.round(SP.score/20)),nb=SP.score>(p.best||0);
  if(nb)p.best=SP.score;p.xp+=xp;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=xp;
  if(p.lastDay!==day()){p.streak=p.lastDay===yday()?p.streak+1:1;p.lastDay=day()}
- R={speed:true,score:SP.score,xp,ok:SP.ok,best:p.best||0,newBest:nb&&SP.score>0};save();V.screen='result';render(true);beep(true);if(SP.score>0)celebrate();
+ remStudied();R={speed:true,score:SP.score,xp,ok:SP.ok,best:p.best||0,newBest:nb&&SP.score>0};save();V.screen='result';render(true);beep(true);if(SP.score>0)celebrate();
 }
 function spAnswer(v,btn){
  if(!SP||SP.mark||Date.now()>SP.end)return;
@@ -941,7 +990,10 @@ app.addEventListener('click',ev=>{
  else if(a==='mclose'){V.modal=null;render()}
  else if(a==='advgo'){V.modal=null;startLesson(v)}
  else if(a==='know'){const p=P(),k=kindOf(v);p.done[v]=1;if(k==='path'){const[ui,li]=v.split('-').map(Number),u=UNITS[ui],h=Math.ceil(u.words.length/2);(li===0?u.words.slice(0,h):li===1?u.words.slice(h):u.words).forEach(w=>p.seen[w.en]=1)}else if(k==='story'){}save();V.modal=null;render();beep(true);buzz(20);burst(innerWidth/2,innerHeight/2,40,1);floatTxt(innerWidth/2,innerHeight/2-40,'הושלם!')}
- else if(a==='go'){V.modal=null;if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true)}
+ else if(a==='remon')remOn();
+ else if(a==='remoff')remOff();
+ else if(a==='remtest')remTest();
+ else if(a==='go'){V.modal=null;V.remMsg='';if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true)}
  else if(a==='story'){V.modal=null;V.story=+v;V.screen='read';render(true)}
  else if(a==='warnok'){const c=document.getElementById('nowarn');if(c&&c.checked){S.noWarn=true;save()}V.warned=true;render()}
  else if(a==='twarn'){S.noWarn=!S.noWarn;save();render()}
@@ -976,6 +1028,7 @@ app.addEventListener('click',ev=>{
  else if(a==='tpron'){S.pron=!S.pron;save();render()}
  else if(a==='tsnd'){S.snd=!S.snd;save();render()}
 });
+app.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='remh')remHour(+ev.target.value)});
 app.addEventListener('submit',ev=>{
  ev.preventDefault();const inp=document.getElementById('nm'),name=(inp&&inp.value||'').trim();
  if(!name){if(inp)inp.focus();return}

@@ -1,0 +1,31 @@
+// Called every hour by the database job. Sends today's reminder to every phone
+// whose chosen hour it is now (in its own time zone) and that has not studied today.
+// Safe to call any number of times: at most one reminder per phone per day.
+import { CORS, json, db, initPush, send, localNow, reminderFor, type Row } from "../_shared/push.ts";
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  const miss = initPush();
+  if (miss) return json({ error: miss }, 500);
+  const sb = db();
+  const { data, error } = await sb.from("reminder_subs").select("*");
+  if (error) return json({ error: error.message }, 500);
+
+  const now = new Date();
+  let due = 0, sent = 0, removed = 0;
+  const errors: string[] = [];
+  for (const r of (data ?? []) as Row[]) {
+    const { date, hour } = localNow(r.tz, now);
+    if (hour !== r.hour || r.last_study === date || r.last_sent === date) continue;
+    due++;
+    const res = await send(r, reminderFor(r, date));
+    if (res === "sent") {
+      sent++;
+      await sb.from("reminder_subs").update({ last_sent: date }).eq("id", r.id);
+    } else if (res === "gone") {
+      removed++;
+      await sb.from("reminder_subs").delete().eq("id", r.id);
+    } else errors.push(res);
+  }
+  return json({ checked: data?.length ?? 0, due, sent, removed, errors });
+});
