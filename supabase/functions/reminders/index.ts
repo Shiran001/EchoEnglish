@@ -54,6 +54,11 @@ Deno.serve(async (req) => {
       if (res === "gone") await sb.from("reminder_subs").delete().eq("endpoint", endpoint);
       return json({ result: res }, res === "sent" ? 200 : 502);
     }
+    case "status": {
+      const { data: sub } = await sb.from("reminder_subs").select("hour,tz,last_study,last_sent,updated_at").eq("endpoint", endpoint).maybeSingle();
+      const { data: run } = await sb.from("reminder_runs").select("ran_at,checked,due,sent,errors").order("ran_at", { ascending: false }).limit(1).maybeSingle();
+      return json({ sub: sub ?? null, lastRun: run ?? null });
+    }
     default:
       return json({ error: "unknown action" }, 400);
   }

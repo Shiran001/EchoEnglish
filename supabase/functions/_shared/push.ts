@@ -37,7 +37,7 @@ export async function send(r: Row, payload: Record<string, string>): Promise<str
     await webpush.sendNotification(
       { endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } },
       JSON.stringify(payload),
-      { TTL: 3 * 3600, urgency: "normal" },
+      { TTL: 3 * 3600, urgency: "high" },
     );
     return "sent";
   } catch (e) {

@@ -259,6 +259,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .remb{margin-top:20px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:16px}
 .remb h2{font-size:21px;display:flex;align-items:center;gap:8px}.remb p{margin:8px 0}.remb .btn{margin-top:10px}.remb .btn.ghost{margin-top:10px}
 .remh{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:10px}.remh select{font:inherit;font-size:17px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.rst{margin:12px 0 0;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:14px;list-style:none}.rst li{margin:2px 0}.rst .bad,.rst.bad{color:var(--bad)}.rst small{color:var(--mute)}
 .remmsg{font-weight:600;color:var(--ok)}.remmsg.bad{color:var(--bad)}
 .inst{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px}.inst p{margin:8px 0 0}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,40,.55);display:grid;place-items:center;padding:16px}
@@ -801,7 +802,7 @@ async function remOn(){
   const perm=await Notification.requestPermission();
   if(perm!=='granted')return remMsg('לא התקבל אישור להתראות. אפשר לאשר בהגדרות הטלפון ולנסות שוב.',true);
   const sub=await getSub(true);await remSave(sub);
-  S.rem.on=true;save();remMsg(`מעולה! אקו יזכיר כל יום ב-${S.rem.hour}:00, אם עוד לא למדתם באותו יום.`);
+  S.rem.on=true;save();setTimeout(remStatus,300);remMsg(`מעולה! אקו יזכיר כל יום ב-${S.rem.hour}:00, אם עוד לא למדתם באותו יום.`);
  }catch(e){remMsg('משהו השתבש בהפעלה: '+(e&&e.message||e),true)}
 }
 async function remOff(){
@@ -810,7 +811,20 @@ async function remOff(){
  S.rem.on=false;save();remMsg('התזכורות כובו.');
 }
 async function remHour(h){S.rem.hour=h;save();if(!S.rem.on)return render();V.remBusy=true;render();try{const sub=await getSub(false);if(sub)await remSave(sub);remMsg(`השעה עודכנה ל-${h}:00.`)}catch(e){remMsg('לא הצלחנו לעדכן את השעה: '+(e&&e.message||e),true)}}
-async function remTest(){V.remBusy=true;V.remMsg='שולחים…';render();try{const sub=await getSub(false);if(!sub)throw new Error('אין הרשמה בטלפון הזה');await remApi({action:'test',endpoint:sub.endpoint});remMsg('נשלחה תזכורת לבדיקה. היא אמורה להופיע תוך כמה שניות.')}catch(e){remMsg('הבדיקה נכשלה: '+(e&&e.message||e),true)}}
+async function remTest(){V.remBusy=true;V.remMsg='שולחים…';render();try{const sub=await getSub(false);if(!sub)throw new Error('אין הרשמה בטלפון הזה');await remApi({action:'test',endpoint:sub.endpoint});remMsg('נשלחה תזכורת לבדיקה. היא אמורה להופיע תוך כמה שניות.');remStatus()}catch(e){remMsg('הבדיקה נכשלה: '+(e&&e.message||e),true)}}
+async function remStatus(){
+ if(!S.rem.on||!pushOK())return;
+ try{const sub=await getSub(false);if(!sub){V.remStat={nosub:true};}else V.remStat=await remApi({action:'status',endpoint:sub.endpoint})}catch(e){V.remStat={err:String(e&&e.message||e)}}
+ if(V.screen==='settings')render();
+}
+const relDay=d=>{if(!d)return 'עדיין לא';const t=isoDay(),y=isoDay(new Date(Date.now()-864e5));return d===t?'היום':d===y?'אתמול':d.split('-').reverse().join('.')};
+function vRemStat(){
+ const st=V.remStat;if(!st)return '<p class="rst">בודקים מה מצב התזכורות בשרת…</p>';
+ if(st.err)return `<p class="rst bad">לא הצלחנו לבדוק את השרת: ${esc(st.err)}</p>`;
+ if(st.nosub||!st.sub)return '<p class="rst bad">הטלפון הזה לא רשום בשרת. לחצו "כיבוי התזכורות" ואז "הפעלת תזכורות".</p>';
+ const r=st.lastRun,when=r?new Date(r.ran_at).toLocaleString('he-IL',{weekday:'long',hour:'2-digit',minute:'2-digit'}):'';
+ return `<ul class="rst"><li>השרת בדק לאחרונה: ${r?esc(when)+(r.errors?` · <span class="bad">שגיאה: ${esc(r.errors)}</span>`:''):'<span class="bad">עוד לא רץ אף פעם</span>'}</li><li>תזכורת אחרונה לטלפון הזה: ${esc(relDay(st.sub.last_sent))}</li><li>למידה אחרונה שנרשמה: ${esc(relDay(st.sub.last_study))} <small>(ביום שלמדתם בו לא נשלחת תזכורת)</small></li></ul>`;
+}
 function remStudied(){if(!S.rem||!S.rem.on||!pushOK())return;getSub(false).then(sub=>{if(sub)return remApi({action:'studied',endpoint:sub.endpoint,date:isoDay()})}).catch(()=>{})}
 function vRem(){
  let b;
@@ -818,7 +832,7 @@ function vRem(){
  else if(!pushOK())b=`<p>הדפדפן הזה לא תומך בתזכורות. נסו לפתוח את האפליקציה ב-Chrome או ב-Safari.</p>`;
  else{
   const hrs=[];for(let h=7;h<=22;h++)hrs.push(`<option value="${h}"${S.rem.hour===h?' selected':''}>${h}:00</option>`);
-  b=`<p>${S.rem.on?'התזכורות פועלות בטלפון הזה.':'אקו ישלח התראה פעם ביום, רק אם עוד לא למדתם באותו יום.'}</p><label class="remh" for="remh">באיזו שעה? <select id="remh" ${V.remBusy?'disabled':''}>${hrs.join('')}</select></label><button class="btn ${S.rem.on?'ghost':'sun'}" data-a="${S.rem.on?'remoff':'remon'}" ${V.remBusy?'disabled':''}>${S.rem.on?'כיבוי התזכורות':'הפעלת תזכורות'}</button>${S.rem.on?`<button class="btn ghost" data-a="remtest" ${V.remBusy?'disabled':''}>שליחת תזכורת לבדיקה</button>`:''}`;
+  b=`<p>${S.rem.on?'התזכורות פועלות בטלפון הזה.':'אקו ישלח התראה פעם ביום, רק אם עוד לא למדתם באותו יום.'}</p><label class="remh" for="remh">באיזו שעה? <select id="remh" ${V.remBusy?'disabled':''}>${hrs.join('')}</select></label><button class="btn ${S.rem.on?'ghost':'sun'}" data-a="${S.rem.on?'remoff':'remon'}" ${V.remBusy?'disabled':''}>${S.rem.on?'כיבוי התזכורות':'הפעלת תזכורות'}</button>${S.rem.on?`<button class="btn ghost" data-a="remtest" ${V.remBusy?'disabled':''}>שליחת תזכורת לבדיקה</button>${vRemStat()}`:''}`;
  }
  return `<div class="remb"><h2>${IC.bell} תזכורות יומיות</h2>${b}${V.remMsg?`<p class="remmsg${V.remBad?' bad':''}" role="status">${esc(V.remMsg)}</p>`:''}</div>`;
 }
@@ -1093,7 +1107,7 @@ app.addEventListener('click',ev=>{
  else if(a==='remon')remOn();
  else if(a==='remoff')remOff();
  else if(a==='remtest')remTest();
- else if(a==='go'){V.modal=null;V.remMsg='';if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true)}
+ else if(a==='go'){V.modal=null;V.remMsg='';if(v==='settings'){V.remStat=null;setTimeout(remStatus,0)}if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true)}
  else if(a==='story'){V.modal=null;V.story=+v;V.screen='read';render(true)}
  else if(a==='warnok'){const c=document.getElementById('nowarn');if(c&&c.checked){S.noWarn=true;save()}V.warned=true;render()}
  else if(a==='twarn'){S.noWarn=!S.noWarn;save();render()}

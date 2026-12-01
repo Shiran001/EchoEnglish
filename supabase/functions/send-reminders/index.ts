@@ -27,5 +27,8 @@ Deno.serve(async (req) => {
       await sb.from("reminder_subs").delete().eq("id", r.id);
     } else errors.push(res);
   }
-  return json({ checked: data?.length ?? 0, due, sent, removed, errors });
+  const summary = { checked: data?.length ?? 0, due, sent, removed, errors };
+  await sb.from("reminder_runs").insert({ checked: summary.checked, due, sent, removed, errors: errors.length ? errors.join("; ").slice(0, 500) : null });
+  await sb.from("reminder_runs").delete().lt("ran_at", new Date(Date.now() - 7 * 864e5).toISOString());
+  return json(summary);
 });
