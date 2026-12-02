@@ -912,7 +912,7 @@ async function token(){
 }
 async function rest(path,opt={}){
  const t=await token(),r=await fetch(`${SB}/rest/v1/${path}`,{...opt,headers:{apikey:SBK,Authorization:'Bearer '+t,'Content-Type':'application/json',...(opt.headers||{})}});
- if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status+' '+t.slice(0,160))}return r.status===204||r.status===201?null:r.json();
+ if(!r.ok){const tx=await r.text().catch(()=>'');throw new Error(r.status+' '+tx.slice(0,160))}const tx=await r.text();return tx?JSON.parse(tx):null;
 }
 /* merge two copies of one profile without losing progress from either side */
 function mergeP(a,b){
