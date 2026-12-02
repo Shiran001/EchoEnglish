@@ -987,6 +987,7 @@ function vCloud(){
 }
 /* admin dashboard: learner overview (server only answers for the admin account) */
 const ADMINS=['shiranswisa94@gmail.com'];
+const DEVBUILD=false; /* true only in the /dev/ test copy: shows extra admin tools */
 const isAdmin=()=>AU&&ADMINS.includes((AU.email||'').toLowerCase());
 async function adminDel(v){
  const[uid,pid]=v.split('|');V.admBusy=true;render();
@@ -1018,7 +1019,7 @@ function vAdmin(){
    return `<div class="adc"><div class="adh"><span class="av" style="background:${esc(p.color||'#888')}">${esc((p.name||'?').slice(0,1))}</span><div><b>${esc(p.name||'')}</b><small class="en">${esc(p.email)}</small></div><span class="adst" title="רצף">${feather(t,20,!(p.k===0))}${st}</span></div>
    <div class="adg"><div><small>נקודות</small><b>${p.xp}</b></div><div><small>למידה אחרונה</small><b>${agoTxt(p.k)}</b></div><div><small>שיעורים</small><b>${path.length}/${LESSONS.length}</b></div><div><small>נמצא/ת ב</small><b>${cu?`יחידה ${UNITS.indexOf(cu)+1}: ${esc(cu.t)}`:'סיים/ה הכול 🎉'}</b></div><div><small>סיפורים</small><b>${cnt('st-')}/${STORIES.length}</b></div><div><small>דקדוק</small><b>${cnt('g-')}/${GRAM.length}</b></div></div>
    <div class="adbar"><i style="width:${Math.round(100*path.length/LESSONS.length)}%"></i></div>
-   ${V.admDel===p.id?`<div class="addel"><p><b>למחוק את הפרופיל של ${esc(p.name)}?</b> הפרופיל וכל ההתקדמות שלו יימחקו מהגיבוי, ומהטלפונים של החשבון בפעם הבאה שייפתחו. אי אפשר לבטל.</p><div class="two eq"><button class="btn ghost" data-a="admdeln">ביטול</button><button class="btn bad" data-a="admdely" data-v="${esc(p.uid)}|${esc(p.id)}">כן, למחוק</button></div></div>`:`<button class="lnk" data-a="admdel" data-v="${esc(p.id)}">מחיקת הפרופיל</button>`}</div>`;
+   ${DEVBUILD?V.admDel===p.id?`<div class="addel"><p><b>למחוק את הפרופיל של ${esc(p.name)}?</b> הפרופיל וכל ההתקדמות שלו יימחקו מהגיבוי, ומהטלפונים של החשבון בפעם הבאה שייפתחו. אי אפשר לבטל.</p><div class="two eq"><button class="btn ghost" data-a="admdeln">ביטול</button><button class="btn bad" data-a="admdely" data-v="${esc(p.uid)}|${esc(p.id)}">כן, למחוק</button></div></div>`:`<button class="lnk" data-a="admdel" data-v="${esc(p.id)}">מחיקת הפרופיל</button>`:''}</div>`;
   };
   const noP=acc.filter(a=>!a.profiles.length);
   b=`<div class="tiles t4">${tile(acc.length,'חשבונות')}${tile(ls.length,'לומדים')}${tile(today,'למדו היום')}${tile(week,'השבוע')}</div>
