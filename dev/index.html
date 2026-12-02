@@ -276,6 +276,29 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .adg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.adg small{display:block;color:var(--mute);font-size:13px}.adg b{font-size:15px}
 .addel{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}.addel p{margin:0 0 10px;font-size:15px}
 .adbar{height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}.adbar i{display:block;height:100%;background:#58cc02;border-radius:8px}
+.gamesb{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;background:#2f9e44;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 rgba(0,0,0,.22);text-align:start}.gamesb .g{font-size:34px}.gamesb b{display:block;font-size:19px}.gamesb small{opacity:.9}
+.gmc{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:16px;margin-top:16px}
+.gmh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gme{font-size:44px;flex:none;width:56px;text-align:center;line-height:1}.gmh>div{flex:1;min-width:0}.gmh b{font-size:21px;display:block}.gmh small{color:var(--mute)}
+.shlvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.shlv{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:8px 2px 6px;background:var(--bg);min-height:78px}.shlv b{font-size:20px}.shlv small{font-size:10.5px;line-height:1.15;text-align:center;color:var(--mute)}.shlv .pb{width:80%;height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:auto}.shlv .pb i{display:block;height:100%;background:#2f9e44}.shlv.lock{opacity:.5}.shlv.done{border-color:#f5b400}
+.gmsp{width:100%;margin-top:16px;min-height:0}
+.shw{padding-bottom:30px}
+.shtop{display:flex;gap:12px;align-items:stretch;margin-top:14px}
+.shlist{flex:1;background:#fffdf5;color:#3a3226;border:2px solid #eadfc6;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #eadfc6;background-image:repeating-linear-gradient(transparent 0 33px,#eee3cc 33px 34px)}
+.shlist b{font-size:15px}.shlist ul{list-style:none;margin:4px 0 0;padding:0}.shlist li{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;min-height:34px}.shlist li.ok{color:#2f9e44}.shlist li .en{direction:ltr}
+.chk{width:24px;height:24px;border:2px solid #b9ad92;border-radius:7px;display:grid;place-items:center;font-size:16px;flex:none;background:#fff}.ok .chk{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.shcart{width:84px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:36px}.shcart b{font-size:18px}.shcart.bump{animation:cbump .45s}
+@keyframes cbump{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.95)}}
+.shrd{display:flex;gap:8px;justify-content:center;margin:14px 0 2px}.shrd span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;border:2px solid var(--line);color:var(--mute)}.shrd span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shtip{text-align:center;color:var(--mute);margin:8px 0 10px;min-height:44px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 10px;background:linear-gradient(#c8925a,#b07a45);padding:12px 10px 14px;border-radius:18px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 4px 0 #8a5a2e;margin-bottom:16px}
+.shi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:10px 4px 6px;min-height:112px;box-shadow:0 4px 0 rgba(0,0,0,.18);color:#1d2b64;border:3px solid transparent;transition:transform .12s}
+.shi:active{transform:scale(.95)}.she{font-size:50px;line-height:1.1}.shl{min-height:22px;font-weight:800;font-size:15px;direction:ltr;margin-top:4px}
+.shi.in{border-color:#2f9e44;background:#ebfbee}.shok{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:#2f9e44;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.rcpt{margin:18px auto 14px;max-width:340px;background:#fff;color:#222;border-radius:6px;padding:18px 18px 14px;box-shadow:0 6px 18px rgba(0,0,0,.15);font-family:ui-monospace,Menlo,Consolas,monospace;-webkit-mask:radial-gradient(circle 7px at 50% 0,transparent 98%,#000) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 0,transparent 98%,#000) 0 0/18px 100%}
+.rch{text-align:center;font-weight:800;font-size:18px;font-family:inherit}.rcd{display:block;text-align:center;color:#777;margin:2px 0 10px}
+.rcr{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #ccc}.rce{font-size:28px}.rcr .en{direction:ltr;font-weight:700}
+.rct{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:2px solid #222;font-weight:800;font-size:17px}.rct b{font-size:22px}
 .two.eq{grid-template-columns:1fr 1fr}
 .ggl{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:2px solid #dadce0;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .lnk{display:inline-block;margin-top:12px;margin-inline-end:16px;color:var(--mute);font-weight:700;font-size:15px;text-decoration:underline;background:none;border:0;padding:4px 0}
@@ -1031,6 +1054,92 @@ function vAdmin(){
  }
  return subHead('לוח בקרה','settings')+`<div class="wrap">${b}</div>`;
 }
+/* ===== game: shopping at the supermarket (10 levels × 5 products) ===== */
+const SHOP=[
+ [['milk','חלב','🥛'],['bread','לחם','🍞'],['apple','תפוח','🍎'],['banana','בננה','🍌'],['egg','ביצה','🥚']],
+ [['carrot','גזר','🥕'],['tomato','עגבנייה','🍅'],['potato','תפוח אדמה','🥔'],['cucumber','מלפפון','🥒'],['onion','בצל','🧅']],
+ [['orange','תפוז','🍊'],['grapes','ענבים','🍇'],['lemon','לימון','🍋'],['strawberry','תות','🍓'],['watermelon','אבטיח','🍉']],
+ [['cheese','גבינה','🧀'],['butter','חמאה','🧈'],['croissant','קרואסון','🥐'],['cake','עוגה','🍰'],['cookie','עוגייה','🍪']],
+ [['rice','אורז','🍚'],['pasta','פסטה','🍝'],['salt','מלח','🧂'],['honey','דבש','🍯'],['olives','זיתים','🫒']],
+ [['juice','מיץ','🧃'],['coffee','קפה','☕'],['tea','תה','🍵'],['chocolate','שוקולד','🍫'],['candy','סוכרייה','🍬']],
+ [['chicken','עוף','🍗'],['meat','בשר','🥩'],['fish','דג','🐟'],['shrimp','שרימפס','🍤'],['hot dog','נקניקייה','🌭']],
+ [['corn','תירס','🌽'],['broccoli','ברוקולי','🥦'],['lettuce','חסה','🥬'],['garlic','שום','🧄'],['mushroom','פטרייה','🍄']],
+ [['pear','אגס','🍐'],['kiwi','קיווי','🥝'],['cherries','דובדבנים','🍒'],['pineapple','אננס','🍍'],['avocado','אבוקדו','🥑']],
+ [['soap','סבון','🧼'],['sponge','ספוג','🧽'],['toilet paper','נייר טואלט','🧻'],['flowers','פרחים','💐'],['candle','נר','🕯️']]
+].flatMap((lv,li)=>lv.map(([en,he,e],k)=>({id:li*5+k+1,en,he,e,lvl:li+1})));
+const SHOPN=['בסיס','ירקות','פירות','חלב ומאפה','מזווה','שתייה ומתוקים','בשר ודגים','עוד ירקות','עוד פירות','בית וניקיון'];
+const SHOP_PTS=2; /* same value the app gives for a correct answer in practice */
+const shopP=id=>SHOP.find(x=>x.id===id);
+function shopSt(p){if(!p.shop)p.shop={top:1,mast:{},n:0,cur:null,last:{}};return p.shop}
+const lvlMast=(sh,L)=>SHOP.filter(x=>x.lvl===L&&sh.mast[x.id]).length;
+function shopNew(p,L){
+ const sh=shopSt(p),pool=SHOP.filter(x=>x.lvl===L);let list;
+ if(L===1&&!sh.n)list=[1,2,3];
+ else{
+  const prev=(sh.last[L]||[]).slice().sort().join();
+  for(let t=0;t<20;t++){
+   const um=shuffle(pool.filter(x=>!sh.mast[x.id])),ms=shuffle(pool.filter(x=>sh.mast[x.id]));
+   list=um.concat(ms).slice(0,3).map(x=>x.id);
+   if(list.slice().sort().join()!==prev)break;
+  }
+ }
+ const rest=pool.filter(x=>!list.includes(x.id)).map(x=>x.id);
+ const other=L===1&&!sh.n?[6]:[shuffle(SHOP.filter(x=>x.lvl===(L>1?L-1:2)))[0].id];
+ sh.n++;sh.last[L]=list;
+ sh.cur={gid:Date.now().toString(36),L,list,items:list.concat(rest,other),shelf:shuffle(list.concat(rest,other)),round:1,got:[],shown:[],aw:{},pts:0};
+ save();
+}
+function shopOpen(L){const p=P(),sh=shopSt(p);if(L>sh.top)return;if(!sh.cur||sh.cur.L!==L)shopNew(p,L);V.screen='shop';render(true)}
+function shopTap(id,el){
+ const p=P(),c=shopSt(p).cur;if(!c||c.done)return;
+ say(shopP(id).en);
+ if(!c.shown.includes(id))c.shown.push(id);
+ let gain=false;
+ if(c.list.includes(id)&&!c.got.includes(id)){
+  c.got.push(id);const k=`${c.gid}|${c.round}|${id}`;
+  if(!c.aw[k]){c.aw[k]=1;c.pts+=SHOP_PTS;p.xp+=SHOP_PTS;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=SHOP_PTS;gain=true}
+  if(c.round===2)shopSt(p).mast[id]=1;
+ }
+ save();render();
+ if(gain)try{const b=app.querySelector(`[data-a="shtap"][data-v="${id}"]`);if(b){const[x,y]=mid(b);floatTxt(x,y-30,'+'+SHOP_PTS);burst(x,y,14,.6)}const cb=app.querySelector('.shcart');if(cb){cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}}catch(e){}
+}
+function shopRound2(){
+ const c=shopSt(P()).cur;if(!c||c.round!==1||c.got.length<3)return;
+ let s;for(let t=0;t<20;t++){s=shuffle(c.items);if(s.some((x,i)=>x!==c.shelf[i])&&s.filter((x,i)=>x===c.shelf[i]).length<=1)break}
+ c.shelf=s;c.round=2;c.got=[];c.shown=[];save();render(true);
+}
+function shopFinish(){
+ const p=P(),sh=shopSt(p),c=sh.cur;if(!c||c.round!==2||c.got.length<3||c.done)return;
+ c.done=true;
+ const was=sh.top;if(lvlMast(sh,c.L)===5&&sh.top===c.L&&sh.top<10)sh.top++;
+ c.unl=sh.top>was;
+ bumpStreak(p);save();render(true);
+}
+function vShop(){
+ const p=P(),sh=shopSt(p),c=sh.cur;if(!c)return vGames();
+ const head=subHead(`קניות בסופר · רמה ${c.L}`,'games');
+ if(c.done){
+  const rows=c.list.map(id=>{const x=shopP(id);return `<div class="rcr"><span class="rce">${x.e}</span><b>${esc(x.he)}</b><span class="en">${esc(x.en)}</span></div>`}).join('');
+  return head+`<div class="wrap"><div class="rcpt"><div class="rch">🧾 קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות (2 סבבים)</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
+  ${c.unl?`<p class="note" style="text-align:center;font-weight:700">🎉 סיימת את רמה ${c.L}! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center">ברמה הזו: ${lvlMast(sh,c.L)}/5 מוצרים נלמדו באנגלית.${lvlMast(sh,c.L)<5?' כדי לפתוח את הרמה הבאה, צריך לאסוף את כל החמישה בסבב באנגלית.':''}</p>`}
+  <button class="btn sun" data-a="shnew">קנייה חדשה</button>${c.unl||sh.top>c.L?`<button class="btn ghost" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1}</button>`:''}<button class="btn ghost" data-a="go" data-v="games">חזרה למשחקים</button></div>`;
+ }
+ const r2=c.round===2,full=c.got.length>=3;
+ const list=c.list.map(id=>{const x=shopP(id),ok=c.got.includes(id);return `<li class="${ok?'ok':''}"><span class="chk">${ok?'✓':''}</span>${r2?`<span class="en">${esc(x.en)}</span>`:esc(x.he)}</li>`}).join('');
+ const shelf=c.shelf.map(id=>{const x=shopP(id),inC=c.got.includes(id),sh_=c.shown.includes(id);return `<button class="shi${inC?' in':''}" data-a="shtap" data-v="${id}" aria-label="${sh_?esc(x.en):'מוצר'}"><span class="she">${x.e}</span><span class="shl en">${sh_?esc(x.en):''}</span>${inC?'<span class="shok">✓</span>':''}</button>`}).join('');
+ const tip=full?(r2?'הרשימה הושלמה!':'כל הכבוד! עכשיו אותה רשימה, באנגלית.'):r2?'אספו את המוצרים לפי הרשימה באנגלית. לחיצה על תמונה משמיעה את השם שלה.':'לחצו על תמונה כדי לשמוע את המילה באנגלית. אספו את שלושת המוצרים שברשימה.';
+ return head+`<div class="wrap shw"><div class="shtop"><div class="shlist"><b>${r2?'Shopping list':'רשימת קניות'}</b><ul>${list}</ul></div><div class="shcart" aria-label="בעגלה ${c.got.length} מתוך 3">🛒<b>${c.got.length}/3</b></div></div>
+ <div class="shrd"><span class="${r2?'':'on'}">1 · עברית</span><span class="${r2?'on':''}">2 · English</span></div>
+ <p class="shtip">${tip}</p><div class="shelf">${shelf}</div>
+ ${full?`<button class="btn sun" data-a="${r2?'shfin':'shr2'}">${r2?'לקבלה 🧾':'לתרגול באנגלית'}</button>`:''}</div>`;
+}
+function vGames(){
+ const p=P(),sh=shopSt(p);
+ const lv=Array.from({length:10},(_,i)=>{const L=i+1,m=lvlMast(sh,L),lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${m===5?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?'🔒':m===5?'⭐':L}</b><small>${SHOPN[i]}</small><span class="pb"><i style="width:${m*20}%"></i></span></button>`}).join('');
+ const res=sh.cur&&!sh.cur.done?`<button class="btn sun" data-a="shlvl" data-v="${sh.cur.L}">להמשיך את הקנייה ברמה ${sh.cur.L}</button>`:'';
+ return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים שמות של מוצרים, ואז ממלאים עגלה לפי רשימה באנגלית.</small></div></div>${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל 5 המוצרים של הרמה בסבב באנגלית.</small></div>
+ <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
+}
 function vRem(){
  let b;
  if(isIOS()&&!isStandalone())b=`<p>באייפון, תזכורות עובדות רק כשאקו מותקן במסך הבית. מוסיפים אותו לפי ההסבר למטה, פותחים מהאייקון החדש, וחוזרים לכאן.</p>`;
@@ -1059,7 +1168,7 @@ function vHub(){
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
  const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
  h+=`<div class="hub">${T('path','#3b5bfd',IC.star,'שיעורים',`${pathN}/${LESSONS.length} · מילים ומשפטים`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
- h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div></div>`;
+ h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button></div>`;
  return h;
 }
 function vPath(){
@@ -1241,7 +1350,7 @@ function vNoHearts(){
 }
 function render(top){
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shop:vShop,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  try{if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
@@ -1337,6 +1446,11 @@ app.addEventListener('click',ev=>{
  else if(a==='clogin')cloudLogin();
  else if(a==='admin'){V.screen='admin';render(true);adminLoad()}
  else if(a==='admload')adminLoad();
+ else if(a==='shlvl')shopOpen(+v);
+ else if(a==='shtap')shopTap(+v,b);
+ else if(a==='shr2')shopRound2();
+ else if(a==='shfin')shopFinish();
+ else if(a==='shnew'){const p=P(),c=shopSt(p).cur;shopNew(p,c?c.L:1);render(true)}
  else if(a==='admdel'){V.admDel=v;render()}
  else if(a==='admdeln'){V.admDel=null;render()}
  else if(a==='admdely'){if(!V.admBusy)adminDel(v)}
