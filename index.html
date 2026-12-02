@@ -265,6 +265,10 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .remb h2{font-size:21px;display:flex;align-items:center;gap:8px}.remb p{margin:8px 0}.remb .btn{margin-top:10px}.remb .btn.ghost{margin-top:10px}
 .remh{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:10px}.remh select{font:inherit;font-size:17px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)}
 .rst{margin:12px 0 0;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:14px;list-style:none}.rst li{margin:2px 0}.rst .bad,.rst.bad{color:var(--bad)}.rst small{color:var(--mute)}
+.two.eq{grid-template-columns:1fr 1fr}
+.ggl{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:2px solid #dadce0;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lnk{display:inline-block;margin-top:12px;margin-inline-end:16px;color:var(--mute);font-weight:700;font-size:15px;text-decoration:underline;background:none;border:0;padding:4px 0}
+.btn.bad{background:var(--bad);color:#fff}
 .remmsg{font-weight:600;color:var(--ok)}.remmsg.bad{color:var(--bad)}
 .inst{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px}.inst p{margin:8px 0 0}
 .modal{position:fixed;inset:0;z-index:20;background:rgba(10,15,40,.55);display:grid;place-items:center;padding:16px}
@@ -496,6 +500,7 @@ book:'<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path f
 play:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>',
 stop:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
 list:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="6" r="1.6" fill="currentColor"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/></svg>',
+cloud:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 19a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 19 9.6 4.7 4.7 0 0 1 18 19z"/></svg>',
 bell:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6v3.5L4 15v1h16v-1l-2-3.5V8a6 6 0 0 0-6-6zm-2.5 16a2.5 2.5 0 0 0 5 0z"/></svg>',
 mic:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12.5" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.5 22h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
 chevU:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -512,7 +517,8 @@ const mascot=(s,mood)=>{
 
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.profiles))S={profiles:[],cur:null,pron:true,snd:true};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cloudHook=null;
+const save=()=>{const p=S.profiles.find(p=>p.id===S.cur);if(p)p.mt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(cloudHook)cloudHook()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app');
 const P=()=>S.profiles.find(p=>p.id===S.cur);
@@ -884,6 +890,87 @@ function vRemStat(){
  return `<ul class="rst"><li>השרת בדק לאחרונה: ${r?esc(when)+(r.errors?` · <span class="bad">שגיאה: ${esc(r.errors)}</span>`:''):'<span class="bad">עוד לא רץ אף פעם</span>'}</li><li>תזכורת אחרונה לטלפון הזה: ${esc(relDay(st.sub.last_sent))}</li><li>למידה אחרונה שנרשמה: ${esc(relDay(st.sub.last_study))} <small>(ביום שלמדתם בו לא נשלחת תזכורת)</small></li></ul>`;
 }
 function remStudied(){if(!S.rem||!S.rem.on||!pushOK())return;getSub(false).then(sub=>{if(sub)return remApi({action:'studied',endpoint:sub.endpoint,date:isoDay()})}).catch(()=>{})}
+/* cloud backup: sign in with Google (Supabase Auth, PKCE) and keep every profile in sync across devices */
+const SB='https://yywexcsqvcsniopkpfgw.supabase.co',SBK='sb_publishable_XoJGyqRJv2JvB8jT7Gjc9g_zIh53JEO',AKEY=KEY+'.auth';
+let AU=null;try{AU=JSON.parse(localStorage.getItem(AKEY))}catch(e){}
+const auSave=()=>{try{AU?localStorage.setItem(AKEY,JSON.stringify(AU)):localStorage.removeItem(AKEY)}catch(e){}};
+if(!S.dead)S.dead={};
+const enc64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const backUrl=()=>location.origin+location.pathname;
+async function cloudLogin(){
+ const v=enc64(crypto.getRandomValues(new Uint8Array(48))),c=enc64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ try{localStorage.setItem(AKEY+'.v',v)}catch(e){}
+ location.assign(`${SB}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(backUrl())}&code_challenge=${c}&code_challenge_method=s256`);
+}
+function auSet(j){AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1e3,uid:j.user&&j.user.id||AU&&AU.uid,email:j.user&&j.user.email||AU&&AU.email,last:AU&&AU.last||0};auSave()}
+async function authPost(q,body){const r=await fetch(`${SB}/auth/v1/token?grant_type=${q}`,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error_description||j.msg||j.error||'auth'),{status:r.status});return j}
+async function token(){
+ if(!AU)throw new Error('signed out');
+ if(Date.now()<AU.exp-60e3)return AU.at;
+ try{auSet(await authPost('refresh_token',{refresh_token:AU.rt}))}catch(e){if(e.status>=400&&e.status<500){AU=null;auSave();render()}throw e}
+ return AU.at;
+}
+async function rest(path,opt={}){
+ const t=await token(),r=await fetch(`${SB}/rest/v1/${path}`,{...opt,headers:{apikey:SBK,Authorization:'Bearer '+t,'Content-Type':'application/json',...(opt.headers||{})}});
+ if(!r.ok)throw new Error('rest '+r.status);return r.status===204||r.status===201?null:r.json();
+}
+/* merge two copies of one profile without losing progress from either side */
+function mergeP(a,b){
+ const n=(a.mt||0)>=(b.mt||0)?a:b,o=n===a?b:a,m={...o,...n};
+ m.xp=Math.max(a.xp||0,b.xp||0);
+ for(const k of ['done','seen'])m[k]={...(o[k]||{}),...(n[k]||{})};
+ const sk=x=>{if(!x.lastDay)return 0;const[y,mo,d]=x.lastDay.split('-').map(Number);return y*1e4+mo*100+d},s=sk(a)===sk(b)?((a.streak||0)>=(b.streak||0)?a:b):(sk(a)>sk(b)?a:b);
+ m.streak=s.streak;m.lastDay=s.lastDay;
+ if(a.todayDate===b.todayDate)m.todayXp=Math.max(a.todayXp||0,b.todayXp||0);else{const t=sk({lastDay:a.todayDate})>=sk({lastDay:b.todayDate})?a:b;m.todayDate=t.todayDate;m.todayXp=t.todayXp}
+ if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
+ m.placed=a.placed||b.placed;m.mt=Math.max(a.mt||0,b.mt||0);
+ return m;
+}
+function mergeAll(loc,cl){
+ const dead={...(cl.dead||{})};for(const[k,t]of Object.entries(loc.dead||{}))dead[k]=Math.max(t,dead[k]||0);
+ const out=[],nc=(cl.profiles||[]).length,take=(p,local)=>{if(dead[p.id]&&dead[p.id]>=(p.mt||0))return;let i=out.findIndex(q=>q.id===p.id);if(i<0&&local)i=out.findIndex((q,j)=>j<nc&&q.name.trim()===p.name.trim());if(i<0)out.push(p);else out[i]=mergeP(out[i],p)};
+ (cl.profiles||[]).forEach(p=>take(p,false));(loc.profiles||[]).forEach(p=>take(p,true));
+ return{profiles:out,dead};
+}
+let syncing=null,syncAgain=false,syncT=0,changed=false;
+function cloudSync(){
+ if(!AU)return Promise.resolve();
+ if(syncing){syncAgain=true;return syncing}
+ syncing=(async()=>{
+  const rows=await rest(`progress?select=data&user_id=eq.${AU.uid}`),cl=rows&&rows[0]?rows[0].data:{};
+  const before=JSON.stringify(S.profiles),m=mergeAll({profiles:S.profiles,dead:S.dead},cl),curName=P()&&P().name;
+  S.profiles=m.profiles;S.dead=m.dead;
+  if(S.cur&&!P()){const q=S.profiles.find(p=>p.name===curName);S.cur=q?q.id:null}
+  localStorage.setItem(KEY,JSON.stringify(S));changed=before!==JSON.stringify(S.profiles);
+  await rest('progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:{v:1,profiles:S.profiles,dead:S.dead},updated_at:new Date().toISOString()})});
+  AU.last=Date.now();AU.err=false;auSave();
+ })().catch(e=>{if(AU){AU.err=true;auSave()}}).finally(()=>{syncing=null;if(syncAgain){syncAgain=false;cloudSync()}else if(V.screen==='settings'||(changed&&!['lesson','result','speed'].includes(V.screen)&&!V.sk)){changed=false;render()}});
+ return syncing;
+}
+const cloudSoon=()=>{if(!AU)return;clearTimeout(syncT);syncT=setTimeout(cloudSync,2500)};cloudHook=cloudSoon;
+async function cloudBack(){
+ const q=new URLSearchParams(location.search),code=q.get('code'),err=q.get('error_description');
+ if(!code&&!err)return;
+ history.replaceState(null,'',backUrl()+location.hash);
+ if(err){toast('ההתחברות לא הצליחה. נסו שוב.');return}
+ const v=localStorage.getItem(AKEY+'.v');localStorage.removeItem(AKEY+'.v');
+ if(!v){toast('ההתחברות לא הושלמה. נסו שוב מההגדרות.');return}
+ try{AU=null;auSet(await authPost('pkce',{auth_code:code,code_verifier:v}));await cloudSync();toast(AU&&!AU.err?'מחובר! ההתקדמות נשמרת בענן':'התחברת, אבל השמירה בענן נכשלה. ננסה שוב.');render()}
+ catch(e){toast('ההתחברות לא הצליחה. נסו שוב.')}
+}
+async function cloudLogout(){const t=AU&&AU.at;AU=null;auSave();render();try{if(t)await fetch(`${SB}/auth/v1/logout`,{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+t}})}catch(e){}}
+async function cloudDelete(){
+ try{const t=await token();const r=await fetch(`${SB}/functions/v1/account`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'delete'})});if(!r.ok)throw 0;AU=null;auSave();V.cdel=false;render();toast('החשבון והגיבוי נמחקו. ההתקדמות נשארה בטלפון הזה.')}
+ catch(e){toast('המחיקה לא הצליחה. נסו שוב.')}
+}
+const hhmm=t=>{const d=new Date(t);return d.toDateString()===new Date().toDateString()?`היום ב-${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`:d.toLocaleDateString('he-IL')};
+const GG='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function vCloud(){
+ let b;
+ if(!AU)b=`<p>מתחברים פעם אחת, וכל ההתקדמות של כל הפרופילים נשמרת בענן. ככה אפשר להמשיך מאותה נקודה גם בטלפון חדש. כל מה שכבר נלמד בטלפון הזה עולה לענן אוטומטית.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button>`;
+ else b=`<p>מחובר/ת כ-<b class="en">${esc(AU.email||'')}</b></p><p class="remmsg${AU.err?' bad':''}" role="status">${syncing?'שומרים…':AU.err?'השמירה האחרונה לא הצליחה. ננסה שוב כשיהיה חיבור לאינטרנט.':AU.last?`✓ נשמר בענן ${hhmm(AU.last)}`:'עוד לא נשמר'}</p><div class="two eq"><button class="btn ghost" data-a="csync">שמירה עכשיו</button><button class="btn ghost" data-a="clogout">התנתקות</button></div>${V.cdel?`<p><b>למחוק את החשבון ואת הגיבוי בענן?</b> ההתקדמות בטלפון הזה תישאר, אבל מכשירים אחרים לא יוכלו לשחזר אותה.</p><div class="two eq"><button class="btn ghost" data-a="cdeln">ביטול</button><button class="btn bad" data-a="cdely">כן, למחוק</button></div>`:`<button class="lnk" data-a="cdel">מחיקת החשבון והגיבוי</button>`}`;
+ return `<div class="remb"><h2>${IC.cloud} גיבוי בענן</h2>${b}<a class="lnk" href="privacy.html">מדיניות פרטיות</a></div>`;
+}
 function vRem(){
  let b;
  if(isIOS()&&!isStandalone())b=`<p>באייפון, תזכורות עובדות רק כשאקו מותקן במסך הבית. מוסיפים אותו לפי ההסבר למטה, פותחים מהאייקון החדש, וחוזרים לכאן.</p>`;
@@ -935,7 +1022,7 @@ function vPath(){
 }
 function vSettings(){
  const p=P();
- return subHead('הגדרות','home')+`<div class="wrap">${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">ההתקדמות נשמרת בדפדפן של המכשיר הזה.</p></div>`;
+ return subHead('הגדרות','home')+`<div class="wrap">${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">ההתקדמות נשמרת בדפדפן של המכשיר הזה.</p></div>`;
 }
 function vAbc(){
  const p=P();
@@ -1168,7 +1255,7 @@ app.addEventListener('click',ev=>{
  const a=b.dataset.a,v=b.dataset.v;
  if(a==='pick'){S.cur=v;V.del=null;save();V.screen='home';render(true)}
  else if(a==='del'){V.del=v;render()}
- else if(a==='delyes'){S.profiles=S.profiles.filter(p=>p.id!==v);if(S.cur===v)S.cur=null;V.del=null;save();render()}
+ else if(a==='delyes'){S.dead[v]=Date.now();S.profiles=S.profiles.filter(p=>p.id!==v);if(S.cur===v)S.cur=null;V.del=null;save();render()}
  else if(a==='switch'){V.screen='profiles';render(true)}
  else if(a==='home'){V.screen='home';L=null;render(true)}
  else if(a==='vocab'){V.modal={t:'vocab',id:v};render()}
@@ -1187,6 +1274,12 @@ app.addEventListener('click',ev=>{
  else if(a==='streak'){V.sk={anim:studiedNow(P())};render()}
  else if(a==='skclose'){V.sk=null;render()}
  else if(a==='remon')remOn();
+ else if(a==='clogin')cloudLogin();
+ else if(a==='clogout')cloudLogout();
+ else if(a==='csync'){cloudSync();render()}
+ else if(a==='cdel'){V.cdel=true;render()}
+ else if(a==='cdeln'){V.cdel=false;render()}
+ else if(a==='cdely')cloudDelete();
  else if(a==='remoff')remOff();
  else if(a==='remtest')remTest();
  else if(a==='go'){V.modal=null;V.remMsg='';if(v==='settings'){V.remStat=null;setTimeout(remStatus,0)}if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true)}
@@ -1242,6 +1335,8 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 render();
+cloudBack().then(()=>{if(AU&&!syncing)cloudSync()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AU&&!L)cloudSync()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
