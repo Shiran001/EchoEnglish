@@ -275,6 +275,44 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .adg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.adg small{display:block;color:var(--mute);font-size:13px}.adg b{font-size:15px}
 .addel{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}.addel p{margin:0 0 10px;font-size:15px}
 .adbar{height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}.adbar i{display:block;height:100%;background:#58cc02;border-radius:8px}
+.gamesb{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;background:#2f9e44;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 rgba(0,0,0,.22);text-align:start}.gamesb .g{font-size:34px}.gamesb b{display:block;font-size:19px}.gamesb small{opacity:.9}
+.gmc{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:16px;margin-top:16px}
+.gmh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gme{font-size:44px;flex:none;width:56px;text-align:center;line-height:1}.gmh>div{flex:1;min-width:0}.gmh b{font-size:21px;display:block}.gmh small{color:var(--mute)}
+.shlvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.shlv{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:8px 2px 6px;background:var(--bg);min-height:78px}.shlv b{font-size:20px}.shlv small{font-size:10.5px;line-height:1.15;text-align:center;color:var(--mute)}.shlv .pb{width:80%;height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:auto}.shlv .pb i{display:block;height:100%;background:#2f9e44}.shlv.lock{opacity:.5}.shlv.done{border-color:#f5b400}
+.gmsp{width:100%;margin-top:16px;min-height:0}
+.shw{padding-bottom:30px}
+.shtop{display:flex;gap:12px;align-items:stretch;margin-top:14px}
+.shlist{flex:1;background:#fffdf5;color:#3a3226;border:2px solid #eadfc6;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #eadfc6;background-image:repeating-linear-gradient(transparent 0 33px,#eee3cc 33px 34px)}
+.shlist b{font-size:15px}.shlist ul{list-style:none;margin:4px 0 0;padding:0}.shlist li{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;min-height:34px}.shlist li.ok{color:#2f9e44}.shlist li .en{direction:ltr}
+.chk{width:24px;height:24px;border:2px solid #b9ad92;border-radius:7px;display:grid;place-items:center;font-size:16px;flex:none;background:#fff}.ok .chk{background:#2f9e44;border-color:#2f9e44;color:#fff}
+.shcart{width:84px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:36px}.shcart b{font-size:18px}.shcart.bump{animation:cbump .45s}
+@keyframes cbump{30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.95)}}
+.shrd{display:flex;gap:8px;justify-content:center;margin:14px 0 2px}.shrd span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;border:2px solid var(--line);color:var(--mute)}.shrd span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shtip{text-align:center;color:var(--mute);margin:8px 0 10px;min-height:44px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 10px;background:linear-gradient(#c8925a,#b07a45);padding:12px 10px 14px;border-radius:18px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 4px 0 #8a5a2e;margin-bottom:16px}
+.shi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:10px 4px 6px;min-height:112px;box-shadow:0 4px 0 rgba(0,0,0,.18);color:#1d2b64;border:3px solid transparent;transition:transform .12s}
+.shi:active{transform:scale(.95)}.she{font-size:50px;line-height:1.1}.shl{min-height:22px;font-weight:800;font-size:15px;direction:ltr;margin-top:4px}
+.shi.in{border-color:#2f9e44;background:#ebfbee}.shok{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:#2f9e44;color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.shdots{display:flex;gap:6px;justify-content:center;margin:16px 0 4px}.shdots i{width:28px;height:7px;border-radius:7px;background:var(--line)}.shdots i.d{background:#2f9e44}.shdots i.on{background:var(--ink)}
+.shh{text-align:center;margin:8px 0 12px}.shfoot{margin-top:18px;text-align:center}.shfoot .btn{width:100%}
+.shside{display:flex;flex-direction:column;gap:8px;width:84px;flex:none}.shside .shcart{width:auto;flex:1}
+.shlives{display:flex;justify-content:center;gap:2px;font-size:18px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px 0}.shlives .lost{filter:grayscale(1);opacity:.35}
+.shlist li.nx{color:#2742d6}.shlist li.nx .chk{border-color:#2742d6;color:#2742d6;border-width:2.5px}.shlist li:not(.ok):not(.nx){opacity:.75}.chk{font-size:13px;color:#8a7f66}
+.shi.no{animation:shk .4s}.shi.bad{border-color:#e5484d}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gmlock{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center}.gmlock b{display:block;font-size:18px}.gmlock small{display:block;color:var(--mute);margin:4px 0 10px}.gmlock .btn{margin-top:4px}.gmlock p{margin:6px 0 10px;font-weight:700}
+.shgo{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,15,40,.35);animation:fadein .25s}
+.shgoc{display:flex;align-items:center;gap:10px;margin:0 16px 120px;animation:popup .5s cubic-bezier(.3,1.5,.5,1)}
+.shgoc .mas{flex:none;animation:shhop 1s ease-in-out .5s infinite}
+.shbub{background:#fff;color:#1d2b64;border-radius:22px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);position:relative}.shbub b{display:block;font-size:22px;direction:ltr}.shbub small{color:#5b6487;font-size:15px}
+@keyframes popup{from{transform:translateY(120px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadein{from{opacity:0}}
+@keyframes shhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rcpt{margin:18px auto 14px;max-width:340px;background:#fff;color:#222;border-radius:6px;padding:18px 18px 14px;box-shadow:0 6px 18px rgba(0,0,0,.15);font-family:ui-monospace,Menlo,Consolas,monospace;-webkit-mask:radial-gradient(circle 7px at 50% 0,transparent 98%,#000) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 0,transparent 98%,#000) 0 0/18px 100%}
+.rch{text-align:center;font-weight:800;font-size:18px;font-family:inherit}.rcd{display:block;text-align:center;color:#777;margin:2px 0 10px}
+.rcr{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #ccc}.rce{font-size:28px}.rcr .en{direction:ltr;font-weight:700}
+.rct{display:flex;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:2px solid #222;font-weight:800;font-size:17px}.rct b{font-size:22px}
 .two.eq{grid-template-columns:1fr 1fr}
 .ggl{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:2px solid #dadce0;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .lnk{display:inline-block;margin-top:12px;margin-inline-end:16px;color:var(--mute);font-weight:700;font-size:15px;text-decoration:underline;background:none;border:0;padding:4px 0}
@@ -936,7 +974,8 @@ function mergeP(a,b){
  m.streak=s.streak;m.lastDay=s.lastDay;
  if(a.todayDate===b.todayDate)m.todayXp=Math.max(a.todayXp||0,b.todayXp||0);else{const t=sk({lastDay:a.todayDate})>=sk({lastDay:b.todayDate})?a:b;m.todayDate=t.todayDate;m.todayXp=t.todayXp}
  if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
- m.placed=a.placed||b.placed;m.mt=Math.max(a.mt||0,b.mt||0);
+ m.placed=a.placed||b.placed;m.spent=Math.max(a.spent||0,b.spent||0);
+ if(a.shop||b.shop){const x=a.shop||{},y=b.shop||{};m.shop={...(m.shop||{}),paid:x.paid||y.paid?1:0,top:Math.max(x.top||1,y.top||1),pass:{...(x.pass||{}),...(y.pass||{})}}}m.mt=Math.max(a.mt||0,b.mt||0);
  return m;
 }
 function mergeAll(loc,cl){
@@ -1029,6 +1068,100 @@ function vAdmin(){
  }
  return subHead('לוח בקרה','settings')+`<div class="wrap">${b}</div>`;
 }
+/* ===== game: shopping at the supermarket (10 levels × 5 products) =====
+   part 1: 5 flashcards (English word + sound → flip → picture)
+   part 2: shopping in English only, in list order, 3 lives; "check out" ends the game */
+const SHOP=[
+ [['milk','חלב','🥛'],['bread','לחם','🍞'],['apple','תפוח','🍎'],['banana','בננה','🍌'],['egg','ביצה','🥚']],
+ [['carrot','גזר','🥕'],['tomato','עגבנייה','🍅'],['potato','תפוח אדמה','🥔'],['cucumber','מלפפון','🥒'],['onion','בצל','🧅']],
+ [['orange','תפוז','🍊'],['grapes','ענבים','🍇'],['lemon','לימון','🍋'],['strawberry','תות','🍓'],['watermelon','אבטיח','🍉']],
+ [['cheese','גבינה','🧀'],['butter','חמאה','🧈'],['croissant','קרואסון','🥐'],['cake','עוגה','🍰'],['cookie','עוגייה','🍪']],
+ [['rice','אורז','🍚'],['pasta','פסטה','🍝'],['salt','מלח','🧂'],['honey','דבש','🍯'],['olives','זיתים','🫒']],
+ [['juice','מיץ','🧃'],['coffee','קפה','☕'],['tea','תה','🍵'],['chocolate','שוקולד','🍫'],['candy','סוכרייה','🍬']],
+ [['chicken','עוף','🍗'],['meat','בשר','🥩'],['fish','דג','🐟'],['shrimp','שרימפס','🍤'],['hot dog','נקניקייה','🌭']],
+ [['corn','תירס','🌽'],['broccoli','ברוקולי','🥦'],['lettuce','חסה','🥬'],['garlic','שום','🧄'],['mushroom','פטרייה','🍄']],
+ [['pear','אגס','🍐'],['kiwi','קיווי','🥝'],['cherries','דובדבנים','🍒'],['pineapple','אננס','🍍'],['avocado','אבוקדו','🥑']],
+ [['soap','סבון','🧼'],['sponge','ספוג','🧽'],['toilet paper','נייר טואלט','🧻'],['flowers','פרחים','💐'],['candle','נר','🕯️']]
+].flatMap((lv,li)=>lv.map(([en,he,e],k)=>({id:li*5+k+1,en,he,e,lvl:li+1})));
+const SHOPN=['בסיס','ירקות','פירות','חלב ומאפה','מזווה','שתייה ומתוקים','בשר ודגים','עוד ירקות','עוד פירות','בית וניקיון'];
+const SHOP_PTS=2,SHOP_LIVES=3; /* 2 = what the app gives for a correct answer in practice */
+const shopP=id=>SHOP.find(x=>x.id===id);
+const SHOP_COST=40;
+function shopSt(p){if(!p.shop||p.shop.v!==2)p.shop={v:2,paid:p.shop&&p.shop.paid||0,top:p.shop&&p.shop.top||1,pass:p.shop&&p.shop.pass||{},cur:null};return p.shop}
+function shopBuy(btn){const p=P(),sh=shopSt(p);if(sh.paid)return;if(bal(p)<SHOP_COST){toast(`חסרות עוד ${SHOP_COST-bal(p)} נקודות`);return}
+ p.spent=(p.spent||0)+SHOP_COST;sh.paid=1;V.shbuy=false;save();render();try{const c=app.querySelector('.gmc');if(c){const[x,y]=mid(c);burst(x,y,30,1);floatTxt(x,y-40,'-'+SHOP_COST)}}catch(e){}toast('המשחק נפתח! בהצלחה 🛒')}
+function shopNew(p,L,skipCards){
+ const sh=shopSt(p),pool=SHOP.filter(x=>x.lvl===L).map(x=>x.id);
+ const list=shuffle(pool),other=shuffle(SHOP.filter(x=>x.lvl!==L&&x.lvl<=Math.max(L+1,2))).slice(0,1).map(x=>x.id);
+ sh.cur={gid:Date.now().toString(36),L,stage:skipCards?'shop':'cards',cards:shuffle(pool),ci:0,flip:false,list,shelf:shuffle(list.concat(other)),got:[],lives:SHOP_LIVES,bad:null,aw:{},pts:0};
+ save();
+}
+function shopOpen(L){const p=P(),sh=shopSt(p);if(!sh.paid||L>sh.top)return;if(!sh.cur||sh.cur.L!==L||sh.cur.stage==='done'||sh.cur.stage==='fail')shopNew(p,L);V.screen='shop';if(sh.cur.stage==='checkout'){V.screen='shop';shopCheckout();return}render(true);shopEnter()}
+/* auto-play the English word when a card comes up */
+function shopEnter(){const c=shopSt(P()).cur;if(c&&c.stage==='cards'&&!c.flip)setTimeout(()=>say(shopP(c.cards[c.ci]).en),250)}
+function shopTap(id){
+ const p=P(),c=shopSt(p).cur;if(!c||c.stage!=='shop')return;
+ say(shopP(id).en);
+ if(c.got.includes(id)){render();return}
+ const want=c.list[c.got.length];let gain=false;
+ if(id===want){
+  c.got.push(id);c.bad=null;const k=`${c.gid}|${id}`;if(c.got.length===c.list.length)c.stage='checkout';
+  if(!c.aw[k]){c.aw[k]=1;c.pts+=SHOP_PTS;p.xp+=SHOP_PTS;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=SHOP_PTS;gain=true}
+ }else{c.lives--;c.bad=id;if(c.lives<=0)c.stage='fail'}
+ save();render();
+ if(c.stage==='checkout')shopGoCheckout();
+ try{
+  const b=app.querySelector(`[data-a="shtap"][data-v="${id}"]`);
+  if(gain&&b){const[x,y]=mid(b);floatTxt(x,y-30,'+'+SHOP_PTS);burst(x,y,14,.6);const cb=app.querySelector('.shcart');if(cb){cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}}
+  if(!gain&&b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
+ }catch(e){}
+}
+let shopT=0;
+function shopGoCheckout(){
+ clearTimeout(shopT);
+ shopT=setTimeout(()=>{const c=shopSt(P()).cur;if(c&&c.stage==='checkout'&&V.screen==='shop')say("Let's go to the checkout!")},900);
+ shopT2=setTimeout(()=>{const c=shopSt(P()).cur;if(c&&c.stage==='checkout'&&V.screen==='shop')shopCheckout()},4200);
+}
+let shopT2=0;
+function shopCheckout(){
+ const p=P(),sh=shopSt(p),c=sh.cur;if(!c||c.stage!=='checkout')return;
+ c.stage='done';c.ok=c.got.length===c.list.length;
+ const was=sh.top;if(c.ok){sh.pass[c.L]=1;if(sh.top===c.L&&sh.top<10)sh.top++}c.unl=sh.top>was;
+ if(c.got.length)bumpStreak(p);
+ save();render(true);
+}
+function vShop(){
+ const p=P(),sh=shopSt(p),c=sh.cur;if(!c)return vGames();
+ const head=subHead(`קניות בסופר · רמה ${c.L}`,'games');
+ if(c.stage==='cards'){
+  const x=shopP(c.cards[c.ci]);
+  return head+`<div class="wrap shw"><div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div><h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
+  <div class="flip${c.flip?' on':''}" data-a="shflip" role="button" tabindex="0" aria-label="הפכו את הכרטיס כדי לראות את המוצר"><div class="face front"><div class="big en">${esc(x.en)}</div><div class="row2">${spkB(x.en)}${slowB(x.en)}</div><div class="hint">הקישו על הכרטיס כדי לראות את המוצר</div></div><div class="face back"><div class="emo" style="font-size:110px">${x.e}</div><div class="big en" style="font-size:34px">${esc(x.en)}</div><div class="pron">${esc(x.he)}</div></div></div>
+  <div class="shfoot">${c.flip?`<button class="btn sun" data-a="shnext">${c.ci<4?'לקלף הבא':'לקניות! 🛒'}</button>`:`<button class="btn sun" data-a="shflip">הפכו את הכרטיס</button>`}<button class="lnk" data-a="shskip">כבר מכיר/ה את המילים · ישר לקניות</button></div></div>`;
+ }
+ if(c.stage==='fail')return head+`<div class="wrap" style="text-align:center"><div style="font-size:72px;margin-top:30px">🛒💔</div><h2>נגמרו הניסיונות</h2><p class="note">צריך לאסוף את המוצרים לפי הסדר ברשימה. אספת ${c.got.length} מתוך ${c.list.length}.</p><button class="btn sun" data-a="shretry">לנסות שוב</button><button class="btn ghost" data-a="shcards">לחזור לכרטיסים</button></div>`;
+ if(c.stage==='done'){
+  const rows=c.got.map(id=>{const x=shopP(id);return `<div class="rcr"><span class="rce">${x.e}</span><b>${esc(x.he)}</b><span class="en">${esc(x.en)}</span></div>`}).join('')||'<p class="rcd">העגלה ריקה</p>';
+  return head+`<div class="wrap"><div class="rcpt"><div class="rch">🧾 קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
+  ${c.ok?(c.unl?`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו!</p>`):`<p class="note" style="text-align:center">נאספו ${c.got.length} מתוך ${c.list.length} מוצרים. ${sh.top>c.L?'':'כדי לפתוח את הרמה הבאה, צריך לאסוף את כל המוצרים ברשימה.'}</p>`}
+  <button class="btn sun" data-a="shnew">קנייה חדשה</button>${sh.top>c.L&&c.L<10?`<button class="btn ghost" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1}</button>`:''}<button class="btn ghost" data-a="go" data-v="games">חזרה למשחקים</button></div>`;
+ }
+ const nxt=c.got.length;
+ const list=c.list.map((id,i)=>{const x=shopP(id),ok=c.got.includes(id);return `<li class="${ok?'ok':i===nxt?'nx':''}"><span class="chk">${ok?'✓':i+1}</span><span class="en">${esc(x.en)}</span></li>`}).join('');
+ const shelf=c.shelf.map(id=>{const x=shopP(id),inC=c.got.includes(id);return `<button class="shi${inC?' in':''}${c.bad===id?' bad':''}" data-a="shtap" data-v="${id}" aria-label="מוצר"><span class="she">${x.e}</span><span class="shl en">${inC?esc(x.en):''}</span>${inC?'<span class="shok">✓</span>':''}</button>`}).join('');
+ const hearts=Array.from({length:SHOP_LIVES},(_,i)=>`<span class="${i<c.lives?'':'lost'}">❤️</span>`).join('');
+ const done=c.stage==='checkout';
+ return head+`<div class="wrap shw"><div class="shtop"><div class="shlist"><b>Shopping list</b><ul>${list}</ul></div><div class="shside"><div class="shcart" aria-label="בעגלה ${nxt} מתוך ${c.list.length}">🛒<b>${nxt}/${c.list.length}</b></div><div class="shlives" aria-label="נשארו ${c.lives} ניסיונות">${hearts}</div></div></div>
+ <p class="shtip">${done?'הכול בעגלה!':'אספו את המוצרים <b>לפי הסדר</b> ברשימה. טעות מורידה לב.'}</p><div class="shelf">${shelf}</div></div>
+ ${done?`<div class="shgo" role="status"><div class="shgoc">${echoFly(96)}<div class="shbub"><b class="en">Let's go to the checkout!</b><small>הולכים לקופה 🧾</small></div></div></div>`:''}`;
+}
+function vGames(){
+ const p=P(),sh=shopSt(p);
+ const lv=Array.from({length:10},(_,i)=>{const L=i+1,ok=sh.pass[L],lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${ok?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?'🔒':ok?'⭐':L}</b><small>${SHOPN[i]}</small></button>`}).join('');
+ const res=sh.cur&&['cards','shop','checkout'].includes(sh.cur.stage)?`<button class="btn sun" data-a="shlvl" data-v="${sh.cur.L}">להמשיך את הקנייה ברמה ${sh.cur.L}</button>`:'';
+ return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div>
+ <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
+}
 function vRem(){
  let b;
  if(isIOS()&&!isStandalone())b=`<p>באייפון, תזכורות עובדות רק כשאקו מותקן במסך הבית. מוסיפים אותו לפי ההסבר למטה, פותחים מהאייקון החדש, וחוזרים לכאן.</p>`;
@@ -1042,10 +1175,11 @@ function vRem(){
 
 /* views */
 function vProfiles(){
- const list=S.profiles.map(p=>`<div class="prow"><button class="pcard" data-a="pick" data-v="${esc(p.id)}"><span class="av" style="background:${esc(p.color)}">${esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${p.xp} נקודות · ${Object.keys(p.done).length}/${LESSONS.length} שיעורים</small></span></button>${V.del===p.id?`<button class="mini bad" data-a="delyes" data-v="${esc(p.id)}">למחוק?</button>`:`<button class="mini" data-a="del" data-v="${esc(p.id)}" aria-label="מחיקת הפרופיל של ${esc(p.name)}">✕</button>`}</div>`).join('');
+ const list=S.profiles.map(p=>`<div class="prow"><button class="pcard" data-a="pick" data-v="${esc(p.id)}"><span class="av" style="background:${esc(p.color)}">${esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${bal(p)} נקודות · ${Object.keys(p.done).length}/${LESSONS.length} שיעורים</small></span></button>${V.del===p.id?`<button class="mini bad" data-a="delyes" data-v="${esc(p.id)}">למחוק?</button>`:`<button class="mini" data-a="del" data-v="${esc(p.id)}" aria-label="מחיקת הפרופיל של ${esc(p.name)}">✕</button>`}</div>`).join('');
  return `<div class="wrap"><div class="hero">${mascot(118,'happy')}<h1>${S.profiles.length?'מי לומד אנגלית היום?':'היי, אני אקו!'}</h1><p>${S.profiles.length?'בחרו את הפרופיל שלכם, או הוסיפו לומד חדש.':'אני תוכי, ואני אוהב לחזור על מילים. בואו נלמד אנגלית יחד, כמה דקות ביום. מתחילים מאפס, ואין צורך לדעת כלום מראש.'}</p></div>${list}${AU?'':`<div class="cbox"><b>כבר לומדים עם אקו בטלפון אחר?</b><p>מתחברים, וכל הפרופילים וההתקדמות חוזרים מיד.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button></div><div class="orl"><span>${S.profiles.length?'או':'או שמתחילים מההתחלה'}</span></div>`}<form id="addf" class="addf"><label for="nm">${S.profiles.length?'להוסיף לומד חדש':'איך קוראים לך?'}</label><div class="row"><input id="nm" maxlength="20" placeholder="השם שלך" autocomplete="off"><button class="btn sun" type="submit">${S.profiles.length?'הוספה':'מתחילים'}</button></div></form><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
-const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${p.xp}</span><span class="stat" title="לבבות">${IC.heart}${p.hearts}</span>`;
+const bal=p=>(p.xp||0)-(p.spent||0); /* points to spend = earned − spent */
+const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${bal(p)}</span><span class="stat" title="לבבות">${IC.heart}${p.hearts}</span>`;
 const subHead=(t,back,extra='')=>`<div class="sub"><div class="tin"><button class="ib" data-a="go" data-v="${back}" aria-label="חזרה">${IC.back}</button><h1>${t}</h1>${extra}</div></div>`;
 const cntDone=(p,pre,n)=>{let c=0;for(let i=0;i<n;i++)if(p.done[pre+i])c++;return c};
 function vHub(){
@@ -1057,7 +1191,7 @@ function vHub(){
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
  const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
  h+=`<div class="hub">${T('path','#3b5bfd',IC.star,'שיעורים',`${pathN}/${LESSONS.length} · מילים ומשפטים`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
- h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div></div>`;
+ h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button></div>`;
  return h;
 }
 function vPath(){
@@ -1239,7 +1373,7 @@ function vNoHearts(){
 }
 function render(top){
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shop:vShop,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  try{if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
@@ -1335,6 +1469,19 @@ app.addEventListener('click',ev=>{
  else if(a==='clogin')cloudLogin();
  else if(a==='admin'){V.screen='admin';render(true);adminLoad()}
  else if(a==='admload')adminLoad();
+ else if(a==='shlvl')shopOpen(+v);
+ else if(a==='shbuy'){V.shbuy=true;render()}
+ else if(a==='shbuyn'){V.shbuy=false;render()}
+ else if(a==='shbuyy')shopBuy(b);
+ else if(a==='shtap')shopTap(+v);
+ else if(a==='shflip'){const c=shopSt(P()).cur;if(!c||c.stage!=='cards')return;const fl=app.querySelector('.flip');if(!fl)return;c.flip=!fl.classList.contains('on');fl.classList.toggle('on',c.flip);save();
+  const fb=app.querySelector('.shfoot .btn');if(fb&&c.flip){fb.textContent=c.ci<4?'לקלף הבא':'לקניות! 🛒';fb.dataset.a='shnext'}
+  if(!c.flip)say(shopP(c.cards[c.ci]).en)}
+ else if(a==='shnext'){const c=shopSt(P()).cur;if(!c||c.stage!=='cards')return;if(c.ci<4){c.ci++;c.flip=false}else c.stage='shop';save();render(true);shopEnter()}
+ else if(a==='shskip'){const c=shopSt(P()).cur;if(c){c.stage='shop';save();render(true)}}
+ else if(a==='shretry'){const p=P(),c=shopSt(p).cur;shopNew(p,c.L,true);render(true)}
+ else if(a==='shcards'){const p=P(),c=shopSt(p).cur;shopNew(p,c.L);render(true);shopEnter()}
+ else if(a==='shnew'){const p=P(),c=shopSt(p).cur;shopNew(p,c?c.L:1);render(true);shopEnter()}
  else if(a==='admdel'){V.admDel=v;render()}
  else if(a==='admdeln'){V.admDel=null;render()}
  else if(a==='admdely'){if(!V.admBusy)adminDel(v)}
