@@ -302,6 +302,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .shlist li.nx{color:#2742d6}.shlist li.nx .chk{border-color:#2742d6;color:#2742d6;border-width:2.5px}.shlist li:not(.ok):not(.nx){opacity:.75}.chk{font-size:13px;color:#8a7f66}
 .shi.no{animation:shk .4s}.shi.bad{border-color:#e5484d}
 @keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gmlock{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center}.gmlock b{display:block;font-size:18px}.gmlock small{display:block;color:var(--mute);margin:4px 0 10px}.gmlock .btn{margin-top:4px}.gmlock p{margin:6px 0 10px;font-weight:700}
 .shgo{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,15,40,.35);animation:fadein .25s}
 .shgoc{display:flex;align-items:center;gap:10px;margin:0 16px 120px;animation:popup .5s cubic-bezier(.3,1.5,.5,1)}
 .shgoc .mas{flex:none;animation:shhop 1s ease-in-out .5s infinite}
@@ -975,7 +976,8 @@ function mergeP(a,b){
  m.streak=s.streak;m.lastDay=s.lastDay;
  if(a.todayDate===b.todayDate)m.todayXp=Math.max(a.todayXp||0,b.todayXp||0);else{const t=sk({lastDay:a.todayDate})>=sk({lastDay:b.todayDate})?a:b;m.todayDate=t.todayDate;m.todayXp=t.todayXp}
  if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
- m.placed=a.placed||b.placed;m.mt=Math.max(a.mt||0,b.mt||0);
+ m.placed=a.placed||b.placed;m.spent=Math.max(a.spent||0,b.spent||0);
+ if(a.shop||b.shop){const x=a.shop||{},y=b.shop||{};m.shop={...(m.shop||{}),paid:x.paid||y.paid?1:0,top:Math.max(x.top||1,y.top||1),pass:{...(x.pass||{}),...(y.pass||{})}}}m.mt=Math.max(a.mt||0,b.mt||0);
  return m;
 }
 function mergeAll(loc,cl){
@@ -1086,14 +1088,17 @@ const SHOP=[
 const SHOPN=['בסיס','ירקות','פירות','חלב ומאפה','מזווה','שתייה ומתוקים','בשר ודגים','עוד ירקות','עוד פירות','בית וניקיון'];
 const SHOP_PTS=2,SHOP_LIVES=3; /* 2 = what the app gives for a correct answer in practice */
 const shopP=id=>SHOP.find(x=>x.id===id);
-function shopSt(p){if(!p.shop||p.shop.v!==2)p.shop={v:2,top:p.shop&&p.shop.top||1,pass:p.shop&&p.shop.pass||{},cur:null};return p.shop}
+const SHOP_COST=40;
+function shopSt(p){if(!p.shop||p.shop.v!==2)p.shop={v:2,paid:p.shop&&p.shop.paid||0,top:p.shop&&p.shop.top||1,pass:p.shop&&p.shop.pass||{},cur:null};return p.shop}
+function shopBuy(btn){const p=P(),sh=shopSt(p);if(sh.paid)return;if(bal(p)<SHOP_COST){toast(`חסרות עוד ${SHOP_COST-bal(p)} נקודות`);return}
+ p.spent=(p.spent||0)+SHOP_COST;sh.paid=1;V.shbuy=false;save();render();try{const c=app.querySelector('.gmc');if(c){const[x,y]=mid(c);burst(x,y,30,1);floatTxt(x,y-40,'-'+SHOP_COST)}}catch(e){}toast('המשחק נפתח! בהצלחה 🛒')}
 function shopNew(p,L,skipCards){
  const sh=shopSt(p),pool=SHOP.filter(x=>x.lvl===L).map(x=>x.id);
  const list=shuffle(pool),other=shuffle(SHOP.filter(x=>x.lvl!==L&&x.lvl<=Math.max(L+1,2))).slice(0,1).map(x=>x.id);
  sh.cur={gid:Date.now().toString(36),L,stage:skipCards?'shop':'cards',cards:shuffle(pool),ci:0,flip:false,list,shelf:shuffle(list.concat(other)),got:[],lives:SHOP_LIVES,bad:null,aw:{},pts:0};
  save();
 }
-function shopOpen(L){const p=P(),sh=shopSt(p);if(L>sh.top)return;if(!sh.cur||sh.cur.L!==L||sh.cur.stage==='done'||sh.cur.stage==='fail')shopNew(p,L);V.screen='shop';if(sh.cur.stage==='checkout'){V.screen='shop';shopCheckout();return}render(true);shopEnter()}
+function shopOpen(L){const p=P(),sh=shopSt(p);if(!sh.paid||L>sh.top)return;if(!sh.cur||sh.cur.L!==L||sh.cur.stage==='done'||sh.cur.stage==='fail')shopNew(p,L);V.screen='shop';if(sh.cur.stage==='checkout'){V.screen='shop';shopCheckout();return}render(true);shopEnter()}
 /* auto-play the English word when a card comes up */
 function shopEnter(){const c=shopSt(P()).cur;if(c&&c.stage==='cards'&&!c.flip)setTimeout(()=>say(shopP(c.cards[c.ci]).en),250)}
 function shopTap(id){
@@ -1156,7 +1161,7 @@ function vGames(){
  const p=P(),sh=shopSt(p);
  const lv=Array.from({length:10},(_,i)=>{const L=i+1,ok=sh.pass[L],lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${ok?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?'🔒':ok?'⭐':L}</b><small>${SHOPN[i]}</small></button>`}).join('');
  const res=sh.cur&&['cards','shop','checkout'].includes(sh.cur.stage)?`<button class="btn sun" data-a="shlvl" data-v="${sh.cur.L}">להמשיך את הקנייה ברמה ${sh.cur.L}</button>`:'';
- return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small></div>
+ return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
 function vRem(){
@@ -1172,10 +1177,11 @@ function vRem(){
 
 /* views */
 function vProfiles(){
- const list=S.profiles.map(p=>`<div class="prow"><button class="pcard" data-a="pick" data-v="${esc(p.id)}"><span class="av" style="background:${esc(p.color)}">${esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${p.xp} נקודות · ${Object.keys(p.done).length}/${LESSONS.length} שיעורים</small></span></button>${V.del===p.id?`<button class="mini bad" data-a="delyes" data-v="${esc(p.id)}">למחוק?</button>`:`<button class="mini" data-a="del" data-v="${esc(p.id)}" aria-label="מחיקת הפרופיל של ${esc(p.name)}">✕</button>`}</div>`).join('');
+ const list=S.profiles.map(p=>`<div class="prow"><button class="pcard" data-a="pick" data-v="${esc(p.id)}"><span class="av" style="background:${esc(p.color)}">${esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${bal(p)} נקודות · ${Object.keys(p.done).length}/${LESSONS.length} שיעורים</small></span></button>${V.del===p.id?`<button class="mini bad" data-a="delyes" data-v="${esc(p.id)}">למחוק?</button>`:`<button class="mini" data-a="del" data-v="${esc(p.id)}" aria-label="מחיקת הפרופיל של ${esc(p.name)}">✕</button>`}</div>`).join('');
  return `<div class="wrap"><div class="hero">${mascot(118,'happy')}<h1>${S.profiles.length?'מי לומד אנגלית היום?':'היי, אני אקו!'}</h1><p>${S.profiles.length?'בחרו את הפרופיל שלכם, או הוסיפו לומד חדש.':'אני תוכי, ואני אוהב לחזור על מילים. בואו נלמד אנגלית יחד, כמה דקות ביום. מתחילים מאפס, ואין צורך לדעת כלום מראש.'}</p></div>${list}${AU?'':`<div class="cbox"><b>כבר לומדים עם אקו בטלפון אחר?</b><p>מתחברים, וכל הפרופילים וההתקדמות חוזרים מיד.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button></div><div class="orl"><span>${S.profiles.length?'או':'או שמתחילים מההתחלה'}</span></div>`}<form id="addf" class="addf"><label for="nm">${S.profiles.length?'להוסיף לומד חדש':'איך קוראים לך?'}</label><div class="row"><input id="nm" maxlength="20" placeholder="השם שלך" autocomplete="off"><button class="btn sun" type="submit">${S.profiles.length?'הוספה':'מתחילים'}</button></div></form><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
-const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${p.xp}</span><span class="stat" title="לבבות">${IC.heart}${p.hearts}</span>`;
+const bal=p=>(p.xp||0)-(p.spent||0); /* points to spend = earned − spent */
+const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${bal(p)}</span><span class="stat" title="לבבות">${IC.heart}${p.hearts}</span>`;
 const subHead=(t,back,extra='')=>`<div class="sub"><div class="tin"><button class="ib" data-a="go" data-v="${back}" aria-label="חזרה">${IC.back}</button><h1>${t}</h1>${extra}</div></div>`;
 const cntDone=(p,pre,n)=>{let c=0;for(let i=0;i<n;i++)if(p.done[pre+i])c++;return c};
 function vHub(){
@@ -1466,6 +1472,9 @@ app.addEventListener('click',ev=>{
  else if(a==='admin'){V.screen='admin';render(true);adminLoad()}
  else if(a==='admload')adminLoad();
  else if(a==='shlvl')shopOpen(+v);
+ else if(a==='shbuy'){V.shbuy=true;render()}
+ else if(a==='shbuyn'){V.shbuy=false;render()}
+ else if(a==='shbuyy')shopBuy(b);
  else if(a==='shtap')shopTap(+v);
  else if(a==='shflip'){const c=shopSt(P()).cur;if(!c||c.stage!=='cards')return;const fl=app.querySelector('.flip');if(!fl)return;c.flip=!fl.classList.contains('on');fl.classList.toggle('on',c.flip);save();
   const fb=app.querySelector('.shfoot .btn');if(fb&&c.flip){fb.textContent=c.ci<4?'לקלף הבא':'לקניות! 🛒';fb.dataset.a='shnext'}
