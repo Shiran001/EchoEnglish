@@ -268,6 +268,13 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .cbox{margin-top:18px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:16px;text-align:center}.cbox b{font-size:19px}.cbox p{margin:6px 0 4px;color:var(--mute)}.cbox .btn{margin-top:10px}
 .orl{display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:var(--mute);font-weight:700;font-size:15px}.orl::before,.orl::after{content:'';flex:1;height:2px;background:var(--line)}
 .orl+.addf{margin-top:12px}
+.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.adc{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:14px;margin:12px 0}
+.adh{display:flex;align-items:center;gap:10px}.adh .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}.adh div{flex:1;min-width:0}.adh b{display:block;font-size:18px}.adh small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.adst{display:flex;align-items:center;gap:3px;font-weight:800;font-size:18px}
+.adg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.adg small{display:block;color:var(--mute);font-size:13px}.adg b{font-size:15px}
+.addel{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}.addel p{margin:0 0 10px;font-size:15px}
+.adbar{height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}.adbar i{display:block;height:100%;background:#58cc02;border-radius:8px}
 .two.eq{grid-template-columns:1fr 1fr}
 .ggl{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:2px solid #dadce0;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .lnk{display:inline-block;margin-top:12px;margin-inline-end:16px;color:var(--mute);font-weight:700;font-size:15px;text-decoration:underline;background:none;border:0;padding:4px 0}
@@ -322,7 +329,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 const UNITS=[
 {t:'שלום!',d:'ברכות והיכרות ראשונה',c:'#3b5bfd',
  tip:'באנגלית you מתאים לכולם: לגבר, לאישה ולקבוצה. והמילה I (אני) נכתבת תמיד באות גדולה, גם באמצע משפט.',
- words:[['hello','שלום','הֶלוֹ','👋'],['goodbye','להתראות','גוּדבַּיי','✋'],['yes','כן','יֶס','👍'],['no','לא','נוֹ','👎'],['please','בבקשה','פְּלִיז','🙏'],['thank you','תודה','ת׳ֶנְק יוּ','💐'],['good','טוב','גוּד','⭐'],['morning','בוקר','מוֹרנִינג','🌅'],['I','אני','אַיי','🙋'],['my','שלי','מַיי','🎒'],['name','שם','נֵיים','📛']],
+ words:[['hello','שלום','הֶלוֹ','👋'],['goodbye','להתראות','גוּדבַּיי','✋'],['yes','כן','יֶס','👍'],['no','לא','נוֹ','👎'],['please','בבקשה','פְּלִיז','🙏'],['thank you','תודה','ת׳ֶנְק יוּ','💐'],['good','טוב','גוּד','⭐'],['morning','בוקר','מוֹרנִינג','🌅'],['I','אני','אַיי','🙋'],['my','שלי','מַיי','🎒'],['name','שם','נֵיים','🏷️']],
  sents:[['Good morning','בוקר טוב'],['My name is Dan','השם שלי הוא דן'],['Yes, please','כן, בבקשה'],['No, thank you','לא, תודה'],['Hello, how are you?','שלום, מה שלומך?']]},
 {t:'המשפחה שלי',d:'אמא, אבא, אחים וחברים',c:'#ff6b5b',
  tip:'שני דברים: (1) לפני דבר אחד אומרים a: I have a brother = יש לי אח. (2) הצליל th (כמו ב-mother, brother) נאמר כשקצה הלשון בין השיניים. זה לא ד׳ ולא ז׳. נסו מול מראה!',
@@ -348,9 +355,9 @@ const UNITS=[
 UNITS.forEach(u=>u.lvl=1);
 UNITS.push(
 {lvl:2,t:'זמן ומזג אוויר',d:'היום, מחר, חם וקר',c:'#1971c2',
- tip:'על מזג אוויר מתחילים ב-It: It is hot, It is raining. בעברית אומרים רק "חם", אבל באנגלית חייבים It is.',
- words:[['today','היום','טוּדֵיי','📅'],['tomorrow','מחר','טוּמוֹרוֹ','⏭️'],['yesterday','אתמול','יֶסטֶרדֵיי','⏮️'],['hot','חם','הוֹט','🔥'],['cold','קר','קוֹלד','🥶'],['rain','גשם','רֵיין','🌧️'],['sun','שמש','סָאן','☀️'],['week','שבוע','וִויק','🗓️'],['night','לילה','נַייט','🌙']],
- sents:[['It is hot today','חם היום'],['Tomorrow it will rain','מחר ירד גשם'],['I was cold yesterday','היה לי קר אתמול'],['Good night','לילה טוב'],['I work five days a week','אני עובד/ת חמישה ימים בשבוע']]},
+ tip:'על מזג אוויר מתחילים ב-It: It is hot, It is raining. בעברית אומרים רק "חם", אבל באנגלית חייבים It is. ועוד דבר: ימי השבוע נכתבים תמיד באות גדולה (Sunday, Monday), ולפני יום אומרים on: on Monday = ביום שני.',
+ words:[['today','היום','טוּדֵיי','📅'],['tomorrow','מחר','טוּמוֹרוֹ','⏭️'],['yesterday','אתמול','יֶסטֶרדֵיי','⏮️'],['hot','חם','הוֹט','🔥'],['cold','קר','קוֹלד','🥶'],['rain','גשם','רֵיין','🌧️'],['sun','שמש','סָאן','☀️'],['week','שבוע','וִויק','🗓️'],['night','לילה','נַייט','🌙'],['Sunday','יום ראשון','סַאנְדֵיי','cal:1'],['Monday','יום שני','מָאנְדֵיי','cal:2'],['Tuesday','יום שלישי','טְיוּזְדֵיי','cal:3'],['Wednesday','יום רביעי','וֶונְזְדֵיי','cal:4'],['Thursday','יום חמישי','ת׳ֶרְזְדֵיי','cal:5'],['Friday','יום שישי','פְרַיידֵיי','cal:6'],['Saturday','שבת','סֶטֶרְדֵיי','cal:7']],
+ sents:[['It is hot today','חם היום'],['Tomorrow it will rain','מחר ירד גשם'],['I was cold yesterday','היה לי קר אתמול'],['Good night','לילה טוב'],['I work five days a week','אני עובד/ת חמישה ימים בשבוע'],['Today is Sunday','היום יום ראשון'],['See you on Monday','נתראה ביום שני'],['On Saturday we rest','בשבת אנחנו נחים']]},
 {lvl:2,t:'רגשות ותחביבים',d:'איך מרגישים ומה אוהבים לעשות',c:'#e8590c',
  tip:'אומרים I am tired (אני עייף), לא I tired. ואחרי like מוסיפים to לפני פועל: I like to swim.',
  words:[['happy','שמח','הֶפִּי','😊'],['sad','עצוב','סֶד','😢'],['tired','עייף','טַאיירד','😫'],['angry','כועס','אֶנגְרִי','😠'],['music','מוזיקה','מְיוּזִיק','🎵'],['movie','סרט','מוּבִי','🎬'],['dance','לרקוד','דֶנס','💃'],['swim','לשחות','סְוִוים','🏊'],['game','משחק','גֵיים','🎮']],
@@ -475,7 +482,10 @@ const STORIES=[
  q:[['ממה יעל סובלת?',['כאב ראש וכאב גרון','כאב בטן','כאב ברגל'],'כאב ראש וכאב גרון'],['מה הרופא אומר שיש לה?',['הצטננות','שפעת קשה','אלרגיה'],'הצטננות'],['כמה ימים היא צריכה להישאר בבית?',['יומיים','שבוע','יום אחד'],'יומיים']]}
 ];
 
-UNITS.forEach(u=>u.words=u.words.map(a=>({en:a[0],he:a[1],p:a[2],e:a[3]})));
+/* calendar-page icon showing a number (used for the days of the week) */
+const calIc=n=>`<svg class="cal" width="1em" height="1em" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:-.12em"><rect x="6" y="10" width="52" height="48" rx="9" fill="#fff" stroke="#d6dbe8" stroke-width="2.5"/><path d="M6 19a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v6H6z" fill="#ef4444"/><rect x="18" y="4" width="6" height="13" rx="3" fill="#64748b"/><rect x="40" y="4" width="6" height="13" rx="3" fill="#64748b"/><text x="32" y="53" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="800" font-size="31" fill="#1d2b64">${n}</text></svg>`;
+const icOf=e=>/^cal:\d+$/.test(e)?calIc(e.slice(4)):e;
+UNITS.forEach(u=>u.words=u.words.map(a=>({en:a[0],he:a[1],p:a[2],e:icOf(a[3])})));
 const ALLW=UNITS.flatMap(u=>u.words);
 const LESSONS=UNITS.flatMap((u,ui)=>[0,1,2].map(li=>ui+'-'+li));
 const LABS=['מילים חדשות','עוד מילים','משפטים'];
@@ -972,7 +982,52 @@ function vCloud(){
  let b;
  if(!AU)b=`<p>מתחברים פעם אחת, וכל ההתקדמות של כל הפרופילים נשמרת בענן. ככה אפשר להמשיך מאותה נקודה גם בטלפון חדש. כל מה שכבר נלמד בטלפון הזה עולה לענן אוטומטית.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button>`;
  else b=`<p>מחובר/ת כ-<b class="en">${esc(AU.email||'')}</b></p><p class="remmsg${AU.err?' bad':''}" role="status">${syncing?'שומרים…':AU.err?(AU.errMsg&&!/fetch|network/i.test(AU.errMsg)?'השמירה האחרונה לא הצליחה. ננסה שוב בקרוב.':'השמירה האחרונה לא הצליחה. ננסה שוב כשיהיה חיבור לאינטרנט.'):AU.last?`✓ נשמר בענן ${hhmm(AU.last)}`:'עוד לא נשמר'}</p>${AU.err&&AU.errMsg?`<p class="en" style="font-size:12px;color:var(--mute);direction:ltr;text-align:left;word-break:break-all">${esc(AU.errMsg)}</p>`:''}<div class="two eq"><button class="btn ghost" data-a="csync">שמירה עכשיו</button><button class="btn ghost" data-a="clogout">התנתקות</button></div>${V.cdel?`<p><b>למחוק את החשבון ואת הגיבוי בענן?</b> ההתקדמות בטלפון הזה תישאר, אבל מכשירים אחרים לא יוכלו לשחזר אותה.</p><div class="two eq"><button class="btn ghost" data-a="cdeln">ביטול</button><button class="btn bad" data-a="cdely">כן, למחוק</button></div>`:`<button class="lnk" data-a="cdel">מחיקת החשבון והגיבוי</button>`}`;
+ if(isAdmin())b+=`<button class="btn sun" data-a="admin" style="margin-top:12px">📊 לוח בקרה: התקדמות הלומדים</button>`;
  return `<div class="remb"><h2>${IC.cloud} גיבוי בענן</h2>${b}<a class="lnk" href="privacy.html">מדיניות פרטיות</a></div>`;
+}
+/* admin dashboard: learner overview (server only answers for the admin account) */
+const ADMINS=['shiranswisa94@gmail.com'];
+const DEVBUILD=false; /* true only in the /dev/ test copy: shows extra admin tools */
+const isAdmin=()=>AU&&ADMINS.includes((AU.email||'').toLowerCase());
+async function adminDel(v){
+ const[uid,pid]=v.split('|');V.admBusy=true;render();
+ try{const t=await token(),r=await fetch(`${SB}/functions/v1/admin`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({action:'delprofile',user_id:uid,profile_id:pid})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);
+  V.admDel=null;V.admBusy=false;toast('הפרופיל נמחק');if(AU&&uid===AU.uid){await cloudSync();if(!P()){V.screen='profiles';render(true);return}}adminLoad()}
+ catch(e){V.admBusy=false;toast('המחיקה לא הצליחה. נסו שוב.');render()}
+}
+async function adminLoad(){
+ V.adm={busy:true};render();
+ try{const t=await token(),r=await fetch(`${SB}/functions/v1/admin`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.adm={data:j,at:Date.now()}}
+ catch(e){V.adm={err:String(e.message||e)}}
+ if(V.screen==='admin')render();
+}
+const dNum=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime()};
+const daysAgo=s=>{const t=dNum(s);if(t==null)return null;const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()-t)/864e5)};
+const agoTxt=k=>k==null?'עוד לא למד/ה':k<=0?'היום':k===1?'אתמול':`לפני ${k} ימים`;
+function vAdmin(){
+ const A=V.adm||{};let b;
+ if(A.busy||!A.data&&!A.err)b=`<p class="note" style="text-align:center;margin-top:40px">טוענים את הנתונים…</p>`;
+ else if(A.err)b=`<div class="remb"><h2>הנתונים לא נטענו</h2><p>${A.err==='forbidden'?'המסך הזה פתוח רק לחשבון של מנהלת האפליקציה.':'נסו שוב בעוד רגע.'}</p><p class="en" style="font-size:12px;color:var(--mute);direction:ltr;text-align:left">${esc(A.err)}</p><button class="btn ghost" data-a="admload">ניסיון נוסף</button></div>`;
+ else{
+  const acc=A.data.accounts,ls=acc.flatMap(a=>a.profiles.map(p=>({...p,uid:a.id,email:a.email,synced:a.synced,k:daysAgo(p.lastDay)})));
+  ls.sort((x,y)=>(x.k==null?1e9:x.k)-(y.k==null?1e9:y.k)||y.xp-x.xp);
+  const today=ls.filter(p=>p.k===0).length,week=ls.filter(p=>p.k!=null&&p.k<7).length;
+  const tile=(n,l)=>`<div class="tl"><small>${l}</small><b>${n}</b></div>`;
+  const card=p=>{
+   const st=p.k!=null&&p.k<=1?p.streak:0,t=tierOf(st),path=p.done.filter(x=>/^\d+-\d$/.test(x)),nx=LESSONS.find(id=>!p.done.includes(id)),cu=nx?UNITS[+nx.split('-')[0]]:null;
+   const cnt=pre=>p.done.filter(x=>x.startsWith(pre)).length;
+   return `<div class="adc"><div class="adh"><span class="av" style="background:${esc(p.color||'#888')}">${esc((p.name||'?').slice(0,1))}</span><div><b>${esc(p.name||'')}</b><small class="en">${esc(p.email)}</small></div><span class="adst" title="רצף">${feather(t,20,!(p.k===0))}${st}</span></div>
+   <div class="adg"><div><small>נקודות</small><b>${p.xp}</b></div><div><small>למידה אחרונה</small><b>${agoTxt(p.k)}</b></div><div><small>שיעורים</small><b>${path.length}/${LESSONS.length}</b></div><div><small>נמצא/ת ב</small><b>${cu?`יחידה ${UNITS.indexOf(cu)+1}: ${esc(cu.t)}`:'סיים/ה הכול 🎉'}</b></div><div><small>סיפורים</small><b>${cnt('st-')}/${STORIES.length}</b></div><div><small>דקדוק</small><b>${cnt('g-')}/${GRAM.length}</b></div></div>
+   <div class="adbar"><i style="width:${Math.round(100*path.length/LESSONS.length)}%"></i></div>
+   ${DEVBUILD?V.admDel===p.id?`<div class="addel"><p><b>למחוק את הפרופיל של ${esc(p.name)}?</b> הפרופיל וכל ההתקדמות שלו יימחקו מהגיבוי, ומהטלפונים של החשבון בפעם הבאה שייפתחו. אי אפשר לבטל.</p><div class="two eq"><button class="btn ghost" data-a="admdeln">ביטול</button><button class="btn bad" data-a="admdely" data-v="${esc(p.uid)}|${esc(p.id)}">כן, למחוק</button></div></div>`:`<button class="lnk" data-a="admdel" data-v="${esc(p.id)}">מחיקת הפרופיל</button>`:''}</div>`;
+  };
+  const noP=acc.filter(a=>!a.profiles.length);
+  b=`<div class="tiles t4">${tile(acc.length,'חשבונות')}${tile(ls.length,'לומדים')}${tile(today,'למדו היום')}${tile(week,'השבוע')}</div>
+  ${ls.map(card).join('')||'<p class="note">עוד אין לומדים מחוברים.</p>'}
+  ${noP.length?`<p class="note">חשבונות בלי פרופילים: ${noP.map(a=>`<bdi>${esc(a.email)}</bdi>`).join(', ')}</p>`:''}
+  <p class="note">מוצגים רק לומדים שהתחברו עם Google. עודכן ${hhmm(A.at)}.</p><button class="btn ghost" data-a="admload">רענון</button>`;
+ }
+ return subHead('לוח בקרה','settings')+`<div class="wrap">${b}</div>`;
 }
 function vRem(){
  let b;
@@ -1184,7 +1239,7 @@ function vNoHearts(){
 }
 function render(top){
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  try{if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
@@ -1278,6 +1333,11 @@ app.addEventListener('click',ev=>{
  else if(a==='skclose'){V.sk=null;render()}
  else if(a==='remon')remOn();
  else if(a==='clogin')cloudLogin();
+ else if(a==='admin'){V.screen='admin';render(true);adminLoad()}
+ else if(a==='admload')adminLoad();
+ else if(a==='admdel'){V.admDel=v;render()}
+ else if(a==='admdeln'){V.admDel=null;render()}
+ else if(a==='admdely'){if(!V.admBusy)adminDel(v)}
  else if(a==='clogout')cloudLogout();
  else if(a==='csync'){cloudSync();render()}
  else if(a==='cdel'){V.cdel=true;render()}
