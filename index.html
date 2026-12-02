@@ -349,7 +349,7 @@ UNITS.forEach(u=>u.lvl=1);
 UNITS.push(
 {lvl:2,t:'זמן ומזג אוויר',d:'היום, מחר, חם וקר',c:'#1971c2',
  tip:'על מזג אוויר מתחילים ב-It: It is hot, It is raining. בעברית אומרים רק "חם", אבל באנגלית חייבים It is. ועוד דבר: ימי השבוע נכתבים תמיד באות גדולה (Sunday, Monday), ולפני יום אומרים on: on Monday = ביום שני.',
- words:[['today','היום','טוּדֵיי','📅'],['tomorrow','מחר','טוּמוֹרוֹ','⏭️'],['yesterday','אתמול','יֶסטֶרדֵיי','⏮️'],['hot','חם','הוֹט','🔥'],['cold','קר','קוֹלד','🥶'],['rain','גשם','רֵיין','🌧️'],['sun','שמש','סָאן','☀️'],['week','שבוע','וִויק','🗓️'],['night','לילה','נַייט','🌙'],['Sunday','יום ראשון','סַאנְדֵיי','1️⃣'],['Monday','יום שני','מָאנְדֵיי','2️⃣'],['Tuesday','יום שלישי','טְיוּזְדֵיי','3️⃣'],['Wednesday','יום רביעי','וֶונְזְדֵיי','4️⃣'],['Thursday','יום חמישי','ת׳ֶרְזְדֵיי','5️⃣'],['Friday','יום שישי','פְרַיידֵיי','6️⃣'],['Saturday','שבת','סֶטֶרְדֵיי','7️⃣']],
+ words:[['today','היום','טוּדֵיי','📅'],['tomorrow','מחר','טוּמוֹרוֹ','⏭️'],['yesterday','אתמול','יֶסטֶרדֵיי','⏮️'],['hot','חם','הוֹט','🔥'],['cold','קר','קוֹלד','🥶'],['rain','גשם','רֵיין','🌧️'],['sun','שמש','סָאן','☀️'],['week','שבוע','וִויק','🗓️'],['night','לילה','נַייט','🌙'],['Sunday','יום ראשון','סַאנְדֵיי','cal:1'],['Monday','יום שני','מָאנְדֵיי','cal:2'],['Tuesday','יום שלישי','טְיוּזְדֵיי','cal:3'],['Wednesday','יום רביעי','וֶונְזְדֵיי','cal:4'],['Thursday','יום חמישי','ת׳ֶרְזְדֵיי','cal:5'],['Friday','יום שישי','פְרַיידֵיי','cal:6'],['Saturday','שבת','סֶטֶרְדֵיי','cal:7']],
  sents:[['It is hot today','חם היום'],['Tomorrow it will rain','מחר ירד גשם'],['I was cold yesterday','היה לי קר אתמול'],['Good night','לילה טוב'],['I work five days a week','אני עובד/ת חמישה ימים בשבוע'],['Today is Sunday','היום יום ראשון'],['See you on Monday','נתראה ביום שני'],['On Saturday we rest','בשבת אנחנו נחים']]},
 {lvl:2,t:'רגשות ותחביבים',d:'איך מרגישים ומה אוהבים לעשות',c:'#e8590c',
  tip:'אומרים I am tired (אני עייף), לא I tired. ואחרי like מוסיפים to לפני פועל: I like to swim.',
@@ -475,7 +475,10 @@ const STORIES=[
  q:[['ממה יעל סובלת?',['כאב ראש וכאב גרון','כאב בטן','כאב ברגל'],'כאב ראש וכאב גרון'],['מה הרופא אומר שיש לה?',['הצטננות','שפעת קשה','אלרגיה'],'הצטננות'],['כמה ימים היא צריכה להישאר בבית?',['יומיים','שבוע','יום אחד'],'יומיים']]}
 ];
 
-UNITS.forEach(u=>u.words=u.words.map(a=>({en:a[0],he:a[1],p:a[2],e:a[3]})));
+/* calendar-page icon showing a number (used for the days of the week) */
+const calIc=n=>`<svg class="cal" width="1em" height="1em" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:-.12em"><rect x="6" y="10" width="52" height="48" rx="9" fill="#fff" stroke="#d6dbe8" stroke-width="2.5"/><path d="M6 19a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v6H6z" fill="#ef4444"/><rect x="18" y="4" width="6" height="13" rx="3" fill="#64748b"/><rect x="40" y="4" width="6" height="13" rx="3" fill="#64748b"/><text x="32" y="53" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="800" font-size="31" fill="#1d2b64">${n}</text></svg>`;
+const icOf=e=>/^cal:\d+$/.test(e)?calIc(e.slice(4)):e;
+UNITS.forEach(u=>u.words=u.words.map(a=>({en:a[0],he:a[1],p:a[2],e:icOf(a[3])})));
 const ALLW=UNITS.flatMap(u=>u.words);
 const LESSONS=UNITS.flatMap((u,ui)=>[0,1,2].map(li=>ui+'-'+li));
 const LABS=['מילים חדשות','עוד מילים','משפטים'];
