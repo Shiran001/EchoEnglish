@@ -914,7 +914,7 @@ async function token(){
 }
 async function rest(path,opt={}){
  const t=await token(),r=await fetch(`${SB}/rest/v1/${path}`,{...opt,headers:{apikey:SBK,Authorization:'Bearer '+t,'Content-Type':'application/json',...(opt.headers||{})}});
- if(!r.ok)throw new Error('rest '+r.status);return r.status===204||r.status===201?null:r.json();
+ if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status+' '+t.slice(0,160))}return r.status===204||r.status===201?null:r.json();
 }
 /* merge two copies of one profile without losing progress from either side */
 function mergeP(a,b){
@@ -945,8 +945,8 @@ function cloudSync(){
   if(S.cur&&!P()){const q=S.profiles.find(p=>p.name===curName);S.cur=q?q.id:null}
   localStorage.setItem(KEY,JSON.stringify(S));changed=before!==JSON.stringify(S.profiles);
   await rest('progress?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:{v:1,profiles:S.profiles,dead:S.dead},updated_at:new Date().toISOString()})});
-  AU.last=Date.now();AU.err=false;auSave();
- })().catch(e=>{if(AU){AU.err=true;auSave()}}).finally(()=>{syncing=null;if(syncAgain){syncAgain=false;cloudSync()}else if(V.screen==='settings'||(changed&&!['lesson','result','speed'].includes(V.screen)&&!V.sk)){changed=false;render()}});
+  AU.last=Date.now();AU.err=false;AU.errMsg='';auSave();
+ })().catch(e=>{if(AU){AU.err=true;AU.errMsg=String(e&&e.message||e).slice(0,200);auSave()}}).finally(()=>{syncing=null;if(syncAgain){syncAgain=false;cloudSync()}else if(V.screen==='settings'||(changed&&!['lesson','result','speed'].includes(V.screen)&&!V.sk)){changed=false;render()}});
  return syncing;
 }
 const cloudSoon=()=>{if(!AU)return;clearTimeout(syncT);syncT=setTimeout(cloudSync,2500)};cloudHook=cloudSoon;
@@ -970,7 +970,7 @@ const GG='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><pa
 function vCloud(){
  let b;
  if(!AU)b=`<p>מתחברים פעם אחת, וכל ההתקדמות של כל הפרופילים נשמרת בענן. ככה אפשר להמשיך מאותה נקודה גם בטלפון חדש. כל מה שכבר נלמד בטלפון הזה עולה לענן אוטומטית.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button>`;
- else b=`<p>מחובר/ת כ-<b class="en">${esc(AU.email||'')}</b></p><p class="remmsg${AU.err?' bad':''}" role="status">${syncing?'שומרים…':AU.err?'השמירה האחרונה לא הצליחה. ננסה שוב כשיהיה חיבור לאינטרנט.':AU.last?`✓ נשמר בענן ${hhmm(AU.last)}`:'עוד לא נשמר'}</p><div class="two eq"><button class="btn ghost" data-a="csync">שמירה עכשיו</button><button class="btn ghost" data-a="clogout">התנתקות</button></div>${V.cdel?`<p><b>למחוק את החשבון ואת הגיבוי בענן?</b> ההתקדמות בטלפון הזה תישאר, אבל מכשירים אחרים לא יוכלו לשחזר אותה.</p><div class="two eq"><button class="btn ghost" data-a="cdeln">ביטול</button><button class="btn bad" data-a="cdely">כן, למחוק</button></div>`:`<button class="lnk" data-a="cdel">מחיקת החשבון והגיבוי</button>`}`;
+ else b=`<p>מחובר/ת כ-<b class="en">${esc(AU.email||'')}</b></p><p class="remmsg${AU.err?' bad':''}" role="status">${syncing?'שומרים…':AU.err?(AU.errMsg&&!/fetch|network/i.test(AU.errMsg)?'השמירה האחרונה לא הצליחה. ננסה שוב בקרוב.':'השמירה האחרונה לא הצליחה. ננסה שוב כשיהיה חיבור לאינטרנט.'):AU.last?`✓ נשמר בענן ${hhmm(AU.last)}`:'עוד לא נשמר'}</p>${AU.err&&AU.errMsg?`<p class="en" style="font-size:12px;color:var(--mute);direction:ltr;text-align:left;word-break:break-all">${esc(AU.errMsg)}</p>`:''}<div class="two eq"><button class="btn ghost" data-a="csync">שמירה עכשיו</button><button class="btn ghost" data-a="clogout">התנתקות</button></div>${V.cdel?`<p><b>למחוק את החשבון ואת הגיבוי בענן?</b> ההתקדמות בטלפון הזה תישאר, אבל מכשירים אחרים לא יוכלו לשחזר אותה.</p><div class="two eq"><button class="btn ghost" data-a="cdeln">ביטול</button><button class="btn bad" data-a="cdely">כן, למחוק</button></div>`:`<button class="lnk" data-a="cdel">מחיקת החשבון והגיבוי</button>`}`;
  return `<div class="remb"><h2>${IC.cloud} גיבוי בענן</h2>${b}<a class="lnk" href="../privacy.html">מדיניות פרטיות</a></div>`;
 }
 function vRem(){
