@@ -14,6 +14,25 @@ Deno.serve(async (req) => {
   if (error || !me?.user) return json({ error: "not signed in" }, 401);
   if (!ADMINS.includes((me.user.email ?? "").toLowerCase())) return json({ error: "forbidden" }, 403);
 
+  let b: Record<string, unknown> = {};
+  try { b = await req.json(); } catch { /* empty body = overview */ }
+
+  // Delete one profile from one account's backup. The id goes into "dead", so the
+  // learner's phones drop it on their next sync instead of uploading it again.
+  if (b.action === "delprofile") {
+    const uid = String(b.user_id ?? ""), pid = String(b.profile_id ?? "");
+    if (!uid || !pid) return json({ error: "missing ids" }, 400);
+    const { data: row, error: e } = await sb.from("progress").select("data").eq("user_id", uid).maybeSingle();
+    if (e) return json({ error: e.message }, 500);
+    if (!row) return json({ error: "not found" }, 404);
+    const d = (row.data ?? {}) as { profiles?: { id: string }[]; dead?: Record<string, number> };
+    const profiles = (d.profiles ?? []).filter((p) => p.id !== pid);
+    const dead = { ...(d.dead ?? {}), [pid]: Date.now() };
+    const { error: e3 } = await sb.from("progress")
+      .update({ data: { ...d, profiles, dead }, updated_at: new Date().toISOString() }).eq("user_id", uid);
+    return e3 ? json({ error: e3.message }, 500) : json({ ok: true });
+  }
+
   const users: { id: string; email?: string; created_at: string; last_sign_in_at?: string }[] = [];
   for (let page = 1; page < 50; page++) {
     const { data, error: e } = await sb.auth.admin.listUsers({ page, perPage: 1000 });
@@ -28,12 +47,13 @@ Deno.serve(async (req) => {
     accounts: users.map((u) => {
       const r = byId.get(u.id);
       return {
+        id: u.id,
         email: u.email ?? "",
         created: u.created_at,
         lastSignIn: u.last_sign_in_at ?? null,
         synced: r?.updated_at ?? null,
         profiles: (r?.data?.profiles ?? []).map((p: Record<string, unknown>) => ({
-          name: p.name, color: p.color, xp: p.xp ?? 0, streak: p.streak ?? 0, lastDay: p.lastDay ?? null,
+          id: p.id, name: p.name, color: p.color, xp: p.xp ?? 0, streak: p.streak ?? 0, lastDay: p.lastDay ?? null,
           done: Object.keys((p.done as Record<string, unknown>) ?? {}), todayXp: p.todayXp ?? 0, todayDate: p.todayDate ?? null,
         })),
       };
