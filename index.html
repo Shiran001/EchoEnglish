@@ -49,7 +49,7 @@ input{flex:1;font:inherit;font-size:17px;min-height:54px;border:2px solid var(--
 .note{color:var(--mute);font-size:14px;text-align:center;margin-top:16px}
 /* home */
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-.tin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.tin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:9px;padding:10px 14px}
 .tin .nm{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp{flex:1}
 .stat{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
 .goal{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
@@ -302,6 +302,34 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .shi.no{animation:shk .4s}.shi.bad{border-color:#e5484d}
 @keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .gmlock{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center}.gmlock b{display:block;font-size:18px}.gmlock small{display:block;color:var(--mute);margin:4px 0 10px}.gmlock .btn{margin-top:4px}.gmlock p{margin:6px 0 10px;font-weight:700}
+.hbtns{margin-top:12px;gap:10px}.hbtns .gamesb{margin:0;padding:12px;gap:10px}.hbtns .gamesb .g{font-size:30px}.hbtns .gamesb b{font-size:17px}.lbb{background:#f59f00}
+.lbw{text-align:center}.lbhero{font-size:72px;margin-top:20px}
+.lbinfo{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}.lbinfo ul{margin:4px 0 10px;padding-inline-start:20px}.lbinfo li{margin:3px 0}.lbinfo small{color:var(--mute)}
+.lbchk{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;margin:8px 0 14px;cursor:pointer}.lbchk input{width:24px;height:24px;accent-color:#2f9e44}
+.lbtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:5px;margin:16px 0 6px}.lbtabs button{border-radius:12px;padding:9px;font-weight:800;color:var(--mute)}.lbtabs button.on{background:var(--ink);color:var(--bg)}
+.lbl{list-style:none;padding:0;margin:10px 0}.lbl li{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin:8px 0}.lbl li.me{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 12%,var(--card))}
+.lbr{width:30px;text-align:center;font-weight:800;font-size:19px}.lbn{flex:1;min-width:0}.lbn b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbn small{color:var(--mute);font-size:13px}.lbx{font-weight:800;font-size:20px;text-align:center}.lbx small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.lbset{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:2px solid var(--line);font-size:15px}.lbset .btn{width:auto;margin:0;padding:8px 12px;min-height:0;font-size:14px}
+.stb{font-size:20px}
+.devt{border-color:#f59e0b;border-style:dashed}.devg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devg .btn{margin:0;font-size:14px;padding:10px 6px;min-height:0}
+.lostw{text-align:center;padding-top:20px}
+.lostf{display:flex;flex-direction:column;align-items:center;margin:10px 0 6px}
+.lf{position:relative;width:150px;height:150px;animation:lshake .5s ease 3.4s}.lfg{position:absolute;inset:0;clip-path:inset(0 0 100% 0);animation:drain 2.6s ease-in .7s forwards}
+@keyframes drain{to{clip-path:inset(0 0 0 0)}}@keyframes lshake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.lnum{font-size:30px;font-weight:800;color:var(--mute);margin-top:4px}.lnum s{color:var(--ink);text-decoration-thickness:3px}
+.lostb{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 18px}.lostb .lbub{text-align:center;width:100%;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px;position:relative}.lostb .lbub b{display:block;font-size:21px;direction:ltr;text-align:center}.lostb .lbub small{display:block;color:var(--mute);margin:6px 0 10px;font-size:16px;text-align:center}.lostb .lbub button{margin:0 auto}.lostb .lbub::before{content:'';position:absolute;top:-11px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:var(--line)}
+.mas .tear{animation:tear 1.6s ease-in infinite}@keyframes tear{0%{transform:translateY(0);opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+.stbal{display:flex;align-items:center;gap:8px;justify-content:center;margin:16px 0 4px;font-size:16px;color:var(--mute)}.stbal b{font-size:26px;color:var(--ink)}
+.stc{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:16px;margin-top:14px}
+.sth{display:flex;gap:12px;align-items:center;margin-bottom:10px}.sti{font-size:38px;flex:none;width:48px;text-align:center}.sth b{font-size:19px;display:block}.sth small{color:var(--mute)}
+.stmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.strest{background:var(--bg);border:2px dashed #e5484d;border-radius:16px;padding:12px;text-align:center}.strest b{display:block;font-size:17px}.strest small{display:block;color:var(--mute);margin:4px 0 8px}
+.stc .btn[disabled]{opacity:.55}
+.ostage{display:flex;flex-direction:column;align-items:center;margin:6px 0 4px}.ostage small{color:var(--mute);font-weight:700}
+.stcat{margin:16px 0 8px;font-size:16px;color:var(--mute)}
+.ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.oc{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-radius:18px;padding:16px 8px 10px;background:var(--bg);text-align:center}.oc.on{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 10%,var(--bg))}.oc b{font-size:16px}.oc small{color:var(--mute);font-size:13px;min-height:18px}.oc .btn{margin-top:6px;padding:8px 10px;min-height:0;font-size:15px;width:100%}
+.ob2{width:100%}.ob2 .lnk{margin:4px 0 0}
 .shgo{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,15,40,.35);animation:fadein .25s}
 .shgoc{display:flex;align-items:center;gap:10px;margin:0 16px 120px;animation:popup .5s cubic-bezier(.3,1.5,.5,1)}
 .shgoc .mas{flex:none;animation:shhop 1s ease-in-out .5s infinite}
@@ -559,17 +587,20 @@ chevD:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path 
 okc:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 xc:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>'
 };
-const mascot=(s,mood)=>{
+const mascot=(s,mood,oid)=>{
  const eyes=mood==='happy'?'<path d="M33 50 q6 -8 12 0 M55 50 q6 -8 12 0" stroke="#1E0B3A" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+  :mood==='cry'?'<circle cx="40" cy="52" r="4.6" fill="#1E0B3A"/><circle cx="60" cy="52" r="4.6" fill="#1E0B3A"/><path d="M29 45 l13 -6 M71 45 l-13 -6" stroke="#1E0B3A" stroke-width="3.2" stroke-linecap="round"/><path class="tear" d="M32 58 q-4 7 0 10 q4 -3 0 -10Z" fill="#38BDF8"/>'
   :mood==='sad'?'<circle cx="40" cy="52" r="4.6" fill="#1E0B3A"/><circle cx="60" cy="52" r="4.6" fill="#1E0B3A"/><path d="M30 40 l13 5 M70 40 l-13 5" stroke="#1E0B3A" stroke-width="3.2" stroke-linecap="round"/>'
   :'<circle cx="41" cy="49" r="5" fill="#1E0B3A"/><circle cx="59" cy="49" r="5" fill="#1E0B3A"/><circle cx="43" cy="47" r="1.8" fill="#fff"/><circle cx="61" cy="47" r="1.8" fill="#fff"/>';
  const low=mood==='happy'?'<path class="mouth" d="M43 66 C46 77 53 79 57 72 C54 69 49 67 43 66Z" fill="#C2410C"/>':'<path class="mouth" d="M44 65 C46 71 50 74 53 72 C52 69 49 67 44 65Z" fill="#C2410C"/>';
- return `<svg class="mas" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><ellipse cx="50" cy="96" rx="22" ry="3.5" fill="rgba(0,0,0,.14)"/><path d="M45 82 L39 98 L48 96Z" fill="#22D3EE"/><path d="M55 82 L61 98 L52 96Z" fill="#FFD60A"/><path d="M44 24 C37 14 37 6 43 3 C42 11 46 17 49 22Z" fill="#FF8A00"/><path d="M49 22 C47 10 50 2 56 0 C54 8 56 15 54 22Z" fill="#FFD60A"/><path d="M54 22 C58 12 64 9 70 11 C64 14 60 19 58 24Z" fill="#FF8A00"/><ellipse cx="50" cy="58" rx="35" ry="36" fill="#FF2E93"/><ellipse cx="50" cy="72" rx="19" ry="19" fill="#fff" opacity=".22"/><path d="M18 50 C9 62 11 80 25 89 C29 79 31 65 28 53Z" fill="#22D3EE"/><path d="M82 50 C91 62 89 80 75 89 C71 79 69 65 72 53Z" fill="#22D3EE"/><ellipse cx="39" cy="49" rx="12" ry="11" fill="#fff"/><ellipse cx="61" cy="49" rx="12" ry="11" fill="#fff"/>${eyes}<circle cx="27" cy="61" r="4" fill="#A855F7" opacity=".55"/><circle cx="73" cy="61" r="4" fill="#A855F7" opacity=".55"/><path d="M50 52 C58 52 62 58 60 65 C58 70 54 73 51 75 C52 70 51 67 48 66 C43 65 40 61 41 57 C42 54 46 52 50 52Z" fill="#FF8A00"/>${low}</svg>`};
+ return `<svg class="mas" width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true" style="flex:none;overflow:visible"><ellipse cx="50" cy="96" rx="22" ry="3.5" fill="rgba(0,0,0,.14)"/><path d="M45 82 L39 98 L48 96Z" fill="#22D3EE"/><path d="M55 82 L61 98 L52 96Z" fill="#FFD60A"/><path d="M44 24 C37 14 37 6 43 3 C42 11 46 17 49 22Z" fill="#FF8A00"/><path d="M49 22 C47 10 50 2 56 0 C54 8 56 15 54 22Z" fill="#FFD60A"/><path d="M54 22 C58 12 64 9 70 11 C64 14 60 19 58 24Z" fill="#FF8A00"/><ellipse cx="50" cy="58" rx="35" ry="36" fill="#FF2E93"/><ellipse cx="50" cy="72" rx="19" ry="19" fill="#fff" opacity=".22"/><path d="M18 50 C9 62 11 80 25 89 C29 79 31 65 28 53Z" fill="#22D3EE"/><path d="M82 50 C91 62 89 80 75 89 C71 79 69 65 72 53Z" fill="#22D3EE"/><ellipse cx="39" cy="49" rx="12" ry="11" fill="#fff"/><ellipse cx="61" cy="49" rx="12" ry="11" fill="#fff"/>${eyes}<circle cx="27" cy="61" r="4" fill="#A855F7" opacity=".55"/><circle cx="73" cy="61" r="4" fill="#A855F7" opacity=".55"/><path d="M50 52 C58 52 62 58 60 65 C58 70 54 73 51 75 C52 70 51 67 48 66 C43 65 40 61 41 57 C42 54 46 52 50 52Z" fill="#FF8A00"/>${low}${outfitSvg(oid)}</svg>`};
+/* the outfit Echo is wearing (a given id, or the current learner's choice) */
+const outfitSvg=oid=>{try{if(oid==='none')return '';const o=oid?OUTFITS.find(x=>x.id===oid):outfitOf(P());return o?`<g class="outfit">${o.svg}</g>`:''}catch(e){return ''}};
 
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.profiles))S={profiles:[],cur:null,pron:true,snd:true};
 let cloudHook=null;
-const save=()=>{const p=S.profiles.find(p=>p.id===S.cur);if(p)p.mt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(cloudHook)cloudHook()};
+const save=()=>{const p=S.profiles.find(p=>p.id===S.cur);if(p){p.mt=Date.now();if(typeof wkTouch==='function')try{wkTouch(p)}catch(e){}}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(cloudHook)cloudHook()};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app');
 const P=()=>S.profiles.find(p=>p.id===S.cur);
@@ -698,7 +729,7 @@ function bumpStreak(p){
  const from=streakNow(p);p.streak=p.lastDay===yday()?p.streak+1:1;p.lastDay=day();
  V.sk={from,to:p.streak,anim:true};
 }
-const echoFly=sz=>`<svg class="mas fly" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><path d="M45 82 L39 98 L48 96Z" fill="#22D3EE"/><path d="M55 82 L61 98 L52 96Z" fill="#FFD60A"/><path d="M44 24 C37 14 37 6 43 3 C42 11 46 17 49 22Z" fill="#FF8A00"/><path d="M49 22 C47 10 50 2 56 0 C54 8 56 15 54 22Z" fill="#FFD60A"/><path d="M54 22 C58 12 64 9 70 11 C64 14 60 19 58 24Z" fill="#FF8A00"/><g class="wl"><path d="M22 52 C4 44 0 60 6 70 C12 66 20 64 28 60Z" fill="#22D3EE"/></g><g class="wr"><path d="M78 52 C96 44 100 60 94 70 C88 66 80 64 72 60Z" fill="#22D3EE"/></g><ellipse cx="50" cy="58" rx="33" ry="34" fill="#FF2E93"/><ellipse cx="50" cy="72" rx="18" ry="18" fill="#fff" opacity=".22"/><ellipse cx="39" cy="49" rx="12" ry="11" fill="#fff"/><ellipse cx="61" cy="49" rx="12" ry="11" fill="#fff"/><path d="M33 50 q6 -8 12 0 M55 50 q6 -8 12 0" stroke="#1E0B3A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="61" r="4" fill="#A855F7" opacity=".55"/><circle cx="73" cy="61" r="4" fill="#A855F7" opacity=".55"/><path d="M50 52 C58 52 62 58 60 65 C58 70 54 73 51 75 C52 70 51 67 48 66 C43 65 40 61 41 57 C42 54 46 52 50 52Z" fill="#FF8A00"/><path d="M43 66 C46 77 53 79 57 72 C54 69 49 67 43 66Z" fill="#C2410C"/></svg>`;
+const echoFly=sz=>`<svg class="mas fly" width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"><path d="M45 82 L39 98 L48 96Z" fill="#22D3EE"/><path d="M55 82 L61 98 L52 96Z" fill="#FFD60A"/><path d="M44 24 C37 14 37 6 43 3 C42 11 46 17 49 22Z" fill="#FF8A00"/><path d="M49 22 C47 10 50 2 56 0 C54 8 56 15 54 22Z" fill="#FFD60A"/><path d="M54 22 C58 12 64 9 70 11 C64 14 60 19 58 24Z" fill="#FF8A00"/><g class="wl"><path d="M22 52 C4 44 0 60 6 70 C12 66 20 64 28 60Z" fill="#22D3EE"/></g><g class="wr"><path d="M78 52 C96 44 100 60 94 70 C88 66 80 64 72 60Z" fill="#22D3EE"/></g><ellipse cx="50" cy="58" rx="33" ry="34" fill="#FF2E93"/><ellipse cx="50" cy="72" rx="18" ry="18" fill="#fff" opacity=".22"/><ellipse cx="39" cy="49" rx="12" ry="11" fill="#fff"/><ellipse cx="61" cy="49" rx="12" ry="11" fill="#fff"/><path d="M33 50 q6 -8 12 0 M55 50 q6 -8 12 0" stroke="#1E0B3A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="61" r="4" fill="#A855F7" opacity=".55"/><circle cx="73" cy="61" r="4" fill="#A855F7" opacity=".55"/><path d="M50 52 C58 52 62 58 60 65 C58 70 54 73 51 75 C52 70 51 67 48 66 C43 65 40 61 41 57 C42 54 46 52 50 52Z" fill="#FF8A00"/><path d="M43 66 C46 77 53 79 57 72 C54 69 49 67 43 66Z" fill="#C2410C"/>${outfitSvg()}</svg>`;
 function vStreak(){
  const p=P(),k=V.sk,n=streakNow(p),done=studiedNow(p),t=tierOf(n),g=nextGoal(n),L=g.end-g.start;
  const f=Math.max(0,Math.min(1,(n-g.start)/L)),f0=k.anim?0:f;
@@ -975,6 +1006,9 @@ function mergeP(a,b){
  if(a.todayDate===b.todayDate)m.todayXp=Math.max(a.todayXp||0,b.todayXp||0);else{const t=sk({lastDay:a.todayDate})>=sk({lastDay:b.todayDate})?a:b;m.todayDate=t.todayDate;m.todayXp=t.todayXp}
  if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
  m.placed=a.placed||b.placed;m.spent=Math.max(a.spent||0,b.spent||0);
+ if(a.wk||b.wk){const x=a.wk,y=b.wk;m.wk=!x?y:!y?x:x.k===y.k?{k:x.k,base:Math.min(x.base,y.base)}:(x.k>y.k?x:y)}
+ if(a.lb||b.lb)m.lb=(a.lb&&b.lb)?((a.lb.at||0)>=(b.lb.at||0)?a.lb:b.lb):(a.lb||b.lb);m.owned={...(a.owned||{}),...(b.owned||{})};
+ {const fb={...(a.frzBuys||{})};for(const[k,v]of Object.entries(b.frzBuys||{}))fb[k]=Math.max(v,fb[k]||0);m.frzBuys=fb}
  if(a.shop||b.shop){const x=a.shop||{},y=b.shop||{};m.shop={...(m.shop||{}),paid:x.paid||y.paid?1:0,top:Math.max(x.top||1,y.top||1),pass:{...(x.pass||{}),...(y.pass||{})}}}m.mt=Math.max(a.mt||0,b.mt||0);
  return m;
 }
@@ -1021,6 +1055,7 @@ function vCloud(){
  let b;
  if(!AU)b=`<p>מתחברים פעם אחת, וכל ההתקדמות של כל הפרופילים נשמרת בענן. ככה אפשר להמשיך מאותה נקודה גם בטלפון חדש. כל מה שכבר נלמד בטלפון הזה עולה לענן אוטומטית.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button>`;
  else b=`<p>מחובר/ת כ-<b class="en">${esc(AU.email||'')}</b></p><p class="remmsg${AU.err?' bad':''}" role="status">${syncing?'שומרים…':AU.err?(AU.errMsg&&!/fetch|network/i.test(AU.errMsg)?'השמירה האחרונה לא הצליחה. ננסה שוב בקרוב.':'השמירה האחרונה לא הצליחה. ננסה שוב כשיהיה חיבור לאינטרנט.'):AU.last?`✓ נשמר בענן ${hhmm(AU.last)}`:'עוד לא נשמר'}</p>${AU.err&&AU.errMsg?`<p class="en" style="font-size:12px;color:var(--mute);direction:ltr;text-align:left;word-break:break-all">${esc(AU.errMsg)}</p>`:''}<div class="two eq"><button class="btn ghost" data-a="csync">שמירה עכשיו</button><button class="btn ghost" data-a="clogout">התנתקות</button></div>${V.cdel?`<p><b>למחוק את החשבון ואת הגיבוי בענן?</b> ההתקדמות בטלפון הזה תישאר, אבל מכשירים אחרים לא יוכלו לשחזר אותה.</p><div class="two eq"><button class="btn ghost" data-a="cdeln">ביטול</button><button class="btn bad" data-a="cdely">כן, למחוק</button></div>`:`<button class="lnk" data-a="cdel">מחיקת החשבון והגיבוי</button>`}`;
+ {const p=P();if(p&&p.lb&&p.lb.on)b+=`<div class="lbset"><span>🏆 ${esc(p.name)} מופיע/ה בטבלת המובילים</span><button class="btn ghost" data-a="lbleave">ביטול ההסכמה</button></div>`}
  if(isAdmin())b+=`<button class="btn sun" data-a="admin" style="margin-top:12px">📊 לוח בקרה: התקדמות הלומדים</button>`;
  return `<div class="remb"><h2>${IC.cloud} גיבוי בענן</h2>${b}<a class="lnk" href="privacy.html">מדיניות פרטיות</a></div>`;
 }
@@ -1162,6 +1197,110 @@ function vGames(){
  return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
+/* ===== leaderboard (Google sign-in + opt-in only) ===== */
+const pad2=n=>String(n).padStart(2,'0');
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+/* points at the start of this week, so weekly points = xp − base */
+function wkTouch(p){const k=weekKey();if(!p.wk||p.wk.k!==k)p.wk={k,base:p.xp||0}}
+const weekXp=p=>p.wk&&p.wk.k===weekKey()?Math.max(0,(p.xp||0)-p.wk.base):0;
+async function lbLoad(){
+ V.lbd={busy:true};render();
+ try{if(syncing)await syncing;await cloudSync();const t=await token(),r=await fetch(`${SB}/functions/v1/leaderboard`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.lbd={data:j,at:Date.now()}}
+ catch(e){V.lbd={err:String(e.message||e)}}
+ if(V.screen==='lb')render();
+}
+function lbJoin(){const p=P();p.lb={on:1,at:Date.now()};V.lbok=false;save();lbLoad()}
+function vLb(){
+ const p=P(),head=subHead('🏆 טבלת המובילים','home');
+ if(!AU)return head+`<div class="wrap lbw"><div class="lbhero">🏆</div><h2>טבלת המובילים פתוחה רק עם חשבון Google</h2><p class="note">כדי להופיע בטבלה ולראות את הלומדים האחרים, צריך לחבר את האפליקציה לחשבון Google. ההתקדמות שלך גם תישמר בענן.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button></div>`;
+ if(!(p.lb&&p.lb.on))return head+`<div class="wrap lbw"><div class="lbhero">🏆</div><h2>להצטרף לטבלת המובילים?</h2><p class="note">רק מי שבוחר להצטרף מופיע בטבלה.</p>
+ <div class="lbinfo"><b>מה הלומדים האחרים יראו:</b><ul><li>שם הפרופיל: <b>${esc(p.name)}</b></li><li>הצבע שלך ואקו עם התלבושת שבחרת</li><li>נקודות השבוע וסך כל הנקודות</li><li>רצף הימים</li></ul><b>מה לא יופיע:</b><ul><li>כתובת המייל או כל פרט אחר מהחשבון</li></ul><small>אפשר לצאת מהטבלה בכל רגע בהגדרות.</small></div>
+ <label class="lbchk"><input type="checkbox" data-a="lbok" ${V.lbok?'checked':''}><span>אני רוצה להצטרף לטבלת המובילים</span></label>
+ <button class="btn sun" data-a="lbjoin" ${V.lbok?'':'disabled'}>הצטרפות</button><button class="btn ghost" data-a="go" data-v="home">לא עכשיו</button></div>`;
+ const D=V.lbd||{};let body;
+ if(D.busy||!D.data&&!D.err)body=`<p class="note" style="text-align:center;margin-top:40px">טוענים את הטבלה…</p>`;
+ else if(D.err)body=`<div class="remb"><h2>הטבלה לא נטענה</h2><p>נסו שוב בעוד רגע.</p><button class="btn ghost" data-a="lbload">ניסיון נוסף</button></div>`;
+ else{
+  const tab=V.lbt||'week',rows=tab==='week'?D.data.week:D.data.all,key=tab==='week'?'week':'total',medal=['🥇','🥈','🥉'];
+  const mine=r=>r.me&&r.name===p.name;
+  body=`<div class="lbtabs"><button class="${tab==='week'?'on':''}" data-a="lbtab" data-v="week">השבוע</button><button class="${tab==='all'?'on':''}" data-a="lbtab" data-v="all">כל הזמנים</button></div>
+  ${tab==='week'?'<p class="note" style="text-align:center">נקודות שנצברו מיום ראשון. הטבלה מתאפסת בכל שבוע.</p>':''}
+  ${rows.length?`<ol class="lbl">${rows.map((r,i)=>`<li class="${mine(r)?'me':''}"><span class="lbr">${i<3&&r[key]>0?medal[i]:i+1}</span>${mascot(42,null,r.outfit||'none')}<span class="lbn"><b>${esc(r.name)}</b><small>${r.streak?`${feather(tierOf(r.streak),14,false)} רצף ${r.streak}`:'בלי רצף כרגע'}</small></span><span class="lbx">${r[key]}<small>נק׳</small></span></li>`).join('')}</ol>`:'<p class="note" style="text-align:center">עוד אין לומדים בטבלה. את/ה הראשונים!</p>'}
+  <p class="note" style="text-align:center">מוצגים רק לומדים שבחרו להצטרף. עודכן ${hhmm(D.at)}.</p><button class="btn ghost" data-a="lbload">רענון</button>`;
+ }
+ return head+`<div class="wrap">${body}</div>`;
+}
+/* test-only tools, shown only in the /dev/ build */
+function vDevTools(){
+ return `<div class="remb devt"><h2>🧪 כלי בדיקה (רק בגרסת הבדיקה)</h2><p>הדמיה של שבירת רצף: הרצף שלך נשבר כאילו לא למדת כמה ימים, ודף האיבוד נפתח.</p>
+ <div class="devg"><button class="btn ghost" data-a="devlost" data-v="1">פספוס של יום אחד</button><button class="btn ghost" data-a="devlost" data-v="2">פספוס של 2 ימים</button><button class="btn ghost" data-a="devlost" data-v="3">פספוס של 3 ימים</button><button class="btn ghost" data-a="devfrz">הקפאה מוכנה + פספוס יום</button><button class="btn ghost" data-a="devpts">+100 נקודות</button><button class="btn ghost" data-a="devmon">איפוס הקניות של החודש</button></div></div>`;
+}
+function devLost(m,withFrz){
+ const p=P(),d=new Date();d.setDate(d.getDate()-(m+1));
+ if(!p.streak||streakNow(p)<2)p.streak=Math.max(p.streak||0,12);
+ p.lastDay=day(d);p.lostAt=null;if(withFrz)p.frz=Math.max(p.frz||0,1);
+ V.skc=null;V.screen='home';save();render(true);
+}
+/* ===== store: streak freeze + Echo's wardrobe ===== */
+const FRZ_COST=30,FRZ_MONTH=2,FRZ_HOLD=2;
+const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
+const frzBought=p=>(p.frzBuys||{})[monthKey()]||0;
+const frzLeft=p=>Math.max(0,FRZ_MONTH-frzBought(p));
+const dayGap=s=>{if(!s)return 0;const[y,m,d]=s.split('-').map(Number),n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(y,m-1,d))/864e5)};
+/* days missed since the last study day (0 = streak still alive) */
+const missedDays=p=>{const g=dayGap(p.lastDay);return p.streak>0&&g>=2?g-1:0};
+const canRestore=p=>{const m=missedDays(p);return m>0&&m<=frzLeft(p)};
+/* when the app opens: spend held freezes on missed days, or show the lost-streak page once */
+function streakCheck(p){
+ const m=missedDays(p);if(!m)return;
+ if((p.frz||0)>=m){p.frz-=m;p.lastDay=yday();save();setTimeout(()=>toast(`❄️ ${m>1?m+' הקפאות שמרו':'הקפאת רצף שמרה'} על הרצף שלך!`),400);return}
+ if(p.lostAt!==p.lastDay){V.lost={n:p.streak,t:tierOf(p.streak),m};V.screen='lost';V.lostSaid=false}
+}
+function restoreStreak(){
+ const p=P(),m=missedDays(p),cost=m*FRZ_COST;
+ if(!m||m>frzLeft(p)||bal(p)<cost)return;
+ p.spent=(p.spent||0)+cost;p.frzBuys={...(p.frzBuys||{}),[monthKey()]:frzBought(p)+m};p.lastDay=yday();p.lostAt=null;V.lost=null;save();
+ V.screen='home';render(true);toast(`❄️ הרצף נשמר! ${p.streak} ימים ממשיכים`);
+}
+function buyFreeze(){
+ const p=P();if(frzLeft(p)<1||(p.frz||0)>=FRZ_HOLD||bal(p)<FRZ_COST)return;
+ p.spent=(p.spent||0)+FRZ_COST;p.frz=(p.frz||0)+1;p.frzBuys={...(p.frzBuys||{}),[monthKey()]:frzBought(p)+1};save();render();toast('❄️ קנית הקפאת רצף');
+}
+const LOST_EN="You lost your streak. You need to start over.";
+function vLost(){
+ const L=V.lost||{n:0,t:null,m:1},p=P(),can=canRestore(p),cost=L.m*FRZ_COST;
+ return `<div class="wrap lostw"><div class="lostf"><div class="lf">${feather(L.t,150,false)}<div class="lfg">${feather(L.t,150,true)}</div></div><div class="lnum"><s>${L.n}</s> → 0</div></div>
+ <div class="lostb">${mascot(110,'cry')}<div class="lbub"><b class="en">${LOST_EN}</b><small>איבדת את הרצף, צריך להתחיל מהתחלה.</small>${spkB(LOST_EN)}</div></div>
+ <button class="btn sun" data-a="lostok">מתחילים מהתחלה 💪</button>
+ ${can?`<button class="lnk" data-a="loststore">❄️ לשמור את הרצף ב-${cost} נקודות</button>`:`<p class="note" style="text-align:center">${L.m>frzLeft(p)?`אפשר לשמור רצף רק עד ${FRZ_MONTH} ימים בחודש, והפעם פספסת ${L.m}.`:''}</p>`}</div>`;
+}
+/* Echo's wardrobe: accessories drawn on top of Echo (viewBox 0 0 100 100) */
+const OUTFITS=[
+ {id:'rosh',cat:'חגים',n:'ראש השנה',d:'תפוח בדבש',price:30,svg:'<path d="M20 30 Q50 14 80 30" stroke="#8B5CF6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="72" cy="21" r="9" fill="#E11D48"/><path d="M72 12 q2 -5 6 -6" stroke="#5B3A1A" stroke-width="2" fill="none"/><ellipse cx="77" cy="11" rx="4" ry="2" fill="#22C55E" transform="rotate(-25 77 11)"/><path d="M66 26 q3 6 6 0" fill="#F5B700"/><rect x="22" y="15" width="12" height="13" rx="3" fill="#F5B700"/><rect x="21" y="13" width="14" height="4" rx="2" fill="#B45309"/>'},
+ {id:'hanuka',cat:'חגים',n:'חנוכה',d:'כתר חנוכייה',price:30,svg:'<path d="M18 30 Q50 18 82 30 L82 34 Q50 22 18 34Z" fill="#2563EB"/>'+[22,29,36,43,50,57,64,71,78].map((x,i)=>{const y=27-Math.round(Math.sin(Math.PI*(x-18)/64)*8)-(i===4?4:0);return `<rect x="${x-1.6}" y="${y-9}" width="3.2" height="9" rx="1" fill="#fff" stroke="#93C5FD" stroke-width=".6"/><path d="M${x} ${y-15} q3 3 0 5 q-3 -2 0 -5Z" fill="#F59E0B"/>`}).join('')},
+ {id:'purim',cat:'חגים',n:'פורים',d:'מסכת נשף',price:30,svg:'<path d="M24 44 Q38 36 50 46 Q62 36 76 44 Q80 54 70 60 Q60 62 50 54 Q40 62 30 60 Q20 54 24 44Z" fill="#7C3AED"/><ellipse cx="39" cy="50" rx="6.5" ry="5" fill="#1E0B3A"/><ellipse cx="61" cy="50" rx="6.5" ry="5" fill="#1E0B3A"/><circle cx="40" cy="49" r="1.6" fill="#fff"/><circle cx="62" cy="49" r="1.6" fill="#fff"/><path d="M76 44 q10 -14 6 -26" stroke="#F472B6" stroke-width="3" fill="none"/><path d="M80 20 l3 -6 l2 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4z" fill="#FACC15"/>'},
+ {id:'pesach',cat:'חגים',n:'פסח',d:'זר פרחי אביב',price:30,svg:'<path d="M18 31 Q50 16 82 31" stroke="#16A34A" stroke-width="3" fill="none"/>'+[[20,31,'#F472B6'],[30,24,'#FACC15'],[40,20,'#60A5FA'],[50,19,'#F472B6'],[60,20,'#FACC15'],[70,24,'#60A5FA'],[80,31,'#F472B6']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><circle r="3.4" cx="0" cy="-3.6" fill="${c}"/><circle r="3.4" cx="3.4" cy="0" fill="${c}"/><circle r="3.4" cx="0" cy="3.6" fill="${c}"/><circle r="3.4" cx="-3.4" cy="0" fill="${c}"/><circle r="2.3" fill="#FFF7AE"/></g>`).join('')},
+ {id:'bday',cat:'יום הולדת',n:'יום הולדת',d:'כובע מסיבה',price:25,svg:'<path d="M36 30 L56 -6 L66 26Z" fill="#22D3EE"/><path d="M41 21 L60 14 M45 13 L57 8 M38 28 L63 19" stroke="#FFD60A" stroke-width="4"/><circle cx="56" cy="-6" r="5" fill="#FF8A00"/><circle cx="20" cy="20" r="2" fill="#FACC15"/><circle cx="82" cy="14" r="2" fill="#A855F7"/><rect x="76" y="30" width="3" height="3" fill="#22C55E" transform="rotate(30 77 31)"/>'},
+ {id:'summer',cat:'עונות',n:'קיץ',d:'משקפי שמש',price:25,svg:'<rect x="26" y="41" width="22" height="15" rx="6" fill="#111827"/><rect x="52" y="41" width="22" height="15" rx="6" fill="#111827"/><path d="M48 46 h4" stroke="#111827" stroke-width="3"/><path d="M26 45 L16 42 M74 45 L84 42" stroke="#111827" stroke-width="3" stroke-linecap="round"/><path d="M30 45 l8 0" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/><path d="M56 45 l8 0" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>'},
+ {id:'winter',cat:'עונות',n:'חורף',d:'כובע צמר וצעיף',price:35,svg:'<path d="M20 34 Q22 4 50 4 Q78 4 80 34Z" fill="#2563EB"/><rect x="18" y="28" width="64" height="9" rx="4.5" fill="#93C5FD"/><path d="M30 12 v18 M40 7 v22 M50 5 v24 M60 7 v22 M70 12 v18" stroke="#1D4ED8" stroke-width="2" opacity=".5"/><circle cx="50" cy="3" r="7" fill="#fff"/><path d="M22 80 Q50 94 78 80 L80 88 Q50 101 20 88Z" fill="#EF4444"/><rect x="62" y="86" width="9" height="13" rx="2" fill="#EF4444"/><path d="M30 86 v6 M40 89 v6 M50 90 v6 M60 89 v6" stroke="#fff" stroke-width="2.4"/>'},
+ {id:'grad',cat:'הישגים',n:'סיום לימודים',d:'כובע בוגרים',price:40,svg:'<path d="M28 26 Q50 34 72 26 L72 16 Q50 22 28 16Z" fill="#1F2937"/><path d="M50 2 L88 14 L50 26 L12 14Z" fill="#111827"/><circle cx="50" cy="14" r="2.2" fill="#FACC15"/><path d="M50 14 L80 20 L80 34" stroke="#FACC15" stroke-width="2" fill="none"/><path d="M77 34 h6 l-1 8 h-4z" fill="#FACC15"/>'},
+ {id:'crown',cat:'הישגים',n:'כתר מלכותי',d:'למלכים ולמלכות',price:60,svg:'<path d="M24 30 L22 8 L36 20 L50 2 L64 20 L78 8 L76 30Z" fill="#F5B700" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/><rect x="24" y="26" width="52" height="6" rx="2" fill="#D97706"/><circle cx="50" cy="18" r="3.5" fill="#E11D48"/><circle cx="35" cy="24" r="2.5" fill="#22D3EE"/><circle cx="65" cy="24" r="2.5" fill="#22C55E"/><circle cx="22" cy="8" r="2.5" fill="#FDE68A"/><circle cx="50" cy="2" r="2.5" fill="#FDE68A"/><circle cx="78" cy="8" r="2.5" fill="#FDE68A"/>'},
+ {id:'wizard',cat:'הישגים',n:'קוסם',d:'כובע קוסמים',price:50,svg:'<path d="M16 30 Q50 40 84 30 Q50 22 16 30Z" fill="#4C1D95"/><path d="M28 29 Q46 -2 64 -10 Q60 6 72 29Z" fill="#6D28D9"/><path d="M42 16 l2 -4 l2 4 l4 .5 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3z" fill="#FACC15"/><circle cx="58" cy="8" r="1.8" fill="#FDE68A"/><circle cx="55" cy="22" r="1.4" fill="#FDE68A"/><circle cx="64" cy="-10" r="3" fill="#FACC15"/>'}
+];
+const OCATS=['חגים','יום הולדת','עונות','הישגים'];
+const outfitOf=p=>p&&p.outfit&&OUTFITS.find(o=>o.id===p.outfit);
+function buyOutfit(id){const p=P(),o=OUTFITS.find(x=>x.id===id);if(!o||(p.owned||{})[id]||bal(p)<o.price)return;p.spent=(p.spent||0)+o.price;p.owned={...(p.owned||{}),[id]:1};p.outfit=id;V.obuy=null;save();render();toast(`אקו לובש עכשיו: ${o.n} 🎉`)}
+function vStore(){
+ const p=P(),b=bal(p),m=missedDays(p),can=canRestore(p),held=p.frz||0,left=frzLeft(p),cur=outfitOf(p);
+ const frz=`<div class="stc"><div class="sth"><span class="sti">❄️</span><div><b>הקפאת רצף</b><small>שומרת על הרצף ביום שלא למדת. הקפאה שקנית מחכה, ומופעלת לבד אם פספסת יום.</small></div></div>
+ <div class="stmeta"><span>בידיים שלך: ${'❄️'.repeat(held)||'—'} (${held}/${FRZ_HOLD})</span><span>נשארו לקנייה החודש: ${left}/${FRZ_MONTH}</span></div>
+ ${can?`<div class="strest"><b>הרצף של ${p.streak} ימים נשבר 💔</b><small>${m>1?`פספסת ${m} ימים. `:''}אפשר להחזיר אותו עכשיו.</small><button class="btn sun" data-a="restore" ${b<m*FRZ_COST?'disabled':''}>לשמור את הרצף ב-${m*FRZ_COST} ${IC.gem}</button>${b<m*FRZ_COST?`<small>חסרות עוד ${m*FRZ_COST-b} נקודות</small>`:''}</div>`
+ :`<button class="btn ${left&&held<FRZ_HOLD&&b>=FRZ_COST?'sun':''}" data-a="buyfrz" ${left&&held<FRZ_HOLD&&b>=FRZ_COST?'':'disabled'}>${!left?'קנית כבר את ההקפאות של החודש':held>=FRZ_HOLD?'יש לך כבר 2 הקפאות':b<FRZ_COST?`חסרות עוד ${FRZ_COST-b} נקודות`:`לקנות ב-${FRZ_COST} ${IC.gem}`}</button>`}</div>`;
+ const items=OCATS.map(c=>`<h3 class="stcat">${c}</h3><div class="ogrid">${OUTFITS.filter(o=>o.cat===c).map(o=>{const own=(p.owned||{})[o.id],on=p.outfit===o.id;
+  return `<div class="oc${on?' on':''}">${mascot(74,null,o.id)}<b>${o.n}</b><small>${o.d}</small>${V.obuy===o.id?`<div class="ob2"><button class="btn sun" data-a="obuyy" data-v="${o.id}">לקנות</button><button class="lnk" data-a="obuyn">ביטול</button></div>`:own?`<button class="btn ${on?'':'ghost'}" data-a="owear" data-v="${o.id}">${on?'להוריד':'ללבוש'}</button>`:`<button class="btn ghost" data-a="obuy" data-v="${o.id}" ${b<o.price?'disabled':''}>${o.price} ${IC.gem}</button>`}</div>`}).join('')}</div>`).join('');
+ return subHead('חנות','home')+`<div class="wrap"><div class="stbal">${IC.gem}<b>${b}</b><span>נקודות לבזבוז</span></div>${frz}
+ <div class="stc"><div class="sth"><span class="sti">👗</span><div><b>המלתחה של אקו</b><small>מלבישים את אקו לחגים, לעונות ולאירועים. אקו לובש את מה שבחרת בכל האפליקציה.</small></div></div><div class="ostage">${mascot(120,'happy')}<small>${cur?`עכשיו: ${cur.n}`:'אקו בלי תחפושת'}</small></div>${items}</div></div>`;
+}
 function vRem(){
  let b;
  if(isIOS()&&!isStandalone())b=`<p>באייפון, תזכורות עובדות רק כשאקו מותקן במסך הבית. מוסיפים אותו לפי ההסבר למטה, פותחים מהאייקון החדש, וחוזרים לכאן.</p>`;
@@ -1186,12 +1325,12 @@ function vHub(){
  const p=P();refill(p);save();
  const nx=LESSONS.find(id=>!p.done[id]),tx=todayXp(p),seenN=Object.keys(p.seen).length,weakN=Object.values(p.weak).filter(n=>n>0).length;
  const pathN=LESSONS.filter(id=>p.done[id]).length,abcN=cntDone(p,'a-',ABC.length),gN=cntDone(p,'g-',GRAM.length),sN=cntDone(p,'st-',STORIES.length);
- let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
+ let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib stb" data-a="go" data-v="store" aria-label="חנות">🛍️</button><button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
  h+=`<div class="goal"><div><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span>${Math.min(tx,GOAL)}/${GOAL} נקודות</span></div><div class="bar"><i style="width:${Math.min(100,tx/GOAL*100)}%"></i></div></div>`;
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
  const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
  h+=`<div class="hub">${T('path','#3b5bfd',IC.star,'שיעורים',`${pathN}/${LESSONS.length} · מילים ומשפטים`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
- h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button></div>`;
+ h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><div class="two eq hbtns"><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר</small></span></button><button class="gamesb lbb" data-a="lbopen"><span class="g">🏆</span><span><b>המובילים</b><small>טבלת הלומדים</small></span></button></div></div>`;
  return h;
 }
 function vPath(){
@@ -1214,7 +1353,7 @@ function vPath(){
 }
 function vSettings(){
  const p=P();
- return subHead('הגדרות','home')+`<div class="wrap">${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
+ return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
 function vAbc(){
  const p=P();
@@ -1372,10 +1511,12 @@ function vNoHearts(){
  return `<div class="wrap res">${mascot(130,'sad')}<h1>נגמרו הלבבות</h1><p>לב חדש יגיע בעוד ${mins} דקות. ${canRev?'אפשר גם לעשות חזרה קצרה ולהרוויח לב עכשיו.':''}</p>${canRev?'<button class="btn sun" data-a="review">חזרה ותרגול</button>':''}<button class="btn ghost" data-a="go" data-v="path">חזרה למסלול</button></div>`;
 }
 function render(top){
+ if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shop:vShop,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shop:vShop,store:vStore,lost:vLost,lb:vLb,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
+ if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
  try{if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
  if(app.querySelector('.dsl.nudge'))V.nudged=true;
  V.fx=null;
@@ -1470,6 +1611,23 @@ app.addEventListener('click',ev=>{
  else if(a==='admin'){V.screen='admin';render(true);adminLoad()}
  else if(a==='admload')adminLoad();
  else if(a==='shlvl')shopOpen(+v);
+ else if(a==='lostok'||a==='loststore'){const p=P();p.lostAt=p.lastDay;V.lost=null;save();V.screen=a==='lostok'?'home':'store';render(true)}
+ else if(a==='restore')restoreStreak();
+ else if(a==='lbopen'){V.screen='lb';V.lbt=V.lbt||'week';render(true);const p=P();if(AU&&p.lb&&p.lb.on)lbLoad()}
+ else if(a==='lbok'){V.lbok=!!b.checked;const j=app.querySelector('[data-a=lbjoin]');if(j)j.disabled=!V.lbok;return}
+ else if(a==='lbjoin'){if(V.lbok)lbJoin()}
+ else if(a==='lbload')lbLoad();
+ else if(a==='lbtab'){V.lbt=v;render()}
+ else if(a==='lbleave'){const p=P();p.lb={on:0,at:Date.now()};save();cloudSync();render();toast('יצאת מטבלת המובילים')}
+ else if(a==='devlost'&&DEVBUILD)devLost(+v);
+ else if(a==='devfrz'&&DEVBUILD)devLost(1,true);
+ else if(a==='devpts'&&DEVBUILD){P().xp+=100;save();render();toast('+100 נקודות')}
+ else if(a==='devmon'&&DEVBUILD){const p=P();p.frzBuys={...(p.frzBuys||{}),[monthKey()]:0};save();render();toast('הקניות של החודש אופסו')}
+ else if(a==='buyfrz')buyFreeze();
+ else if(a==='obuy'){V.obuy=v;render()}
+ else if(a==='obuyn'){V.obuy=null;render()}
+ else if(a==='obuyy')buyOutfit(v);
+ else if(a==='owear'){const p=P();p.outfit=p.outfit===v?null:v;save();render()}
  else if(a==='shbuy'){V.shbuy=true;render()}
  else if(a==='shbuyn'){V.shbuy=false;render()}
  else if(a==='shbuyy')shopBuy(b);
@@ -1535,6 +1693,7 @@ app.addEventListener('submit',ev=>{
  ev.preventDefault();const inp=document.getElementById('nm'),name=(inp&&inp.value||'').trim();
  if(!name){if(inp)inp.focus();return}
  const p={id:Date.now().toString(36),name,color:COLORS[S.profiles.length%COLORS.length],xp:0,streak:0,lastDay:'',hearts:5,heartsAt:Date.now(),done:{},seen:{},weak:{},todayXp:0,todayDate:''};
+ if(DEVBUILD)p.test=1; /* profiles made in the test build never appear on the leaderboard */
  S.profiles.push(p);S.cur=p.id;save();V.screen='start';render(true);
 });
 document.addEventListener('keydown',ev=>{
