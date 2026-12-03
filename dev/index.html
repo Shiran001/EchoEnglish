@@ -303,7 +303,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .shi.no{animation:shk .4s}.shi.bad{border-color:#e5484d}
 @keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .gmlock{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center}.gmlock b{display:block;font-size:18px}.gmlock small{display:block;color:var(--mute);margin:4px 0 10px}.gmlock .btn{margin-top:4px}.gmlock p{margin:6px 0 10px;font-weight:700}
-.hbtns{margin-top:12px;gap:10px}.hbtns .gamesb{margin:0;padding:12px;gap:10px}.hbtns .gamesb .g{font-size:30px}.hbtns .gamesb b{font-size:17px}.lbfab{position:fixed;left:14px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:6;width:54px;height:54px;border-radius:50%;background:#f59f00;font-size:28px;display:grid;place-items:center;box-shadow:0 5px 0 #c77c00,0 8px 18px rgba(0,0,0,.22);animation:fabin .4s cubic-bezier(.3,1.5,.5,1)}.lbfab:active{transform:translateY(3px);box-shadow:0 2px 0 #c77c00}@keyframes fabin{from{transform:scale(0)}}#app:has(.lbfab) .wrap{padding-bottom:96px}
+.hbtns{margin-top:12px;gap:10px}.hbtns .gamesb{margin:0;padding:12px;gap:10px}.hbtns .gamesb .g{font-size:30px}.hbtns .gamesb b{font-size:17px}.lbfab{position:fixed;left:14px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:6;width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #f3e6c4;font-size:28px;display:grid;place-items:center;box-shadow:0 4px 0 #e9d9ae,0 8px 18px rgba(0,0,0,.18);animation:fabin .4s cubic-bezier(.3,1.5,.5,1)}.lbfab:active{transform:translateY(3px);box-shadow:0 1px 0 #e9d9ae}@keyframes fabin{from{transform:scale(0)}}#app:has(.lbfab) .wrap{padding-bottom:96px}
 .lbw{text-align:center}.lbhero{font-size:72px;margin-top:20px}
 .lbinfo{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}.lbinfo ul{margin:4px 0 10px;padding-inline-start:20px}.lbinfo li{margin:3px 0}.lbinfo small{color:var(--mute)}
 .lbchk{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;margin:8px 0 14px;cursor:pointer}.lbchk input{width:24px;height:24px;accent-color:#2f9e44}
@@ -1205,13 +1205,19 @@ const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return d
 /* points at the start of this week, so weekly points = xp − base */
 function wkTouch(p){const k=weekKey();if(!p.wk||p.wk.k!==k)p.wk={k,base:p.xp||0}}
 const weekXp=p=>p.wk&&p.wk.k===weekKey()?Math.max(0,(p.xp||0)-p.wk.base):0;
-async function lbLoad(){
- V.lbd={busy:true};render();
- try{if(syncing)await syncing;await cloudSync();const t=await token(),r=await fetch(`${SB}/functions/v1/leaderboard`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.lbd={data:j,at:Date.now()}}
- catch(e){V.lbd={err:String(e.message||e)}}
+/* the last board is kept on the phone and shown at once; a fresh one replaces it when it arrives */
+const LBKEY=KEY+'.lb';
+async function lbLoad(sync){
+ let old=null;try{old=JSON.parse(localStorage.getItem(LBKEY))}catch(e){}
+ V.lbd=old&&old.data?{...old,fresh:false}:{busy:true};render();
+ try{
+  if(sync){if(syncing)await syncing;await cloudSync()} /* only after joining: the server must see the new choice first */
+  const t=await token(),r=await fetch(`${SB}/functions/v1/leaderboard`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);
+  V.lbd={data:j,at:Date.now(),fresh:true};try{localStorage.setItem(LBKEY,JSON.stringify(V.lbd))}catch(e){}
+ }catch(e){if(!(V.lbd&&V.lbd.data))V.lbd={err:String(e.message||e)};else V.lbd.fresh=true}
  if(V.screen==='lb')render();
 }
-function lbJoin(){const p=P();p.lb={on:1,at:Date.now()};V.lbok=false;save();lbLoad()}
+function lbJoin(){const p=P();p.lb={on:1,at:Date.now()};V.lbok=false;save();try{localStorage.removeItem(LBKEY)}catch(e){}lbLoad(true)}
 function vLb(){
  const p=P(),head=subHead('🏆 טבלת המובילים','home');
  if(!AU)return head+`<div class="wrap lbw"><div class="lbhero">🏆</div><h2>טבלת המובילים פתוחה רק עם חשבון Google</h2><p class="note">כדי להופיע בטבלה ולראות את הלומדים האחרים, צריך לחבר את האפליקציה לחשבון Google. ההתקדמות שלך גם תישמר בענן.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button></div>`;
@@ -1228,7 +1234,7 @@ function vLb(){
   body=`<div class="lbtabs"><button class="${tab==='week'?'on':''}" data-a="lbtab" data-v="week">השבוע</button><button class="${tab==='all'?'on':''}" data-a="lbtab" data-v="all">כל הזמנים</button></div>
   ${tab==='week'?'<p class="note" style="text-align:center">נקודות שנצברו מיום ראשון. הטבלה מתאפסת בכל שבוע.</p>':''}
   ${rows.length?`<ol class="lbl">${rows.map((r,i)=>`<li class="${mine(r)?'me':''}"><span class="lbr">${i<3&&r[key]>0?medal[i]:i+1}</span>${mascot(42,null,r.outfit||'none')}<span class="lbn"><b>${esc(r.name)}</b><small>${r.streak?`${feather(tierOf(r.streak),14,false)} רצף ${r.streak}`:'בלי רצף כרגע'}</small></span><span class="lbx">${r[key]}<small>נק׳</small></span></li>`).join('')}</ol>`:'<p class="note" style="text-align:center">עוד אין לומדים בטבלה. את/ה הראשונים!</p>'}
-  <p class="note" style="text-align:center">מוצגים רק לומדים שבחרו להצטרף. עודכן ${hhmm(D.at)}.</p><button class="btn ghost" data-a="lbload">רענון</button>`;
+  <p class="note" style="text-align:center">מוצגים רק לומדים שבחרו להצטרף. ${D.fresh?`עודכן ${hhmm(D.at)}.`:'מעדכנים…'}</p><button class="btn ghost" data-a="lbload">רענון</button>`;
  }
  return head+`<div class="wrap">${body}</div>`;
 }
