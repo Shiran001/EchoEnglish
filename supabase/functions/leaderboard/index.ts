@@ -1,9 +1,9 @@
 // Leaderboard for signed-in learners. Only profiles that chose to join (lb.on) are
-// listed; the admin/test account and profiles made in the test build are left out.
+// listed; profiles made in the test build are left out.
 // Only name, colour, outfit, points and streak leave the server — never emails.
 import { CORS, json, db } from "../_shared/push.ts";
 
-const EXCLUDE = ["shiranswisa94@gmail.com"];
+const EXCLUDE: string[] = []; // account emails to leave out entirely
 const TZ = "Asia/Jerusalem";
 
 // "YYYY-M-D" for a date in Israel time (the app's own day format)
