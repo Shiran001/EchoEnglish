@@ -34,7 +34,8 @@ Deno.serve(async (req) => {
 
   // accounts to leave out
   const skip = new Set<string>();
-  for (let page = 1; page < 50; page++) {
+  // listing accounts is slow, so only do it when there is someone to leave out
+  if (EXCLUDE.length) for (let page = 1; page < 50; page++) {
     const { data, error: e } = await sb.auth.admin.listUsers({ page, perPage: 1000 });
     if (e) return json({ error: e.message }, 500);
     for (const u of data.users) if (EXCLUDE.includes((u.email ?? "").toLowerCase())) skip.add(u.id);
