@@ -304,6 +304,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .gmlock{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center}.gmlock b{display:block;font-size:18px}.gmlock small{display:block;color:var(--mute);margin:4px 0 10px}.gmlock .btn{margin-top:4px}.gmlock p{margin:6px 0 10px;font-weight:700}
 .stb{font-size:20px}
+.devt{border-color:#f59e0b;border-style:dashed}.devg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devg .btn{margin:0;font-size:14px;padding:10px 6px;min-height:0}
 .lostw{text-align:center;padding-top:20px}
 .lostf{display:flex;flex-direction:column;align-items:center;margin:10px 0 6px}
 .lf{position:relative;width:150px;height:150px;animation:lshake .5s ease 3.4s}.lfg{position:absolute;inset:0;clip-path:inset(0 0 100% 0);animation:drain 2.6s ease-in .7s forwards}
@@ -1187,6 +1188,17 @@ function vGames(){
  return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
+/* test-only tools, shown only in the /dev/ build */
+function vDevTools(){
+ return `<div class="remb devt"><h2>🧪 כלי בדיקה (רק בגרסת הבדיקה)</h2><p>הדמיה של שבירת רצף: הרצף שלך נשבר כאילו לא למדת כמה ימים, ודף האיבוד נפתח.</p>
+ <div class="devg"><button class="btn ghost" data-a="devlost" data-v="1">פספוס של יום אחד</button><button class="btn ghost" data-a="devlost" data-v="2">פספוס של 2 ימים</button><button class="btn ghost" data-a="devlost" data-v="3">פספוס של 3 ימים</button><button class="btn ghost" data-a="devfrz">הקפאה מוכנה + פספוס יום</button><button class="btn ghost" data-a="devpts">+100 נקודות</button><button class="btn ghost" data-a="devmon">איפוס הקניות של החודש</button></div></div>`;
+}
+function devLost(m,withFrz){
+ const p=P(),d=new Date();d.setDate(d.getDate()-(m+1));
+ if(!p.streak||streakNow(p)<2)p.streak=Math.max(p.streak||0,12);
+ p.lastDay=day(d);p.lostAt=null;if(withFrz)p.frz=Math.max(p.frz||0,1);
+ V.skc=null;V.screen='home';save();render(true);
+}
 /* ===== store: streak freeze + Echo's wardrobe ===== */
 const FRZ_COST=30,FRZ_MONTH=2,FRZ_HOLD=2;
 const monthKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
@@ -1299,7 +1311,7 @@ function vPath(){
 }
 function vSettings(){
  const p=P();
- return subHead('הגדרות','home')+`<div class="wrap">${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
+ return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
 function vAbc(){
  const p=P();
@@ -1559,6 +1571,10 @@ app.addEventListener('click',ev=>{
  else if(a==='shlvl')shopOpen(+v);
  else if(a==='lostok'||a==='loststore'){const p=P();p.lostAt=p.lastDay;V.lost=null;save();V.screen=a==='lostok'?'home':'store';render(true)}
  else if(a==='restore')restoreStreak();
+ else if(a==='devlost'&&DEVBUILD)devLost(+v);
+ else if(a==='devfrz'&&DEVBUILD)devLost(1,true);
+ else if(a==='devpts'&&DEVBUILD){P().xp+=100;save();render();toast('+100 נקודות')}
+ else if(a==='devmon'&&DEVBUILD){const p=P();p.frzBuys={...(p.frzBuys||{}),[monthKey()]:0};save();render();toast('הקניות של החודש אופסו')}
  else if(a==='buyfrz')buyFreeze();
  else if(a==='obuy'){V.obuy=v;render()}
  else if(a==='obuyn'){V.obuy=null;render()}
