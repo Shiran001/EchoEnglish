@@ -145,7 +145,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .mouth{transform-box:fill-box;transform-origin:center}
 body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scaleY(2)}}
-.combo{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;color:#fff;background:#2f9e44;border-radius:20px;padding:3px 9px 3px 7px;white-space:nowrap}.combo svg{width:16px;height:16px}.combo svg path{stroke:#fff}.lpts{color:#0EA5E9}
+.combo{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;color:#fff;background:#2f9e44;border-radius:20px;padding:3px 9px 3px 7px;white-space:nowrap}.combo svg{width:16px;height:16px}.combo svg path{stroke:#fff}.lpts{color:#0EA5E9}.bonus{text-align:center;font-weight:800;color:#0EA5E9;margin:10px 0 0}
 .combo.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
 .opt{transition:transform .12s,border-color .12s,background .12s}.opt:active:not(:disabled){transform:scale(.95)}.opt.sel{transform:translateY(-3px)}
 .flip{position:relative;height:340px;perspective:1100px;cursor:pointer;outline:0;border-radius:28px}
@@ -872,10 +872,11 @@ function finishPlace(n){
  p.placed=true;R={place:true,n};save();V.screen='result';render(true);beep(true);celebrate();
 }
 function onEnter(){const e=L.ex[L.i];if(e.t==='intro'&&!e.w.abc){P().seen[e.w.en]=1;save()}if(e.t==='intro'||e.t==='listen'||(e.t==='mc'&&e.dir==='en2he'))say(sp(e.w));else if(e.t==='choice'&&e.speak)say(e.speak)}
-/* points for the lesson so far: what finishing now would give */
-const lessonPts=()=>L.kind==='daily'?2*L.ok:L.kind==='review'?5:10+(L.mis===0?5:0);
+/* points shown during a lesson grow with progress; the no-mistakes bonus (+5) is added only at the end */
+const lessonBase=()=>L.kind==='review'?5:10;
+const lessonPts=()=>L.kind==='daily'?2*L.ok:Math.round(lessonBase()*Math.min(L.i,L.ex.length)/Math.max(1,L.ex.length));
 function finish(){
- const p=P(),k=L.kind,xp=lessonPts();
+ const p=P(),k=L.kind,xp=k==='daily'?2*L.ok:k==='review'?5:10+(L.mis===0?5:0);
  p.xp+=xp;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=xp;
  const counts=k!=='daily'||L.ok>0;
  if(counts)bumpStreak(p);
@@ -1651,7 +1652,7 @@ function vResult(){
  if(R.place){const n=R.n;
   return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${n===0?'מתחילים מההתחלה':n>=UNITS.length?'וואו, עברתם הכול!':`פתחנו לכם ${n===1?'יחידה אחת':n+' יחידות'}`}</h1><p>${n===0?'זה בדיוק המקום הנכון להתחיל בו. המילים הראשונות יבואו מהר.':n>=UNITS.length?'כל היחידות פתוחות. כדאי לעשות חזרה כדי לחזק את מה שפחות בטוח.':`דילגתם על: ${UNITS.slice(0,n).map(u=>u.t).join(', ')}. ממשיכים מיחידה ${n+1}: ${UNITS[n].t}.`}</p>${nextBtns()}</div>`;
  }
- return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.review?'חזרה מצוינת!':R.kind==='story'?(R.perfect?'הבנתם הכול!':'סיימתם את הסיפור!'):R.perfect?'שיעור מושלם!':'השיעור הושלם!'}</h1><p>${R.review?'קיבלתם לב אחד בחזרה.':R.perfect?'בלי אף טעות, ועוד 5 נקודות בונוס.':R.kind==='path'?'השיעור הבא כבר פתוח.':'כל שיעור מקרב אתכם עוד צעד.'}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div>${nextBtns()}</div>`;
+ return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.review?'חזרה מצוינת!':R.kind==='story'?(R.perfect?'הבנתם הכול!':'סיימתם את הסיפור!'):R.perfect?'שיעור מושלם!':'השיעור הושלם!'}</h1><p>${R.review?'קיבלתם לב אחד בחזרה.':R.perfect?'בלי אף טעות, ועוד 5 נקודות בונוס.':R.kind==='path'?'השיעור הבא כבר פתוח.':'כל שיעור מקרב אתכם עוד צעד.'}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div>${R.perfect&&!R.review&&R.kind!=='daily'?'<p class="bonus">💎 כולל בונוס 5 נקודות על שיעור בלי טעויות!</p>':''}${nextBtns()}</div>`;
 }
 function vSpeedRes(){
  return `<div class="wrap res"><div class="pop">${mascot(130,'happy')}</div><h1>${R.newBest?'שיא חדש!':'הזמן נגמר!'}</h1><p>${R.newBest?'שברתם את השיא הקודם שלכם. נסו לשבור גם את זה!':'כל סיבוב מחזק את הזיכרון. עוד אחד?'}</p><div class="score" data-count="${R.score}">${R.score}</div><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>תשובות נכונות</small><b>${R.ok}</b></div><div class="tl coral"><small>השיא שלך</small><b>${R.best}</b></div></div><button class="btn sun" data-a="speed">עוד סיבוב</button><button class="btn ghost" data-a="go" data-v="home">חזרה למסך הראשי</button></div>`;
