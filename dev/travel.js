@@ -227,7 +227,7 @@ function vEntry(){
  const n=albCount(l.id);
  return head('מצלמים את המילה')+`<div class="wrap trw"><div class="trlast"><span class="trflag">${l.flag}</span><div><small>היעד האחרון</small><b>${l.n}</b><div class="pbar"><i style="width:${n*10}%"></i></div><small>${n}/10 תמונות באלבום</small></div></div>
  <button class="btn sun" data-a="tr:start" data-v="${l.id}">להמשיך ב${l.n}</button>
- <button class="btn ghost" data-a="tr:cardsof" data-v="${l.id}">🖼️ הגלויות של ${l.n}</button><div class="two eq"><button class="btn ghost" data-a="tr:map" ${exitDone()?'':'disabled'}>🗺️ מפה ודרכון</button><button class="btn ghost" data-a="tr:album">📔 אלבום</button></div>${exitDone()?'':'<p class="note" style="text-align:center">המפה נפתחת אחרי 10 תמונות בשדה התעופה.</p>'}</div>`;
+ <button class="btn ghost" data-a="tr:cardsof" data-v="${l.id}">🖼️ הגלויות של ${l.n}</button><div class="two eq"><button class="btn ghost" data-a="tr:map">🗺️ מפה ודרכון</button><button class="btn ghost" data-a="tr:album">📔 אלבום</button></div>${exitDone()?'':'<p class="note" style="text-align:center">המפה נפתחת אחרי 10 תמונות בשדה התעופה.</p>'}</div>`;
 }
 /* a level: postcards first; once learned, the learner chooses */
 function start(id){
@@ -331,12 +331,16 @@ function vStampV(){
  const l=LV(A.V.trl),s=ls(l.id),r=s.run,pending=r&&r.due.length;
  return head(`${l.flag} ${l.n}`,'games')+`<div class="wrap trw"><div class="trstamp${s.stamp?' on':''}"><span>${l.flag}</span><b>${l.id==='airport'?'EXIT':l.n}</b><small>${s.stamp?new Date(s.stamp).toLocaleDateString('he-IL'):''}</small></div>
  <h2>${s.stamp?(l.id==='airport'?'חותמת יציאה! המפה נפתחה 🗺️':`חותמת של ${l.n} בדרכון!`):'סיבוב הצילום הסתיים'}</h2><p class="note">${albCount(l.id)}/10 תמונות באלבום של ${l.n}.</p>
- ${pending?`<button class="btn sun" data-a="tr:rev">↻ לחזרה קצרה</button>`:''}<button class="btn ${pending?'ghost':'sun'}" data-a="tr:map" ${exitDone()?'':'disabled'}>🗺️ למפה</button><button class="btn ghost" data-a="tr:album">📔 לאלבום</button><button class="btn ghost" data-a="tr:cards">🖼️ לגלויות</button></div>`;
+ ${pending?`<button class="btn sun" data-a="tr:rev">↻ לחזרה קצרה</button>`:''}<button class="btn ${pending?'ghost':'sun'}" data-a="tr:map">🗺️ למפה</button><button class="btn ghost" data-a="tr:album">📔 לאלבום</button><button class="btn ghost" data-a="tr:cards">🖼️ לגלויות</button></div>`;
 }
 function vMap(){
- const cs=LEVELS.filter(l=>l.id!=='airport');
- return head('🗺️ מפה ודרכון','games')+`<div class="wrap trw"><div class="trpass"><b>הדרכון שלי</b><div class="stamps">${LEVELS.map(l=>{const ok=!l.soon&&(l.id==='airport'||exitDone());return `<button class="sst${ls(l.id).stamp?' on':''}" data-a="tr:cardsof" data-v="${l.id}" ${ok?'':'disabled'} aria-label="${l.n}"><span>${ls(l.id).stamp?l.flag:'·'}</span><small>${l.n}</small></button>`}).join('')}</div><small>${LEVELS.filter(l=>ls(l.id).stamp).length}/10 חותמות</small></div>
- <div class="trmap">${cs.map(l=>`<button class="trc${l.soon?' soon':''}" data-a="tr:start" data-v="${l.id}" ${l.soon||!exitDone()?'disabled':''}><span>${l.flag}</span><b>${l.n}</b><small>${l.soon?'בקרוב':`${albCount(l.id)}/10 📷`}</small></button>`).join('')}</div></div>`;
+ const cs=LEVELS.filter(l=>l.id!=='airport'),cur=LV(st().cur)||LEVELS[0];
+ return head('🗺️ מצלמים את המילה','games')+`<div class="wrap trw"><div class="trpass"><b>הדרכון שלי</b><div class="stamps">${LEVELS.map(l=>{const ok=!l.soon&&(l.id==='airport'||exitDone());return `<button class="sst${ls(l.id).stamp?' on':''}" data-a="tr:cardsof" data-v="${l.id}" ${ok?'':'disabled'} aria-label="${l.n}"><span>${ls(l.id).stamp?l.flag:'·'}</span><small>${l.n}</small></button>`}).join('')}</div><small>${LEVELS.filter(l=>ls(l.id).stamp).length}/10 חותמות</small></div>
+ ${LEVELS.every(l=>!Object.keys(ls(l.id).open).length)?'<p class="note" style="text-align:center">המסע מתחיל בשדה התעופה: נוגעים בדברים שבגלויות, לומדים איך קוראים להם באנגלית, ויוצאים לצלם אותם לאלבום.</p>':''}
+ <button class="trair${cur.id==='airport'?' cur':''}" data-a="tr:start" data-v="airport"><span>✈️</span><div><b>שדה התעופה</b><small>${exitDone()?'✓ חותמת יציאה':'כאן מתחילים'} · ${albCount('airport')}/10 📷</small></div><i>${exitDone()?'':'▶'}</i></button>
+ ${exitDone()?'':'<p class="note" style="text-align:center">🔒 המדינות נפתחות אחרי 10 תמונות בשדה התעופה.</p>'}
+ <div class="trmap">${cs.map(l=>`<button class="trc${l.soon?' soon':''}${cur.id===l.id?' cur':''}" data-a="tr:start" data-v="${l.id}" ${l.soon||!exitDone()?'disabled':''}><span>${l.flag}</span><b>${l.n}</b><small>${l.soon?'בקרוב':ls(l.id).stamp?'✓ חותמת':`${albCount(l.id)}/10 📷`}</small></button>`).join('')}</div>
+ <button class="btn ghost" data-a="tr:album" style="margin-top:14px">📔 אלבום המסע</button></div>`;
 }
 function vAlbum(){
  const sel=A.V.tral||st().cur;
@@ -353,7 +357,7 @@ function practice(id){
 }
 const VIEWS={entry:vEntry,choose:vChoose,card:vCard,label:vLabel,photo:vPhoto,stamp:vStampV,map:vMap,album:vAlbum};
 window.TRAVEL={
- view(){const s=A.V.tr||'entry';try{return (VIEWS[s]||vEntry)()}catch(e){A.V.tr='entry';return vEntry()}},
+ view(){const s=A.V.tr==='entry'||!A.V.tr?'map':A.V.tr;try{return (VIEWS[s]||vEntry)()}catch(e){A.V.tr='entry';return vEntry()}},
  act(a,v){
   if(a==='start')start(v);
   else if(a==='touch')touch(v);
@@ -369,7 +373,7 @@ window.TRAVEL={
   else if(a==='showme'){const tn=ls(A.V.trl).run.turn;tn.hint=2;save();A.render()}
   else if(a==='next')next();
   else if(a==='rev'){nextTurn();T(ls(A.V.trl).run.turn?'photo':'stamp')}
-  else if(a==='map'){if(exitDone())T('map')}
+  else if(a==='map')T('map');
   else if(a==='album'){A.V.tral=A.V.trl||st().cur;T('album')}
   else if(a==='alp'){A.V.tral=v;A.render()}
   else if(a==='practice')practice(v);
@@ -412,7 +416,7 @@ const css=`.trw{padding-bottom:30px}.trw h2{text-align:center;margin:14px 0 6px}
 .trstamp{width:150px;height:150px;margin:24px auto 6px;border:5px dashed var(--line);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);transform:rotate(-8deg)}.trstamp span{font-size:44px}.trstamp b{font-size:18px}.trstamp.on{border:5px double #DC2626;color:#DC2626;animation:trstamp .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes trstamp{from{transform:scale(2.4) rotate(-20deg);opacity:0}}
 .trpass{background:#1E3A8A;color:#fff;border-radius:18px;padding:14px;margin:16px 0;text-align:center}.trpass .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.sst{position:relative;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;color:#fff;background:none;padding:0}.sst small{font-size:9px;line-height:1;opacity:.85;margin-top:1px}.sst:not([disabled]){cursor:pointer}.sst[disabled]{opacity:.45}.sst.on{border:3px solid #FACC15;background:rgba(255,255,255,.12)}
-.trmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trc{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 4px}.trc span{font-size:34px}.trc b{font-size:15px}.trc small{color:var(--mute);font-size:12px}.trc.soon,.trc[disabled]{opacity:.5}
+.trmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trc{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 4px}.trc span{font-size:34px}.trc.cur{border-color:#2f9e44}.trair{display:flex;align-items:center;gap:14px;width:100%;background:linear-gradient(135deg,#60A5FA,#2563EB);color:#fff;border-radius:20px;padding:14px 16px;margin:4px 0 12px;box-shadow:0 5px 0 #1E40AF;text-align:start}.trair span{font-size:40px}.trair div{flex:1}.trair b{display:block;font-size:20px}.trair small{opacity:.9}.trair i{font-style:normal;font-size:22px}.trair.cur{outline:3px solid #FACC15;outline-offset:2px}.trc b{font-size:15px}.trc small{color:var(--mute);font-size:12px}.trc.soon,.trc[disabled]{opacity:.5}
 .trct{margin:12px 0 4px}.trct button{flex:1;font-size:13px}.trback{display:block;margin:10px auto 0}
 .trflags{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 6px}.trflags button{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);font-size:26px;display:grid;place-items:center;background:var(--card);padding:0}.trflags button.on{border-color:#2f9e44;box-shadow:0 0 0 3px color-mix(in srgb,#2f9e44 30%,transparent)}.tralh{text-align:center;margin:8px 0 12px;font-size:17px}
 .trtabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px}.trtabs button{white-space:nowrap;border:2px solid var(--line);border-radius:20px;padding:6px 12px;font-weight:700}.trtabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
