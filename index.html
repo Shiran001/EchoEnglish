@@ -144,7 +144,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .mouth{transform-box:fill-box;transform-origin:center}
 body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scaleY(2)}}
-.combo{display:inline-flex;align-items:center;gap:2px;font-weight:800;color:#ff7a1a;white-space:nowrap}
+.combo{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;color:#fff;background:#2f9e44;border-radius:20px;padding:3px 9px 3px 7px;white-space:nowrap}.combo svg{width:16px;height:16px}.combo svg path{stroke:#fff}.lpts{color:#0EA5E9}.bonus{text-align:center;font-weight:800;color:#0EA5E9;margin:10px 0 0}
 .combo.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
 .opt{transition:transform .12s,border-color .12s,background .12s}.opt:active:not(:disabled){transform:scale(.95)}.opt.sel{transform:translateY(-3px)}
 .flip{position:relative;height:340px;perspective:1100px;cursor:pointer;outline:0;border-radius:28px}
@@ -310,6 +310,19 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .lbl{list-style:none;padding:0;margin:10px 0}.lbl li{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin:8px 0}.lbl li.me{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 12%,var(--card))}
 .lbr{width:30px;text-align:center;font-weight:800;font-size:19px}.lbn{flex:1;min-width:0}.lbn b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbn small{color:var(--mute);font-size:13px}.lbx{font-weight:800;font-size:20px;text-align:center}.lbx small{display:block;font-size:11px;color:var(--mute);font-weight:600}
 .lbset{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:2px solid var(--line);font-size:15px}.lbset .btn{width:auto;margin:0;padding:8px 12px;min-height:0;font-size:14px}
+.wrbtn{margin:4px 0 14px}.wrw{padding-bottom:24px}
+.wrdots{flex:1;display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.wrdots i{width:16px;height:6px;border-radius:6px;background:var(--line)}.wrdots i.d{background:#2f9e44}.wrdots i.on{background:var(--ink)}
+.wrhead{display:flex;align-items:center;gap:12px;margin:12px 0 10px}.wrg{font-size:46px;font-weight:800;width:56px;text-align:center;line-height:1}.wrhead>div{flex:1}.wrhead b{display:block;font-size:16px}.wrhead small{color:var(--mute)}
+.wrpad{background:#fff;border-radius:22px;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);touch-action:none;overflow:hidden}.wrpad.bad{animation:shk .4s;border-color:#e5484d}.wrpad svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.wrgh{fill:none;stroke:#CBD5E1;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 4.5}
+.wrok{fill:none;stroke:#22C55E;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.wrink{fill:none;stroke:#2563EB;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.wrani{fill:none;stroke:#1D2B64;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:wrdraw 1s ease-in-out forwards;animation-delay:var(--d)}
+@keyframes wrdraw{to{stroke-dashoffset:0}}
+.wrst{animation:trpulse2 1.4s infinite;transform-box:fill-box;transform-origin:center}@keyframes trpulse2{50%{transform:scale(1.25)}}
+.wrfoot{margin-top:14px}.wrdone{text-align:center;font-size:22px;font-weight:800;color:#2f9e44;margin-bottom:8px}
+.wrgrid button{position:relative}.wrgrid button small{position:absolute;top:2px;left:4px;font-size:11px;color:#2f9e44}
+@media (prefers-reduced-motion:reduce){.wrani{animation-duration:.01s}.wrst{animation:none}}
 .stb{font-size:20px}
 .trgm{display:block;width:100%;text-align:start}.trgm .gmh{margin:0}.trgo{font-size:26px}
 .devt{border-color:#f59e0b;border-style:dashed}.devg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devg .btn{margin:0;font-size:14px;padding:10px 6px;min-height:0}
@@ -857,6 +870,9 @@ function finishPlace(n){
  p.placed=true;R={place:true,n};save();V.screen='result';render(true);beep(true);celebrate();
 }
 function onEnter(){const e=L.ex[L.i];if(e.t==='intro'&&!e.w.abc){P().seen[e.w.en]=1;save()}if(e.t==='intro'||e.t==='listen'||(e.t==='mc'&&e.dir==='en2he'))say(sp(e.w));else if(e.t==='choice'&&e.speak)say(e.speak)}
+/* points shown during a lesson grow with progress; the no-mistakes bonus (+5) is added only at the end */
+const lessonBase=()=>L.kind==='review'?5:10;
+const lessonPts=()=>L.kind==='daily'?2*L.ok:Math.round(lessonBase()*Math.min(L.i,L.ex.length)/Math.max(1,L.ex.length));
 function finish(){
  const p=P(),k=L.kind,xp=k==='daily'?2*L.ok:k==='review'?5:10+(L.mis===0?5:0);
  p.xp+=xp;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=xp;
@@ -1371,11 +1387,140 @@ function vSettings(){
 }
 function vAbc(){
  const p=P();
- let h=subHead('אותיות','home')+`<div class="wrap"><div class="intro2">${mascot(64)}<p>איך קוראים לכל אות, איזה צליל היא עושה, ואיך היא נראית בגדול ובקטן.</p></div>`;
- ABC.forEach((g,i)=>{const d=p.done['a-'+i],f=g.ls[0].en,l=g.ls[g.ls.length-1].en;h+=`<div class="lrow"><button class="lc" style="--c:#ff6b5b" data-a="start" data-v="a-${i}"><span class="n${d?' done':''}">${d?IC.check:(i<5?`${f}–${l}`:'sh')}</span><span><b>${g.t}</b><small>${g.d}${d?' · הושלם':''}</small></span></button><button class="vbtn" data-a="vocab" data-v="a-${i}" aria-label="אוצר מילים">${IC.list}אוצר מילים</button></div>`});
+ let h=subHead('אותיות','home')+`<div class="wrap"><div class="intro2">${mascot(64)}<p>איך קוראים לכל אות, איזה צליל היא עושה, ואיך היא נראית בגדול ובקטן.</p></div><button class="btn sun wrbtn" data-a="go" data-v="wrmenu">✍️ תרגול כתיבה של האותיות</button>`;
+ ABC.forEach((g,i)=>{const d=p.done['a-'+i],f=g.ls[0].en,l=g.ls[g.ls.length-1].en;h+=`<div class="lrow"><button class="lc" style="--c:#ff6b5b" data-a="start" data-v="a-${i}"><span class="n${d?' done':''}">${d?IC.check:(i<5?`${f}–${l}`:'sh')}</span><span><b>${g.t}</b><small>${g.d}${d?' · הושלם':''}</small></span></button><button class="vbtn" data-a="vocab" data-v="a-${i}" aria-label="אוצר מילים">${IC.list}אוצר מילים</button>${g.ls.some(x=>STK[x.en])?`<button class="vbtn" data-a="wrles" data-v="${i}" aria-label="תרגול כתיבה של אותיות השיעור">✍️ כתיבה</button>`:''}</div>`});
  const w=ABCALL.find(x=>x.en===V.abcSel);
  h+=`<p class="sec">כל האותיות: הקישו על אות כדי לשמוע אותה</p><div class="abcg">${ABCALL.map(x=>`<button class="${V.abcSel===x.en?'on':''}" data-a="abcl" data-v="${x.en}">${x.en}${x.en.toLowerCase()}</button>`).join('')}</div><div class="abci">${w?`<span class="L">${w.en} ${w.en.toLowerCase()}</span><div><b>${w.p}</b> · צליל: ${w.he}<br><small>${w.e} <span class="en">${w.ex}</span> = ${w.exh}</small></div>`:'<small>בחרו אות כדי לראות את השם שלה, הצליל שלה ומילה לדוגמה.</small>'}</div></div>`;
  return h;
+}
+/* ===== letter writing practice: watch → trace → write alone =====
+   Each glyph is a list of strokes (SVG paths, viewBox 0 0 100 100).
+   Writing lines: top 15, middle 42, base 75, descender 95. */
+const STK={
+ A:['M50 15L28 75','M50 15L72 75','M37 53H63'],
+ B:['M32 15V75','M32 15H52Q66 15 66 30Q66 45 52 45H32','M32 45H54Q70 45 70 60Q70 75 54 75H32'],
+ C:['M70 25Q63 15 50 15Q28 15 28 45Q28 75 50 75Q63 75 70 65'],
+ D:['M32 15V75','M32 15H46Q70 15 70 45Q70 75 46 75H32'],
+ E:['M32 15V75','M32 15H66','M32 45H60','M32 75H66'],
+ F:['M32 15V75','M32 15H66','M32 45H60'],
+ G:['M70 25Q63 15 50 15Q28 15 28 45Q28 75 50 75Q70 75 70 52H52'],
+ H:['M30 15V75','M70 15V75','M30 45H70'],
+ I:['M50 15V75','M38 15H62','M38 75H62'],
+ J:['M62 15V60Q62 75 48 75Q37 75 34 65','M50 15H72'],
+ K:['M32 15V75','M68 15L32 52','M44 40L70 75'],
+ L:['M34 15V75H66'],
+ M:['M26 75V15L50 55L74 15V75'],
+ N:['M30 75V15L70 75V15'],
+ O:['M50 15Q26 15 26 45Q26 75 50 75Q74 75 74 45Q74 15 50 15'],
+ P:['M32 15V75','M32 15H52Q68 15 68 31Q68 47 52 47H32'],
+ Q:['M50 15Q26 15 26 45Q26 75 50 75Q74 75 74 45Q74 15 50 15','M56 60L74 80'],
+ R:['M32 15V75','M32 15H52Q68 15 68 31Q68 47 52 47H32','M50 47L70 75'],
+ S:['M68 24Q62 15 50 15Q32 15 32 30Q32 43 50 45Q68 47 68 61Q68 75 50 75Q36 75 30 66'],
+ T:['M28 15H72','M50 15V75'],
+ U:['M30 15V55Q30 75 50 75Q70 75 70 55V15'],
+ V:['M28 15L50 75L72 15'],
+ W:['M22 15L36 75L50 35L64 75L78 15'],
+ X:['M30 15L70 75','M70 15L30 75'],
+ Y:['M30 15L50 45','M70 15L50 45V75'],
+ Z:['M30 15H70L30 75H70'],
+ a:['M64 50Q58 42 48 42Q34 42 34 58Q34 75 48 75Q60 75 64 64','M64 42V75'],
+ b:['M34 15V75','M34 58Q34 42 50 42Q66 42 66 58Q66 75 50 75Q36 75 34 64'],
+ c:['M64 48Q58 42 50 42Q34 42 34 58Q34 75 50 75Q58 75 64 69'],
+ d:['M64 50Q58 42 49 42Q34 42 34 58Q34 75 49 75Q60 75 64 64','M64 15V75'],
+ e:['M34 58H66Q66 42 50 42Q34 42 34 58Q34 75 50 75Q60 75 65 69'],
+ f:['M62 18Q58 14 52 14Q44 14 44 24V75','M34 42H58'],
+ g:['M64 50Q58 42 48 42Q34 42 34 57Q34 72 48 72Q60 72 64 62','M64 42V86Q64 96 50 96Q40 96 36 90'],
+ h:['M34 15V75','M34 56Q36 42 50 42Q64 42 64 56V75'],
+ i:['M50 42V75','M50 27L50 29'],
+ j:['M54 42V86Q54 96 44 96Q36 96 34 90','M54 27L54 29'],
+ k:['M36 15V75','M64 42L36 62','M46 55L66 75'],
+ l:['M50 15V75'],
+ m:['M24 42V75','M24 54Q26 42 37 42Q48 42 48 54V75','M48 54Q50 42 62 42Q74 42 74 54V75'],
+ n:['M34 42V75','M34 56Q36 42 50 42Q64 42 64 56V75'],
+ o:['M50 42Q34 42 34 58Q34 75 50 75Q66 75 66 58Q66 42 50 42'],
+ p:['M34 42V96','M34 58Q34 42 50 42Q66 42 66 58Q66 75 50 75Q36 75 34 64'],
+ q:['M64 50Q58 42 49 42Q34 42 34 58Q34 75 49 75Q60 75 64 64','M64 42V96'],
+ r:['M38 42V75','M38 56Q42 42 62 44'],
+ s:['M64 47Q58 42 50 42Q36 42 36 51Q36 58 50 59Q64 60 64 67Q64 75 50 75Q40 75 35 70'],
+ t:['M48 22V68Q48 75 56 75Q62 75 64 72','M36 42H62'],
+ u:['M34 42V62Q34 75 49 75Q64 75 64 62','M64 42V75'],
+ v:['M34 42L50 75L66 42'],
+ w:['M24 42L36 75L50 50L64 75L76 42'],
+ x:['M34 42L66 75','M66 42L34 75'],
+ y:['M34 42L51 74','M66 42L42 96'],
+ z:['M34 42H66L34 75H66']
+};
+const WR_PTS=2;
+let WRx=null; /* current practice: {list:[glyphs], i, stage:0 watch|1 trace|2 alone, k:stroke index, ink:[[x,y]...] , ok:[paths done], bad, from:'all'|'a-0'} */
+const wrLines=`<path d="M4 15H96" stroke="#93C5FD" stroke-width=".8"/><path d="M4 42H96" stroke="#93C5FD" stroke-width=".8" stroke-dasharray="3 2.5"/><path d="M4 75H96" stroke="#EF4444" stroke-width="1"/><path d="M4 95H96" stroke="#93C5FD" stroke-width=".8"/>`;
+/* sample points along each stroke of a glyph (needs the DOM to measure paths) */
+const wrCache={};
+function wrSamples(g){
+ if(wrCache[g])return wrCache[g];
+ const ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 100 100');sv.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.appendChild(sv);
+ const out=STK[g].map(d=>{const pa=document.createElementNS(ns,'path');pa.setAttribute('d',d);sv.appendChild(pa);const L=pa.getTotalLength(),n=Math.max(2,Math.ceil(L/3)),pts=[];for(let i=0;i<=n;i++){const q=pa.getPointAtLength(L*i/n);pts.push([q.x,q.y])}return{pts,len:L}});
+ sv.remove();return wrCache[g]=out;
+}
+/* is the drawn line a good copy of stroke k? coverage of the stroke, closeness of the ink, and direction */
+function wrCheck(g,k,ink){
+ if(!ink.length)return false;
+ const t=wrSamples(g)[k],P=t.pts,d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2,near=(p,set,r)=>set.some(q=>d2(p,q)<=r*r);
+ if(t.len<6)return ink.some(p=>d2(p,P[0])<=12*12); /* a dot (i, j) */
+ const cov=P.filter(p=>near(p,ink,10)).length/P.length,prec=ink.filter(p=>near(p,P,13)).length/ink.length;
+ const a=P[0],b=P[P.length-1],closed=d2(a,b)<15*15;
+ const dirOk=closed?d2(ink[0],a)<22*22:d2(ink[0],a)<=d2(ink[0],b);
+ return cov>=.72&&prec>=.7&&dirOk;
+}
+function wrStart(list,from){
+ const p=P();WRx={list,i:0,stage:0,k:0,ink:[],from};V.screen='write';render(true);wrWatch();
+}
+function wrNextGlyph(){
+ const p=P(),g=WRx.list[WRx.i];
+ p.wr=p.wr||{done:{},cred:{}};p.wr.done[g]=1;
+ const ck=g+'|'+day();let gain=0;if(!p.wr.cred[ck]){p.wr.cred[ck]=1;p.xp+=WR_PTS;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=WR_PTS;gain=1}
+ bumpStreak(p);save();
+ return gain;
+}
+function wrWatch(){
+ setTimeout(()=>{if(V.screen==='write'&&WRx&&WRx.stage===0){const g=WRx.list[WRx.i];say(sayL(g.toUpperCase()))}},300);
+}
+function vWrite(){
+ const x=WRx,g=x.list[x.i],S=STK[g],up=g===g.toUpperCase(),samp=wrSamples(g);
+ const dots=x.list.map((c,i)=>`<i class="${i<x.i?'d':i===x.i?'on':''}"></i>`).join('');
+ const startMark=k=>{const p0=samp[k].pts[0],p1=samp[k].pts[Math.min(3,samp[k].pts.length-1)];return `<circle cx="${p0[0]}" cy="${p0[1]}" r="4.2" fill="#22C55E" class="wrst"/><text x="${p0[0]}" y="${p0[1]+1.6}" text-anchor="middle" font-size="4.6" font-weight="800" fill="#fff">${k+1}</text>`};
+ let art='';
+ if(x.stage===0)art=S.map((d,k)=>`<path d="${d}" class="wrani" style="--d:${k*1.1}s;--l:${Math.ceil(samp[k].len)}" pathLength="${Math.ceil(samp[k].len)}"/>`).join('')+S.map((d,k)=>startMark(k)).join('');
+ else{
+  const ghost=x.stage===1?S.map(d=>`<path d="${d}" class="wrgh"/>`).join(''):x.hint&&x.k<S.length?`<path d="${S[x.k]}" class="wrgh"/>`:'';
+  const done=S.slice(0,x.k).map(d=>`<path d="${d}" class="wrok"/>`).join('');
+  art=ghost+done+(x.k<S.length?startMark(x.k):'');
+ }
+ const stageTxt=['צופים איך כותבים','מעבירים את האצבע על האות','עכשיו כותבים לבד'][x.stage];
+ const foot=x.stage===0?`<button class="btn sun" data-a="wrgo">✍️ ננסה לכתוב</button><button class="btn ghost" data-a="wrwatch">▶ לראות שוב</button>`
+  :x.k>=S.length?`<div class="wrdone">✓ כל הכבוד!</div><button class="btn sun" data-a="wrnext">${x.stage===1?'עכשיו לבד ←':x.i<x.list.length-1?'לאות הבאה ←':'סיום'}</button>`
+  :`<div class="two eq"><button class="btn ghost" data-a="wrclear">↺ מההתחלה</button><button class="btn ghost" data-a="wrhint">💡 להראות שוב</button></div>`;
+ return `<div class="ltop"><button class="x" data-a="wrquit" aria-label="יציאה מתרגול הכתיבה">${IC.close}</button><div class="wrdots">${dots}</div></div>
+ <div class="wrap wrw"><div class="wrhead"><span class="wrg en">${g}</span><div><b>${up?'אות גדולה':'אות קטנה'} · ${stageTxt}</b><small>${S.length>1?`${S.length} קווים, לפי המספרים`:'קו אחד'}</small></div>${spkB(sayL(g.toUpperCase()))}</div>
+ <div class="wrpad${x.bad?' bad':''}"><svg id="wrsvg" viewBox="0 0 100 100" aria-label="משטח כתיבה">${wrLines}${art}<path id="wrink" d="" class="wrink"/></svg></div>
+ <div class="wrfoot">${foot}</div></div>`;
+}
+/* finger / mouse drawing on the pad */
+function wrBind(){
+ const sv=document.getElementById('wrsvg');if(!sv||!WRx||WRx.stage===0)return;
+ const ink=document.getElementById('wrink');let drawing=false;
+ const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]};
+ const paint=()=>{ink.setAttribute('d',WRx.ink.length?'M'+WRx.ink.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'):'')};
+ sv.onpointerdown=e=>{if(WRx.k>=STK[WRx.list[WRx.i]].length)return;e.preventDefault();sv.setPointerCapture(e.pointerId);drawing=true;WRx.ink=[pt(e)];WRx.bad=false;sv.parentNode.classList.remove('bad');paint()};
+ sv.onpointermove=e=>{if(!drawing)return;e.preventDefault();const q=pt(e),l=WRx.ink[WRx.ink.length-1];if((q[0]-l[0])**2+(q[1]-l[1])**2>1.2)WRx.ink.push(q);paint()};
+ sv.onpointerup=sv.onpointercancel=e=>{if(!drawing)return;drawing=false;const g=WRx.list[WRx.i];
+  if(wrCheck(g,WRx.k,WRx.ink)){WRx.k++;WRx.ink=[];beep(true);render();if(WRx.k>=STK[g].length){buzz(20);const b=document.querySelector('.wrpad');if(b){const[x1,y1]=mid(b);burst(x1,y1,18,.7)}}}
+  else{WRx.ink=[];WRx.bad=true;buzz([30,40,30]);render()}};
+}
+function vWriteMenu(){
+ const p=P(),done=(p.wr&&p.wr.done)||{},n=ABCALL.filter(x=>done[x.en]&&done[x.en.toLowerCase()]).length;
+ return subHead('✍️ תרגול כתיבה','abc')+`<div class="wrap"><p class="note" style="text-align:center">בוחרים אות: צופים איך כותבים אותה, מעבירים עליה את האצבע, ואז כותבים לבד. ✓ = האות הגדולה והקטנה הושלמו.</p>
+ <button class="btn sun" data-a="wrall">${n?`להמשיך מהאות הבאה (${n}/26)`:'מתחילים מ-A'}</button>
+ <div class="abcg wrgrid">${ABCALL.filter(x=>STK[x.en]).map(x=>{const ok=done[x.en]&&done[x.en.toLowerCase()];return `<button class="${ok?'on':''}" data-a="wrone" data-v="${x.en}">${x.en}${x.en.toLowerCase()}${ok?'<small>✓</small>':''}</button>`}).join('')}</div></div>`;
 }
 function vGram(){
  const p=P();
@@ -1488,7 +1633,7 @@ function vLesson(){
  if(L.st==='ask')f=e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
  else if(L.st==='right'){const t=e.s?e.s.en:e.t==='choice'?(e.ltrO?(e.full||e.a):''):e.w?e.w.en:'';f=`<div class="fb okc"><span class="fm hop">${mascot(62,'happy')}</span><div><b>${L.pr}</b>${t?`<div class="ans2"><span class="en">${esc(t)}</span>${e.w&&!e.w.abc&&S.pron?` · <span class="pron">${e.w.p}</span>`:''}</div>`:''}</div></div><button class="btn ok" data-a="next">המשך</button>`}
  else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${esc(e.full||e.a)}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה: ${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
- return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}">${IC.fire}${L.combo}</span>`:''}${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
+ return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
 }
 function nextBtns(){
  const p=P(),k=R.kind||'path';
@@ -1505,7 +1650,7 @@ function vResult(){
  if(R.place){const n=R.n;
   return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${n===0?'מתחילים מההתחלה':n>=UNITS.length?'וואו, עברתם הכול!':`פתחנו לכם ${n===1?'יחידה אחת':n+' יחידות'}`}</h1><p>${n===0?'זה בדיוק המקום הנכון להתחיל בו. המילים הראשונות יבואו מהר.':n>=UNITS.length?'כל היחידות פתוחות. כדאי לעשות חזרה כדי לחזק את מה שפחות בטוח.':`דילגתם על: ${UNITS.slice(0,n).map(u=>u.t).join(', ')}. ממשיכים מיחידה ${n+1}: ${UNITS[n].t}.`}</p>${nextBtns()}</div>`;
  }
- return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.review?'חזרה מצוינת!':R.kind==='story'?(R.perfect?'הבנתם הכול!':'סיימתם את הסיפור!'):R.perfect?'שיעור מושלם!':'השיעור הושלם!'}</h1><p>${R.review?'קיבלתם לב אחד בחזרה.':R.perfect?'בלי אף טעות, ועוד 5 נקודות בונוס.':R.kind==='path'?'השיעור הבא כבר פתוח.':'כל שיעור מקרב אתכם עוד צעד.'}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div>${nextBtns()}</div>`;
+ return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.review?'חזרה מצוינת!':R.kind==='story'?(R.perfect?'הבנתם הכול!':'סיימתם את הסיפור!'):R.perfect?'שיעור מושלם!':'השיעור הושלם!'}</h1><p>${R.review?'קיבלתם לב אחד בחזרה.':R.perfect?'בלי אף טעות, ועוד 5 נקודות בונוס.':R.kind==='path'?'השיעור הבא כבר פתוח.':'כל שיעור מקרב אתכם עוד צעד.'}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div>${R.perfect&&!R.review&&R.kind!=='daily'?'<p class="bonus">💎 כולל בונוס 5 נקודות על שיעור בלי טעויות!</p>':''}${nextBtns()}</div>`;
 }
 function vSpeedRes(){
  return `<div class="wrap res"><div class="pop">${mascot(130,'happy')}</div><h1>${R.newBest?'שיא חדש!':'הזמן נגמר!'}</h1><p>${R.newBest?'שברתם את השיא הקודם שלכם. נסו לשבור גם את זה!':'כל סיבוב מחזק את הזיכרון. עוד אחד?'}</p><div class="score" data-count="${R.score}">${R.score}</div><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>תשובות נכונות</small><b>${R.ok}</b></div><div class="tl coral"><small>השיא שלך</small><b>${R.best}</b></div></div><button class="btn sun" data-a="speed">עוד סיבוב</button><button class="btn ghost" data-a="go" data-v="home">חזרה למסך הראשי</button></div>`;
@@ -1527,11 +1672,11 @@ function vNoHearts(){
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
- try{if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
+ try{if(s==='write')wrBind();if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
  if(app.querySelector('.dsl.nudge'))V.nudged=true;
  V.fx=null;
 }
@@ -1689,6 +1834,15 @@ app.addEventListener('click',ev=>{
  else if(a==='story'){V.modal=null;V.story=+v;V.screen='read';render(true)}
  else if(a==='warnok'){const c=document.getElementById('nowarn');if(c&&c.checked){S.noWarn=true;save()}V.warned=true;render()}
  else if(a==='twarn'){S.noWarn=!S.noWarn;save();render()}
+ else if(a==='wrles'){const ls=ABC[+v].ls.filter(x=>STK[x.en]).flatMap(x=>[x.en,x.en.toLowerCase()]);if(ls.length)wrStart(ls,'abc')}
+ else if(a==='wrall'){const d=(P().wr&&P().wr.done)||{},al=ABCALL.filter(x=>STK[x.en]),st=Math.max(0,al.findIndex(x=>!(d[x.en]&&d[x.en.toLowerCase()])));wrStart(al.slice(st,st+3).flatMap(x=>[x.en,x.en.toLowerCase()]),'wrmenu')}
+ else if(a==='wrone')wrStart([v,v.toLowerCase()],'wrmenu');
+ else if(a==='wrgo'){WRx.stage=1;WRx.k=0;WRx.ink=[];WRx.hint=false;render()}
+ else if(a==='wrwatch'){render();wrWatch()}
+ else if(a==='wrclear'){WRx.k=0;WRx.ink=[];WRx.bad=false;render()}
+ else if(a==='wrhint'){if(WRx.stage===2){WRx.hint=true;render()}else{WRx.stage=0;render();wrWatch()}}
+ else if(a==='wrnext'){if(WRx.stage===1){WRx.stage=2;WRx.k=0;WRx.ink=[];WRx.hint=false;render()}else{const gain=wrNextGlyph();if(gain)toast('+'+WR_PTS+' נקודות');if(WRx.i<WRx.list.length-1){WRx.i++;WRx.stage=0;WRx.k=0;WRx.ink=[];WRx.hint=false;render(true);wrWatch()}else{toast('✍️ סיימת את תרגול הכתיבה!');celebrate();V.screen=WRx.from==='abc'?'abc':'wrmenu';WRx=null;render(true)}}}
+ else if(a==='wrquit'){V.screen=WRx&&WRx.from==='abc'?'abc':'wrmenu';WRx=null;render(true)}
  else if(a==='abcl'){V.abcSel=v;say(sayL(v));render()}
  else if(a==='playall')playAll();
  else if(a==='stopplay')stopPlay();
