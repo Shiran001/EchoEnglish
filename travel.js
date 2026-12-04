@@ -82,7 +82,7 @@ function vEntry(){
  const n=albCount(l.id);
  return head('מצלמים את המילה')+`<div class="wrap trw"><div class="trlast"><span class="trflag">${l.flag}</span><div><small>היעד האחרון</small><b>${l.n}</b><div class="pbar"><i style="width:${n*10}%"></i></div><small>${n}/10 תמונות באלבום</small></div></div>
  <button class="btn sun" data-a="tr:start" data-v="${l.id}">להמשיך ב${l.n}</button>
- <div class="two eq"><button class="btn ghost" data-a="tr:map" ${exitDone()?'':'disabled'}>🗺️ מפה ודרכון</button><button class="btn ghost" data-a="tr:album">📔 אלבום</button></div>${exitDone()?'':'<p class="note" style="text-align:center">המפה נפתחת אחרי 10 תמונות בשדה התעופה.</p>'}</div>`;
+ <button class="btn ghost" data-a="tr:cardsof" data-v="${l.id}">🖼️ הגלויות של ${l.n}</button><div class="two eq"><button class="btn ghost" data-a="tr:map" ${exitDone()?'':'disabled'}>🗺️ מפה ודרכון</button><button class="btn ghost" data-a="tr:album">📔 אלבום</button></div>${exitDone()?'':'<p class="note" style="text-align:center">המפה נפתחת אחרי 10 תמונות בשדה התעופה.</p>'}</div>`;
 }
 /* a level: postcards first; once learned, the learner chooses */
 function start(id){
@@ -98,7 +98,8 @@ function vCard(){
  const l=LV(A.V.trl),ci=A.V.trc||0,c=l.cards[ci],s=ls(l.id),open=c.w.filter(w=>s.open[w.id]).length,sel=A.V.trsel;
  const items=c.w.map(w=>{const o=s.open[w.id],edge=(w.x>68?' er':w.x<32?' el':'')+(w.y>82?' up':'');return `<button class="trit${o?' op':''}${sel===w.id?' sel':''}${edge}" style="left:${w.x}%;top:${w.y}%;width:${w.s}%" data-a="tr:touch" data-v="${w.id}" aria-label="${o?w.en+' · '+w.he:'פריט בגלויה'}"><span class="anim a-${w.anim}">${pic(w.id)}</span>${o?(sel===w.id?`<span class="trlab"><b class="en">${w.en}</b> · ${w.he}</span>`:`<span class="trlab sm en">${w.en}</span>`):'<span class="dot"></span>'}</button>`}).join('');
  return head(`${l.flag} ${l.n} · גלויה ${ci+1}/2`,'games')+`<div class="wrap trw"><div class="trcap"><b>${c.t}</b><span class="trcnt">${open}/5 מילים</span></div><div class="pcard"><svg class="pbg" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BG[c.bg]}</svg>${items}</div>
- <p class="note" style="text-align:center">${open<5?'נוגעים בדברים שבגלויה כדי לשמוע איך קוראים להם באנגלית.':'מעולה! כל חמש המילים נפתחו.'}</p>${open===5?`<button class="btn sun" data-a="tr:label">לתרגיל קצר</button>`:''}</div>`;
+ ${learned(l)?`<div class="trtabs trct">${l.cards.map((x,i)=>`<button class="${i===ci?'on':''}" data-a="tr:ctab" data-v="${i}">גלויה ${i+1} · ${x.t}</button>`).join('')}</div><p class="note" style="text-align:center">נוגעים בכל פריט כדי לשמוע שוב את המילה.</p><button class="btn sun" data-a="tr:shoot">📷 ${s.run&&s.run.turn?'חזרה לצילום':'יוצאים לצלם'}</button><button class="btn ghost" data-a="tr:label">לתרגיל קצר</button>`
+ :`<p class="note" style="text-align:center">${open<5?'נוגעים בדברים שבגלויה כדי לשמוע איך קוראים להם באנגלית.':'מעולה! כל חמש המילים נפתחו.'}</p>${open===5?`<button class="btn sun" data-a="tr:label">לתרגיל קצר</button>`:''}`}</div>`;
 }
 function touch(id){
  const l=LV(A.V.trl),s=ls(l.id),w=WD(l,id);if(!w)return;
@@ -116,7 +117,7 @@ function vLabel(){
  <div class="trlb${q.ok?' ok':''}">${pic(t.id,'big')}${q.ok?`<span class="tag en">${t.en}</span>`:''}</div>
  ${bad?`<div class="trbad">${pic(bad.id)}<span><b class="en">${bad.en}</b> · ${bad.he}</span></div>`:''}
  <div class="two eq trtags">${q.opts.map(id=>`<button class="btn ghost en${q.ok&&id===q.t?' trright':''}" data-a="tr:lab" data-v="${id}" ${q.ok||q.bad===id?'disabled':''}>${WD(l,id).en}</button>`).join('')}</div>
- ${q.ok?`<button class="btn sun" data-a="tr:labnext">${(A.V.trc||0)===0?'לגלויה הבאה':'📷 יוצאים לצלם'}</button>`:''}</div>`;
+ ${q.ok?`<button class="btn sun" data-a="tr:labnext">${(A.V.trc||0)===0&&!learned(l)?'לגלויה הבאה':'📷 יוצאים לצלם'}</button>`:''}</div>`;
 }
 function lab(id){
  const l=LV(A.V.trl),q=A.V.trq,s=ls(l.id),w=WD(l,id);say(w.en);
@@ -151,7 +152,7 @@ function vPhoto(){
  <div class="trword"><small>צלמו את</small><b class="en">${w.en}</b>${spkSmall(w.en)}</div>
  ${tn.hint>=1&&!tn.shot?`<div class="trhint"><b class="en">${w.en}</b> · ${w.he}</div>`:''}
  <div class="trview"><span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span><div class="trgrid g${tn.opts.length}">${opts}</div></div>
- <div class="trfoot">${tn.shot?`<button class="btn sun" data-a="tr:next">הבא</button>`:tn.hint>=1?(tn.hint<2?`<button class="btn ghost" data-a="tr:showme">👀 הראה לי</button>`:''):`<button class="btn ghost" data-a="tr:hint">💡 רמז</button>`}</div></div>`;
+ <div class="trfoot">${tn.shot?`<button class="btn sun" data-a="tr:next">הבא</button>`:tn.hint>=1?(tn.hint<2?`<button class="btn ghost" data-a="tr:showme">👀 הראה לי</button>`:''):`<button class="btn ghost" data-a="tr:hint">💡 רמז</button>`}</div><button class="lnk trback" data-a="tr:cards">🖼️ לשמוע שוב את המילים בגלויות</button></div>`;
 }
 const spkSmall=t=>`<button class="spk" data-a="tr:say" data-v="${t}" aria-label="השמעה">🔊</button>`;
 function snap(id){
@@ -185,7 +186,7 @@ function vStampV(){
  const l=LV(A.V.trl),s=ls(l.id),r=s.run,pending=r&&r.due.length;
  return head(`${l.flag} ${l.n}`,'games')+`<div class="wrap trw"><div class="trstamp${s.stamp?' on':''}"><span>${l.flag}</span><b>${l.id==='airport'?'EXIT':l.n}</b><small>${s.stamp?new Date(s.stamp).toLocaleDateString('he-IL'):''}</small></div>
  <h2>${s.stamp?(l.id==='airport'?'חותמת יציאה! המפה נפתחה 🗺️':`חותמת של ${l.n} בדרכון!`):'סיבוב הצילום הסתיים'}</h2><p class="note">${albCount(l.id)}/10 תמונות באלבום של ${l.n}.</p>
- ${pending?`<button class="btn sun" data-a="tr:rev">↻ לחזרה קצרה</button>`:''}<button class="btn ${pending?'ghost':'sun'}" data-a="tr:map" ${exitDone()?'':'disabled'}>🗺️ למפה</button><button class="btn ghost" data-a="tr:album">📔 לאלבום</button></div>`;
+ ${pending?`<button class="btn sun" data-a="tr:rev">↻ לחזרה קצרה</button>`:''}<button class="btn ${pending?'ghost':'sun'}" data-a="tr:map" ${exitDone()?'':'disabled'}>🗺️ למפה</button><button class="btn ghost" data-a="tr:album">📔 לאלבום</button><button class="btn ghost" data-a="tr:cards">🖼️ לגלויות</button></div>`;
 }
 function vMap(){
  const cs=LEVELS.filter(l=>l.id!=='airport');
@@ -213,9 +214,11 @@ window.TRAVEL={
   else if(a==='touch')touch(v);
   else if(a==='label'){mkLabel();T('label')}
   else if(a==='lab')lab(v);
-  else if(a==='labnext'){if((A.V.trc||0)===0){A.V.trc=1;A.V.trsel=null;T('card')}else{shoot()}}
+  else if(a==='labnext'){if((A.V.trc||0)===0&&!learned(LV(A.V.trl))){A.V.trc=1;A.V.trsel=null;T('card')}else{shoot()}}
   else if(a==='shoot')shoot();
   else if(a==='cards'){A.V.trc=0;A.V.trsel=null;T('card')}
+  else if(a==='ctab'){A.V.trc=+v;A.V.trsel=null;T('card')}
+  else if(a==='cardsof'){const l=LV(v);if(!l||l.soon)return;A.V.trl=v;A.V.trc=learned(l)?0:(ls(v).lab[0]?1:0);A.V.trsel=null;T('card')}
   else if(a==='snap')snap(v);
   else if(a==='hint'){const tn=ls(A.V.trl).run.turn;tn.hint=Math.max(tn.hint,1);save();A.render()}
   else if(a==='showme'){const tn=ls(A.V.trl).run.turn;tn.hint=2;save();A.render()}
@@ -265,6 +268,7 @@ const css=`.trw{padding-bottom:30px}.trw h2{text-align:center;margin:14px 0 6px}
 @keyframes trstamp{from{transform:scale(2.4) rotate(-20deg);opacity:0}}
 .trpass{background:#1E3A8A;color:#fff;border-radius:18px;padding:14px;margin:16px 0;text-align:center}.trpass .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.sst{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.4);display:grid;place-items:center;font-size:24px}.sst.on{border:3px solid #FACC15;background:rgba(255,255,255,.12)}
 .trmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trc{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 4px}.trc span{font-size:34px}.trc b{font-size:15px}.trc small{color:var(--mute);font-size:12px}.trc.soon,.trc[disabled]{opacity:.5}
+.trct{margin:12px 0 4px}.trct button{flex:1;font-size:13px}.trback{display:block;margin:10px auto 0}
 .trtabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 10px}.trtabs button{white-space:nowrap;border:2px solid var(--line);border-radius:20px;padding:6px 12px;font-weight:700}.trtabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tralb{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.trph{position:relative;background:#fff;color:#1d2b64;border-radius:8px;padding:10px 10px 8px;box-shadow:0 3px 10px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center}.trph svg{width:70%;background:#DCEBFA;border-radius:10px;padding:6px;margin-bottom:4px}.trph b{font-size:17px}.trph small{color:#64748b}.trph.empty{min-height:130px;justify-content:center;font-size:30px;opacity:.35;background:var(--card);border:2px dashed var(--line);box-shadow:none}
 .trph .rv{position:absolute;top:6px;left:8px;background:#E0E7FF;color:#3730A3;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:800}
