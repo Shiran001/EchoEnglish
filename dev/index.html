@@ -1184,7 +1184,7 @@ function vShop(){
   const rows=c.got.map(id=>{const x=shopP(id);return `<div class="rcr"><span class="rce">${x.e}</span><b>${esc(x.he)}</b><span class="en">${esc(x.en)}</span></div>`}).join('')||'<p class="rcd">העגלה ריקה</p>';
   return head+`<div class="wrap"><div class="rcpt"><div class="rch">🧾 קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
   ${c.ok?(c.unl?`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו!</p>`):`<p class="note" style="text-align:center">נאספו ${c.got.length} מתוך ${c.list.length} מוצרים. ${sh.top>c.L?'':'כדי לפתוח את הרמה הבאה, צריך לאסוף את כל המוצרים ברשימה.'}</p>`}
-  <button class="btn sun" data-a="shnew">קנייה חדשה</button>${sh.top>c.L&&c.L<10?`<button class="btn ghost" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1}</button>`:''}<button class="btn ghost" data-a="go" data-v="shopl">לכל השלבים</button></div>`;
+  ${sh.top>c.L&&c.L<10?`<button class="btn sun" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1} ←</button><button class="btn ghost" data-a="shnew">קנייה חדשה ברמה ${c.L}</button>`:`<button class="btn sun" data-a="shnew">קנייה חדשה</button>`}<button class="btn ghost" data-a="go" data-v="shopl">לכל השלבים</button></div>`;
  }
  const nxt=c.got.length;
  const list=c.list.map((id,i)=>{const x=shopP(id),ok=c.got.includes(id);return `<li class="${ok?'ok':i===nxt?'nx':''}"><span class="chk">${ok?'✓':i+1}</span><span class="en">${esc(x.en)}</span></li>`}).join('');
