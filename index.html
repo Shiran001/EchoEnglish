@@ -144,7 +144,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .mouth{transform-box:fill-box;transform-origin:center}
 body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scaleY(2)}}
-.combo{display:inline-flex;align-items:center;gap:2px;font-weight:800;color:#ff7a1a;white-space:nowrap}
+.combo{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;color:#fff;background:#2f9e44;border-radius:20px;padding:3px 9px 3px 7px;white-space:nowrap}.combo svg{width:16px;height:16px}.combo svg path{stroke:#fff}.lpts{color:#0EA5E9}
 .combo.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
 .opt{transition:transform .12s,border-color .12s,background .12s}.opt:active:not(:disabled){transform:scale(.95)}.opt.sel{transform:translateY(-3px)}
 .flip{position:relative;height:340px;perspective:1100px;cursor:pointer;outline:0;border-radius:28px}
@@ -870,8 +870,10 @@ function finishPlace(n){
  p.placed=true;R={place:true,n};save();V.screen='result';render(true);beep(true);celebrate();
 }
 function onEnter(){const e=L.ex[L.i];if(e.t==='intro'&&!e.w.abc){P().seen[e.w.en]=1;save()}if(e.t==='intro'||e.t==='listen'||(e.t==='mc'&&e.dir==='en2he'))say(sp(e.w));else if(e.t==='choice'&&e.speak)say(e.speak)}
+/* points for the lesson so far: what finishing now would give */
+const lessonPts=()=>L.kind==='daily'?2*L.ok:L.kind==='review'?5:10+(L.mis===0?5:0);
 function finish(){
- const p=P(),k=L.kind,xp=k==='daily'?2*L.ok:k==='review'?5:10+(L.mis===0?5:0);
+ const p=P(),k=L.kind,xp=lessonPts();
  p.xp+=xp;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=xp;
  const counts=k!=='daily'||L.ok>0;
  if(counts)bumpStreak(p);
@@ -1630,7 +1632,7 @@ function vLesson(){
  if(L.st==='ask')f=e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
  else if(L.st==='right'){const t=e.s?e.s.en:e.t==='choice'?(e.ltrO?(e.full||e.a):''):e.w?e.w.en:'';f=`<div class="fb okc"><span class="fm hop">${mascot(62,'happy')}</span><div><b>${L.pr}</b>${t?`<div class="ans2"><span class="en">${esc(t)}</span>${e.w&&!e.w.abc&&S.pron?` · <span class="pron">${e.w.p}</span>`:''}</div>`:''}</div></div><button class="btn ok" data-a="next">המשך</button>`}
  else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${esc(e.full||e.a)}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה: ${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
- return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}">${IC.gem}${L.combo}</span>`:''}${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
+ return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
 }
 function nextBtns(){
  const p=P(),k=R.kind||'path';
