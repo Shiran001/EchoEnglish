@@ -1,5 +1,5 @@
 /* Echo English service worker: keeps the app usable offline and will show reminder notifications. */
-const CACHE = 'echo-v12';
+const CACHE = 'echo-v13';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png'];
 
 self.addEventListener('install', e => {
