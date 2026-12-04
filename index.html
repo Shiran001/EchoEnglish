@@ -311,6 +311,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .lbr{width:30px;text-align:center;font-weight:800;font-size:19px}.lbn{flex:1;min-width:0}.lbn b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbn small{color:var(--mute);font-size:13px}.lbx{font-weight:800;font-size:20px;text-align:center}.lbx small{display:block;font-size:11px;color:var(--mute);font-weight:600}
 .lbset{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:2px solid var(--line);font-size:15px}.lbset .btn{width:auto;margin:0;padding:8px 12px;min-height:0;font-size:14px}
 .stb{font-size:20px}
+.trgm{display:block;width:100%;text-align:start}.trgm .gmh{margin:0}.trgo{font-size:26px}
 .devt{border-color:#f59e0b;border-style:dashed}.devg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devg .btn{margin:0;font-size:14px;padding:10px 6px;min-height:0}
 .lostw{text-align:center;padding-top:20px}
 .lostf{display:flex;flex-direction:column;align-items:center;margin:10px 0 6px}
@@ -1006,6 +1007,8 @@ function mergeP(a,b){
  if(a.todayDate===b.todayDate)m.todayXp=Math.max(a.todayXp||0,b.todayXp||0);else{const t=sk({lastDay:a.todayDate})>=sk({lastDay:b.todayDate})?a:b;m.todayDate=t.todayDate;m.todayXp=t.todayXp}
  if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
  m.placed=a.placed||b.placed;m.spent=Math.max(a.spent||0,b.spent||0);
+ m.trCred={...(a.trCred||{}),...(b.trCred||{})};
+ if(a.trav||b.trav){const x=a.trav||{lv:{}},y=b.trav||{lv:{}},base=(m.trav||x),lv={};for(const k of new Set([...Object.keys(x.lv||{}),...Object.keys(y.lv||{})])){const u=(x.lv||{})[k]||{},w=(y.lv||{})[k]||{},bb=(base.lv||{})[k]||u;lv[k]={...bb,open:{...(u.open||{}),...(w.open||{})},lab:{...(u.lab||{}),...(w.lab||{})},alb:{...(u.alb||{}),...(w.alb||{})},stamp:Math.max(u.stamp||0,w.stamp||0)}}m.trav={...base,lv}}
  if(a.wk||b.wk){const x=a.wk,y=b.wk;m.wk=!x?y:!y?x:x.k===y.k?{k:x.k,base:Math.min(x.base,y.base)}:(x.k>y.k?x:y)}
  if(a.lb||b.lb)m.lb=(a.lb&&b.lb)?((a.lb.at||0)>=(b.lb.at||0)?a.lb:b.lb):(a.lb||b.lb);m.owned={...(a.owned||{}),...(b.owned||{})};
  {const fb={...(a.frzBuys||{})};for(const[k,v]of Object.entries(b.frzBuys||{}))fb[k]=Math.max(v,fb[k]||0);m.frzBuys=fb}
@@ -1167,7 +1170,7 @@ function shopCheckout(){
 }
 function vShop(){
  const p=P(),sh=shopSt(p),c=sh.cur;if(!c)return vGames();
- const head=subHead(`קניות בסופר · רמה ${c.L}`,'games');
+ const head=subHead(`קניות בסופר · רמה ${c.L}`,'shopl');
  if(c.stage==='cards'){
   const x=shopP(c.cards[c.ci]);
   return head+`<div class="wrap shw"><div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div><h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
@@ -1179,7 +1182,7 @@ function vShop(){
   const rows=c.got.map(id=>{const x=shopP(id);return `<div class="rcr"><span class="rce">${x.e}</span><b>${esc(x.he)}</b><span class="en">${esc(x.en)}</span></div>`}).join('')||'<p class="rcd">העגלה ריקה</p>';
   return head+`<div class="wrap"><div class="rcpt"><div class="rch">🧾 קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
   ${c.ok?(c.unl?`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו!</p>`):`<p class="note" style="text-align:center">נאספו ${c.got.length} מתוך ${c.list.length} מוצרים. ${sh.top>c.L?'':'כדי לפתוח את הרמה הבאה, צריך לאסוף את כל המוצרים ברשימה.'}</p>`}
-  <button class="btn sun" data-a="shnew">קנייה חדשה</button>${sh.top>c.L&&c.L<10?`<button class="btn ghost" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1}</button>`:''}<button class="btn ghost" data-a="go" data-v="games">חזרה למשחקים</button></div>`;
+  ${sh.top>c.L&&c.L<10?`<button class="btn sun" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1} ←</button><button class="btn ghost" data-a="shnew">קנייה חדשה ברמה ${c.L}</button>`:`<button class="btn sun" data-a="shnew">קנייה חדשה</button>`}<button class="btn ghost" data-a="go" data-v="shopl">לכל השלבים</button></div>`;
  }
  const nxt=c.got.length;
  const list=c.list.map((id,i)=>{const x=shopP(id),ok=c.got.includes(id);return `<li class="${ok?'ok':i===nxt?'nx':''}"><span class="chk">${ok?'✓':i+1}</span><span class="en">${esc(x.en)}</span></li>`}).join('');
@@ -1190,11 +1193,16 @@ function vShop(){
  <p class="shtip">${done?'הכול בעגלה!':'אספו את המוצרים <b>לפי הסדר</b> ברשימה. טעות מורידה לב.'}</p><div class="shelf">${shelf}</div></div>
  ${done?`<div class="shgo" role="status"><div class="shgoc">${echoFly(96)}<div class="shbub"><b class="en">Let's go to the checkout!</b><small>הולכים לקופה 🧾</small></div></div></div>`:''}`;
 }
-function vGames(){
+function vShopLevels(){
  const p=P(),sh=shopSt(p);
  const lv=Array.from({length:10},(_,i)=>{const L=i+1,ok=sh.pass[L],lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${ok?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?'🔒':ok?'⭐':L}</b><small>${SHOPN[i]}</small></button>`}).join('');
  const res=sh.cur&&['cards','shop','checkout'].includes(sh.cur.stage)?`<button class="btn sun" data-a="shlvl" data-v="${sh.cur.L}">להמשיך את הקנייה ברמה ${sh.cur.L}</button>`:'';
- return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div>
+ return subHead('🛒 קניות בסופר','games')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div></div>`;
+}
+function vGames(){
+ const p=P(),sh=shopSt(p),done=Object.keys(sh.pass||{}).length;
+ return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/10 ⭐`:`🔒 ${SHOP_COST}`}</span></div></button>
+ <button class="gmc trgm" data-a="trgo"><div class="gmh"><span class="gme">📷</span><div><b>מצלמים את המילה</b><small>מסע מסביב לעולם: לומדים מילים בגלויות ומצלמים אותן לאלבום.</small></div><span class="trgo">✈️</span></div></button>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
 /* ===== leaderboard (Google sign-in + opt-in only) ===== */
@@ -1456,7 +1464,7 @@ async function playAll(){
 }
 const spkB=(t,cls='spk')=>`<button class="${cls}" data-a="speak" data-v="${esc(t)}" aria-label="השמעה">${IC.spk}</button>`;
 const slowB=t=>`<button class="slow" data-a="slow" data-v="${esc(t)}">לאט</button>`;
-const pronH=w=>S.pron?`<span class="pron">${w.p}</span>`:'';
+const pronH=w=>S.pron&&w.p?`<span class="pron">${w.p}</span>`:'';
 const sayRow=(inner,t)=>`<div class="say">${mascot(70)}<div class="bub">${t?spkB(t):''}<div>${inner}</div></div></div>`;
 function vLesson(){
  const e=L.ex[L.i],p=P(),dis=L.st!=='ask'?'disabled':'';let b='',can=false;
@@ -1519,7 +1527,7 @@ function vNoHearts(){
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shop:vShop,store:vStore,lost:vLost,lb:vLb,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
@@ -1566,9 +1574,28 @@ function pair(side,v,btn){
  render();
 }
 let SP=null,spT=0;
-function spPool(){const p=P(),seen=ALLW.filter(w=>p.seen[w.en]);return seen.length>=4?seen:UNITS[0].words}
-function spNew(){const pool=spPool();let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&SP.q&&w.en===SP.q.w.en);SP.q={w,dir:Math.random()<.5?'en2he':'he2en',o:opts(w,pool)};SP.mark=null;if(SP.q.dir==='en2he')say(w.en)}
+/* the 60-second challenge uses only words this learner has met: the lessons path, the supermarket and the travel game.
+   Half the questions come from what was learned most recently. */
+const trPic=id=>window.TRAVEL&&TRAVEL.I[id]?`<svg viewBox="0 0 100 100" style="width:1em;height:1em;overflow:visible;vertical-align:middle" aria-hidden="true">${TRAVEL.I[id]}</svg>`:'📷';
+function spPools(){
+ const p=P(),all=[],recent=[],add=(w,r)=>{if(!w||all.some(x=>x.en===w.en))return;all.push(w);if(r)recent.push(w)};
+ /* lessons path: words seen; the unit in progress counts as recent */
+ const nx=LESSONS.find(id=>!p.done[id]),cu=nx?+nx.split('-')[0]:UNITS.length-1;
+ UNITS.forEach((u,i)=>u.words.forEach(w=>{if(p.seen[w.en])add(w,i===cu||i===cu-1)}));
+ /* supermarket: levels passed, plus the level being played after its cards */
+ const sh=p.shop;if(sh){SHOP.forEach(x=>{const lv=x.lvl,live=sh.cur&&sh.cur.L===lv&&sh.cur.stage!=='cards';if((sh.pass||{})[lv]||live)add({en:x.en,he:x.he,e:x.e},lv===Math.max(1,(sh.top||1)-1)||live)})}
+ /* travel: words opened on the postcards */
+ const tv=p.trav;if(tv&&window.TRAVEL){TRAVEL.LEVELS.forEach(l=>{const s=(tv.lv||{})[l.id];if(!s||!s.open)return;TRAVEL.words(l).forEach(w=>{if(s.open[w.id])add({en:w.en,he:w.he,e:trPic(w.id)},l.id===tv.cur)})})}
+ if(all.length<4)UNITS[0].words.forEach(w=>add(w,true));
+ return{all,recent:recent.length>=4?recent:all};
+}
+function spPool(){if(!SP.pools)SP.pools=spPools();return Math.random()<.5?SP.pools.recent:SP.pools.all}
+function spNew(){const pool=spPool(),wide=SP.pools.all;let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&SP.q&&w.en===SP.q.w.en);SP.q={w,dir:Math.random()<.5?'en2he':'he2en',o:opts(w,wide)};SP.mark=null;if(SP.q.dir==='en2he')say(w.en)}
 function startSpeed(){
+ const p=P();if(p.trav&&!window.TRAVEL){loadTravel().then(startSpeed,()=>{window.TRAVEL_FAIL=1;startSpeedNow()});return}
+ startSpeedNow();
+}
+function startSpeedNow(){
  clearInterval(spT);SP={dur:60000,end:Date.now()+60000,score:0,combo:0,ok:0,n:0,q:null,mark:null};spNew();V.screen='speed';V.fx='enter';render(true);
  spT=setInterval(()=>{const left=SP.end-Date.now(),b=document.getElementById('spbar'),sc=document.getElementById('spsec');
   if(b){b.firstChild.style.width=Math.max(0,left/SP.dur*100)+'%';b.classList.toggle('hot',left<10000)}if(sc)sc.textContent=Math.ceil(Math.max(0,left)/1000);
@@ -1592,6 +1619,7 @@ function spAnswer(v,btn){
 app.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
  const a=b.dataset.a,v=b.dataset.v;
+ if(a.startsWith('tr:')){if(window.TRAVEL)TRAVEL.act(a.slice(3),v,b);return}
  if(a==='pick'){S.cur=v;V.del=null;save();V.screen='home';render(true)}
  else if(a==='del'){V.del=v;render()}
  else if(a==='delyes'){S.dead[v]=Date.now();S.profiles=S.profiles.filter(p=>p.id!==v);if(S.cur===v)S.cur=null;V.del=null;save();render()}
@@ -1619,6 +1647,7 @@ app.addEventListener('click',ev=>{
  else if(a==='shlvl')shopOpen(+v);
  else if(a==='lostok'||a==='loststore'){const p=P();p.lostAt=p.lastDay;V.lost=null;save();V.screen=a==='lostok'?'home':'store';render(true)}
  else if(a==='restore')restoreStreak();
+ else if(a==='trgo'){V.screen='travel';V.tr='entry';render(true);loadTravel().then(()=>{if(V.screen==='travel')render(true)}).catch(()=>toast('המשחק לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.'))}
  else if(a==='lbopen'){V.screen='lb';V.lbt=V.lbt||'week';render(true);const p=P();if(AU&&p.lb&&p.lb.on)lbLoad()}
  else if(a==='lbok'){V.lbok=!!b.checked;const j=app.querySelector('[data-a=lbjoin]');if(j)j.disabled=!V.lbok;return}
  else if(a==='lbjoin'){if(V.lbok)lbJoin()}
@@ -1709,6 +1738,10 @@ document.addEventListener('keydown',ev=>{
  if(V.screen!=='lesson'||ev.key!=='Enter'||ev.target.closest('button'))return;
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
+/* the travel photo game lives in travel.js and reaches the app through this small API */
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t)};
+const TRV='12';
+function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
 cloudBack().then(()=>{if(AU&&!syncing)cloudSync()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AU&&!L)cloudSync()});
