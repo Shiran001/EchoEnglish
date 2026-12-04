@@ -1464,7 +1464,7 @@ async function playAll(){
 }
 const spkB=(t,cls='spk')=>`<button class="${cls}" data-a="speak" data-v="${esc(t)}" aria-label="השמעה">${IC.spk}</button>`;
 const slowB=t=>`<button class="slow" data-a="slow" data-v="${esc(t)}">לאט</button>`;
-const pronH=w=>S.pron?`<span class="pron">${w.p}</span>`:'';
+const pronH=w=>S.pron&&w.p?`<span class="pron">${w.p}</span>`:'';
 const sayRow=(inner,t)=>`<div class="say">${mascot(70)}<div class="bub">${t?spkB(t):''}<div>${inner}</div></div></div>`;
 function vLesson(){
  const e=L.ex[L.i],p=P(),dis=L.st!=='ask'?'disabled':'';let b='',can=false;
@@ -1574,9 +1574,28 @@ function pair(side,v,btn){
  render();
 }
 let SP=null,spT=0;
-function spPool(){const p=P(),seen=ALLW.filter(w=>p.seen[w.en]);return seen.length>=4?seen:UNITS[0].words}
-function spNew(){const pool=spPool();let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&SP.q&&w.en===SP.q.w.en);SP.q={w,dir:Math.random()<.5?'en2he':'he2en',o:opts(w,pool)};SP.mark=null;if(SP.q.dir==='en2he')say(w.en)}
+/* the 60-second challenge uses only words this learner has met: the lessons path, the supermarket and the travel game.
+   Half the questions come from what was learned most recently. */
+const trPic=id=>window.TRAVEL&&TRAVEL.I[id]?`<svg viewBox="0 0 100 100" style="width:1em;height:1em;overflow:visible;vertical-align:middle" aria-hidden="true">${TRAVEL.I[id]}</svg>`:'📷';
+function spPools(){
+ const p=P(),all=[],recent=[],add=(w,r)=>{if(!w||all.some(x=>x.en===w.en))return;all.push(w);if(r)recent.push(w)};
+ /* lessons path: words seen; the unit in progress counts as recent */
+ const nx=LESSONS.find(id=>!p.done[id]),cu=nx?+nx.split('-')[0]:UNITS.length-1;
+ UNITS.forEach((u,i)=>u.words.forEach(w=>{if(p.seen[w.en])add(w,i===cu||i===cu-1)}));
+ /* supermarket: levels passed, plus the level being played after its cards */
+ const sh=p.shop;if(sh){SHOP.forEach(x=>{const lv=x.lvl,live=sh.cur&&sh.cur.L===lv&&sh.cur.stage!=='cards';if((sh.pass||{})[lv]||live)add({en:x.en,he:x.he,e:x.e},lv===Math.max(1,(sh.top||1)-1)||live)})}
+ /* travel: words opened on the postcards */
+ const tv=p.trav;if(tv&&window.TRAVEL){TRAVEL.LEVELS.forEach(l=>{const s=(tv.lv||{})[l.id];if(!s||!s.open)return;TRAVEL.words(l).forEach(w=>{if(s.open[w.id])add({en:w.en,he:w.he,e:trPic(w.id)},l.id===tv.cur)})})}
+ if(all.length<4)UNITS[0].words.forEach(w=>add(w,true));
+ return{all,recent:recent.length>=4?recent:all};
+}
+function spPool(){if(!SP.pools)SP.pools=spPools();return Math.random()<.5?SP.pools.recent:SP.pools.all}
+function spNew(){const pool=spPool(),wide=SP.pools.all;let w;do{w=pool[Math.random()*pool.length|0]}while(pool.length>1&&SP.q&&w.en===SP.q.w.en);SP.q={w,dir:Math.random()<.5?'en2he':'he2en',o:opts(w,wide)};SP.mark=null;if(SP.q.dir==='en2he')say(w.en)}
 function startSpeed(){
+ const p=P();if(p.trav&&!window.TRAVEL){loadTravel().then(startSpeed,()=>{window.TRAVEL_FAIL=1;startSpeedNow()});return}
+ startSpeedNow();
+}
+function startSpeedNow(){
  clearInterval(spT);SP={dur:60000,end:Date.now()+60000,score:0,combo:0,ok:0,n:0,q:null,mark:null};spNew();V.screen='speed';V.fx='enter';render(true);
  spT=setInterval(()=>{const left=SP.end-Date.now(),b=document.getElementById('spbar'),sc=document.getElementById('spsec');
   if(b){b.firstChild.style.width=Math.max(0,left/SP.dur*100)+'%';b.classList.toggle('hot',left<10000)}if(sc)sc.textContent=Math.ceil(Math.max(0,left)/1000);
@@ -1721,7 +1740,7 @@ document.addEventListener('keydown',ev=>{
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t)};
-const TRV='11';
+const TRV='12';
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
 cloudBack().then(()=>{if(AU&&!syncing)cloudSync()});
