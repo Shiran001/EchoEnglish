@@ -49,7 +49,7 @@ const W=(level,scene,id,en,he,x,y,s,anim)=>({level,scene,id,en,he,x,y,s,anim});
 const LEVELS=[
  {id:'airport',n:'שדה התעופה',flag:'✈️',intro:'פותחים את המסע',cards:[
   {t:'בדלפק היציאה',bg:'airA',w:[W('airport',1,'passport','passport','דרכון',12,62,22,'zoom'),W('airport',1,'suitcase','suitcase','מזוודה',36,52,26,'hop'),W('airport',1,'ticket','ticket','כרטיס',62,66,22,'zoom'),W('airport',1,'backpack','backpack','תרמיל',84,56,22,'hop'),W('airport',1,'trolley','trolley','עגלה',58,30,24,'roll')]},
-  {t:'מהשער אל המטוס',bg:'airB',w:[W('airport',2,'gate','gate','שער',14,46,26,'zoom'),W('airport',2,'plane','plane','מטוס',64,22,32,'fly'),W('airport',2,'pilot','pilot','טייס',40,60,24,'hop'),W('airport',2,'seat','seat','מושב',88,58,20,'hop'),W('airport',2,'runway','runway','מסלול',66,78,26,'zoom')]}]},
+  {t:'מהשער אל המטוס',bg:'airB',w:[W('airport',2,'gate','gate','שער',14,46,26,'zoom'),W('airport',2,'plane','plane','מטוס',62,17,30,'fly'),W('airport',2,'pilot','pilot','טייס',40,60,24,'hop'),W('airport',2,'seat','seat','מושב',88,58,20,'hop'),W('airport',2,'runway','runway','מסלול',66,80,24,'zoom')]}]},
  {id:'italy',n:'איטליה',flag:'🇮🇹',soon:1},
  {id:'czechia',n:'צ׳כיה',flag:'🇨🇿',soon:1},
  {id:'japan',n:'יפן',flag:'🇯🇵',soon:1},
@@ -57,7 +57,7 @@ const LEVELS=[
  {id:'netherlands',n:'הולנד',flag:'🇳🇱',soon:1},
  {id:'greece',n:'יוון',flag:'🇬🇷',intro:'יום באי יווני',cards:[
   {t:'בנמל',bg:'grA',w:[W('greece',1,'harbour','harbour','נמל',16,62,28,'zoom'),W('greece',1,'ferry','ferry','מעבורת',50,58,30,'sail'),W('greece',1,'anchor','anchor','עוגן',82,68,18,'drop'),W('greece',1,'lighthouse','lighthouse','מגדלור',86,26,22,'beam'),W('greece',1,'seagull','seagull','שחף',42,22,22,'flap')]},
-  {t:'בכפר ובתצפית',bg:'grB',w:[W('greece',2,'island','island','אי',18,30,24,'zoom'),W('greece',2,'olive','olive','זית',50,56,22,'zoom'),W('greece',2,'vineyard','vineyard','כרם',82,40,26,'zoom'),W('greece',2,'goat','goat','עז',24,70,22,'hop'),W('greece',2,'vase','vase','אגרטל',72,70,18,'hop')]}]},
+  {t:'בכפר ובתצפית',bg:'grB',w:[W('greece',2,'island','island','אי',18,30,24,'zoom'),W('greece',2,'olive','olive','זית',50,56,22,'zoom'),W('greece',2,'vineyard','vineyard','כרם',82,40,26,'zoom'),W('greece',2,'goat','goat','עז',26,65,22,'hop'),W('greece',2,'vase','vase','אגרטל',72,70,18,'hop')]}]},
  {id:'brazil',n:'ברזיל',flag:'🇧🇷',soon:1},
  {id:'australia',n:'אוסטרליה',flag:'🇦🇺',soon:1},
  {id:'canada',n:'קנדה',flag:'🇨🇦',soon:1}
@@ -101,7 +101,7 @@ function start(id){
 function vChoose(){const l=LV(A.V.trl);return head(`${l.flag} ${l.n}`,'games')+`<div class="wrap trw"><p class="note">כבר למדת את המילים של ${l.n}. מה עושים עכשיו?</p><button class="btn sun" data-a="tr:shoot">📷 יוצאים לצלם</button><button class="btn ghost" data-a="tr:cards">🖼️ לחזור לגלויות</button><button class="btn ghost" data-a="tr:album">📔 אלבום</button></div>`}
 function vCard(){
  const l=LV(A.V.trl),ci=A.V.trc||0,c=l.cards[ci],s=ls(l.id),open=c.w.filter(w=>s.open[w.id]).length,sel=A.V.trsel;
- const items=c.w.map(w=>{const o=s.open[w.id],edge=(w.x>68?' er':w.x<32?' el':'')+(w.y>82?' up':'');return `<button class="trit${o?' op':''}${sel===w.id?' sel':''}${edge}" style="left:${w.x}%;top:${w.y}%;width:${w.s}%" data-a="tr:touch" data-v="${w.id}" aria-label="${o?w.en+' · '+w.he:'פריט בגלויה'}"><span class="anim a-${w.anim}">${pic(w.id)}</span>${o?(sel===w.id?`<span class="trlab"><b class="en">${w.en}</b> · ${w.he}</span>`:`<span class="trlab sm en">${w.en}</span>`):'<span class="dot"></span>'}</button>`}).join('');
+ const items=c.w.map(w=>{const o=s.open[w.id],edge=(w.x>68?' er':w.x<32?' el':'')+(w.y+w.s*.75>84?' up':'');return `<button class="trit${o?' op':''}${sel===w.id?' sel':''}${edge}" style="left:${w.x}%;top:${w.y}%;width:${w.s}%" data-a="tr:touch" data-v="${w.id}" aria-label="${o?w.en+' · '+w.he:'פריט בגלויה'}"><span class="anim a-${w.anim}">${pic(w.id)}</span>${o?(sel===w.id?`<span class="trlab"><b class="en">${w.en}</b> · ${w.he}</span>`:`<span class="trlab sm en">${w.en}</span>`):'<span class="dot"></span>'}</button>`}).join('');
  return head(`${l.flag} ${l.n} · גלויה ${ci+1}/2`,'games')+`<div class="wrap trw"><div class="trcap"><b>${c.t}</b><span class="trcnt">${open}/5 מילים</span></div><div class="pcard"><svg class="pbg" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BG[c.bg]}</svg>${items}</div>
  ${learned(l)?`<div class="trtabs trct">${l.cards.map((x,i)=>`<button class="${i===ci?'on':''}" data-a="tr:ctab" data-v="${i}">גלויה ${i+1} · ${x.t}</button>`).join('')}</div><p class="note" style="text-align:center">נוגעים בכל פריט כדי לשמוע שוב את המילה.</p><button class="btn sun" data-a="tr:shoot">📷 ${s.run&&s.run.turn?'חזרה לצילום':'יוצאים לצלם'}</button><button class="btn ghost" data-a="tr:label">לתרגיל קצר</button>`
  :`<p class="note" style="text-align:center">${open<5?'נוגעים בדברים שבגלויה כדי לשמוע איך קוראים להם באנגלית.':'מעולה! כל חמש המילים נפתחו.'}</p>${open===5?`<button class="btn sun" data-a="tr:label">לתרגיל קצר</button>`:''}`}</div>`;
