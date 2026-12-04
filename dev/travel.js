@@ -296,7 +296,7 @@ function vPhoto(){
  return head(`${l.flag} ${l.n} · מצלמים`,'games')+`<div class="wrap trw"><div class="trtop"><span>📷 ${n}/10</span>${tn.type==='rev'?'<span class="trrev">↻ חזרה</span>':''}</div>
  <div class="trword"><small>צלמו את</small><b class="en">${w.en}</b>${spkSmall(w.en)}</div>
  ${tn.hint>=1&&!tn.shot?`<div class="trhint"><b class="en">${w.en}</b> · ${w.he}</div>`:''}
- <div class="trview"><span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span><div class="trgrid g${tn.opts.length}">${opts}</div></div>
+ <div class="trview"><span class="trvf tl"></span><span class="trvf tr"></span><span class="trvf bl"></span><span class="trvf br"></span><div class="trgrid g${tn.opts.length}">${opts}</div></div>
  <div class="trfoot">${tn.shot?`<button class="btn sun" data-a="tr:next">הבא</button>`:tn.hint>=1?(tn.hint<2?`<button class="btn ghost" data-a="tr:showme">👀 הראה לי</button>`:''):`<button class="btn ghost" data-a="tr:hint">💡 רמז</button>`}</div><button class="lnk trback" data-a="tr:cards">🖼️ לשמוע שוב את המילים בגלויות</button></div>`;
 }
 const spkSmall=t=>`<button class="spk" data-a="tr:say" data-v="${t}" aria-label="השמעה">🔊</button>`;
@@ -405,7 +405,7 @@ const css=`.trw{padding-bottom:30px}.trw h2{text-align:center;margin:14px 0 6px}
 .trtop{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 6px;font-weight:800}.trrev{background:#E0E7FF;color:#3730A3;border-radius:20px;padding:2px 10px;font-size:14px}
 .trword{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.trword small{color:var(--mute);font-size:15px}.trword b{font-size:34px;direction:ltr}.trword .spk{font-size:20px;background:none}
 .trhint{text-align:center;background:#FFF3BF;color:#3a3226;border-radius:12px;padding:6px;margin:0 auto 8px;width:max-content;font-size:17px}
-.trview{position:relative;background:#0F172A;border-radius:20px;padding:22px 16px}.vf{position:absolute;width:26px;height:26px;border:4px solid #fff;opacity:.85}.vf.tl{top:8px;left:8px;border-right:0;border-bottom:0}.vf.tr{top:8px;right:8px;border-left:0;border-bottom:0}.vf.bl{bottom:8px;left:8px;border-right:0;border-top:0}.vf.br{bottom:8px;right:8px;border-left:0;border-top:0}
+.trview{position:relative;background:#0F172A;border-radius:20px;padding:22px 16px}.trvf{position:absolute;width:26px;height:26px;border:4px solid #fff;opacity:.85}.trvf.tl{top:8px;left:8px;border-right:0;border-bottom:0}.trvf.tr{top:8px;right:8px;border-left:0;border-bottom:0}.trvf.bl{bottom:8px;left:8px;border-right:0;border-top:0}.trvf.br{bottom:8px;right:8px;border-left:0;border-top:0}
 .trgrid{display:grid;gap:12px;grid-template-columns:1fr 1fr}.trgrid.g3 .trop:last-child{grid-column:1/-1;width:50%;margin:0 auto}
 .trop{position:relative;background:#DCEBFA;border-radius:16px;padding:12px;border:4px solid transparent;min-height:110px}.trop .trlab{bottom:4px;transform:translate(-50%,0);font-size:13px}
 .trop.wr{border-color:#F59E0B;opacity:.85}.trop.show{border-color:#22C55E;animation:trglow 1s infinite}@keyframes trglow{0%,100%{box-shadow:0 0 0 4px rgba(34,197,94,.5)}50%{box-shadow:0 0 0 12px rgba(34,197,94,.15)}}
