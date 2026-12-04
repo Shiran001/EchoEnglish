@@ -1717,7 +1717,7 @@ document.addEventListener('keydown',ev=>{
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t)};
-const TRV='8';
+const TRV='9';
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
 cloudBack().then(()=>{if(AU&&!syncing)cloudSync()});
