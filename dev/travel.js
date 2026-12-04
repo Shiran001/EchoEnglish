@@ -266,7 +266,7 @@ function vLabel(){
 }
 function lab(id){
  const l=LV(A.V.trl),q=A.V.trq,s=ls(l.id),w=WD(l,id);say(w.en);
- if(id===q.t){q.ok=true;s.lab[A.V.trc||0]=1;save()}else{q.bad=id;s.mis[q.t]=1;save()}
+ if(id===q.t){q.ok=true;q.bad=null;s.lab[A.V.trc||0]=1;save()}else{q.bad=id;s.mis[q.t]=1;save()}
  A.render();
 }
 /* ---------- the photo game ---------- */
