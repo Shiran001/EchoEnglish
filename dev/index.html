@@ -1172,7 +1172,7 @@ function shopCheckout(){
 }
 function vShop(){
  const p=P(),sh=shopSt(p),c=sh.cur;if(!c)return vGames();
- const head=subHead(`קניות בסופר · רמה ${c.L}`,'games');
+ const head=subHead(`קניות בסופר · רמה ${c.L}`,'shopl');
  if(c.stage==='cards'){
   const x=shopP(c.cards[c.ci]);
   return head+`<div class="wrap shw"><div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div><h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
@@ -1184,7 +1184,7 @@ function vShop(){
   const rows=c.got.map(id=>{const x=shopP(id);return `<div class="rcr"><span class="rce">${x.e}</span><b>${esc(x.he)}</b><span class="en">${esc(x.en)}</span></div>`}).join('')||'<p class="rcd">העגלה ריקה</p>';
   return head+`<div class="wrap"><div class="rcpt"><div class="rch">🧾 קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
   ${c.ok?(c.unl?`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו!</p>`):`<p class="note" style="text-align:center">נאספו ${c.got.length} מתוך ${c.list.length} מוצרים. ${sh.top>c.L?'':'כדי לפתוח את הרמה הבאה, צריך לאסוף את כל המוצרים ברשימה.'}</p>`}
-  <button class="btn sun" data-a="shnew">קנייה חדשה</button>${sh.top>c.L&&c.L<10?`<button class="btn ghost" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1}</button>`:''}<button class="btn ghost" data-a="go" data-v="games">חזרה למשחקים</button></div>`;
+  <button class="btn sun" data-a="shnew">קנייה חדשה</button>${sh.top>c.L&&c.L<10?`<button class="btn ghost" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1}</button>`:''}<button class="btn ghost" data-a="go" data-v="shopl">לכל השלבים</button></div>`;
  }
  const nxt=c.got.length;
  const list=c.list.map((id,i)=>{const x=shopP(id),ok=c.got.includes(id);return `<li class="${ok?'ok':i===nxt?'nx':''}"><span class="chk">${ok?'✓':i+1}</span><span class="en">${esc(x.en)}</span></li>`}).join('');
@@ -1195,11 +1195,15 @@ function vShop(){
  <p class="shtip">${done?'הכול בעגלה!':'אספו את המוצרים <b>לפי הסדר</b> ברשימה. טעות מורידה לב.'}</p><div class="shelf">${shelf}</div></div>
  ${done?`<div class="shgo" role="status"><div class="shgoc">${echoFly(96)}<div class="shbub"><b class="en">Let's go to the checkout!</b><small>הולכים לקופה 🧾</small></div></div></div>`:''}`;
 }
-function vGames(){
+function vShopLevels(){
  const p=P(),sh=shopSt(p);
  const lv=Array.from({length:10},(_,i)=>{const L=i+1,ok=sh.pass[L],lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${ok?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?'🔒':ok?'⭐':L}</b><small>${SHOPN[i]}</small></button>`}).join('');
  const res=sh.cur&&['cards','shop','checkout'].includes(sh.cur.stage)?`<button class="btn sun" data-a="shlvl" data-v="${sh.cur.L}">להמשיך את הקנייה ברמה ${sh.cur.L}</button>`:'';
- return subHead('משחקים','home')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div>
+ return subHead('🛒 קניות בסופר','games')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div></div>`;
+}
+function vGames(){
+ const p=P(),sh=shopSt(p),done=Object.keys(sh.pass||{}).length;
+ return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/10 ⭐`:`🔒 ${SHOP_COST}`}</span></div></button>
  <button class="gmc trgm" data-a="trgo"><div class="gmh"><span class="gme">📷</span><div><b>מצלמים את המילה</b><small>מסע מסביב לעולם: לומדים מילים בגלויות ומצלמים אותן לאלבום.</small></div><span class="trgo">✈️</span></div></button>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
@@ -1525,7 +1529,7 @@ function vNoHearts(){
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
