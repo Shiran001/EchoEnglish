@@ -1361,7 +1361,7 @@ function vHub(){
  h+=`<div class="goal"><div><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span>${Math.min(tx,GOAL)}/${GOAL} נקודות</span></div><div class="bar"><i style="width:${Math.min(100,tx/GOAL*100)}%"></i></div></div>`;
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
  const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
- h+=`<div class="hub">${T('path','#3b5bfd',IC.star,'שיעורים',`${pathN}/${LESSONS.length} · מילים ומשפטים`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
+ h+=`<div class="hub">${T('qmap','#0369a1','🗺️','מפת המטמון',`${pathN}/${LESSONS.length} · הצילו את הקפטן`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
  h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר לב`:'מחזיר לב אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button><button class="lbfab" data-a="lbopen" aria-label="טבלת המובילים" title="טבלת המובילים">🏆</button></div>`;
  return h;
 }
@@ -1643,9 +1643,9 @@ function nextBtns(){
  if(k==='story'){const i=STORIES.findIndex((_,j)=>!p.done['st-'+j]);return (i>=0?`<button class="btn sun" data-a="story" data-v="${i}">לסיפור הבא: ${STORIES[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="stories">חזרה לסיפורים</button>`}
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
  const id=LESSONS.find(x=>!p.done[x]);
- if(!id)return `<button class="btn sun" data-a="go" data-v="path">חזרה לשיעורים</button>`;
+ if(!id)return `<button class="btn sun" data-a="go" data-v="qmap">חזרה למפה</button>`;
  const[ui,li]=id.split('-').map(Number);
- return `<button class="btn sun" data-a="startnext">לשיעור הבא: ${UNITS[ui].t} · ${LABS[li]}</button><button class="btn ghost" data-a="go" data-v="path">חזרה למסלול</button>`;
+ return `<button class="btn sun" data-a="startnext">לשיעור הבא: ${UNITS[ui].t} · ${LABS[li]}</button><button class="btn ghost" data-a="q:isle" data-v="auto">חזרה לאי</button>`;
 }
 function vResult(){
  if(R.kind==='daily')return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.counts?'כל הכבוד על התרגול!':'סיימתם את התרגול'}</h1><p>${R.counts?`קיבלתם ${R.xp} נקודות, והתרגול נחשב לשיעור היומי.`:'דילגתם על כל התרגילים, ולכן התרגול לא נחשב לשיעור היומי. נסו שוב כשנוח לכם!'}${R.skips&&R.counts?` דילגתם על ${R.skips} תרגילים.`:''}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div><button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button></div>`;
@@ -1669,16 +1669,17 @@ function vStart(){
 }
 function vNoHearts(){
  const p=P(),mins=Math.max(1,Math.ceil((HMS-(Date.now()-p.heartsAt))/60e3)),canRev=Object.keys(p.seen).length>=4;
- return `<div class="wrap res">${mascot(130,'sad')}<h1>נגמרו הלבבות</h1><p>לב חדש יגיע בעוד ${mins} דקות. ${canRev?'אפשר גם לעשות חזרה קצרה ולהרוויח לב עכשיו.':''}</p>${canRev?'<button class="btn sun" data-a="review">חזרה ותרגול</button>':''}<button class="btn ghost" data-a="go" data-v="path">חזרה למסלול</button></div>`;
+ return `<div class="wrap res">${mascot(130,'sad')}<h1>נגמרו הלבבות</h1><p>לב חדש יגיע בעוד ${mins} דקות. ${canRev?'אפשר גם לעשות חזרה קצרה ולהרוויח לב עכשיו.':''}</p>${canRev?'<button class="btn sun" data-a="review">חזרה ותרגול</button>':''}<button class="btn ghost" data-a="q:isle" data-v="auto">חזרה לאי</button></div>`;
 }
+function vQuest(){if(window.QUEST)return QUEST.view(V.screen);loadQuest().then(()=>render(true),()=>toast('לא הצלחנו לטעון את המפה. בדקו את החיבור לאינטרנט.'));return subHead('מפת המטמון','home')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המפה…</p></div>'}
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
- app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path'].includes(s)?vStreak():'');
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
- try{if(s==='write')wrBind();if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
+ try{if(s[0]==='q'&&window.QUEST)QUEST.after(s,top);if(s==='write')wrBind();if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
  if(app.querySelector('.dsl.nudge'))V.nudged=true;
  V.fx=null;
 }
@@ -1767,6 +1768,7 @@ app.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
  const a=b.dataset.a,v=b.dataset.v;
  if(a.startsWith('tr:')){if(window.TRAVEL)TRAVEL.act(a.slice(3),v,b);return}
+ if(a.startsWith('q:')){V.modal=null;loadQuest().then(()=>QUEST.act(a.slice(2),v,b));return}
  if(a==='pick'){S.cur=v;V.del=null;save();V.screen='home';render(true)}
  else if(a==='del'){V.del=v;render()}
  else if(a==='delyes'){S.dead[v]=Date.now();S.profiles=S.profiles.filter(p=>p.id!==v);if(S.cur===v)S.cur=null;V.del=null;save();render()}
@@ -1858,7 +1860,7 @@ app.addEventListener('click',ev=>{
  else if(a==='spquit'){clearInterval(spT);seq++;stopAll();V.screen='home';render(true)}
  else if(a==='chest'){const p=P(),ui=+v;if(!p.chest)p.chest={};if(p.chest[ui])return;const[x,y]=mid(b);p.chest[ui]=1;p.xp+=10;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=10;save();beep(true);buzz([20,40,20]);burst(x,y,60,1.2);floatTxt(x,y-30,'+10');render()}
  else if(a==='flip'){if(!L||L.st!=='ask')return;const fl=app.querySelector('.flip');if(!fl)return;const on=!fl.classList.contains('on');fl.classList.toggle('on',on);if(on&&!L.flip){L.flip=true;const fb=app.querySelector('.foot .btn');if(fb){fb.textContent='הבנתי, ממשיכים';fb.dataset.a='next'}}if(!on)say(sp(L.ex[L.i].w))}
- else if(a==='quit'){seq++;if(cur)cur.dead=true;stopAll();V.screen=({path:'path',abc:'abc',gram:'gram',story:'read'})[L&&L.kind]||'home';L=null;render(true)}
+ else if(a==='quit'){seq++;if(cur)cur.dead=true;stopAll();V.screen=({path:'qisle',abc:'abc',gram:'gram',story:'read'})[L&&L.kind]||'home';L=null;render(true)}
  else if(a==='start'){if(kindOf(v)==='path'&&!isOpenPath(v)&&!(V.modal&&V.modal.t==='vocab'&&V.modal.ok)){V.modal={t:'adv',id:v};render();return}V.modal=null;startLesson(v)}
  else if(a==='review')startLesson('review');
  else if(a==='place')startPlace();
@@ -1895,8 +1897,10 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t)};
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:''};
 const TRV='13';
+const QV='1';
+function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
 cloudBack().then(()=>{if(AU&&!syncing)cloudSync()});
