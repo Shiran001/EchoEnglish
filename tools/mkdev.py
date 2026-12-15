@@ -30,5 +30,6 @@ for a, b, n in R:
     s = s.replace(a, b)
 os.makedirs(os.path.join(dst, 'dev'), exist_ok=True)
 open(os.path.join(dst, 'dev', 'index.html'), 'w', encoding='utf-8').write(s)
-shutil.copy(os.path.join(src, 'travel.js'), os.path.join(dst, 'dev', 'travel.js'))
+for f in ('travel.js', 'quest.js'):
+    shutil.copy(os.path.join(src, f), os.path.join(dst, 'dev', f))
 print('dev/ test copy written to', os.path.join(dst, 'dev'))

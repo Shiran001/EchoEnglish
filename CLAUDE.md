@@ -15,13 +15,15 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
    - These live only in Supabase secrets or the Google console. If something needs one, tell Shiran where to paste it herself.
 5. **Before a release:**
    - Bump `CACHE` in `sw.js` (`echo-vNN`).
-   - If `travel.js` changed, bump `TRV` in `index.html` (`const TRV='NN'`). Otherwise phones keep the old file.
+   - If `travel.js` changed, bump `TRV` in `index.html` (`const TRV='NN'`); if `quest.js` changed, bump `QV`. Otherwise phones keep the old file.
 
 ## Files
 | File | What it is |
 |---|---|
 | `index.html` | The whole app in one file: CSS, HTML and vanilla JS. The main script is wrapped in a `{ … }` block, so its consts are **not** global. |
 | `travel.js` | Photo-trip game (מסע צילומים). Loaded lazily by `loadTravel()` as `travel.js?v=TRV`, and injects its own CSS. It talks to the app through `window.EchoAPI` and exposes `window.TRAVEL` = {view, act, LEVELS, I, words}. Actions use the `tr:*` prefix. |
+| `quest.js` | Treasure-hunt map (מפת המטמון) that replaced the lesson path: islands = letters island + one per unit, pins, captain progress bar, letters-island games (learn → dig → chest). Loaded lazily by `loadQuest()` as `quest.js?v=QV`. Screens `qmap`/`qisle`/`qlet`, actions `q:*`. Letter stages are stored as `p.done['ql-N']`; `p.qintro`, `p.qmig`, `p.qchest` are its flags. |
+| `audio/letters/` | 26 recorded clips (letter name + sound, ElevenLabs voice Odette). In `/dev/` they load from `../` via `EchoAPI.root`. |
 | `sw.js` | Service worker: offline cache and reminder notifications. |
 | `privacy.html` | Privacy policy, linked from Google OAuth consent. Contact: shiranswisa94@gmail.com. |
 | `dev/` | **Generated** test copy, only on `main`. Never edit by hand. Use `tools/mkdev.py`. |
@@ -54,7 +56,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
   - Store with streak freeze and mascot outfits, plus the streak-lost screen.
   - Leaderboard, reminders, and the admin dashboard.
 
-**Pitfall: global CSS collisions.** `travel.js` injects global CSS. Prefix every class it styles with `tr`, as in `.trvf` or `.trview`. A bare `.vf` once broke the vocabulary popup footer across the whole app.
+**Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app.
 
 ## Testing
 Use Playwright with `/usr/bin/google-chrome` (`--no-sandbox`). Start the server **in the same shell command** as the test, because it dies between commands:
