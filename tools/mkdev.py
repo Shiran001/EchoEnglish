@@ -32,4 +32,8 @@ os.makedirs(os.path.join(dst, 'dev'), exist_ok=True)
 open(os.path.join(dst, 'dev', 'index.html'), 'w', encoding='utf-8').write(s)
 for f in ('travel.js', 'quest.js'):
     shutil.copy(os.path.join(src, f), os.path.join(dst, 'dev', f))
+adst = os.path.join(dst, 'dev', 'audio')
+if os.path.isdir(adst):
+    shutil.rmtree(adst)
+shutil.copytree(os.path.join(src, 'audio'), adst)
 print('dev/ test copy written to', os.path.join(dst, 'dev'))
