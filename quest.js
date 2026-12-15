@@ -48,7 +48,7 @@ const css=`
 .qs-spk{width:58px;height:58px;border-radius:50%;border:0;background:#ffc93c;color:#1d2b64;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .qs-spk.sm{width:44px;height:44px}
 .qs-ex{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
-.qs-ex .qs-em{font-size:64px;line-height:1.1}
+.qs-em{font-size:64px;line-height:1.1}
 .qs-word{display:flex;justify-content:center;align-items:center;gap:6px;direction:ltr;margin:10px 0 4px;flex-wrap:wrap}
 .qs-word button.qs-ch{min-width:46px;height:56px;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card);color:var(--ink);font-size:30px;font-weight:800;padding:0 6px}
 .qs-word button.qs-ch.hit{background:#fff3bf;border-color:#f59f00;color:#7a4b00}
@@ -71,6 +71,13 @@ const css=`
 .qs-win .qs-chest svg{width:150px;height:150px}
 .qs-win .qs-chest.shut{animation:qswig 1.2s infinite}
 .qs-win h1{margin:8px 0}.qs-win p{color:var(--mute)}
+.qs-lives{font-size:16px;letter-spacing:1px;white-space:nowrap}
+.qs-rw button.qs-ch{min-width:60px;height:74px;font-size:46px}
+.qs-micw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px 0 6px}
+.qs-mic{width:92px;height:92px;border-radius:50%;border:0;background:#3b5bfd;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.22)}.qs-mic svg{width:40px;height:40px}
+.qs-mic.on{background:#e5484d;animation:qspulse 1.2s infinite}
+.qs-badmsg{text-align:center;color:var(--bad);font-weight:700;margin:8px 0}
+.qs-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qs-two .btn{margin:0}
 .qs-sand{position:relative}.qs-sand .qs-xmark{position:absolute;top:4px;inset-inline-end:10px;font-size:26px;color:#c92a2a;font-weight:900}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -78,13 +85,25 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 /* letters island: stages in a phonics order (letters that build words early), confusable letters apart */
 const LST=[['s','a','t','p'],['i','n','m','d'],['g','o','c','k'],['e','u','r','h'],['b','f','l'],['j','v','w','y'],['x','q','z'],['b','d','p','q']];
 const BOSS=7;
+/* the island's stage order: a short-word reading stage after every ~8 letters learned */
+const SEQ=[{k:'l',s:0},{k:'l',s:1},{k:'r',r:0},{k:'l',s:2},{k:'l',s:3},{k:'r',r:1},{k:'l',s:4},{k:'l',s:5},{k:'r',r:2},{k:'l',s:6},{k:'r',r:3},{k:'l',s:7}];
+const skey=x=>x.k==='l'?'ql-'+x.s:'qr-'+x.r;
+/* reading words: at most 4 letters, only letters taught before the stage. [word, emoji, Hebrew] */
+const RW=[
+ [['map','🗺️','מפה'],['sad','😢','עצוב'],['pin','📌','סיכה'],['man','👨','איש'],['pan','🍳','מחבת'],['dad','👨‍👧','אבא'],['ant','🐜','נמלה'],['sit','🪑','לשבת'],['nap','😴','תנומה'],['mint','🌿','נענע'],['sand','🏖️','חול'],['tap','🚰','ברז']],
+ [['dog','🐶','כלב'],['cat','🐱','חתול'],['sun','☀️','שמש'],['hat','🎩','כובע'],['red','🔴','אדום'],['cup','🥤','כוס'],['hug','🤗','חיבוק'],['egg','🥚','ביצה'],['run','🏃','לרוץ'],['nest','🪺','קן'],['duck','🦆','ברווז'],['rock','🪨','סלע'],['pot','🍲','סיר'],['ten','🔟','עשר'],['hen','🐔','תרנגולת'],['nut','🥜','אגוז']],
+ [['bed','🛏️','מיטה'],['frog','🐸','צפרדע'],['jam','🍓','ריבה'],['web','🕸️','רשת'],['van','🚐','טנדר'],['bus','🚌','אוטובוס'],['leg','🦵','רגל'],['wolf','🐺','זאב'],['yes','👍','כן'],['flag','🚩','דגל'],['lamp','💡','מנורה'],['bell','🔔','פעמון'],['fog','🌫️','ערפל'],['jet','✈️','מטוס סילון']],
+ [['box','📦','קופסה'],['fox','🦊','שועל'],['six','6️⃣','שש'],['zip','🤐','רוכסן'],['quiz','❓','חידון'],['wax','🕯️','שעווה'],['buzz','🐝','זמזום'],['zap','⚡','זבנג'],['yak','🐂','יאק'],['jog','🏃','ריצה קלה']]
+];
+const HOMO={sun:['son'],ant:['aunt'],nap:['knap'],quiz:['quizz'],hen:['hand'],jam:['jamb'],yes:['yeah'],red:['read'],ten:['tin'],tin:['ten'],buzz:['buzzed']};
+const RN=5,TRIES=3;
 /* example word per letter: a short-sound word that starts with the letter where possible */
 const EX={a:['apple','🍎','תפוח'],b:['ball','⚽','כדור'],c:['cat','🐱','חתול'],d:['dog','🐶','כלב'],e:['egg','🥚','ביצה'],f:['fish','🐟','דג'],g:['gift','🎁','מתנה'],h:['hat','🎩','כובע'],i:['insect','🐜','חרק'],j:['juice','🧃','מיץ'],k:['key','🔑','מפתח'],l:['lion','🦁','אריה'],m:['moon','🌙','ירח'],n:['nose','👃','אף'],o:['octopus','🐙','תמנון'],p:['pizza','🍕','פיצה'],q:['queen','👑','מלכה'],r:['rain','🌧️','גשם'],s:['sun','☀️','שמש'],t:['tent','⛺','אוהל'],u:['umbrella','☂️','מטרייה'],v:['van','🚐','טנדר'],w:['water','💧','מים'],x:['box','📦','קופסה'],y:['yellow','🟡','צהוב'],z:['zebra','🦓','זברה']};
 
 const P=()=>A.P(),U=()=>A.UNITS;
 const isl=()=>[{k:'abc',t:'אי האותיות',d:'26 אותיות, צליל אחר צליל',c:'#f08c00'}].concat(U().map((u,ui)=>({k:'u',ui,t:u.t,d:u.d,c:u.c,tip:u.tip})));
 const hasUnits=p=>U().some((_,ui)=>[0,1,2].some(li=>p.done[ui+'-'+li]));
-const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[LST.filter((_,s)=>p.done['ql-'+s]).length,LST.length];return[[0,1,2].filter(li=>p.done[I.ui+'-'+li]).length,3]};
+const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];return[[0,1,2].filter(li=>p.done[I.ui+'-'+li]).length,3]};
 const full=(p,i)=>{const[a,b]=cnt(p,i);return a===b};
 const open=(p,i)=>i<=1||full(p,i-1)||cnt(p,i)[0]>0;
 const curIsl=p=>{const L=isl();let c=L.findIndex((_,i)=>open(p,i)&&!full(p,i)&&!(i===0&&hasUnits(p)));if(c<0&&!full(p,0))c=0;return c};
@@ -131,9 +150,9 @@ function vIsle(){
  let h=A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div style="width:96px;flex:none">${land(I.c,i)}</div><div style="flex:1;min-width:0"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path">`;
  const X=[0,-56,0,56];
  if(I.k==='abc'){
-  const nx=LST.findIndex((_,s)=>!p.done['ql-'+s]);
-  LST.forEach((ls,s)=>{const d=!!p.done['ql-'+s],c=s===nx,o=d||s<=nx||nx<0,x=X[s%4];
-   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px;--c:${I.c}">${c?`<span class="qs-tag">${s?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="q:let" data-v="${s}" ${o?'':'disabled'} aria-label="שלב ${s+1}: ${ls.join(' ')}">${d?A.IC.check:o?(s===BOSS?'⚔️':ls.join('')):A.IC.lock}</button><span class="qs-lab">${s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
+  const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
+  SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
+   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
   h+=`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${op?A.IC.chestO:A.IC.chest}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
@@ -153,7 +172,7 @@ function newGame(s){
  if(s===BOSS){shuffle(ls).forEach(t=>rounds.push({t,show:false,n:3}));shuffle(ls).slice(0,2).forEach(t=>rounds.push({t,show:false,n:3}))}
  else{ls.forEach(t=>rounds.push({t,show:true,n:4}));shuffle(ls).slice(0,2).forEach(t=>rounds.push({t,show:false,n:3}))}
  preload(ls);
- return {s,ls,step:'learn',k:0,rounds,r:0,tiles:null,found:0,miss:0,opened:false};
+ return {type:'l',key:'ql-'+s,s,ls,step:'learn',k:0,rounds,r:0,tiles:null,found:0,miss:0,opened:false};
 }
 function mkTiles(g){
  const R=g.rounds[g.r],known=LST.slice(0,Math.max(1,g.s)).flat(),pool=[...new Set(g.ls.concat(g.s===BOSS?[]:known).filter(x=>x!==R.t))];
@@ -164,7 +183,8 @@ function steps(g){return g.ls.length*(g.s===BOSS?0:1)+g.rounds.length+1}
 function stepNo(g){const lc=g.s===BOSS?0:g.ls.length;return g.step==='learn'?g.k:g.step==='dig'?lc+g.r:lc+g.rounds.length}
 function vLet(){
  const g=Q.g;if(!g)return vIsle();
- const pct=Math.round(stepNo(g)/steps(g)*100);
+ if(g.type==='r'&&g.step!=='chest')return vRead(g);
+ const pct=g.type==='r'?100:Math.round(stepNo(g)/steps(g)*100);
  let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div></div><div class="wrap">`;
  if(g.step==='learn'){
   const l=g.ls[g.k],[w,e,he]=EX[l];
@@ -175,9 +195,45 @@ function vLet(){
   h+=`<div class="qs-beach qs-sand"><div class="qs-grid">${g.tiles.map((t,j)=>`<button class="${t.d?'dug':''}${Q.fx===j?' bad':''}" data-a="q:dig" data-v="${j}" ${t.d?'disabled':''} aria-label="${t.d?'נחפר':t.l}">${t.l}</button>`).join('')}</div><div class="qs-coins">${Array.from({length:R.n},(_,j)=>`<span class="${j<g.found?'on':''}">🪙</span>`).join('')}</div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.rounds.length}</p>`;
  }else{
   const pts=10+(g.miss?0:5);
-  h+=`<div class="qs-win">${g.opened?A.mascot(90,'happy'):''}<h1>${g.opened?'עוד חלק מהמפה!':'מצאתם תיבת אוצר!'}</h1><button class="qs-chest${g.opened?'':' shut'}" data-a="q:open" ${g.opened?'disabled':''} aria-label="לפתוח את התיבה">${g.opened?A.IC.chestO:A.IC.chest}</button>${g.opened?`<p>+${pts} נקודות${g.miss?'':' (כולל בונוס בלי טעויות)'} · הקפטן קרוב יותר</p>`:'<p>לחצו על התיבה כדי לפתוח</p>'}${g.opened?(g.s<LST.length-1?`<button class="btn sun" data-a="q:let" data-v="${g.s+1}">לשלב הבא</button><button class="btn ghost" data-a="q:back">חזרה לאי</button>`:`<button class="btn sun" data-a="q:back">חזרה לאי</button>`):''}</div>`;
+  h+=`<div class="qs-win">${g.opened?A.mascot(90,'happy'):''}<h1>${g.opened?'עוד חלק מהמפה!':'מצאתם תיבת אוצר!'}</h1><button class="qs-chest${g.opened?'':' shut'}" data-a="q:open" ${g.opened?'disabled':''} aria-label="לפתוח את התיבה">${g.opened?A.IC.chestO:A.IC.chest}</button>${g.opened?`<p>+${pts} נקודות${g.miss?'':' (כולל בונוס בלי טעויות)'} · הקפטן קרוב יותר</p><p class="qs-hint">חוזרים לאי…</p>`:'<p>לחצו על התיבה כדי לפתוח</p>'}</div>`;
  }
  return h+'</div>';
+}
+
+/* ---------- short-word reading stage ---------- */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null;
+function newRead(r){return {type:'r',key:'qr-'+r,r,words:shuffle(RW[r]).slice(0,RN),i:0,fails:0,miss:0,step:'read',ok:false,bad:false,heard:'',rec:false,err:'',self:!SRC,heardSelf:false,opened:false}}
+const toks=a=>String(a).toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
+const readOk=(w,alts)=>alts.some(a=>{const t=toks(a);return t.includes(w)||(HOMO[w]||[]).some(h=>t.includes(h))});
+function vRead(g){
+ if(g.step==='fail')return `<div class="wrap qs-win">${A.mascot(110,'sad')}<h1>השיעור לא הושלם</h1><p>היו ${TRIES} הקראות לא נכונות. לא נורא! אפשר לחזור לאותיות, להקשיב לצלילים, ולנסות שוב.</p><button class="btn sun" data-a="q:read" data-v="${g.r}">לנסות שוב</button><button class="btn ghost" data-a="q:back">חזרה לאי</button></div>`;
+ const [w,e,he]=g.words[g.i],pct=Math.round(g.i/RN*100);
+ let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span></div><div class="wrap">`;
+ h+=`<div class="qs-card"><p class="qs-hint" style="margin:0 0 8px">${g.ok?'נכון מאוד!':'קראו את המילה בקול'}</p>${g.ok?`<div class="qs-em">${e}</div>`:''}<div class="qs-word qs-rw">${[...w].map(ch=>`<button class="qs-ch" data-a="q:pl" data-v="${ch}">${ch}</button>`).join('')}</div>${g.ok?`<div class="qs-he">${he}</div>`:'<p class="qs-hint">נתקעתם? לחצו על אות כדי לשמוע את הצליל שלה</p>'}</div>`;
+ if(g.ok)h+=`<button class="btn ok" style="margin-top:16px" data-a="q:rnext">${g.i<RN-1?'למילה הבאה':'לתיבת האוצר!'}</button>`;
+ else if(g.self){
+  h+=g.heardSelf?`<p class="qs-ask">קראתם נכון?</p><div class="qs-two"><button class="btn ok" data-a="q:selfok">כן ✓</button><button class="btn bad" data-a="q:selfno">לא ✗</button></div>`:`<p class="qs-hint" style="text-align:center">קראו את המילה בקול, ואז בדקו את עצמכם</p><button class="btn sun" style="margin-top:10px" data-a="q:selfhear">${A.IC.spk} קראתי. תשמיעו לי</button>`;
+  if(SRC)h+=`<button class="lnk" data-a="q:mic1">לחזור לבדיקה עם המיקרופון</button>`;
+ }else{
+  h+=`<div class="qs-micw"><button class="qs-mic${g.rec?' on':''}" data-a="q:mic" aria-label="להקריא">${A.IC.mic}</button><b>${g.rec?'מקשיבים…':'לחצו ודברו'}</b></div>`;
+  if(g.bad)h+=`<p class="qs-badmsg">${g.heard?`שמענו: <bdi class="en">${A.esc(g.heard)}</bdi>. `:''}נסו שוב</p>`;
+  if(g.err)h+=`<p class="qs-badmsg">${g.err}</p>`;
+  h+=`<button class="lnk" data-a="q:selfmode">אין אפשרות לדבר עכשיו? בדיקה עצמית</button>`;
+ }
+ return h+'</div>';
+}
+function readFail(g){g.fails++;g.miss++;g.bad=true;A.beep(false);A.buzz(60);if(g.fails>=TRIES){g.step='fail';A.render(true)}else A.render(false)}
+function readGood(g){g.ok=true;g.bad=false;g.err='';A.beep(true);A.render(false);setTimeout(()=>A.say(g.words[g.i][0]),200);try{const el=document.querySelector('.qs-rw');if(el){const[x,y]=A.mid(el);A.burst(x,y,30,.9)}}catch(e){}}
+function listen(g){
+ if(!SRC){g.self=true;A.render(false);return}
+ try{if(REC)REC.abort()}catch(e){}
+ const w=g.words[g.i][0],r=new SRC();REC=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
+ g.rec=true;g.err='';A.render(false);
+ r.onresult=ev=>{if(Q.g!==g)return;const alts=[...ev.results[0]].map(a=>a.transcript);g.rec=false;g.heard=alts[0]||'';if(readOk(w,alts))readGood(g);else readFail(g)};
+ r.onerror=ev=>{if(Q.g!==g)return;g.rec=false;g.err=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'צריך לאשר גישה למיקרופון, או לעבור לבדיקה עצמית.':ev.error==='no-speech'?'לא שמענו כלום. נסו שוב, קרוב יותר לטלפון.':'משהו השתבש בהקלטה. נסו שוב.';A.render(false)};
+ r.onend=()=>{if(Q.g===g&&g.rec){g.rec=false;A.render(false)}};
+ try{r.start()}catch(e){g.rec=false;g.err='לא הצלחנו להפעיל את המיקרופון.';A.render(false)}
 }
 
 /* ---------- actions ---------- */
@@ -194,10 +250,18 @@ function act(a,v,b){
   if(i==null){const nx=A.LESSONS.find(id=>!p.done[id]);Q.i=nx?1+(+nx.split('-')[0]):curIsl(p)}else Q.i=i;
   A.V.screen='qisle';A.render(true);return}
  if(a==='let'){Q.g=newGame(+v);Q.i=0;A.V.screen='qlet';A.render(true);setTimeout(()=>{if(Q.g&&Q.g.step==='learn')playL(Q.g.ls[0])},350);return}
+ if(a==='read'){try{if(REC)REC.abort()}catch(e){}Q.g=newRead(+v);Q.i=0;A.V.screen='qlet';A.render(true);return}
  if(a==='pl'){if(/^[a-z]$/.test(v))playL(v);return}
  if(a==='sw'){A.say(v);return}
- if(a==='quit'||a==='back'){Q.g=null;Q.i=0;A.V.screen='qisle';A.render(true);return}
+ if(a==='quit'||a==='back'){try{if(REC)REC.abort()}catch(e){}Q.g=null;Q.i=0;A.V.screen='qisle';A.render(true);return}
  const g=Q.g;if(!g)return;
+ if(a==='mic'){if(!g.rec)listen(g);return}
+ if(a==='selfmode'){try{if(REC)REC.abort()}catch(e){}g.rec=false;g.self=true;g.heardSelf=false;A.render(false);return}
+ if(a==='mic1'){g.self=false;A.render(false);return}
+ if(a==='selfhear'){g.heardSelf=true;A.say(g.words[g.i][0]);A.render(false);return}
+ if(a==='selfok'){g.heardSelf=false;readGood(g);return}
+ if(a==='selfno'){g.heardSelf=false;readFail(g);return}
+ if(a==='rnext'){if(g.i<RN-1){g.i++;g.ok=false;g.bad=false;g.heard='';A.render(false)}else{g.step='chest';A.render(true)}return}
  if(a==='next'){if(g.k<g.ls.length-1){g.k++;A.render(true);playL(g.ls[g.k])}else{g.step='dig';g.r=0;g.tiles=null;A.render(true);setTimeout(()=>playL(g.rounds[0].t),300)}return}
  if(a==='dig'){const j=+v,t=g.tiles[j],R=g.rounds[g.r];if(!t||t.d)return;
   if(t.l===R.t){t.d=1;g.found++;playL(t.l);A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,14,.6)}catch(e){}
@@ -205,9 +269,10 @@ function act(a,v,b){
    if(g.found>=R.n)setTimeout(()=>{if(Q.g!==g)return;if(g.r<g.rounds.length-1){g.r++;g.tiles=null;A.render(false);playL(g.rounds[g.r].t)}else{g.step='chest';A.render(true)}},700);
   }else{g.miss++;A.beep(false);A.buzz(60);Q.fx=j;A.render(false);Q.fx=null;setTimeout(()=>playL(t.l),250)}
   return}
- if(a==='open'){if(g.opened)return;g.opened=true;const first=!p.done['ql-'+g.s];p.done['ql-'+g.s]=1;const pts=10+(g.miss?0:5);gain(p,pts);try{A.bumpStreak(p)}catch(e){}A.save();
+ if(a==='open'){if(g.opened)return;g.opened=true;const first=!p.done[g.key];p.done[g.key]=1;const pts=10+(g.miss?0:5);gain(p,pts);try{A.bumpStreak(p)}catch(e){}A.save();
   try{const[x,y]=A.mid(b);A.burst(x,y,60,1.2);A.floatTxt(x,y-40,'+'+pts)}catch(e){}A.beep(true);A.buzz([20,40,20]);A.render(false);
-  if(first&&LST.every((_,s)=>p.done['ql-'+s]))setTimeout(()=>A.toast('אי האותיות הושלם! הקפטן קרוב יותר 🏴‍☠️'),600);return}
+  setTimeout(()=>{if(Q.g!==g)return;Q.g=null;Q.i=0;A.V.screen='qisle';A.render(true)},2400);
+  if(first&&SEQ.every(x=>p.done[skey(x)]))setTimeout(()=>A.toast('אי האותיות הושלם! הקפטן קרוב יותר 🏴‍☠️'),600);return}
  if(a==='big'){if(!p.qchest)p.qchest={};if(p.qchest[v])return;p.qchest[v]=1;gain(p,20);A.save();try{const[x,y]=A.mid(b);A.burst(x,y,80,1.4);A.floatTxt(x,y-40,'+20')}catch(e){}A.beep(true);A.render(false);return}
 }
 function after(s,top){
@@ -215,5 +280,5 @@ function after(s,top){
  if(top&&s==='qisle'){const h=document.querySelector('.qs-node.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
 }
 function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
-window.QUEST={view,act,after,LST,isl,freed};
+window.QUEST={view,act,after,LST,SEQ,RW,isl,freed};
 })();
