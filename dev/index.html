@@ -1905,7 +1905,7 @@ document.addEventListener('keydown',ev=>{
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='7';
+const QV='8';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
