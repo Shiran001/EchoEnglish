@@ -32,7 +32,7 @@ os.makedirs(os.path.join(dst, 'dev'), exist_ok=True)
 open(os.path.join(dst, 'dev', 'index.html'), 'w', encoding='utf-8').write(s)
 for f in ('travel.js', 'quest.js'):
     shutil.copy(os.path.join(src, f), os.path.join(dst, 'dev', f))
-for d in ('img',):
+for d in ('img', 'video'):
     if os.path.isdir(os.path.join(src, d)):
         t = os.path.join(dst, 'dev', d)
         if os.path.isdir(t):

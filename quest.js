@@ -41,6 +41,7 @@ const css=`
 .qs-fog{position:absolute;inset:18% 4% 22%;pointer-events:none;opacity:.85}
 .qs-capisl{width:70%;max-width:260px}.qs-capisl b{font-size:17px}
 .qs-story{position:relative;background:linear-gradient(180deg,#0b1d3a,#0c4a6e);color:#fff;border-radius:28px;padding:0 18px 22px;text-align:center;margin-top:8px;overflow:hidden}
+.qs-story .qs-vid{display:block;width:calc(100% + 36px);margin:0 -18px 6px;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:#000}
 .qs-story svg.qs-scene{display:block;width:calc(100% + 36px);margin:0 -18px 4px;height:auto}
 .qs-story .qs-masc{margin-top:-58px;position:relative}
 .qs-story h1{font-size:28px;margin:6px 0 8px}.qs-story p{line-height:1.65;margin:8px 0;opacity:.95}.qs-story .qs-kept{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin-top:14px;font-weight:700}
@@ -175,7 +176,7 @@ const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidd
 /* ---------- views ---------- */
 function vStory(p){
  const kept=Object.keys(p.done||{}).length>0;
- return A.subHead('מפת המטמון','home')+`<div class="wrap"><div class="qs-story">${scene()}<div class="qs-masc">${A.mascot(96)}</div><h1>הקפטן נלכד!</h1><p>סערה גדולה הטביעה את הספינה, והקפטן של אקו נלקח לאי רחוק.</p><p>הדרך היחידה לחלץ אותו: לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">יוצאים למסע!</button></div>`;
+ return A.subHead('מפת המטמון','home')+`<div class="wrap"><div class="qs-story"><video class="qs-vid" src="${A.root}video/story.mp4?v=1" poster="${A.root}video/story-poster.jpg?v=1" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">יוצאים למסע!</button></div>`;
 }
 function vMap(){
  const p=P();
