@@ -24,8 +24,9 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 | `travel.js` | Photo-trip game (מסע צילומים). Loaded lazily by `loadTravel()` as `travel.js?v=TRV`, and injects its own CSS. It talks to the app through `window.EchoAPI` and exposes `window.TRAVEL` = {view, act, LEVELS, I, words}. Actions use the `tr:*` prefix. |
 | `quest.js` | Treasure-hunt map (מפת המטמון) that replaced the lesson path: islands = letters island + one per unit, pins, captain progress bar, letters-island games (learn → dig → chest). Loaded lazily by `loadQuest()` as `quest.js?v=QV`. Screens `qmap`/`qisle`/`qlet`, actions `q:*`. Letter stages are stored as `p.done['ql-N']`, short-word reading stages (speech recognition, 3 tries) as `p.done['qr-N']`; stage order is `SEQ`; `p.qintro`, `p.qmig`, `p.qchest` are its flags. |
 | `audio/letters/` | 26 recorded clips (letter name + sound, ElevenLabs voice Odette). `tools/mkdev.py` copies them into `dev/audio/` too. When you replace a clip, bump `AV` in quest.js (and `QV`). |
+| `img/logo.webp` | Shiran's "ECHO" logo (Echo holding the word). Use it wherever a logo is needed (welcome screen, story screen); the app icon stays separate. |
 | `img/` | Captain artwork: `captain.webp` (neutral), `captain-sad*.webp` (caged), `captain-happy*.webp` (freed), each with a `-head` bust, made with ElevenLabs gpt-image and background removed. Used by quest.js; bump `CV` there when replaced. `tools/mkdev.py` copies `img/` into `dev/`. |
-| `video/` | `story.mp4` (720p intro story film shown on the map's first-visit story screen) and its poster. Built from ElevenLabs Kling clips + voices + music; `tools/mkdev.py` copies it into `dev/`. |
+| `video/` | `story.mp4`: Shiran's final intro film ("Echo_Rescue", re-encoded to 720p) shown on the map's first-visit story screen, plus its poster. Bump `?v=` in quest.js when replaced; `tools/mkdev.py` copies it into `dev/`. |
 | `chestSvg(open)` | (in index.html, also `EchoAPI.chestSvg`) the treasure-chest drawing used at the end of every lesson/stage and on islands. |
 | `sw.js` | Service worker: offline cache and reminder notifications. |
 | `privacy.html` | Privacy policy, linked from Google OAuth consent. Contact: shiranswisa94@gmail.com. |
@@ -56,7 +57,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
   - Daily sentences, review, the 60-second challenge, and a placement test.
   - Letter-writing practice (`STK` stroke paths).
   - Supermarket game (`SHOP`, 10 levels) and the photo-trip game (`travel.js`).
-  - Store with streak freeze and mascot outfits, plus the streak-lost screen.
+  - Store with streak freeze and mascot outfits (`OUTFITS`/`OCATS`, incl. a pirate category), plus the streak-lost screen. Echo (with the worn outfit) stands by the current island on the map and the current stage on the island.
   - Leaderboard, reminders, and the admin dashboard.
 
 **Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app.
