@@ -23,7 +23,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 | `index.html` | The whole app in one file: CSS, HTML and vanilla JS. The main script is wrapped in a `{ … }` block, so its consts are **not** global. |
 | `travel.js` | Photo-trip game (מסע צילומים). Loaded lazily by `loadTravel()` as `travel.js?v=TRV`, and injects its own CSS. It talks to the app through `window.EchoAPI` and exposes `window.TRAVEL` = {view, act, LEVELS, I, words}. Actions use the `tr:*` prefix. |
 | `quest.js` | Treasure-hunt map (מפת המטמון) that replaced the lesson path: islands = letters island + one per unit, pins, captain progress bar, letters-island games (learn → dig → chest). Loaded lazily by `loadQuest()` as `quest.js?v=QV`. Screens `qmap`/`qisle`/`qlet`, actions `q:*`. Letter stages are stored as `p.done['ql-N']`, short-word reading stages (speech recognition, 3 tries) as `p.done['qr-N']`; stage order is `SEQ`; `p.qintro`, `p.qmig`, `p.qchest` are its flags. |
-| `audio/letters/` | 26 recorded clips (letter name + sound, ElevenLabs voice Odette). `tools/mkdev.py` copies them into `dev/audio/` too. |
+| `audio/letters/` | 26 recorded clips (letter name + sound, ElevenLabs voice Odette). `tools/mkdev.py` copies them into `dev/audio/` too. When you replace a clip, bump `AV` in quest.js (and `QV`). |
 | `sw.js` | Service worker: offline cache and reminder notifications. |
 | `privacy.html` | Privacy policy, linked from Google OAuth consent. Contact: shiranswisa94@gmail.com. |
 | `dev/` | **Generated** test copy, only on `main`. Never edit by hand. Use `tools/mkdev.py`. |
