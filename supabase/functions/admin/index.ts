@@ -55,6 +55,7 @@ Deno.serve(async (req) => {
         profiles: (r?.data?.profiles ?? []).map((p: Record<string, unknown>) => ({
           id: p.id, name: p.name, color: p.color, xp: p.xp ?? 0, streak: p.streak ?? 0, lastDay: p.lastDay ?? null,
           done: Object.keys((p.done as Record<string, unknown>) ?? {}), todayXp: p.todayXp ?? 0, todayDate: p.todayDate ?? null,
+          st: p.st ?? {}, chest: p.chest ?? {}, qchest: p.qchest ?? {},
         })),
       };
     }),

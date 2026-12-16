@@ -275,6 +275,12 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .adg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.adg small{display:block;color:var(--mute);font-size:13px}.adg b{font-size:15px}
 .addel{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}.addel p{margin:0 0 10px;font-size:15px}
 .adbar{height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}.adbar i{display:block;height:100%;background:#58cc02;border-radius:8px}
+.adis{display:grid;gap:6px;margin-top:12px}.adi{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;align-items:center;gap:8px;font-size:13px;font-weight:700}.adi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adi i{height:7px;border-radius:7px;background:var(--line);overflow:hidden}.adi i b{display:block;height:100%;background:var(--c);border-radius:7px}.adi small{color:var(--mute);min-width:30px;text-align:left}
+.adhard{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px}.adhard>span{background:var(--badBg);border-radius:10px;padding:3px 8px;font-weight:700}
+.adpc{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:1px 6px;margin-inline-start:4px;direction:ltr}.adpc.g{background:#d7f5c0;color:#2b6a00}.adpc.m{background:#ffeec2;color:#8a5a00}.adpc.b{background:#ffd9d6;color:#a3271c}
+.adexp{display:block;margin:10px auto 0}
+.adgr{margin-top:12px;border-top:2px solid var(--line);padding-top:8px}.adgr h4{margin:0 0 6px;font-size:14px}.adgr ul{list-style:none;margin:0;padding:0}.adgr li{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:13px;color:var(--mute)}.adgr li.d{color:inherit}.adck{width:18px;text-align:center;font-weight:900}.adgr li.d .adck{color:#58cc02}.adt{flex:1;min-width:0}.adn{color:var(--mute);font-size:11px}
+.adsub{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.adsub em{font-style:normal;opacity:.4;filter:grayscale(1);background:var(--line);border-radius:8px;padding:1px 5px}.adsub em.d{opacity:1;filter:none}
 .gamesb{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;background:#2f9e44;color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 rgba(0,0,0,.22);text-align:start}.gamesb .g{font-size:34px}.gamesb b{display:block;font-size:19px}.gamesb small{opacity:.9}
 .gmc{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:16px;margin-top:16px}
 .gmh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gme{font-size:44px;flex:none;width:56px;text-align:center;line-height:1}.gmh>div{flex:1;min-width:0}.gmh b{font-size:21px;display:block}.gmh small{color:var(--mute)}
@@ -876,6 +882,8 @@ function onEnter(){const e=L.ex[L.i];if(e.t==='intro'&&!e.w.abc){P().seen[e.w.en
 /* points shown during a lesson grow with progress; the no-mistakes bonus (+5) is added only at the end */
 const lessonBase=()=>L.kind==='review'?5:10;
 const lessonPts=()=>L.kind==='daily'?2*L.ok:Math.round(lessonBase()*Math.min(L.i,L.ex.length)/Math.max(1,L.ex.length));
+/* per-lesson stats for the admin dashboard: n tries, f finished, o correct of t answers, l last %, b best %, d last day */
+function stat(p,key,ok,mis,fin){if(!p.st)p.st={};const s=p.st[key]||{n:0,f:0,o:0,t:0,b:0},pc=Math.round(100*ok/Math.max(1,ok+mis));s.n++;if(fin)s.f++;s.o+=ok;s.t+=ok+mis;s.l=pc;s.b=Math.max(s.b||0,pc);s.d=day();p.st[key]=s}
 function finish(){
  const p=P(),k=L.kind,xp=k==='daily'?2*L.ok:k==='review'?5:10+(L.mis===0?5:0);
  p.xp+=xp;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=xp;
@@ -883,6 +891,7 @@ function finish(){
  if(counts)bumpStreak(p);
  if(k!=='abc')L.ex.forEach(e=>{if(e.w&&!e.w.abc)p.seen[e.w.en]=1;if(e.ws)e.ws.forEach(w=>p.seen[w.en]=1)});
  if(k==='review')p.hearts=Math.min(5,p.hearts+1);else if(k==='daily'){if(counts){const d=dState(p);d.heard=[1,1,1];d.done=true}}else p.done[L.id]=1;
+ if(k!=='place')stat(p,k==='review'||k==='daily'?k:L.id,L.ok,L.mis,1);
  R={xp,kind:k,id:L.id,counts,skips:L.skips||0,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
  save();if(counts)remStudied();V.screen='result';render(true);if(counts){beep(true);celebrate();buzz([20,60,20])}
 }
@@ -1027,6 +1036,7 @@ function mergeP(a,b){
  if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
  m.placed=a.placed||b.placed;m.spent=Math.max(a.spent||0,b.spent||0);
  m.trCred={...(a.trCred||{}),...(b.trCred||{})};
+ if(a.st||b.st){const x=a.st||{},y=b.st||{},o={};for(const k of new Set([...Object.keys(x),...Object.keys(y)])){const u=x[k],w=y[k];o[k]=!u?w:!w?u:((u.n||0)!==(w.n||0)?((u.n||0)>(w.n||0)?u:w):((u.t||0)>=(w.t||0)?u:w))}m.st=o}
  if(a.trav||b.trav){const x=a.trav||{lv:{}},y=b.trav||{lv:{}},base=(m.trav||x),lv={};for(const k of new Set([...Object.keys(x.lv||{}),...Object.keys(y.lv||{})])){const u=(x.lv||{})[k]||{},w=(y.lv||{})[k]||{},bb=(base.lv||{})[k]||u;lv[k]={...bb,open:{...(u.open||{}),...(w.open||{})},lab:{...(u.lab||{}),...(w.lab||{})},alb:{...(u.alb||{}),...(w.alb||{})},stamp:Math.max(u.stamp||0,w.stamp||0)}}m.trav={...base,lv}}
  if(a.wk||b.wk){const x=a.wk,y=b.wk;m.wk=!x?y:!y?x:x.k===y.k?{k:x.k,base:Math.min(x.base,y.base)}:(x.k>y.k?x:y)}
  if(a.lb||b.lb)m.lb=(a.lb&&b.lb)?((a.lb.at||0)>=(b.lb.at||0)?a.lb:b.lb):(a.lb||b.lb);m.owned={...(a.owned||{}),...(b.owned||{})};
@@ -1100,6 +1110,30 @@ async function adminLoad(){
 const dNum=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime()};
 const daysAgo=s=>{const t=dNum(s);if(t==null)return null;const n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime()-t)/864e5)};
 const agoTxt=k=>k==null?'עוד לא למד/ה':k<=0?'היום':k===1?'אתמול':`לפני ${k} ימים`;
+const pctOf=s=>s&&s.t?Math.round(100*s.o/s.t):null;
+const pcTag=s=>{const v=pctOf(s);if(v==null)return '';return `<span class="adpc ${v>=85?'g':v>=65?'m':'b'}" title="${s.o} נכונות מתוך ${s.t} · ${s.n} ניסיונות">${v}%</span>`};
+function admMore(p){
+ const Q=window.QUEST,st=p.st||{},open=V.admOpen===p.id;
+ const isl=Q&&Q.report?Q.report(p.done,st):null;
+ const names={review:'חזרה',daily:'משפטי היום'};
+ GRAM.forEach((g,i)=>names['g-'+i]='דקדוק: '+g.t);STORIES.forEach((x,i)=>names['st-'+i]='סיפור: '+x.t);ABC.forEach((g,i)=>names['a-'+i]='אותיות: '+g.t);
+ if(isl)isl.forEach(I=>I.items.forEach(x=>{names[x.k]=(I.items.length===3?I.t+': ':'')+x.t+(x.en?' '+x.en:'');(x.sub||[]).forEach(y=>names[y.k]=x.t+' · '+y.t)}));
+ const hard=Object.entries(st).filter(([k,s])=>s.t>=4&&pctOf(s)<80).sort((a,b)=>pctOf(a[1])-pctOf(b[1])).slice(0,3);
+ let h='';
+ if(isl)h+=`<div class="adis">${isl.map(I=>`<div class="adi" style="--c:${esc(I.c)}"><span>${esc(I.t)}</span><i><b style="width:${Math.round(100*I.n/I.items.length)}%"></b></i><small>${I.n===I.items.length?'✓':I.n+'/'+I.items.length}</small></div>`).join('')}</div>`;
+ if(hard.length)h+=`<div class="adhard"><small>מתקשה ב:</small>${hard.map(([k,s])=>`<span>${esc(names[k]||k)} ${pcTag(s)}</span>`).join('')}</div>`;
+ h+=`<button class="lnk adexp" data-a="admexp" data-v="${esc(p.id)}">${open?'הסתרת הפירוט ▲':'פירוט מלא: שלבים ואחוזי הצלחה ▼'}</button>`;
+ if(!open)return h;
+ const row=x=>`<li class="${x.d?'d':''}"><span class="adck">${x.d?'✓':'○'}</span><span class="adt">${esc(x.t)}${x.en?` <bdi dir="ltr" class="en">${esc(x.en)}</bdi>`:''}${x.sub?`<span class="adsub">${x.sub.map(y=>`<em class="${y.d?'d':''}" title="${esc(y.t)}">${y.t.split(' ')[0]}${pcTag(y.s)}</em>`).join('')}</span>`:''}</span>${pcTag(x.s)}${x.s&&x.s.n>1?`<small class="adn">${x.s.n} ניסיונות</small>`:''}</li>`;
+ const grp=(t,items)=>items.length?`<div class="adgr"><h4>${t}</h4><ul>${items.map(row).join('')}</ul></div>`:'';
+ if(isl)isl.forEach(I=>{if(I.n||I.items.some(x=>x.s))h+=grp(esc(I.t),I.items)});else h+=`<p class="note">טוענים את המפה…</p>`;
+ const D=new Set(p.done),it=(k,t)=>({k,t,d:D.has(k),s:st[k]||null});
+ const g=GRAM.map((x,i)=>it('g-'+i,x.t)).filter(x=>x.d||x.s),sto=STORIES.map((x,i)=>it('st-'+i,x.t)).filter(x=>x.d||x.s);
+ h+=grp('דקדוק',g)+grp('סיפורים',sto);
+ const ex=['review','daily'].filter(k=>st[k]).map(k=>({...it(k,names[k]),d:true}));if(ex.length)h+=grp('תרגול',ex);
+ if(!Object.keys(st).length)h+=`<p class="note">אחוזי הצלחה נאספים מהשיעור הבא שהלומד/ת יסיים.</p>`;
+ return h;
+}
 function vAdmin(){
  const A=V.adm||{};let b;
  if(A.busy||!A.data&&!A.err)b=`<p class="note" style="text-align:center;margin-top:40px">טוענים את הנתונים…</p>`;
@@ -1114,7 +1148,7 @@ function vAdmin(){
    const cnt=pre=>p.done.filter(x=>x.startsWith(pre)).length;
    return `<div class="adc"><div class="adh"><span class="av" style="background:${esc(p.color||'#888')}">${esc((p.name||'?').slice(0,1))}</span><div><b>${esc(p.name||'')}</b><small class="en">${esc(p.email)}</small></div><span class="adst" title="רצף">${feather(t,20,!(p.k===0))}${st}</span></div>
    <div class="adg"><div><small>נקודות</small><b>${p.xp}</b></div><div><small>למידה אחרונה</small><b>${agoTxt(p.k)}</b></div><div><small>שיעורים</small><b>${path.length}/${LESSONS.length}</b></div><div><small>נמצא/ת ב</small><b>${cu?`יחידה ${UNITS.indexOf(cu)+1}: ${esc(cu.t)}`:'סיים/ה הכול 🎉'}</b></div><div><small>סיפורים</small><b>${cnt('st-')}/${STORIES.length}</b></div><div><small>דקדוק</small><b>${cnt('g-')}/${GRAM.length}</b></div></div>
-   <div class="adbar"><i style="width:${Math.round(100*path.length/LESSONS.length)}%"></i></div>
+   <div class="adbar"><i style="width:${Math.round(100*path.length/LESSONS.length)}%"></i></div>${admMore(p)}
    ${DEVBUILD?V.admDel===p.id?`<div class="addel"><p><b>למחוק את הפרופיל של ${esc(p.name)}?</b> הפרופיל וכל ההתקדמות שלו יימחקו מהגיבוי, ומהטלפונים של החשבון בפעם הבאה שייפתחו. אי אפשר לבטל.</p><div class="two eq"><button class="btn ghost" data-a="admdeln">ביטול</button><button class="btn bad" data-a="admdely" data-v="${esc(p.uid)}|${esc(p.id)}">כן, למחוק</button></div></div>`:`<button class="lnk" data-a="admdel" data-v="${esc(p.id)}">מחיקת הפרופיל</button>`:''}</div>`;
   };
   const noP=acc.filter(a=>!a.profiles.length);
@@ -1798,7 +1832,8 @@ app.addEventListener('click',ev=>{
  else if(a==='skclose'){V.sk=null;render()}
  else if(a==='remon')remOn();
  else if(a==='clogin')cloudLogin();
- else if(a==='admin'){V.screen='admin';render(true);adminLoad()}
+ else if(a==='admin'){V.screen='admin';render(true);adminLoad();loadQuest().then(()=>{if(V.screen==='admin')render()},()=>{})}
+ else if(a==='admexp'){V.admOpen=V.admOpen===v?null:v;render()}
  else if(a==='admload')adminLoad();
  else if(a==='shlvl')shopOpen(+v);
  else if(a==='lostok'||a==='loststore'){const p=P();p.lostAt=p.lastDay;V.lost=null;save();V.screen=a==='lostok'?'home':'store';render(true)}
@@ -1905,9 +1940,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='23';
+const QV='24';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
