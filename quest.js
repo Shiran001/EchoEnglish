@@ -55,7 +55,7 @@ const css=`
 .qs-node.lock .qs-lab{color:#8a7350}
 .qs-node .qs-tag{position:absolute;top:-28px;background:#e5484d;color:#fff;font-size:12px;font-weight:800;border-radius:10px;padding:3px 10px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15);z-index:2}
 .qs-node .qs-x{position:absolute;top:4px;inset-inline-end:2px;font-size:26px;font-weight:900;color:#e03131;transform:rotate(-10deg);text-shadow:0 2px 0 rgba(255,255,255,.7)}
-.qs-node .vchip{margin-top:6px;background:#fff}
+.qs-node .vchip{margin-top:6px;background:#fff;color:#5c3d1e;border-color:#c99a52}
 .qs-node.chest>button.qs-st{width:104px;height:96px;border:0;border-radius:0;background:none;box-shadow:none}
 .qs-node.chest>button.qs-st svg{width:104px;height:96px}
 .qs-node.chest.ready>button.qs-st{animation:qswig 1.2s infinite}
