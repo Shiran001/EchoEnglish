@@ -400,6 +400,8 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .sk .left{margin:6px 0 14px;color:var(--ink)}.sk .left b{font-size:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:380px){.node{transform:translateX(calc(var(--x)*.6))}.intro .big{font-size:38px}.opt{font-size:17px}}
+.rchest{display:block;margin:6px auto 0;width:120px;height:120px;border:0;background:none;color:#8b5a2b;padding:0}.rchest svg{width:120px;height:120px}.rchest.shut{animation:rwig 1.2s infinite}
+@keyframes rwig{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}}
 </style>
 </head>
 <body>
@@ -880,7 +882,7 @@ function finish(){
  if(counts)bumpStreak(p);
  if(k!=='abc')L.ex.forEach(e=>{if(e.w&&!e.w.abc)p.seen[e.w.en]=1;if(e.ws)e.ws.forEach(w=>p.seen[w.en]=1)});
  if(k==='review')p.hearts=Math.min(5,p.hearts+1);else if(k==='daily'){if(counts){const d=dState(p);d.heard=[1,1,1];d.done=true}}else p.done[L.id]=1;
- R={xp,kind:k,counts,skips:L.skips||0,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
+ R={xp,kind:k,id:L.id,counts,skips:L.skips||0,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
  save();if(counts)remStudied();V.screen='result';render(true);if(counts){beep(true);celebrate();buzz([20,60,20])}
 }
 
@@ -1641,9 +1643,8 @@ function nextBtns(){
  if(k==='story'){const i=STORIES.findIndex((_,j)=>!p.done['st-'+j]);return (i>=0?`<button class="btn sun" data-a="story" data-v="${i}">לסיפור הבא: ${STORIES[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="stories">חזרה לסיפורים</button>`}
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
  const id=LESSONS.find(x=>!p.done[x]);
- if(!id)return `<button class="btn sun" data-a="go" data-v="qmap">חזרה למפה</button>`;
- const[ui,li]=id.split('-').map(Number);
- return `<button class="btn sun" data-a="startnext">לשיעור הבא: ${UNITS[ui].t} · ${LABS[li]}</button><button class="btn ghost" data-a="q:isle" data-v="auto">חזרה לאי</button>`;
+ if(!id&&!R.id)return `<button class="btn sun" data-a="go" data-v="qmap">חזרה למפה</button>`;
+ return R.opened?`<button class="rchest" disabled aria-label="התיבה נפתחה">${IC.chestO}</button><p class="note">עוד חלק מהמפה! חוזרים לאי…</p>`:`<button class="rchest shut" data-a="rchest" aria-label="לפתוח את התיבה">${IC.chest}</button><p class="note">פתחו את התיבה כדי לחזור לאי</p>`;
 }
 function vResult(){
  if(R.kind==='daily')return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.counts?'כל הכבוד על התרגול!':'סיימתם את התרגול'}</h1><p>${R.counts?`קיבלתם ${R.xp} נקודות, והתרגול נחשב לשיעור היומי.`:'דילגתם על כל התרגילים, ולכן התרגול לא נחשב לשיעור היומי. נסו שוב כשנוח לכם!'}${R.skips&&R.counts?` דילגתם על ${R.skips} תרגילים.`:''}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div><button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button></div>`;
@@ -1862,6 +1863,7 @@ app.addEventListener('click',ev=>{
  else if(a==='start'){if(kindOf(v)==='path'&&!isOpenPath(v)&&!(V.modal&&V.modal.t==='vocab'&&V.modal.ok)){V.modal={t:'adv',id:v};render();return}V.modal=null;startLesson(v)}
  else if(a==='review')startLesson('review');
  else if(a==='place')startPlace();
+ else if(a==='rchest'){if(R.opened)return;let xy=null;try{xy=mid(b)}catch(e){}R.opened=1;render(false);if(xy){burst(xy[0],xy[1],60,1.2)}beep(true);buzz([20,40,20]);const isl=1+(+String(R.id||'0-0').split('-')[0]);setTimeout(()=>{if(V.screen==='result'&&R&&R.opened)loadQuest().then(()=>QUEST.act('isle',String(isl)))},2200)}
  else if(a==='startnext'){const id=LESSONS.find(x=>!P().done[x]);if(id)startLesson(id)}
  else if(a==='idk'){if(L.st!=='ask')return;L.sel='\u0000';L.built=[];check()}
  else if(a==='speak')say(v);
