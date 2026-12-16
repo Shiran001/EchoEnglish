@@ -147,7 +147,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-ropes.sail .qs-boat{animation:qssail 1.4s ease-in forwards}
 @keyframes qssail{to{transform:translateX(-120vw) rotate(-6deg)}}
 .qs-flag{font-size:24px}
-.qs-bsea{position:relative;height:330px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 30%,#0ea5e9 70%,#0369a1 100%)}
+.qs-bsea{position:relative;height:380px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 30%,#0ea5e9 70%,#0369a1 100%)}
 .qs-bottle{position:absolute;left:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;animation:qsdrift var(--dur) linear infinite;z-index:2}
 .qs-bottle span{font-size:40px;transform:rotate(-30deg);filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
 .qs-bottle b{margin-top:-6px;background:#fff8e6;border:3px solid #8b5a2b;border-radius:12px;padding:0 10px;font:900 26px Georgia,serif;color:#5c3d1e}
@@ -338,7 +338,7 @@ function vMatch(g){
   const done=Object.keys(g.pairs).length===5;
   h+=`<div class="qs-ask">${done?'כל הצי מחובר! ⛵':'חברו כל ספינה לסירה עם אותה אות'}</div><div class="qs-ropes${done?' sail':''}"><svg class="qs-ropesvg" aria-hidden="true"></svg><div class="qs-col">${g.up.map(l=>`<button class="qs-boat big${g.pairs[l]?' ok':''}${g.sel&&g.sel.u&&g.sel.l===l?' sel':''}" data-a="q:rope" data-v="u:${l}" data-l="u${l}" ${g.pairs[l]?'disabled':''}><span class="qs-sail">⛵</span><b><bdi>${UP(l)}</bdi></b></button>`).join('')}</div><div class="qs-col">${g.lo.map(l=>`<button class="qs-boat${g.pairs[l]?' ok':''}${g.sel&&!g.sel.u&&g.sel.l===l?' sel':''}" data-a="q:rope" data-v="l:${l}" data-l="l${l}" ${g.pairs[l]?'disabled':''}><span class="qs-sail">🛶</span><b><bdi>${l}</bdi></b></button>`).join('')}</div></div><p class="qs-hint" style="text-align:center">לחצו על ספינה ואז על הסירה שמתאימה לה</p>`;
  }else if(g.id==='bottle'){const R=g.rounds[g.r],dur=Math.max(4,7.5-g.r*.4);
-  h+=`<div class="qs-ask">תפסו את הבקבוק של <bdi class="en">${UP(R.t)}</bdi> <span class="qs-flag">🏴‍☠️</span></div><div class="qs-bsea" style="--dur:${dur}s">${R.opts.map((o,j)=>`<button class="qs-bottle" data-a="q:bot" data-v="${j}" style="top:${14+j*22}%;animation-delay:${(-j*dur/4-Math.random()*.8).toFixed(2)}s;${j%2?'animation-direction:reverse;':''}" aria-label="בקבוק ${o}"><span>🍾</span><b><bdi>${o}</bdi></b></button>`).join('')}<div class="qs-bwave"></div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
+  h+=`<div class="qs-ask">תפסו את הבקבוק של <bdi class="en">${UP(R.t)}</bdi> <span class="qs-flag">🏴‍☠️</span></div><div class="qs-bsea" style="--dur:${dur}s">${R.opts.map((o,j)=>`<button class="qs-bottle" data-a="q:bot" data-v="${j}" style="top:calc(${j} * (100% - 130px) / 3 + 8px);animation-delay:${(-j*dur/4-Math.random()*.8).toFixed(2)}s;${j%2?'animation-direction:reverse;':''}" aria-label="בקבוק ${o}"><span>🍾</span><b><bdi>${o}</bdi></b></button>`).join('')}<div class="qs-bwave"></div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
  }else{
   h+=`<div class="qs-ask">מצאו זוגות: אות גדולה ואותה אות קטנה</div><div class="qs-mem">${g.cards.map((c,j)=>`<button class="qs-card${c.o||c.d?' op':''}${c.d?' dn':''}" data-a="q:mem" data-v="${j}" ${c.d?'disabled':''} aria-label="${c.o||c.d?(c.u?UP(c.l):c.l):'קלף הפוך'}"><span class="b">🧭</span><span class="f"><bdi>${c.u?UP(c.l):c.l}</bdi></span></button>`).join('')}</div>`;
  }
