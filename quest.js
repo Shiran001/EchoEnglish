@@ -205,7 +205,9 @@ function vLet(){
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 let REC=null;
 function newRead(r){return {type:'r',key:'qr-'+r,r,words:shuffle(RW[r]).slice(0,RN),i:0,fails:0,miss:0,step:'read',ok:false,bad:false,heard:'',rec:false,err:'',self:!SRC,heardSelf:false,opened:false}}
-const toks=a=>String(a).toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
+/* speech recognition often writes numbers as digits ("10" for ten), so spell them out before comparing */
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const toks=a=>String(a).toLowerCase().replace(/\d+/g,d=>' '+(NUMW[+d]||d)+' ').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
 const readOk=(w,alts)=>alts.some(a=>{const t=toks(a);return t.includes(w)||(HOMO[w]||[]).some(h=>t.includes(h))});
 function vRead(g){
  if(g.step==='fail')return `<div class="wrap qs-win">${A.mascot(110,'sad')}<h1>השיעור לא הושלם</h1><p>היו ${TRIES} הקראות לא נכונות. לא נורא! אפשר לחזור לאותיות, להקשיב לצלילים, ולנסות שוב.</p><button class="btn sun" data-a="q:read" data-v="${g.r}">לנסות שוב</button><button class="btn ghost" data-a="q:back">חזרה לאי</button></div>`;
@@ -281,5 +283,5 @@ function after(s,top){
  if(top&&s==='qisle'){const h=document.querySelector('.qs-node.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
 }
 function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
-window.QUEST={view,act,after,LST,SEQ,RW,isl,freed};
+window.QUEST={view,act,after,LST,SEQ,RW,isl,freed,readOk};
 })();
