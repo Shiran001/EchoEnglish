@@ -14,7 +14,9 @@ const css=`
 .qs-capimg.free{animation:qshop 1.2s ease-in-out infinite}
 @keyframes qssway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @keyframes qshop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10%)}60%{transform:translateY(-10%) rotate(3deg)}}
-.qs-cap svg{flex:none}.qs-cap>div{flex:1;min-width:0}.qs-cap b{display:block;font-size:17px}.qs-cap small{opacity:.85;font-size:13px}
+.qs-cap svg{flex:none}
+button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
+.qs-capmore{position:absolute;top:10px;left:14px;font-size:12px;font-weight:800;color:#ffd43b;opacity:.9}.qs-cap>div{flex:1;min-width:0}.qs-cap b{display:block;font-size:17px}.qs-cap small{opacity:.85;font-size:13px}
 .qs-bar{height:13px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px;box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}.qs-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd43b,#ff922b);transition:width .8s;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 .qs-sea{position:relative;border-radius:28px;padding:84px 10px 26px;background:linear-gradient(180deg,#4cc9f0 0%,#1e9bd7 35%,#0b6fa8 75%,#075985 100%);overflow:hidden;box-shadow:inset 0 0 0 6px rgba(255,255,255,.12),0 6px 0 rgba(0,0,0,.12)}
 .qs-sea::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.22) 0 2px,transparent 3px) 0 0/46px 38px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.14) 0 2px,transparent 3px) 0 0/58px 52px;pointer-events:none}
@@ -179,15 +181,16 @@ const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidd
 /* ---------- views ---------- */
 function vStory(p){
  const kept=Object.keys(p.done||{}).length>0;
- return A.subHead('מפת המטמון','home')+`<div class="wrap"><div class="qs-story"><img class="qs-logo" src="${A.root}img/logo.webp?v=1" alt="Echo" width="240" height="122"><video class="qs-vid" src="${A.root}video/story.mp4?v=3" poster="${A.root}video/story-poster.jpg?v=3" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">יוצאים למסע!</button></div>`;
+ return A.subHead('מפת המטמון',p.qintro?'qmap':'home')+`<div class="wrap"><div class="qs-story"><img class="qs-logo" src="${A.root}img/logo.webp?v=1" alt="Echo" width="240" height="122"><video class="qs-vid" src="${A.root}video/story.mp4?v=3" poster="${A.root}video/story-poster.jpg?v=3" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">${p.qintro?'חזרה למפה':'יוצאים למסע!'}</button></div>`;
 }
 function vMap(){
  const p=P();
  if(!p.qmig)migrate(p);
+ if(Q.story){Q.story=0;return vStory(p)}
  if(!p.qintro)return vStory(p);
  const L=isl(),fr=freed(p),cur=curIsl(p);
  let h=A.subHead('מפת המטמון','home',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap">`;
- h+=`<div class="qs-cap">${captain(fr,L.length)}<div><b>${fr>=L.length?'הקפטן חופשי! 🎉':'הצילו את הקפטן'}</b><small>${fr} מתוך ${L.length} איים הושלמו</small><div class="qs-bar"><i style="width:${Math.round(fr/L.length*100)}%"></i></div></div></div>`;
+ h+=`<button class="qs-cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן">${captain(fr,L.length)}<div><b>${fr>=L.length?'הקפטן חופשי! 🎉':'הצילו את הקפטן'}</b><small>${fr} מתוך ${L.length} איים הושלמו</small><div class="qs-bar"><i style="width:${Math.round(fr/L.length*100)}%"></i></div></div><span class="qs-capmore">▶ הסיפור</span></button>`;
  h+=`<div class="qs-sea">${compass()}${waves(120,0)}${waves(420,-2)}${waves(760,-4)}${waves(1100,-1)}${waves(1450,-3)}`;
  L.forEach((I,i)=>{
   const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
@@ -305,7 +308,8 @@ function migrate(p){
 }
 function act(a,v,b){
  const p=P();
- if(a==='intro'){p.qintro=1;A.save();A.render(true);return}
+ if(a==='intro'){p.qintro=1;Q.story=0;A.save();A.render(true);return}
+ if(a==='story'){Q.story=1;A.render(true);return}
  if(a==='isle'){const L=isl(),i=v==='auto'?null:+v;
   if(i!=null&&!open(p,i)){A.toast('האי הזה ייפתח אחרי שתשלימו את האי הקודם');return}
   if(i==null){const nx=A.LESSONS.find(id=>!p.done[id]);Q.i=nx?1+(+nx.split('-')[0]):curIsl(p)}else Q.i=i;
