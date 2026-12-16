@@ -159,10 +159,10 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 @keyframes qsdrift{0%{transform:translateX(-90px) translateY(0)}25%{transform:translateX(22vw) translateY(-6px)}50%{transform:translateX(46vw) translateY(4px)}75%{transform:translateX(70vw) translateY(-5px)}100%{transform:translateX(105vw) translateY(0)}}
 .qs-bwave{position:absolute;left:0;right:0;bottom:0;height:40px;background:radial-gradient(circle at 20px 0,transparent 18px,rgba(255,255,255,.25) 19px,transparent 21px) 0 0/40px 40px}
 .qs-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.qs-card{position:relative;height:92px;border:0;border-radius:16px;background:linear-gradient(160deg,#8b5a2b,#5c3a1a);box-shadow:0 5px 0 #3d2610;color:#fff;font:900 40px Georgia,serif}
-.qs-card .f{display:none}.qs-card .b{font-size:34px}
-.qs-card.op{background:#fff8e6;box-shadow:0 5px 0 #c99a52;color:#5c3d1e}.qs-card.op .f{display:block}.qs-card.op .b{display:none}
-.qs-card.dn{background:#d3f9d8;box-shadow:0 5px 0 #2f9e44;color:#2b8a3e}
+.qs-mcard{position:relative;height:92px;border:0;border-radius:16px;background:linear-gradient(160deg,#8b5a2b,#5c3a1a);box-shadow:0 5px 0 #3d2610;color:#fff;font:900 40px Georgia,serif}
+.qs-mcard .f{display:none}.qs-mcard .b{font-size:34px}
+.qs-mcard.op{background:#fff8e6;box-shadow:0 5px 0 #c99a52;color:#5c3d1e}.qs-mcard.op .f{display:block}.qs-mcard.op .b{display:none}
+.qs-mcard.dn{background:#d3f9d8;box-shadow:0 5px 0 #2f9e44;color:#2b8a3e}
 .qs-lives{font-size:16px;letter-spacing:1px;white-space:nowrap}
 .qs-rw button.qs-ch{min-width:62px;height:76px;font-size:46px;font-family:Georgia,'Times New Roman',serif}
 .qs-micw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px 0 6px}
@@ -344,7 +344,7 @@ function vMatch(g){
  }else if(g.id==='bottle'){const R=g.rounds[g.r],dur=Math.max(4,7.5-g.r*.4);
   h+=`<div class="qs-ask">תפסו את הבקבוק של <bdi class="en">${UP(R.t)}</bdi> <span class="qs-flag">🏴‍☠️</span></div><div class="qs-bsea" style="--dur:${dur}s">${R.opts.map((o,j)=>`<button class="qs-bottle" data-a="q:bot" data-v="${j}" style="top:calc(${j} * (100% - 130px) / 3 + 8px);animation-delay:${(-j*dur/4-Math.random()*.8).toFixed(2)}s;${j%2?'animation-direction:reverse;':''}" aria-label="בקבוק ${o}"><span>🍾</span><b><bdi>${o}</bdi></b></button>`).join('')}<div class="qs-bwave"></div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
  }else{
-  h+=`<div class="qs-ask">מצאו זוגות: אות גדולה ואותה אות קטנה</div><div class="qs-mem">${g.cards.map((c,j)=>`<button class="qs-card${c.o||c.d?' op':''}${c.d?' dn':''}" data-a="q:mem" data-v="${j}" ${c.d?'disabled':''} aria-label="${c.o||c.d?(c.u?UP(c.l):c.l):'קלף הפוך'}"><span class="b">🧭</span><span class="f"><bdi>${c.u?UP(c.l):c.l}</bdi></span></button>`).join('')}</div>`;
+  h+=`<div class="qs-ask">מצאו זוגות: אות גדולה ואותה אות קטנה</div><div class="qs-mem">${g.cards.map((c,j)=>`<button class="qs-mcard${c.o||c.d?' op':''}${c.d?' dn':''}" data-a="q:mem" data-v="${j}" ${c.d?'disabled':''} aria-label="${c.o||c.d?(c.u?UP(c.l):c.l):'קלף הפוך'}"><span class="b">🧭</span><span class="f"><bdi>${c.u?UP(c.l):c.l}</bdi></span></button>`).join('')}</div>`;
  }
  return h+'</div>';
 }
