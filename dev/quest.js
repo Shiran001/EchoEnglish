@@ -38,9 +38,12 @@ const css=`
 .qs-ship{position:absolute;bottom:18px;width:64px;height:56px;z-index:2;pointer-events:none;animation:qsrock 2.4s ease-in-out infinite}
 .qs-row:not(.r) .qs-ship{left:-44px;transform:scaleX(-1)}.qs-row.r .qs-ship{right:-44px}
 @keyframes qsrock{0%,100%{rotate:-4deg;translate:0 0}50%{rotate:4deg;translate:0 -4px}}
+.qs-echo{position:absolute;top:34px;left:14%;z-index:3;pointer-events:none;animation:qsbob 1.6s ease-in-out infinite}
+.qs-echo.n{top:10px;left:auto;inset-inline-start:-50px}
 .qs-fog{position:absolute;inset:18% 4% 22%;pointer-events:none;opacity:.85}
 .qs-capisl{width:70%;max-width:260px}.qs-capisl b{font-size:17px}
 .qs-story{position:relative;background:linear-gradient(180deg,#0b1d3a,#0c4a6e);color:#fff;border-radius:28px;padding:0 18px 22px;text-align:center;margin-top:8px;overflow:hidden}
+.qs-story .qs-logo{display:block;width:220px;height:auto;margin:14px auto 8px}
 .qs-story .qs-vid{display:block;width:calc(100% + 36px);margin:0 -18px 6px;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:#000}
 .qs-story svg.qs-scene{display:block;width:calc(100% + 36px);margin:0 -18px 4px;height:auto}
 .qs-story .qs-masc{margin-top:-58px;position:relative}
@@ -176,7 +179,7 @@ const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidd
 /* ---------- views ---------- */
 function vStory(p){
  const kept=Object.keys(p.done||{}).length>0;
- return A.subHead('מפת המטמון','home')+`<div class="wrap"><div class="qs-story"><video class="qs-vid" src="${A.root}video/story.mp4?v=2" poster="${A.root}video/story-poster.jpg?v=1" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">יוצאים למסע!</button></div>`;
+ return A.subHead('מפת המטמון','home')+`<div class="wrap"><div class="qs-story"><img class="qs-logo" src="${A.root}img/logo.webp?v=1" alt="Echo" width="240" height="122"><video class="qs-vid" src="${A.root}video/story.mp4?v=3" poster="${A.root}video/story-poster.jpg?v=3" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">יוצאים למסע!</button></div>`;
 }
 function vMap(){
  const p=P();
@@ -190,7 +193,7 @@ function vMap(){
   const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
   if(i)h+=`<div class="qs-link"><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="${i%2?'M65 0 C65 20 35 14 35 34':'M35 0 C35 20 65 14 65 34'}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div>`;
   const pc=f?'#f5b301':c?'#e5484d':o?'#3b82f6':'#9ca3af';
-  h+=`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${c?`<span class="qs-here">${a?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${pin(pc,f)}${land(I.c,i,f?'done':'')}${o?'':fog()}</button>${c?ship():''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'🔒 נעול'}</small></div></div>`;
+  h+=`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${c?`<span class="qs-here">${a?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${pin(pc,f)}${land(I.c,i,f?'done':'')}${o?'':fog()}</button>${c?ship()+`<span class="qs-echo">${A.mascot(54,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'🔒 נעול'}</small></div></div>`;
  });
  const all=fr>=L.length;
  h+=`<div class="qs-link"><svg viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><path d="${L.length%2?'M65 0 C65 22 50 16 50 38':'M35 0 C35 22 50 16 50 38'}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div>`;
@@ -207,14 +210,14 @@ function vIsle(){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
   SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
    if(j)h+=conn(X[(j-1)%4],x);
-   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
+   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
   h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
   const ui=I.ui,nx=A.LESSONS.find(id=>!p.done[id]);
   A.LABS.forEach((lab,li)=>{const id=ui+'-'+li,d=!!p.done[id],c=id===nx,o=d||c,x=X[li];
    if(li)h+=conn(X[li-1],x);
-   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px;--c:${I.c}">${c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" aria-label="שלב ${li+1}: ${lab}${d?', הושלם':o?'':', מתקדם'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
+   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px;--c:${I.c}">${c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" aria-label="שלב ${li+1}: ${lab}${d?', הושלם':o?'':', מתקדם'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
   const ud=[0,1,2].every(li=>p.done[ui+'-'+li]),op=!!(p.chest&&p.chest[ui]);
   h+=conn(X[2],X[3])+`<div class="qs-node chest${ud&&!op?' ready':''}${ud?'':' lock'}" style="--x:${X[3]}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
