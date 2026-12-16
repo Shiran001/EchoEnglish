@@ -122,6 +122,9 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-quad>button+button{box-shadow:none}
 .qs-quad::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 1.5px),rgba(255,255,255,.85) calc(50% - 1.5px),rgba(255,255,255,.85) calc(50% + 1.5px),transparent calc(50% + 1.5px)),linear-gradient(0deg,transparent calc(50% - 1.5px),rgba(255,255,255,.85) calc(50% - 1.5px),rgba(255,255,255,.85) calc(50% + 1.5px),transparent calc(50% + 1.5px));pointer-events:none}
 .qs-quad>button.gd{background:linear-gradient(160deg,#ffe066,#f5a400);color:#6b4500;font-weight:900}
+.qs-quad>button.gd span{position:relative;display:grid;place-items:center}
+.qs-qic{font-style:normal;opacity:.38;filter:saturate(.6)}
+.qs-qck{position:absolute;font-size:22px;color:#7a4b00;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .qs-quad>button:disabled{background:#ced4da;color:#868e96}
 .qs-quad>button:not(:disabled):active{filter:brightness(.9)}
 .qs-quadc{position:absolute;inset:34%;z-index:1;border-radius:50%;background:#fff8e6;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;color:#7a4b14;box-shadow:0 0 0 3px rgba(255,255,255,.9);pointer-events:none;font-family:Georgia,serif}
@@ -155,7 +158,8 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 @keyframes qssmash{30%{transform:scale(1.25) rotate(-30deg)}100%{transform:scale(.2) rotate(40deg);opacity:0}}
 .qs-shard{position:absolute;width:9px;height:6px;border-radius:2px;z-index:3;pointer-events:none;animation:qsshard .65s ease-out forwards}
 @keyframes qsshard{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-.qs-bottle.caught{animation-play-state:paused;transform:scale(1.25)!important}.qs-bottle.caught b{background:#d3f9d8;border-color:#2f9e44}
+.qs-bottle.caught{animation-play-state:paused;z-index:4}.qs-bottle.caught{transform-origin:50% 60%}.qs-bottle.caught span{animation:qsgrowS .5s cubic-bezier(.3,1.6,.5,1) forwards}.qs-bottle.caught b{animation:qsgrow .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes qsgrow{to{transform:scale(1.7)}}@keyframes qsgrowS{to{transform:rotate(-30deg) scale(1.7)}}.qs-bottle.caught b{background:#d3f9d8;border-color:#2f9e44}
 @keyframes qsdrift{0%{transform:translateX(-90px) translateY(0)}25%{transform:translateX(22vw) translateY(-6px)}50%{transform:translateX(46vw) translateY(4px)}75%{transform:translateX(70vw) translateY(-5px)}100%{transform:translateX(105vw) translateY(0)}}
 .qs-bwave{position:absolute;left:0;right:0;bottom:0;height:40px;background:radial-gradient(circle at 20px 0,transparent 18px,rgba(255,255,255,.25) 19px,transparent 21px) 0 0/40px 40px}
 .qs-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -266,7 +270,7 @@ function vIsle(){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
   SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
    if(j)h+=conn(X[(j-1)%4],x);
-   if(S.k==='m'){h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px">${c?`<span class="qs-tag">ממשיכים כאן</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}<div class="qs-quad" role="group" aria-label="אות גדולה ואות קטנה: 4 משחקים">${MG.map((G,gi)=>{const gd=!!p.done[mkey(S.m,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:mg" data-v="${S.m}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?'✓':G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?`<bdi>Aa</bdi>`:A.IC.lock}</i></div><span class="qs-lab">אות גדולה וקטנה <small>${MG.filter(G=>p.done[mkey(S.m,G.id)]).length}/4</small></span></div>`;return}
+   if(S.k==='m'){h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px">${c?`<span class="qs-tag">ממשיכים כאן</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}<div class="qs-quad" role="group" aria-label="אות גדולה ואות קטנה: 4 משחקים">${MG.map((G,gi)=>{const gd=!!p.done[mkey(S.m,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:mg" data-v="${S.m}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?`<bdi>Aa</bdi>`:A.IC.lock}</i></div><span class="qs-lab">אות גדולה וקטנה <small>${MG.filter(G=>p.done[mkey(S.m,G.id)]).length}/4</small></span></div>`;return}
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
   h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
@@ -377,8 +381,8 @@ function actMatch(a,v,b,g,p){
   else{g.miss++;g.sel=null;A.beep(false);A.buzz(60);shakeEl(b);setTimeout(()=>{if(Q.g===g)A.render(false)},420)}
   return true}
  if(a==='bot'){const R=g.rounds[g.r],o=R.opts[+v];if(b.classList.contains('caught'))return true;
-  if(o===R.t){b.classList.add('caught');playL(o);A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,18,.7)}catch(e){}
-   setTimeout(()=>{if(Q.g!==g)return;g.r++;if(g.r>=g.n)mWin(g);else A.render(false)},600)}
+  if(o===R.t){let xy=null;try{xy=A.mid(b)}catch(e){}b.classList.add('caught');playL(o);A.beep(true);A.buzz(30);if(xy){A.burst(xy[0],xy[1],46,1.15);setTimeout(()=>A.burst(xy[0],xy[1],24,.8),180)}
+   setTimeout(()=>{if(Q.g!==g)return;g.r++;if(g.r>=g.n)mWin(g);else A.render(false)},900)}
   else{g.miss++;A.beep(false);A.buzz(60);smashBottle(g,b,+v)}
   return true}
  if(a==='mem'){const c=g.cards[+v];if(!c||c.o||c.d||g.open.length>=2)return true;
