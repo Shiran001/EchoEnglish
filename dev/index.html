@@ -401,7 +401,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .sk .left{margin:6px 0 14px;color:var(--ink)}.sk .left b{font-size:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:380px){.node{transform:translateX(calc(var(--x)*.6))}.intro .big{font-size:38px}.opt{font-size:17px}}
-.rchest{display:block;margin:6px auto 0;width:120px;height:120px;border:0;background:none;color:#8b5a2b;padding:0}.rchest svg{width:120px;height:120px}.rchest.shut{animation:rwig 1.2s infinite}
+.rchest{display:block;margin:6px auto 0;width:150px;height:138px;border:0;background:none;padding:0}.rchest svg{width:150px;height:138px}.chglow{transform-box:view-box;transform-origin:60px 50px;animation:chspin 8s linear infinite}@keyframes chspin{to{transform:rotate(360deg)}}.rchest.shut{animation:rwig 1.2s infinite}
 @keyframes rwig{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}}
 </style>
 </head>
@@ -1646,7 +1646,7 @@ function nextBtns(){
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
  const id=LESSONS.find(x=>!p.done[x]);
  if(!id&&!R.id)return `<button class="btn sun" data-a="go" data-v="qmap">חזרה למפה</button>`;
- return R.opened?`<button class="rchest" disabled aria-label="התיבה נפתחה">${IC.chestO}</button><p class="note">עוד חלק מהמפה! חוזרים לאי…</p>`:`<button class="rchest shut" data-a="rchest" aria-label="לפתוח את התיבה">${IC.chest}</button><p class="note">פתחו את התיבה כדי לחזור לאי</p>`;
+ return R.opened?`<button class="rchest" disabled aria-label="התיבה נפתחה">${chestSvg(true)}</button><p class="note">עוד חלק מהמפה! חוזרים לאי…</p>`:`<button class="rchest shut" data-a="rchest" aria-label="לפתוח את התיבה">${chestSvg(false)}</button><p class="note">פתחו את התיבה כדי לחזור לאי</p>`;
 }
 function vResult(){
  if(R.kind==='daily')return `<div class="wrap res"><div class="pop">${mascot(140,'happy')}</div><h1>${R.counts?'כל הכבוד על התרגול!':'סיימתם את התרגול'}</h1><p>${R.counts?`קיבלתם ${R.xp} נקודות, והתרגול נחשב לשיעור היומי.`:'דילגתם על כל התרגילים, ולכן התרגול לא נחשב לשיעור היומי. נסו שוב כשנוח לכם!'}${R.skips&&R.counts?` דילגתם על ${R.skips} תרגילים.`:''}</p><div class="tiles"><div class="tl sun"><small>נקודות</small><b data-count="${R.xp}" data-pre="+">+${R.xp}</b></div><div class="tl"><small>דיוק</small><b data-count="${R.acc}" data-suf="%">${R.acc}%</b></div><div class="tl coral"><small>רצף ימים</small><b>${R.streak}</b></div></div><button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button></div>`;
@@ -1673,6 +1673,10 @@ function vNoHearts(){
  return `<div class="wrap res">${mascot(130,'sad')}<h1>נגמרו הלבבות</h1><p>לב חדש יגיע בעוד ${mins} דקות. ${canRev?'אפשר גם לעשות חזרה קצרה ולהרוויח לב עכשיו.':''}</p>${canRev?'<button class="btn sun" data-a="review">חזרה ותרגול</button>':''}<button class="btn ghost" data-a="q:isle" data-v="auto">חזרה לאי</button></div>`;
 }
 function vQuest(){if(window.QUEST)return QUEST.view(V.screen);loadQuest().then(()=>render(true),()=>toast('לא הצלחנו לטעון את המפה. בדקו את החיבור לאינטרנט.'));return subHead('מפת המטמון','home')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המפה…</p></div>'}
+function chestSvg(open){
+ const ray=a=>{const r=Math.PI/180,p=(d)=>`${(60+56*Math.cos(d*r)).toFixed(1)} ${(50+56*Math.sin(d*r)).toFixed(1)}`;return `<path d="M60 50 L${p(a-7)} L${p(a+7)}Z"/>`};
+ return `<svg viewBox="0 0 120 110" aria-hidden="true">${open?`<g class="chglow"><circle cx="60" cy="50" r="40" fill="#fff3bf" opacity=".6"/><g fill="#ffe066" opacity=".55">${[0,40,80,120,160,200,240,280,320].map(ray).join('')}</g></g>`:''}<ellipse cx="60" cy="102" rx="46" ry="6" fill="rgba(0,0,0,.18)"/>${open?'<path d="M16 54 L24 18 Q60 6 96 18 L104 54Z" fill="#5c3a1a"/><path d="M20 30 Q60 18 100 30" stroke="#d4a017" stroke-width="4" fill="none"/><path d="M24 18 Q60 6 96 18" stroke="#8b5a2b" stroke-width="3" fill="none"/>':''}<rect x="12" y="52" width="96" height="46" rx="6" fill="#8b5a2b"/><path d="M14 68h92M14 84h92" stroke="#6b4423" stroke-width="2"/>${open?'<g stroke="#e0a800" stroke-width="2"><circle cx="34" cy="50" r="9" fill="#ffd43b"/><circle cx="50" cy="45" r="9" fill="#ffe066"/><circle cx="68" cy="44" r="9" fill="#ffd43b"/><circle cx="84" cy="48" r="9" fill="#ffe066"/><circle cx="58" cy="52" r="9" fill="#fcc419"/></g><path d="M74 36 l6 -7 6 7 -6 8z" fill="#4dabf7" stroke="#1c7ed6" stroke-width="1.5"/><path d="M40 40 l4 -5 4 5 -4 5z" fill="#ff6b6b" stroke="#c92a2a" stroke-width="1.5"/>':'<path d="M12 54 Q12 22 60 20 Q108 22 108 54Z" fill="#a0672f"/><path d="M18 46 Q22 28 60 26" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>'}<rect x="24" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="87" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="12" y="50" width="96" height="7" fill="#6b4423"/>${open?'':'<rect x="50" y="44" width="20" height="22" rx="4" fill="#ffd43b" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="53" r="3" fill="#5c3a1a"/><rect x="58.8" y="54" width="2.4" height="6" fill="#5c3a1a"/>'}</svg>`;
+}
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
@@ -1899,9 +1903,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:''};
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='5';
+const QV='6';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
