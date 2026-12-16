@@ -137,7 +137,7 @@ const curIsl=p=>{const L=isl();let c=L.findIndex((_,i)=>open(p,i)&&!full(p,i)&&!
 const freed=p=>isl().filter((_,i)=>full(p,i)).length;
 
 /* sounds: recorded letter clips (name + sound), with the app voice as a fallback */
-const AV='5'; /* bump when a letter recording is replaced, so phones skip the cached copy */
+const AV='6'; /* bump when a letter recording is replaced, so phones skip the cached copy */
 let au=null;
 function playL(l){try{speechSynthesis.cancel()}catch(e){}try{if(au)au.pause();au=new Audio(A.root+'audio/letters/'+l+'.mp3?v='+AV);const pr=au.play();if(pr&&pr.catch)pr.catch(()=>A.say(l.toUpperCase()))}catch(e){A.say(l.toUpperCase())}}
 function preload(ls){ls.forEach(l=>{try{const a=new Audio();a.preload='auto';a.src=A.root+'audio/letters/'+l+'.mp3?v='+AV}catch(e){}})}
