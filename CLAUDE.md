@@ -60,7 +60,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
   - Store with streak freeze and mascot outfits (`OUTFITS`/`OCATS`, incl. a pirate category), plus the streak-lost screen. Echo (with the worn outfit) stands by the current island on the map and the current stage on the island.
   - Leaderboard, reminders, and the admin dashboard.
 
-**Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app.
+**Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app, and a reused `.qs-card` (memory cards) once broke the letter-learning card. Before adding a class, grep that the name is not already used.
 
 ## Testing
 Use Playwright with `/usr/bin/google-chrome` (`--no-sandbox`). Start the server **in the same shell command** as the test, because it dies between commands:
