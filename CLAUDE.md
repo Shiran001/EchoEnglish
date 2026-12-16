@@ -1,0 +1,92 @@
+# אקו – לומדים אנגלית (EchoEnglish): instructions for Claude
+
+Shiran owns this app. She built it for her siblings: a Duolingo-style app for learning English from Hebrew.
+
+**Talking with Shiran:**
+- Write in Hebrew and address her in the feminine.
+- Keep replies short and practical.
+
+## Golden rules
+1. **Work on `dev`, never directly on `main`.** `main` is production, published by GitHub Pages at https://shiran001.github.io/EchoEnglish/.
+2. **After every change, update the hidden test copy** at https://shiran001.github.io/EchoEnglish/dev/ (see "Release flow") and ask her to check it there.
+3. **Merge `dev` into `main` only after she explicitly approves.** That means "תעלה לפרודקשן", "תעלה", "כן תעלה" or similar. Anything under `supabase/` also deploys to the live backend from `main`, so it needs the same approval.
+4. **Secrets:**
+   - Never ask for or handle Supabase service_role/secret keys, the Google OAuth client secret, or the VAPID private key.
+   - These live only in Supabase secrets or the Google console. If something needs one, tell Shiran where to paste it herself.
+5. **Before a release:**
+   - Bump `CACHE` in `sw.js` (`echo-vNN`).
+   - If `travel.js` changed, bump `TRV` in `index.html` (`const TRV='NN'`); if `quest.js` changed, bump `QV`. Otherwise phones keep the old file.
+
+## Files
+| File | What it is |
+|---|---|
+| `index.html` | The whole app in one file: CSS, HTML and vanilla JS. The main script is wrapped in a `{ … }` block, so its consts are **not** global. |
+| `travel.js` | Photo-trip game (מסע צילומים). Loaded lazily by `loadTravel()` as `travel.js?v=TRV`, and injects its own CSS. It talks to the app through `window.EchoAPI` and exposes `window.TRAVEL` = {view, act, LEVELS, I, words}. Actions use the `tr:*` prefix. |
+| `quest.js` | Treasure-hunt map (מפת המטמון) that replaced the lesson path: islands = letters island + one per unit, pins, captain progress bar, letters-island games (learn → dig → chest). Loaded lazily by `loadQuest()` as `quest.js?v=QV`. Screens `qmap`/`qisle`/`qlet`, actions `q:*`. Letter stages are stored as `p.done['ql-N']`, short-word reading stages (speech recognition, 3 tries) as `p.done['qr-N']`; stage order is `SEQ`; `p.qintro`, `p.qmig`, `p.qchest` are its flags. |
+| `audio/letters/` | 26 recorded clips (letter name + sound, ElevenLabs voice Odette). `tools/mkdev.py` copies them into `dev/audio/` too. When you replace a clip, bump `AV` in quest.js (and `QV`). |
+| `img/logo.webp` | Shiran's "ECHO" logo (Echo holding the word). Use it wherever a logo is needed (welcome screen, story screen); the app icon stays separate. |
+| `img/` | Captain artwork: `captain.webp` (neutral), `captain-sad*.webp` (caged), `captain-happy*.webp` (freed), each with a `-head` bust, made with ElevenLabs gpt-image and background removed. Used by quest.js; bump `CV` there when replaced. `tools/mkdev.py` copies `img/` into `dev/`. |
+| `video/` | `story.mp4`: Shiran's final intro film ("Echo_Rescue", re-encoded to 720p) shown on the map's first-visit story screen, plus its poster. Bump `?v=` in quest.js when replaced; `tools/mkdev.py` copies it into `dev/`. |
+| `chestSvg(open)` | (in index.html, also `EchoAPI.chestSvg`) the treasure-chest drawing used at the end of every lesson/stage and on islands. |
+| `sw.js` | Service worker: offline cache and reminder notifications. |
+| `privacy.html` | Privacy policy, linked from Google OAuth consent. Contact: shiranswisa94@gmail.com. |
+| `dev/` | **Generated** test copy, only on `main`. Never edit by hand. Use `tools/mkdev.py`. |
+| `tools/mkdev.py` | Builds `dev/` from a `dev` checkout. |
+| `supabase/` | Migrations and edge functions (`reminders`, `send-reminders`, `account`, `admin`, `leaderboard`; all `verify_jwt=false` and check auth themselves). Project `yywexcsqvcsniopkpfgw`. |
+
+## App architecture (index.html)
+- **State:**
+  - Stored in localStorage key `angli.v1`. The test copy uses `angli.dev1`.
+  - Multiple profiles. `P()` is the current one, `save()` persists.
+- **Screens and actions:**
+  - Routing is `V.screen` plus the `VIEWS` map.
+  - `render(top)` redraws, then runs the hooks wrBind, drawRoads, countUp and skAnim.
+  - Clicks are delegated through `data-a` (action) and `data-v` (value).
+- **Build flag:** `const DEVBUILD=false;` becomes true only in `/dev/`. It shows dev tools, such as streak simulation and the admin delete-profile link.
+- **Points:** `bal(p) = xp − spent`.
+  - Lessons give 10, review 5, daily sentences 2 per correct answer, plus +5 for no mistakes, added at the finish only.
+  - Writing practice gives 2 per glyph per day. The supermarket game costs 40 to start.
+- **Cloud backup:**
+  - Google sign-in through Supabase Auth (manual PKCE).
+  - Progress goes to table `progress`, via upsert `on_conflict=user_id`.
+  - Merging is field by field in `mergeP`/`mergeAll`: xp max, done/seen union, spent max, owned union, and so on. Deleted profiles are tombstoned in `S.dead`.
+- **Leaderboard:** opt-in (`lb.on`), weekly via `p.wk`. Profiles with `p.test` are excluded.
+- **Admin:** `ADMINS=['shiranswisa94@gmail.com']`. It appears in both `index.html` and `supabase/functions/admin`.
+- **Features:**
+  - Lesson path with units: new words, more words, sentences, and a vocabulary popup (`.vb`).
+  - Daily sentences, review, the 60-second challenge, and a placement test.
+  - Letter-writing practice (`STK` stroke paths).
+  - Supermarket game (`SHOP`, 10 levels) and the photo-trip game (`travel.js`).
+  - Store with streak freeze and mascot outfits (`OUTFITS`/`OCATS`, incl. a pirate category), plus the streak-lost screen. Echo (with the worn outfit) stands by the current island on the map and the current stage on the island.
+  - Leaderboard, reminders, and the admin dashboard.
+
+**Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app.
+
+## Testing
+Use Playwright with `/usr/bin/google-chrome` (`--no-sandbox`). Start the server **in the same shell command** as the test, because it dies between commands:
+```bash
+(python3 -m http.server 8765 >/dev/null 2>&1 &); sleep 1; python3 test.py
+```
+- **Reaching internal consts:** they aren't global. Make a temporary copy `_t.html` with `window.T=c=>eval(c);` injected at the top of the main script block, and don't commit it.
+- **Speech:** stub `speechSynthesis` when you need it.
+- **Toasts:** remove `.toast` elements before pointer actions, because they intercept clicks.
+- **Waiting:** use `page.wait_for_timeout`, not `time.sleep`, inside route handlers.
+- **Devices:** test a phone viewport (412×915, `is_mobile`, `color_scheme='dark'`) as well as the light theme.
+
+## Release flow
+```bash
+# 1. commit on dev and push
+git checkout dev && git add -A && git commit -m "..." && git -c push.negotiate=true push origin dev
+
+# 2. refresh the /dev/ test copy on main (no app change reaches production this way)
+git fetch origin main && git worktree add /tmp/wm origin/main
+python3 tools/mkdev.py . /tmp/wm
+cd /tmp/wm && git add dev && git commit -m "Update /dev/ test copy" && git -c push.negotiate=true push origin HEAD:main
+
+# 3. ONLY after Shiran approves: bump sw.js CACHE (+ TRV if travel.js changed) on dev, then
+cd /tmp/wm && git merge dev -m "Release: ..." && git -c push.negotiate=true push origin HEAD:main
+
+# 4. confirm the Pages deploy
+gh api repos/Shiran001/EchoEnglish/actions/runs --jq '.workflow_runs[0:2][]|[.head_sha[0:7],.status,.conclusion]|@tsv'
+```
+After a release, tell Shiran that phones may need the app closed and reopened once or twice to pick up the new version.
