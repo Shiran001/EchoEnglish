@@ -151,6 +151,10 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-bottle{position:absolute;left:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;animation:qsdrift var(--dur) linear infinite;z-index:2}
 .qs-bottle span{font-size:40px;transform:rotate(-30deg);filter:drop-shadow(0 4px 2px rgba(0,0,0,.25))}
 .qs-bottle b{margin-top:-6px;background:#fff8e6;border:3px solid #8b5a2b;border-radius:12px;padding:0 10px;font:900 26px Georgia,serif;color:#5c3d1e}
+.qs-bottle.smash{animation-play-state:paused}.qs-bottle.smash span,.qs-bottle.smash b{animation:qssmash .45s ease-out forwards}
+@keyframes qssmash{30%{transform:scale(1.25) rotate(-30deg)}100%{transform:scale(.2) rotate(40deg);opacity:0}}
+.qs-shard{position:absolute;width:9px;height:6px;border-radius:2px;z-index:3;pointer-events:none;animation:qsshard .65s ease-out forwards}
+@keyframes qsshard{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .qs-bottle.caught{animation-play-state:paused;transform:scale(1.25)!important}.qs-bottle.caught b{background:#d3f9d8;border-color:#2f9e44}
 @keyframes qsdrift{0%{transform:translateX(-90px) translateY(0)}25%{transform:translateX(22vw) translateY(-6px)}50%{transform:translateX(46vw) translateY(4px)}75%{transform:translateX(70vw) translateY(-5px)}100%{transform:translateX(105vw) translateY(0)}}
 .qs-bwave{position:absolute;left:0;right:0;bottom:0;height:40px;background:radial-gradient(circle at 20px 0,transparent 18px,rgba(255,255,255,.25) 19px,transparent 21px) 0 0/40px 40px}
@@ -350,6 +354,16 @@ function drawRopes(){
  const B=box.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);
  svg.innerHTML=Object.keys(g.pairs).map(l=>{const a=box.querySelector(`[data-l="u${l}"]`),b=box.querySelector(`[data-l="l${l}"]`);if(!a||!b)return'';const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect();const x1=r1.left-B.left,y1=r1.top-B.top+r1.height/2,x2=r2.right-B.left,y2=r2.top-B.top+r2.height/2;return `<path d="M${x1} ${y1} C${(x1+x2)/2} ${y1+18} ${(x1+x2)/2} ${y2+18} ${x2} ${y2}" stroke="#8b5a2b" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 7"/><path d="M${x1} ${y1} C${(x1+x2)/2} ${y1+18} ${(x1+x2)/2} ${y2+18} ${x2} ${y2}" stroke="#c99a52" stroke-width="2" fill="none"/>`}).join('');
 }
+/* a wrong bottle shatters and floats back in with a different letter */
+function smashBottle(g,b,j){
+ if(b.classList.contains('smash'))return;b.classList.add('smash');b.disabled=true;
+ const sea=b.parentNode,br=b.getBoundingClientRect(),sr=sea.getBoundingClientRect(),cx=br.left-sr.left+br.width/2,cy=br.top-sr.top+br.height/3;
+ for(let k=0;k<9;k++){const s=document.createElement('i');s.className='qs-shard';const a=Math.random()*Math.PI*2,d=30+Math.random()*40;s.style.cssText=`left:${cx}px;top:${cy}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--r:${Math.random()*360}deg;background:${k%3?'#69db7c':'#c3fae8'}`;sea.appendChild(s);setTimeout(()=>s.remove(),700)}
+ setTimeout(()=>{if(Q.g!==g)return;const R=g.rounds[g.r],L=MSET[g.m],used=R.opts;
+  const pool=L.filter(x=>x!==R.t&&!used.includes(x)),nl=pool.length?pool[Math.floor(Math.random()*pool.length)]:L.find(x=>x!==R.t)||R.opts[j];
+  R.opts[j]=nl;const lb=b.querySelector('b bdi');if(lb)lb.textContent=nl;b.setAttribute('aria-label','בקבוק '+nl);
+  b.classList.remove('smash');b.disabled=false;b.style.animationDelay='0s';b.style.animation='none';void b.offsetWidth;b.style.animation='';},650);
+}
 function shakeEl(b){try{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}catch(e){}}
 function actMatch(a,v,b,g,p){
  if(a==='mkey'){const R=g.rounds[g.r],o=R.opts[+v];
@@ -365,7 +379,7 @@ function actMatch(a,v,b,g,p){
  if(a==='bot'){const R=g.rounds[g.r],o=R.opts[+v];if(b.classList.contains('caught'))return true;
   if(o===R.t){b.classList.add('caught');playL(o);A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,18,.7)}catch(e){}
    setTimeout(()=>{if(Q.g!==g)return;g.r++;if(g.r>=g.n)mWin(g);else A.render(false)},600)}
-  else{g.miss++;A.beep(false);A.buzz(60);shakeEl(b)}
+  else{g.miss++;A.beep(false);A.buzz(60);smashBottle(g,b,+v)}
   return true}
  if(a==='mem'){const c=g.cards[+v];if(!c||c.o||c.d||g.open.length>=2)return true;
   c.o=1;g.open.push(+v);g.flips++;playL(c.l);A.render(false);
