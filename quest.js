@@ -268,8 +268,8 @@ const hasUnits=p=>U().some((_,ui)=>[0,1,2].some(li=>p.done[ui+'-'+li]));
 /* unit islands: words → 4 word games → dialogue, twice, then sentences */
 const WG=[{id:'scope',ic:'🔭',n:'משקפת'},{id:'cannon',ic:'⚓',n:'עוגן'},{id:'torn',ic:'🧩',n:'מפה קרועה'},{id:'wmem',ic:'🃏',n:'זיכרון'}];
 const wkey=(ui,li,id)=>'qw-'+ui+'-'+li+(id?'-'+id:''),dkey=(ui,li)=>'qd-'+ui+'-'+li;
-const USEQ=ui=>[['w',0],['g',0],['d',0],['w',1],['g',1],['d',1],['w',2]].map(([k,li])=>({k,li,ui}));
-const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
+const USEQ=ui=>[['w',0],['g',0],['v',0],['d',0],['w',1],['g',1],['v',1],['d',1],['w',2]].map(([k,li])=>({k,li,ui}));
+const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='v'?'dw-'+x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
 const halfW=(ui,li)=>{const u=U()[ui],h=Math.ceil(u.words.length/2);return li===0?u.words.slice(0,h):u.words.slice(h)};
 const chOf=(ui,li)=>(A.CHARS||[])[ui*2+li]||{n:'Friend',he:'חבר',d:'',e:'🙂'};
 const CHV='1'; /* bump when character pictures change */
@@ -356,8 +356,8 @@ function vIsle(){
     h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px">${tag}<div class="qs-quad" role="group" aria-label="משחקי מילים: 4 משחקים">${WG.map((G,gi)=>{const gd=!!p.done[wkey(ui,x.li,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:wg" data-v="${ui}:${x.li}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?'🗝️':A.IC.lock}</i></div><span class="qs-lab">משחקי מילים <small>${n}/4</small></span></div>`;return}
    if(x.k==='d'){const C=chOf(ui,x.li),o=o0||!!A.DEV;
     h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
-   const id=key,lab=A.LABS[x.li];
-   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
+   const id=key,lab=x.k==='v'?'מילים לשיחה':A.LABS[x.li];
+   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${x.k==='v'?'#7048e8':I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
   const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
   h+=conn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
@@ -697,6 +697,6 @@ function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
 /* admin dashboard: every island with its stages, done flags and stats (done = list of keys) */
 function report(done,st){const D=new Set(done||[]),S=st||{},it=(k,t)=>({k,t,d:D.has(k),s:S[k]||null});
  const abc=SEQ.map(x=>x.k==='l'?{...it('ql-'+x.s,'אותיות'),en:LST[x.s].join(' ')}:x.k==='r'?it('qr-'+x.r,'קריאת מילים '+(x.r+1)):{...it('qm-'+x.m,'גדולות וקטנות '+(x.m+1)),sub:MG.map(G=>it(mkey(x.m,G.id),G.ic+' '+G.n))});
- return isl().map((I,i)=>{const items=i===0?abc:USEQ(I.ui).map(x=>x.k==='w'?it(ukey(x),A.LABS[x.li]):x.k==='g'?{...it(ukey(x),'משחקי מילים '+(x.li+1)),sub:WG.map(G=>it(wkey(I.ui,x.li,G.id),G.ic+' '+G.n))}:it(ukey(x),'שיחה עם '+chOf(I.ui,x.li).he));return{t:I.t,c:I.c,items,n:items.filter(x=>x.d).length}})}
+ return isl().map((I,i)=>{const items=i===0?abc:USEQ(I.ui).map(x=>x.k==='w'?it(ukey(x),A.LABS[x.li]):x.k==='v'?it(ukey(x),'מילים לשיחה עם '+chOf(I.ui,x.li).he):x.k==='g'?{...it(ukey(x),'משחקי מילים '+(x.li+1)),sub:WG.map(G=>it(wkey(I.ui,x.li,G.id),G.ic+' '+G.n))}:it(ukey(x),'שיחה עם '+chOf(I.ui,x.li).he));return{t:I.t,c:I.c,items,n:items.filter(x=>x.d).length}})}
 window.QUEST={view,act,after,LST,SEQ,RW,isl,freed,readOk,report};
 })();

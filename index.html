@@ -457,7 +457,24 @@ const DLG=[
  [["c","Come in, Echo! Ben told me about you. You are tired.","היכנס, אקו! בן סיפר לי עליך. אתה עייף."],["e","Yes, a little.","כן, קצת.",null,"tired"],["c","Here is a bed for you.","הנה מיטה בשבילך."],["e","Thank you! A soft *bed*!","תודה! *מיטה* רכה!",["window","big"],"tired"],["c","My house is not big…","הבית שלי לא גדול…"],["e","It is *small*, but it is nice!","הוא *קטן*, אבל הוא נעים!",["big","bed"],"happy"],["c","Echo, wake up! Look!","אקו, תתעורר! תסתכל!"],["e","From the *window* I see a green light!","מה*חלון* אני רואה אור ירוק!",["bed","small"],"wow"],["c","Nora's light is green! And there is the pirate ship. It is very big!","האור של נורה ירוק! והנה ספינת הפיראטים. היא ממש גדולה!"],["e","Yes, it is *big*! And who is that at the window? A monkey!","כן, היא *גדולה*! ומי זה ליד החלון? קוף!",["small","bed"],"wow"]]],
 [[["c","Hi! I am Coco. I came from the pirate island! Do you have a banana?","היי! אני קוקו. באתי מאי הפיראטים! יש לך בננה?"],["e","Yes! A banana from Max. Here, *eat*!","כן! בננה ממקס. הנה, *תאכל*!",["sleep","go"],"happy"],["c","Yum! Thank you! Now I can tell you a secret.","יאמי! תודה! עכשיו אני יכול לספר לך סוד."],["c","At night, the pirates eat a lot of cheese and drink a lot of milk.","בלילה הפיראטים אוכלים הרבה גבינה ושותים הרבה חלב."],["e","They eat and *drink*?","הם אוכלים ו*שותים*?",["sleep","go"]],["c","Yes. And then they are tired, and they sleep!","כן. ואז הם עייפים, והם ישנים!"],["e","They *sleep*!","הם *ישנים*!",["eat","go"],"wow"],["c","When they sleep, we go! But we need a boat. Finn has a boat!","כשהם ישנים, אנחנו הולכים! אבל צריך סירה. לפין יש סירה!"],["e","Let's *go* to Finn!","בוא *נלך* לפין!",["eat","drink"],"brave"]],
  [["c","Hi, Echo! Hi, Coco! Look! A letter from the captain! A seagull brought it.","היי, אקו! היי, קוקו! תראו! מכתב מהקפטן! שחף הביא אותו."],["e","A letter? Let's *read* it!","מכתב? בוא *נקרא* אותו!",["play","work"],"wow"],["c","It says: \"Echo, the pirates do not speak Hebrew. Speak English!\"","כתוב: \"אקו, הפיראטים לא מדברים עברית. תדבר אנגלית!\""],["e","I can *speak* English now!","אני יודע *לדבר* אנגלית עכשיו!",["work","play"],"happy"],["c","Great! Do you want to play with my toy boat first?","מעולה! אתה רוצה לשחק קודם עם סירת הצעצוע שלי?"],["e","Not now. We can *play* later!","לא עכשיו. *נשחק* אחר כך!",["read","speak"]],["c","OK! My dad works on a big ship. He can take you to the pirate island!","בסדר! אבא שלי עובד על ספינה גדולה. הוא יכול לקחת אותך לאי הפיראטים!"],["e","Thank you, Finn! Captain, I am coming!","תודה, פין! קפטן, אני בדרך!",null,"brave"]]]
-]
+];
+/* words taught right before each dialogue (key story words that the words lessons don't cover). [en, he, pronunciation, emoji] */
+const DWORDS=[
+[[['sad','עצוב','סֶד','😢'],['pirate','פיראט','פַּיירֶט','🏴‍☠️'],['captain','קפטן','קֶפְּטֶן','👨‍✈️'],['ship','ספינה','שִׁיפּ','🚢'],['map','מפה','מֶפּ','🗺️'],['look','להסתכל','לוּק','👀']],
+ [['sailor','מלח','סֵיילוֹר','⚓'],['sea','ים','סִי','🌊'],['island','אי','אַיילֶנְד','🏝️'],['fisherman','דייג','פִישֶׁרְמֶן','🎣'],['have','יש לי / להחזיק','הֶב','🤲']]],
+[[['boat','סירה','בּוֹט','🚣'],['key','מפתח','קִי','🔑'],['cage','כלוב','קֵייג׳','⛓️'],['help','לעזור','הֶלְפּ','🆘'],['from','מ־ / מן','פְרוֹם','↩️']],
+ [['hungry','רעב','הַאנְגְרִי','😋'],['food','אוכל','פוּד','🥘'],['buy','לקנות','בַּאי','🛒'],['market','שוק','מַרְקֶט','🏪'],['very','מאוד','וֶרִי','💯']]],
+[[['take','לקחת','טֵייק','✋'],['need','צריך','נִיד','❗'],['love','לאהוב','לַאב','❤️'],['cook','טבח','קוּק','👨‍🍳']],
+ [['monkey','קוף','מַאנְקִי','🐒'],['give','לתת','גִיב','🎁'],['happy','שמח','הֶפִּי','😊'],['a lot','הרבה','אַ לוֹט','➕'],['idea','רעיון','אַיידִיאָה','💡']]],
+[[['painting','ציור','פֵּיינְטִינְג','🖼️'],['sail','מפרש','סֵייל','⛵'],['cannon','תותח','קֶנֶן','💣'],['flag','דגל','פְלֶג','🚩'],['find','למצוא','פַיינְד','🔍'],['see','לראות','סִי','👁️']],
+ [['lighthouse','מגדלור','לַייטְהַאוּס','🗼'],['color','צבע','קַאלֶר','🎨'],['light','אור','לַייט','🔦'],['stop','עצור','סְטוֹפּ','🛑'],['wait','לחכות','וֵייט','⏳']]],
+[[['built','בנה','בִּילְט','🏗️'],['drawing','שרטוט','דְרוֹאִינְג','✏️'],['sit','לשבת','סִיט','💺'],['where','איפה','וֶר','❓'],['with','עם','וִית׳','👫']],
+ [['tired','עייף','טַאיירְד','🥱'],['soft','רך','סוֹפְט','☁️'],['little','קטנטן','לִיטֶל','🤏'],['wake up','להתעורר','וֵייק אַפּ','⏰'],['nice','נעים / נחמד','נַייס','🙂']]],
+[[['secret','סוד','סִיקְרֶט','🤫'],['night','לילה','נַייט','🌙'],['tell','לספר','טֶל','💬'],['then','ואז','דֶ׳ן','⏭️'],['we','אנחנו','וִי','👥']],
+ [['letter','מכתב','לֶטֶר','✉️'],['English','אנגלית','אִינְגְלִישׁ','🇬🇧'],['Hebrew','עברית','הִיבְּרוּ','🇮🇱'],['later','אחר כך','לֵייטֶר','🕒'],['dad','אבא','דֶד','👨‍👦'],['toy','צעצוע','טוֹי','🧸']]]
+].map(u=>u.map(ws=>ws.map(a=>({en:a[0],he:a[1],p:a[2],e:a[3]}))));
+/* the dialogue lines that also go into the unit's sentences lesson (short enough to build) */
+const dlSents=ui=>{const all=(DLG[ui]||[]).flat().map(l=>[l[1].replace(/\*/g,''),l[2].replace(/\*/g,'')]).filter(x=>{const n=x[0].split(/\s+/).length;return n>=3&&n<=6&&!/[…"]/.test(x[0])});const k=Math.min(4,all.length);return Array.from({length:k},(_,i)=>all[Math.floor(i*all.length/k)])};
 UNITS.forEach(u=>u.lvl=1);
 UNITS.push(
 {lvl:2,t:'זמן ומזג אוויר',d:'היום, מחר, חם וקר',c:'#1971c2',
@@ -829,6 +846,14 @@ const toks=s=>s.replace(/[.,!?]/g,'').split(/\s+/);
 const hasW=(s,w)=>w.en.includes(' ')?s.toLowerCase().includes(w.en):toks(s).map(x=>x.toLowerCase()).includes(w.en.toLowerCase());
 function mkBuild(s,pool){const tk=toks(s[0]),low=tk.map(x=>x.toLowerCase());const dis=shuffle(pool.filter(w=>!w.en.includes(' ')&&!low.includes(w.en.toLowerCase()))).slice(0,2).map(w=>w.en);return{t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(tk.concat(dis))}}
 const mcOf=(w,pool,k)=>k==='listen'&&canSpeak()?{t:'listen',w,o:opts(w,pool)}:{t:'mc',dir:k==='en2he'?'en2he':'he2en',w,o:opts(w,pool)};
+/* words for the coming dialogue: meet each word, then practise them all */
+function buildDW(id){
+ const[,ui,li]=id.split('-').map(Number),W=DWORDS[ui][li],p=P(),ex=[];
+ W.forEach(w=>{if(!p.seen[w.en])ex.push({t:'intro',w});ex.push(mcOf(w,W,'en2he'))});
+ ex.push(...shuffle(W.map((w,i)=>mcOf(w,W,i%2?'he2en':'listen'))));
+ ex.push({t:'pairs',ws:pick(W,5)});
+ return ex;
+}
 function buildLesson(id){
  const[ui,li]=id.split('-').map(Number),u=UNITS[ui],p=P(),half=Math.ceil(u.words.length/2),ex=[];
  if(li<2){
@@ -840,9 +865,8 @@ function buildLesson(id){
   pick(ss.length?ss:u.sents,2).forEach(s=>ex.push(mkBuild(s,u.words)));
  }else{
   ex.push({t:'pairs',ws:pick(u.words,5)});
-  /* the unit's sentences plus 3 short lines from its two dialogues */
-  const dl=(DLG[ui]||[]).flat().map(l=>[l[1].replace(/\*/g,''),l[2].replace(/\*/g,'')]).filter(x=>{const n=x[0].split(/\s+/).length;return n>=2&&n<=6&&!/…/.test(x[0])});
-  const rest=u.sents.concat(pick(dl,3)).map(s=>mkBuild(s,u.words));
+  /* the unit's sentences plus short lines from its two dialogues (the same ones the vocabulary list shows) */
+  const rest=u.sents.concat(dlSents(ui)).map(s=>mkBuild(s,u.words));
   pick(u.words,4).forEach((w,i)=>rest.push(mcOf(w,u.words,['en2he','listen','he2en','listen'][i])));
   ex.push(...shuffle(rest));
  }
@@ -860,7 +884,7 @@ function buildReview(){
 
 /* view state */
 const V={screen:S.cur&&P()?'home':'profiles',del:null};let L=null,R=null;
-const kindOf=id=>id==='daily'?'daily':id==='review'?'review':id.startsWith('a-')?'abc':id.startsWith('g-')?'gram':id.startsWith('st-')?'story':'path';
+const kindOf=id=>id==='daily'?'daily':id==='review'?'review':id.startsWith('a-')?'abc':id.startsWith('g-')?'gram':id.startsWith('st-')?'story':id.startsWith('dw-')?'dw':'path';
 const disp=w=>w.abc&&!w.combo?`${w.en} ${w.en.toLowerCase()}`:w.en;
 function buildAbc(i){
  const g=ABC[i],ls=g.ls,ex=[],pool=i<5?ABCALL:COMBOS;
@@ -885,7 +909,7 @@ function buildStory(i){
 function startLesson(id){
  const p=P(),kind=kindOf(id);refill(p);
  if(kind==='path'&&p.hearts<=0){V.screen='nohearts';render(true);return}
- const ex=kind==='daily'?buildDaily():kind==='review'?buildReview():kind==='abc'?buildAbc(+id.slice(2)):kind==='gram'?buildGram(+id.slice(2)):kind==='story'?buildStory(+id.slice(3)):buildLesson(id);
+ const ex=kind==='daily'?buildDaily():kind==='review'?buildReview():kind==='abc'?buildAbc(+id.slice(2)):kind==='gram'?buildGram(+id.slice(2)):kind==='story'?buildStory(+id.slice(3)):kind==='dw'?buildDW(id):buildLesson(id);
  L={id,kind,review:kind==='review',ex,i:0,mis:0,ok:0,combo:0,st:'ask',sel:null,built:[],pa:{l:null,r:null,m:[],bad:null},pr:''};
  V.screen='lesson';V.fx='enter';render(true);onEnter();
 }
@@ -1618,10 +1642,11 @@ function vocabOf(id){
  const k=kindOf(id),secs=[];let title='',sub='';
  const W=w=>({en:w.en,he:w.he,p:w.p,e:w.e,say:w.en});
  if(k==='path'){const[ui,li]=id.split('-').map(Number),u=UNITS[ui],half=Math.ceil(u.words.length/2);title=`${u.t} · ${LABS[li]}`;sub=`יחידה ${ui+1}`;
-  if(li===2){secs.push(['משפטים',u.sents.map(s=>({en:s[0],he:s[1],say:s[0]}))]);secs.push(['כל המילים ביחידה',u.words.map(W)])}
+  if(li===2){secs.push(['משפטים',u.sents.map(s=>({en:s[0],he:s[1],say:s[0]}))]);secs.push(['משפטים מהשיחות',dlSents(ui).map(s=>({en:s[0],he:s[1],say:s[0]}))]);secs.push(['כל המילים ביחידה',u.words.map(W)])}
   else secs.push(['מילים',(li===0?u.words.slice(0,half):u.words.slice(half)).map(W)])}
  else if(k==='abc'){const g=ABC[+id.slice(2)];title=g.t;sub='אותיות';secs.push([g.ls[0].combo?'צירופים':'אותיות',g.ls.map(w=>({en:disp(w),he:'צליל: '+w.he,p:(w.combo?'':w.p+' · ')+w.ex+' = '+w.exh,e:w.e,say:sp(w)}))])}
  else if(k==='gram'){const g=GRAM[+id.slice(2)];title=g.t;sub='דקדוק';secs.push(['דוגמאות',g.r[2].map(x=>({en:x[0],he:x[1],say:x[0]}))]);secs.push(['משפטים מהתרגול',g.q.map(q=>{const f=q[0].replace('___',q[2]);return{en:f,he:q[3],say:f}})])}
+ else if(k==='dw'){const[,ui,li]=id.split('-').map(Number),C=CHARS[ui*2+li];title=`מילים לשיחה עם ${C.he}`;sub=`${UNITS[ui].t} · לפני השיחה`;secs.push(['מילים',DWORDS[ui][li].map(W)])}
  else if(k==='story'){const st=STORIES[+id.slice(3)];title=st.t;sub='סיפורים ושיחות';secs.push(['מילים מהטקסט',Object.keys(st.g).map(w=>({en:w,he:st.g[w],say:w}))])}
  return{title,sub,secs};
 }
@@ -1928,7 +1953,7 @@ app.addEventListener('click',ev=>{
  else if(a==='start'){if(kindOf(v)==='path'&&!isOpenPath(v)&&!(V.modal&&V.modal.t==='vocab'&&V.modal.ok)){V.modal={t:'adv',id:v};render();return}V.modal=null;startLesson(v)}
  else if(a==='review')startLesson('review');
  else if(a==='place')startPlace();
- else if(a==='rchest'){if(R.opened)return;let xy=null;try{xy=mid(b)}catch(e){}R.opened=1;render(false);if(xy){burst(xy[0],xy[1],60,1.2)}beep(true);buzz([20,40,20]);const isl=1+(+String(R.id||'0-0').split('-')[0]);setTimeout(()=>{if(V.screen==='result'&&R&&R.opened)loadQuest().then(()=>QUEST.act('isle',String(isl)))},2200)}
+ else if(a==='rchest'){if(R.opened)return;let xy=null;try{xy=mid(b)}catch(e){}R.opened=1;render(false);if(xy){burst(xy[0],xy[1],60,1.2)}beep(true);buzz([20,40,20]);const rid=String(R.id||'0-0'),isl=1+(+(/^dw-/.test(rid)?rid.split('-')[1]:rid.split('-')[0]));setTimeout(()=>{if(V.screen==='result'&&R&&R.opened)loadQuest().then(()=>QUEST.act('isle',String(isl)))},2200)}
  else if(a==='startnext'){const id=LESSONS.find(x=>!P().done[x]);if(id)startLesson(id)}
  else if(a==='idk'){if(L.st!=='ask')return;L.sel='\u0000';L.built=[];check()}
  else if(a==='speak')say(v);
@@ -1962,9 +1987,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='30';
+const QV='31';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
