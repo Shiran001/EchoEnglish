@@ -1078,7 +1078,7 @@ const GSC={0:{
  page:[['{s:I} {v:have} {o:a map}','יש לי מפה'],['{s:You} {v:have} {o:a {d:red} flag}','יש לך דגל אדום'],['{s:We} {v:look at} {o:the sea}','אנחנו מסתכלים על הים']],
  rule:[['{s:מי} ← {v:עושה} ← {o:את מה}','קודם מי, אחר כך מה עושים, ובסוף את מה'],['{s:I} {v:have} {o:a map}','I have a map'],['a {d:red} flag','התיאור בא לפני הדבר: דגל אדום']],
  note:'אקו, קיווי הוא תוכי חכם, אבל הוא מבלבל את סדר המילים. סם יעזור לך לסדר אותן.',
- cast:['e','k','s'],end:'כל המילים במקום! ⚓',title:'על הסירה של סם',
+ av:2,cast:['e','k','s'],end:'כל המילים במקום! ⚓',title:'על הסירה של סם',
  b:[['k','Map a have I!','(מבולבל!)','k1',['k'],'x'],['s','No, Kiwi! {s:I} {v:have} {o:a map}.','לא, קיווי! יש לי מפה.','s1',['s'],'fix'],
   ['k','Flag red a have we!','(מבולבל!)','k2',['k'],'x'],['s','{s:We} {v:have} {o:a {d:red} flag}!','יש לנו דגל אדום!','s2',['ship'],'fix'],
   ['e','Kiwi, {s:you} {v:are} {o:a {d:good} pirate}!','קיווי, אתה פיראט טוב!','e1',['k']],['k','Yes! {s:I} {v:am} {o:a {d:good} pirate}!','כן! אני פיראט טוב!','k3',['k']],
@@ -1933,7 +1933,7 @@ function gsPlay(){
  const tok=++GAT,au=e.part==='a'?st[n].au:st[n][3];
  const adv=()=>{if(tok!==GAT||!L||L.ex[L.i]!==e)return;setTimeout(()=>{if(tok!==GAT||!L||L.ex[L.i]!==e)return;L.sc=n+1;if(L.sc>=st.length)L.scEnd=1;render()},e.part==='a'?700:550)};
  if(!S.snd){setTimeout(adv,1800);return}
- try{GA=GA||new Audio();GA.onended=adv;GA.onerror=()=>setTimeout(adv,1500);GA.src=`audio/gram/${e.g}/${au}.mp3?v=1`;const p=GA.play();if(p&&p.catch)p.catch(()=>setTimeout(adv,1800))}catch(er){setTimeout(adv,1800)}
+ try{GA=GA||new Audio();GA.onended=adv;GA.onerror=()=>setTimeout(adv,1500);GA.src=`audio/gram/${e.g}/${au}.mp3?v=${G.av||1}`;const p=GA.play();if(p&&p.catch)p.catch(()=>setTimeout(adv,1800))}catch(er){setTimeout(adv,1800)}
 }
 function vScene(e){
  const G=GSC[e.g],st=gsSteps(e),n=Math.min(L.sc||0,st.length-1),fin=L.scEnd;
