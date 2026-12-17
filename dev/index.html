@@ -224,7 +224,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gn-nets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .gn-net{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:18px;border:2px dashed #339af0;background:#e7f5ff;color:#1864ab;cursor:pointer}
 .gn-net span{font-size:40px}.gn-net b{font-size:24px}.gn-net.sel{background:#d0ebff}
-.gs-play{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:3;width:58px;height:58px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));opacity:.75;transition:opacity .2s}.gs-play svg{width:100%;height:100%;display:block}.gs-play.wait{opacity:1;animation:gsadvp 1.1s ease-in-out infinite}.gs-play:active{scale:.92}@keyframes gsadvp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.gs-nav{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:3;display:flex;gap:14px;direction:ltr}.gs-play{position:relative;width:58px;height:58px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));opacity:.75;transition:opacity .2s}.gs-play svg{width:100%;height:100%;display:block}.gs-play.wait{opacity:1;animation:gsadvp 1.1s ease-in-out infinite}.gs-play:active{scale:.92}.gs-play.gs-prev{width:46px;height:46px;align-self:center;opacity:.8}.gs-play:disabled{opacity:.25;cursor:default}@keyframes gsadvp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .gk{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px 0 14px}
 .gk-chest svg{width:150px;height:auto}.gk.bad .gk-chest{animation:gkshake .45s}.gk.open .gk-chest{animation:pop .5s}
 @keyframes gkshake{20%,60%{transform:translateX(-10px) rotate(-4deg)}40%,80%{transform:translateX(10px) rotate(4deg)}}
@@ -918,7 +918,9 @@ function sayP(t,vo){return new Promise(res=>{
  ssP();
 })}
 let ac=null;
-function beep(ok){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.connect(g);g.connect(ac.destination);o.type='sine';if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.09)}else{o.frequency.setValueAtTime(200,t);o.frequency.linearRampToValueAtTime(150,t+.25)}g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.start(t);o.stop(t+.34)}catch(e){}}
+/* answer sounds: a ship's bell "ding-ding" when right, a soft wooden knock when wrong */
+function bellHit(f,t0,v){[[1,1],[2.01,.45],[2.76,.3],[5.4,.12]].forEach(([m,a])=>tone(f*m,t0,1.1/m+.25,v*a))}
+function beep(ok){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ok){bellHit(1046,0,.09);bellHit(1046,.22,.06)}else{tone(196,0,.18,.16,'triangle');tone(147,.12,.26,.14,'triangle')}}catch(e){}}
 
 /* streak: a rank feather that changes colour, never grows */
 const TIERS=[{min:1,c:'#FF8A3D',n:'כתומה'},{min:7,c:'#22B8E6',n:'תכלת'},{min:30,c:'#16A34A',n:'ירוקה'},{min:100,c:'#8B5CF6',n:'סגולה'},{min:365,c:'gold',n:'זהב'},{min:1000,c:'rainbow',n:'קשת'}];
@@ -1993,7 +1995,7 @@ function gsSteps(e){const G=GSC[e.g];return e.part==='a'?G.a:G.b}
 function gsPlay(){
  const e=L&&L.ex[L.i];if(!e||e.t!=='scene')return;const G=GSC[e.g],st=gsSteps(e),n=L.sc||0;if(n>=st.length)return;
  const tok=++GAT,au=e.part==='a'?st[n].au:st[n][3];
- const adv=()=>{if(tok!==GAT||!L||L.ex[L.i]!==e)return;setTimeout(()=>{if(tok!==GAT||!L||L.ex[L.i]!==e)return;if(e.part==='b'&&n+1<st.length){L.scWait=1;render();return}L.sc=n+1;if(L.sc>=st.length)L.scEnd=1;render()},e.part==='a'?700:550)};
+ const adv=()=>{if(tok!==GAT||!L||L.ex[L.i]!==e)return;setTimeout(()=>{if(tok!==GAT||!L||L.ex[L.i]!==e)return;if(e.part==='b'){L.scWait=1;render();return}L.sc=n+1;if(L.sc>=st.length)L.scEnd=1;render()},e.part==='a'?700:550)};
  if(!S.snd){setTimeout(adv,1800);return}
  try{GA=GA||new Audio();GA.onended=adv;GA.onerror=()=>setTimeout(adv,1500);GA.src=`audio/gram/${e.g}/${au}.mp3?v=${G.av||1}`;const p=GA.play();if(p&&p.catch)p.catch(()=>setTimeout(adv,1800))}catch(er){setTimeout(adv,1800)}
 }
@@ -2005,13 +2007,13 @@ function vScene(e){
   if(s.show==='book')side=`<img class="gs-book" src="img/journal.webp?v=1" alt="">`;
   else if(s.show==='page')side=`<div class="gs-page still">${G.page.map((x,i)=>`<div class="gs-pl${i===s.n-1?' now':i>=s.n?' hid':''}"><span class="en">${gmk(x[0])}</span><small>${x[1]}</small></div>`).join('')}</div>`;
   else if(s.show==='rule')side=`<div class="gs-rule">${G.rule.map((r,i)=>`<div class="gs-rr" style="--i:${i}"><span class="${/[א-ת]/.test(r[0])?'':'en'}">${gmk(r[0])}</span><small>${r[1]}</small></div>`).join('')}</div>`;
-  else if(s.show==='note')side=`<div class="gs-note"><img src="img/captain-sad-head.webp?v=1" alt=""><p>${G.note}</p><i>— הקפטן</i></div>`;
+  else if(s.show==='note')side=`<div class="gs-note"><img src="img/captain-happy-head.webp?v=1" alt=""><p>${G.note}</p><i>— הקפטן</i></div>`;
   const bub=s.he?`<div class="gs-bub">${bidi(s.he)}</div>`:'';
   return `<div class="gs gs-a${again?' gs-still':''}"><div class="gs-side">${side}</div><div class="gs-echo">${bub}<span class="gs-m talk">${mascot(96,s.mood||'happy')}</span></div></div>`}
  const l=st[n],who=l[0],tg=fin?[]:l[4],fl=fin?'':(l[5]||'');
  const ch=id=>{const c=GCAST[id],t=tg.includes(id);return `<div class="gs-ch gs-${id}${!fin&&who===id?' gs-on':''}${t?' tgt':''}">${t?'<i class="gs-pt">▼</i>':''}${c.img?`<img src="${c.img}?v=1" alt="">`:`<span class="gs-m">${mascot(86,'happy')}</span>`}<b>${c.n}</b></div>`};
  const words=fl==='fix'?(l[1].match(/\{[svod]:(?:[^{}]|\{[^{}]*\})*\}[^\s]*|[^\s{]+/g)||[]).map((w,i)=>`<span class="gs-w" style="--i:${i}">${gmk(w)}</span>`).join(' '):gmk(l[1]);
- return `<div class="gs gs-b">${fin?'':`<button class="gs-play${L.scWait?' wait':''}" data-a="gsadv" aria-label="המשך למשפט הבא"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M19 14.5v19l15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button>`}<div class="gs-sky"><img class="gs-ship${tg.includes('ship')?' tgt':''}" src="img/ship.webp?v=1" alt="">${!fin&&l[6]?`<div class="gs-props${tg.includes('p')?' tgt':''}${again?' gs-still':''}">${l[6].map((p,i)=>`<span class="gs-prop${/ghost/.test(p)?' ghost':''}" style="--i:${i}">${p.replace('ghost','')}</span>`).join('')}</div>`:''}</div>
+ return `<div class="gs gs-b">${fin?'':`<div class="gs-nav"><button class="gs-play gs-prev" data-a="gsback" aria-label="חזרה למשפט הקודם" ${n?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M29 14.5v19l-15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button><button class="gs-play${L.scWait?' wait':''}" data-a="gsadv" aria-label="המשך למשפט הבא"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M19 14.5v19l15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>`}<div class="gs-sky"><img class="gs-ship${tg.includes('ship')?' tgt':''}" src="img/ship.webp?v=1" alt="">${!fin&&l[6]?`<div class="gs-props${tg.includes('p')?' tgt':''}${again?' gs-still':''}">${l[6].map((p,i)=>`<span class="gs-prop${/ghost/.test(p)?' ghost':''}" style="--i:${i}">${p.replace('ghost','')}</span>`).join('')}</div>`:''}</div>
  <div class="gs-line${fl==='x'?' mix':''}${again?' gs-still':''}" aria-live="polite">${fin?`<b>${G.end}</b>`:`<span class="gs-who">${GCAST[who].n}:</span><span class="en">${fl==='x'?'❌ ':''}${words}</span><small>${l[2]}</small>`}</div>
  <div class="gs-cast">${G.cast.map(ch).join('')}</div></div>`;
 }
@@ -2289,6 +2291,7 @@ app.addEventListener('click',ev=>{
  else if(a==='slow')say(v,true);
  else if(a==='gsnext'){gsStop();L.sc=0;L.scEnd=0;L.scWait=0;L.scK=null;next()}
  else if(a==='gsre'){gsStop();L.sc=0;L.scEnd=0;L.scWait=0;L.scK=null;render()}
+ else if(a==='gsback'){gsStop();L.scWait=0;L.sc=Math.max(0,(L.sc||0)-1);L.scK=null;render()}
  else if(a==='gsadv'){gsStop();const e=L.ex[L.i],st=gsSteps(e);L.scWait=0;L.sc=(L.sc||0)+1;if(L.sc>=st.length){L.sc=st.length-1;L.scEnd=1}render()}
  else if(a==='gsskip'){gsStop();const e=L.ex[L.i];L.sc=gsSteps(e).length-1;L.scEnd=1;render()}
  else if(a==='opt'){if(L.st!=='ask')return;L.sel=v;const e=L.ex[L.i];if(e.chest||e.crate||e.net){check();if(L.st==='right')setTimeout(()=>{try{const c=app.querySelector('.gk-chest,.gcr-ship,.gn-catch');const[x,y]=mid(c);burst(x,y,40,1)}catch(er){}},150);return}if((e.t==='mc'&&e.dir==='he2en')||e.t==='listen'){const o=e.o.find(x=>x.en===v);say(o?sp(o):v)}else if(e.t==='choice'&&e.ltrO&&v!=='—'&&!e.full)say(sayL(v));render()}
