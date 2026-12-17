@@ -349,7 +349,7 @@ function vIsle(){
   h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
   const ui=I.ui,S=USEQ(ui),nx=S.findIndex(x=>!p.done[ukey(x)]),io=open(p,i);
-  S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o0=d||(io&&(nx<0||j<=nx)),o=o0,xx=X[j%4];
+  S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o0=d||(io&&(nx<0||j<=nx||(j>0&&!!p.done[ukey(S[j-1])]))),o=o0,xx=X[j%4];
    if(j)h+=conn(X[(j-1)%4],xx);
    const tag=c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:'';
    if(x.k==='g'){const n=WG.filter(G=>p.done[wkey(ui,x.li,G.id)]).length;
