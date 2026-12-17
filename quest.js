@@ -349,12 +349,12 @@ function vIsle(){
   h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
   const ui=I.ui,S=USEQ(ui),nx=S.findIndex(x=>!p.done[ukey(x)]),io=open(p,i);
-  S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o=d||(io&&(nx<0||j<=nx)),xx=X[j%4];
+  S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o0=d||(io&&(nx<0||j<=nx)),o=o0,xx=X[j%4];
    if(j)h+=conn(X[(j-1)%4],xx);
    const tag=c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:'';
    if(x.k==='g'){const n=WG.filter(G=>p.done[wkey(ui,x.li,G.id)]).length;
     h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px">${tag}<div class="qs-quad" role="group" aria-label="משחקי מילים: 4 משחקים">${WG.map((G,gi)=>{const gd=!!p.done[wkey(ui,x.li,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:wg" data-v="${ui}:${x.li}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?'🗝️':A.IC.lock}</i></div><span class="qs-lab">משחקי מילים <small>${n}/4</small></span></div>`;return}
-   if(x.k==='d'){const C=chOf(ui,x.li);
+   if(x.k==='d'){const C=chOf(ui,x.li),o=o0||!!A.DEV;
     h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
    const id=key,lab=A.LABS[x.li];
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
@@ -652,7 +652,7 @@ function act(a,v,b){
  if(a==='intro'){p.qintro=1;Q.story=0;A.save();A.render(true);return}
  if(a==='story'){Q.story=1;A.render(true);return}
  if(a==='isle'){const L=isl(),i=v==='auto'?null:+v;
-  if(i!=null&&!open(p,i)){A.toast('האי הזה ייפתח אחרי שתשלימו את האי הקודם');return}
+  if(i!=null&&!open(p,i)&&!A.DEV){A.toast('האי הזה ייפתח אחרי שתשלימו את האי הקודם');return}
   if(i==null){const nx=A.LESSONS.find(id=>!p.done[id]);Q.i=nx?1+(+nx.split('-')[0]):curIsl(p)}else Q.i=i;
   A.V.screen='qisle';A.render(true);return}
  if(a==='let'){Q.g=newGame(+v);Q.i=0;A.V.screen='qlet';A.render(true);setTimeout(()=>{if(Q.g&&Q.g.step==='learn')playL(Q.g.ls[0])},350);return}
