@@ -171,7 +171,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gs-book{width:150px;animation:gsbob 2.4s ease-in-out infinite,pop .6s;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
 @keyframes gsbob{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -8px;rotate:3deg}}
 .gs-page,.gs-rule,.gs-note{background:#fbf3dc;background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(120,150,190,.35) 27px 28px);color:#3b2a1a;border-radius:8px;padding:14px 16px;width:min(320px,94%);box-shadow:0 8px 18px rgba(0,0,0,.45);animation:pop .45s;transform:rotate(-1.5deg)}
-.gs-page.still{animation:none}
+.gs-page.still{animation:none}.gs-pl.hid{visibility:hidden}
 .gs-pl{display:flex;flex-direction:column;padding:4px 0}.gs-pl .en{font-size:22px;font-weight:800}.gs-pl small{color:#7a6248}.gs-pl.now{animation:gsin .5s ease-out}
 @keyframes gsin{from{opacity:0;transform:translateX(30px)}}
 .gsu{color:#1c7ed6}.gvb{color:#f76707}
@@ -1891,7 +1891,7 @@ function vScene(e){
  if(!fin&&L.scK!==L.i+':'+n){L.scK=L.i+':'+n;setTimeout(gsPlay,120)}
  if(e.part==='a'){const s=st[n];let side='';
   if(s.show==='book')side=`<img class="gs-book" src="img/journal.webp?v=1" alt="">`;
-  else if(s.show==='page')side=`<div class="gs-page${s.n>1?' still':''}">${G.page.slice(0,s.n).map((x,i)=>`<div class="gs-pl${i===s.n-1?' now':''}"><span class="en">${beCol(x[0])}</span><small>${x[1]}</small></div>`).join('')}</div>`;
+  else if(s.show==='page')side=`<div class="gs-page still">${G.page.map((x,i)=>`<div class="gs-pl${i===s.n-1?' now':i>=s.n?' hid':''}"><span class="en">${beCol(x[0])}</span><small>${x[1]}</small></div>`).join('')}</div>`;
   else if(s.show==='rule')side=`<div class="gs-rule">${G.rule.map((r,i)=>`<div class="gs-rr" style="--i:${i}"><span class="en gsu">${r[0]}</span><span class="gs-ar">→</span><span class="en gvb">${r[1]}</span><small>${r[2]}</small></div>`).join('')}</div>`;
   else if(s.show==='note')side=`<div class="gs-note"><img src="img/captain-sad-head.webp?v=1" alt=""><p>${G.note}</p><i>— הקפטן</i></div>`;
   const bub=s.he?`<div class="gs-bub">${bidi(s.he)}</div>`:'';
