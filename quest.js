@@ -238,7 +238,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-dend{display:grid;gap:10px;margin-top:18px}
 @keyframes qspop{50%{transform:scale(1.12)}}
 .qs-link.sh{height:120px}
-.qs-jbtn{animation:qsjpulse 1.8s ease-in-out infinite;font-size:24px}@keyframes qsjpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+.qs-jbtn{animation:qsjpulse 1.8s ease-in-out infinite;padding:0;width:44px;height:44px}.qs-jbtn img{display:block;width:38px;height:38px;margin:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}@keyframes qsjpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
 .qs-gship{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;cursor:pointer;z-index:3}
 .qs-ship .shipimg{width:100%}.qs-gship .qs-ship{position:static;width:86px;animation:qsbob 3s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
 .qs-gship small{margin-top:-4px;background:#fff8e6;color:#5c3d1e;border:2px solid #c99a52;border-radius:10px;padding:1px 8px;font-weight:800;font-size:12px;white-space:nowrap}
@@ -326,7 +326,7 @@ function vMap(){
  if(Q.story){Q.story=0;return vStory(p)}
  if(!p.qintro)return vStory(p);
  const L=isl(),fr=freed(p),cur=curIsl(p);
- let h=A.subHead('מפת המטמון','home',`<button class="ib qs-jbtn" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן">📖</button><span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap">`;
+ let h=A.subHead('מפת המטמון','home',`<button class="ib qs-jbtn" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${A.root}img/journal.webp?v=1" alt="" width="38" height="38"></button><span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap">`;
  h+=`<button class="qs-cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן">${captain(fr,L.length)}<div><b>${fr>=L.length?'הקפטן חופשי! 🎉':'הצילו את הקפטן'}</b><small>${fr} מתוך ${L.length} איים הושלמו</small><div class="qs-bar"><i style="width:${Math.round(fr/L.length*100)}%"></i></div></div><span class="qs-capmore">▶ הסיפור</span></button>`;
  h+=`<div class="qs-sea">${compass()}${waves(120,0)}${waves(420,-2)}${waves(760,-4)}${waves(1100,-1)}${waves(1450,-3)}`;
  L.forEach((I,i)=>{
