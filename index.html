@@ -204,6 +204,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gk-key{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;border:2px solid #c99a52;border-bottom-width:5px;background:linear-gradient(#fff8e6,#f3d9a4);color:#5c3d1e;cursor:pointer}
 .gk-key span{font-size:30px;transition:transform .3s}.gk-key b{font-size:22px}.gk-key:active span{transform:rotate(-30deg)}
 .gk-key.sel span{transform:rotate(90deg) scale(1.1)}
+.jo{position:fixed;inset:0;z-index:27;background:#1f150b;display:grid;place-items:center;cursor:pointer;animation:rwin .25s}
+.jo video{width:min(440px,100vw);aspect-ratio:1;-webkit-mask:radial-gradient(circle,#000 58%,transparent 72%);mask:radial-gradient(circle,#000 58%,transparent 72%)}
+.jo.out{animation:jofade .5s ease-in forwards}@keyframes jofade{to{opacity:0;transform:scale(1.15)}}
 .rw{position:fixed;inset:0;z-index:28;background:radial-gradient(circle at 50% 42%,rgba(40,28,13,.98),rgba(8,6,2,.99));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:rwin .4s ease-out;overflow:hidden}
 .rw.out{animation:rwout .6s ease-in forwards}
 @keyframes rwin{from{opacity:0}}@keyframes rwout{to{opacity:0;transform:scale(.4) translate(-60%,-120%)}}
@@ -935,6 +938,18 @@ function celebrate(){[[.25,.35],[.75,.3],[.5,.2]].forEach(([fx,fy],i)=>setTimeou
 function tone(f,t0,dur,vol,type){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.05)}catch(e){}}
 function flipSnd(t0){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*.12|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=2200;g.gain.value=.35;src.buffer=b;src.connect(f);f.connect(g);g.connect(ac.destination);src.start(ac.currentTime+t0)}catch(e){}}
 function shimmer(){[1568,1976,2349,2637,3136,3520,3951,4699].forEach((f,i)=>{tone(f,i*.055,.9,.07);tone(f*1.003,i*.055+.02,.7,.03,'triangle')})}
+/* every time the journal screen opens: the AI film of the logbook opening plays over it, then fades away (tap to skip) */
+function jOpenFx(){
+ document.querySelector('.jo')?.remove();
+ const el=document.createElement('div');el.className='jo';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<video src="video/journal.mp4?v=1" playsinline preload="auto"></video>`;
+ document.body.appendChild(el);
+ const v=el.querySelector('video');let gone=false;
+ const end=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
+ v.muted=!S.snd;v.onended=end;v.onerror=end;el.onclick=end;
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)});
+ setTimeout(()=>{if(!gone&&v.currentTime<.05)end()},2500);
+}
 function showStk(n){
  document.querySelector('.rw')?.remove();
  const el=document.createElement('div');el.className='rw';el.setAttribute('role','dialog');el.setAttribute('aria-label','ציור חדש ביומן');
@@ -2135,7 +2150,7 @@ app.addEventListener('click',ev=>{
  else if(a==='cdely')cloudDelete();
  else if(a==='remoff')remOff();
  else if(a==='remtest')remTest();
- else if(a==='go'){V.modal=null;V.remMsg='';if(v==='settings'){V.remStat=null;setTimeout(remStatus,0)}if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true)}
+ else if(a==='go'){V.modal=null;V.remMsg='';if(v==='settings'){V.remStat=null;setTimeout(remStatus,0)}if(V.screen==='read')stopPlay();if(v==='stories'&&V.screen!=='read'&&V.screen!=='result')V.warned=false;V.screen=v;L=null;render(true);if(v==='journal')jOpenFx()}
  else if(a==='story'){V.modal=null;V.story=+v;V.screen='read';render(true)}
  else if(a==='warnok'){const c=document.getElementById('nowarn');if(c&&c.checked){S.noWarn=true;save()}V.warned=true;render()}
  else if(a==='twarn'){S.noWarn=!S.noWarn;save();render()}
