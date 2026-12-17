@@ -63,6 +63,8 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 **Unit islands (quest.js `USEQ`):** words (`U-0`) → word games circle (`qw-U-L-scope|cannon|torn|wmem`; "cannon" is shown as the anchor game ⚓, wrong ships sink and are replaced, all 4 = `qw-U-L`) → words for the dialogue (`dw-U-L`, lesson kind `dw`, words in `DWORDS`) → dialogue (`qd-U-L`) → more words (`U-1`) → games → dialogue words → dialogue → sentences (`U-2`, adds the dialogue lines from `dlSents(U)`, also listed in its vocabulary popup) → chest. The next island opens once the previous one's 3 core lessons are done. Dialogues are `DLG`/`CHARS` in index.html (one continuing story, Echo following the pirates; in the test copy every dialogue can be opened); `*x*` marks the blank in English and Hebrew, item 4 = wrong choices, item 5 = Echo's mood. Audio: `audio/dlg/U-L-N.mp3?v=DV` (N = line index), falling back to the app voice while recordings don't exist.
 
+**Dialogue voices (ElevenLabs, approved by Shiran one story at a time):** Echo = `Wuz5n9yzPaYOwsltjUNI` (designed "Echo voice": cute, squeaky; use it for Echo everywhere), Kiwi = `N2lVS1w4EtoT3dr4eOWO` (Callum, as a raspy old harbor parrot). Characters not listed here have no approved voice yet: record samples first, full lines only after she approves.
+
 **Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app, and a reused `.qs-card` (memory cards) once broke the letter-learning card. Before adding a class, grep that the name is not already used.
 
 ## Testing
