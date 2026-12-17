@@ -204,7 +204,8 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-tile.used{visibility:hidden}.qs-tile.bad{animation:qsshk .4s;background:#ffe3e3}
 .qs-wmem .qs-mcard{height:96px}
 .qs-mw{display:block;font:800 19px system-ui,sans-serif;line-height:1.15;padding:0 4px;word-break:break-word}
-.qs-me{font-size:44px}
+.qs-me{display:block;font-size:34px;line-height:1.1}
+.qs-mhe{display:block;font:800 14px system-ui,sans-serif;line-height:1.15;margin-top:2px;padding:0 3px}
 .qs-dlgw{padding-bottom:30px}
 .qs-dhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff8e6,#f3d9a4);border-radius:22px;padding:12px 14px;margin:4px 0 14px;box-shadow:0 5px 0 #c99a52;color:#5c3d1e}
 .qs-dhead b{display:block;font-size:20px}.qs-dhead small{font-weight:700;opacity:.8}
@@ -491,7 +492,7 @@ function vWord(g){
   const letters=[...R.w.en];let k=0;
   h+=`<div class="qs-ask">🧩 הרכיבו את המילה ותקנו את המפה</div><div class="qs-torn qs-parch"><div class="qs-tem">${R.w.e}</div><div class="qs-the">${A.esc(R.w.he)} <button class="qs-spk sm" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע">${A.IC.spk}</button></div><div class="qs-slots" dir="ltr">${letters.map(ch=>{if(ch===' ')return '<span class="qs-gap"></span>';const on=k<R.pos;k++;return `<span class="qs-slot${on?' on':''}">${on?A.esc(ch):''}</span>`}).join('')}</div></div><div class="qs-tiles" dir="ltr">${R.tiles.map((t,j)=>`<button class="qs-tile${t.d?' used':''}${Q.fx===j?' bad':''}" data-a="q:tile" data-v="${j}" ${t.d?'disabled':''}>${A.esc(t.l)}</button>`).join('')}</div><p class="qs-hint" style="text-align:center">מילה ${g.r+1} מתוך ${g.n}</p>`;
  }else{
-  h+=`<div class="qs-ask">🃏 מצאו זוגות: מילה באנגלית והתמונה שלה</div><div class="qs-mem qs-wmem">${g.cards.map((c,j)=>`<button class="qs-mcard${c.o||c.d?' op':''}${c.d?' dn':''}" data-a="q:wmem" data-v="${j}" ${c.d?'disabled':''} aria-label="${c.o||c.d?A.esc(c.t?c.w.en:c.w.he):'קלף הפוך'}"><span class="b">🧭</span><span class="f">${c.t?`<bdi class="qs-mw">${A.esc(c.w.en)}</bdi>`:`<span class="qs-me">${c.w.e}</span>`}</span></button>`).join('')}</div>`;
+  h+=`<div class="qs-ask">🃏 מצאו זוגות: מילה באנגלית והתרגום שלה</div><div class="qs-mem qs-wmem">${g.cards.map((c,j)=>`<button class="qs-mcard${c.o||c.d?' op':''}${c.d?' dn':''}" data-a="q:wmem" data-v="${j}" ${c.d?'disabled':''} aria-label="${c.o||c.d?A.esc(c.t?c.w.en:c.w.he):'קלף הפוך'}"><span class="b">🧭</span><span class="f">${c.t?`<bdi class="qs-mw">${A.esc(c.w.en)}</bdi>`:`<span class="qs-me">${c.w.e}</span><small class="qs-mhe">${A.esc(c.w.he)}</small>`}</span></button>`).join('')}</div>`;
  }
  return h+'</div>';
 }
