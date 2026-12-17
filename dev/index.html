@@ -146,6 +146,16 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scaleY(2)}}
 .combo{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;color:#fff;background:#2f9e44;border-radius:20px;padding:3px 9px 3px 7px;white-space:nowrap}.combo svg{width:16px;height:16px}.combo svg path{stroke:#fff}.lpts{color:#0EA5E9}.bonus{text-align:center;font-weight:800;color:#0EA5E9;margin:10px 0 0}
+.jhead{text-align:center;background:linear-gradient(135deg,#fff8e6,#f3d9a4);color:#5c3d1e;border-radius:20px;padding:14px 16px;margin:6px 0 14px;box-shadow:0 5px 0 #c99a52}.jhead p{margin:0 0 6px;font-weight:600}.jhead b{font-size:18px}
+.jgrid{display:grid;gap:10px}
+.jcard{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;overflow:hidden}
+.jtop{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:none;border:0;color:inherit;text-align:right;font:inherit;cursor:pointer}
+.jstk{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle at 40% 30%,#fff8e6,#e9d3a6);box-shadow:inset 0 0 0 3px #c99a52}
+.jcard:not(.got) .jstk{filter:grayscale(1) brightness(.35);opacity:.35}
+.jcard.got .jstk{box-shadow:inset 0 0 0 3px #f5a400,0 0 14px rgba(245,164,0,.45)}
+.jtx{display:flex;flex-direction:column;gap:2px}.jtx b{font-size:17px}.jtx small{color:var(--mute);font-weight:700}
+.jpages{padding:0 14px 14px;display:grid;gap:10px}.jpg h4{margin:6px 0 4px}.jpg p{margin:0 0 8px;font-size:14px}.jpg .exr{margin-top:6px}
+.stkwin{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}.stkwin span{font-size:64px;animation:pop .6s}.stkwin b{color:#d98e04;font-size:18px}
 .combo.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
 .opt{transition:transform .12s,border-color .12s,background .12s}.opt:active:not(:disabled){transform:scale(.95)}.opt.sel{transform:translateY(-3px)}
 .flip{position:relative;height:340px;perspective:1100px;cursor:pointer;outline:0;border-radius:28px}
@@ -477,6 +487,58 @@ const DWORDS=[
 ].map(u=>u.map(ws=>ws.map(a=>({en:a[0],he:a[1],p:a[2],e:a[3]}))));
 /* the dialogue lines that also go into the unit's sentences lesson (short enough to build) */
 const dlSents=ui=>{const all=(DLG[ui]||[]).flat().map(l=>[l[1].replace(/\*/g,''),l[2].replace(/\*/g,'')]).filter(x=>{const n=x[0].split(/\s+/).length;return n>=3&&n<=6&&!/[…"]/.test(x[0])});const k=Math.min(4,all.length);return Array.from({length:k},(_,i)=>all[Math.floor(i*all.length/k)])};
+/* grammar ships between islands: pages of the captain's logbook. Each page = rule + examples + questions.
+   question: {s:'sentence with ___', o:[choices], a:'answer', he:'translation'} or, without s, pick the right sentence for the Hebrew. b = sentences to build */
+const SHIPS=[
+{t:'"I am" ו-"my"',e:'🧭',isl:'שלום!',p:[
+ {h:'I am, you are',b:'באנגלית חייבים מילה באמצע בין מי שמדבר לבין מה שהוא. בעברית אומרים "אני סם", ובאנגלית: I am Sam. כשמדברים אל מישהו אומרים you are.',ex:[['I am Sam','אני סם'],['I am Echo','אני אקו'],['You are my friend','אתה החבר שלי']],
+  q:[{s:'I ___ Echo',o:['am','are','is'],a:'am',he:'אני אקו'},{s:'You ___ a sailor',o:['are','am','is'],a:'are',he:'אתה מלח'},{s:'I ___ the captain\'s friend',o:['am','are','is'],a:'am',he:'אני החבר של הקפטן'}]},
+ {h:'my, your',b:'my = שלי, your = שלך. באנגלית הן באות לפני המילה: my name (השם שלי), your map (המפה שלך).',ex:[['My name is Echo','השם שלי הוא אקו'],['This is my map','זאת המפה שלי'],['What is your name?','מה השם שלך?']],
+  q:[{s:'___ name is Echo',o:['My','I','Your'],a:'My',he:'השם שלי הוא אקו'},{s:'What is ___ name?',o:['your','you','I'],a:'your',he:'מה השם שלך?'}]},
+ {h:'What is…?',b:'שאלה שמתחילה ב-What היא שאלה של "מה". What is your name? = מה השם שלך? ועונים: My name is…',ex:[['What is your name?','מה השם שלך?'],['My name is Sam','השם שלי הוא סם']],
+  q:[{he:'מה השם שלך?',o:['What is your name?','What your name is?','Your name is what?'],a:'What is your name?'}]}],
+ b:[['My name is Echo','השם שלי הוא אקו'],['I am Sam','אני סם']]},
+{t:'"he / she" ו-"I have"',e:'🗝️',isl:'המשפחה שלי',p:[
+ {h:'he is, she is',b:'he = הוא, she = היא, ואחריהם בא is: He is my friend. She is my sister.',ex:[['He is my brother','הוא אח שלי'],['She is my mother','היא אמא שלי'],['He is OK','הוא בסדר']],
+  q:[{s:'She ___ my sister',o:['is','am','are'],a:'is',he:'היא אחותי'},{s:'___ is my father',o:['He','She','I'],a:'He',he:'הוא אבא שלי'},{s:'Lily is a girl. ___ is my friend',o:['She','He','I'],a:'She',he:'לילי היא ילדה. היא החברה שלי'}]},
+ {h:'I have, I have no',b:'I have = יש לי. I have no = אין לי.',ex:[['I have a brother','יש לי אח'],['I have a map','יש לי מפה'],['I have no sister','אין לי אחות']],
+  q:[{s:'I ___ a brother',o:['have','has','am'],a:'have',he:'יש לי אח'},{s:'I have ___ sister',o:['no','not','yes'],a:'no',he:'אין לי אחות'}]},
+ {h:'של מי? \'s',b:'כדי להגיד של מי משהו מוסיפים \'s לשם, והשם בא קודם: the captain\'s friend = החבר של הקפטן.',ex:[['the captain\'s friend','החבר של הקפטן'],['Lily\'s brother','האח של לילי'],['Rosa\'s market','השוק של רוזה']],
+  q:[{he:'האח של לילי',o:['Lily\'s brother','brother Lily\'s','Lily brother\'s'],a:'Lily\'s brother'}]}],
+ b:[['She is my sister','היא אחותי'],['I have a brother','יש לי אח']]},
+{t:'"a / an" ו-"I want"',e:'🍎',isl:'אוכל ושתייה',p:[
+ {h:'a, an',b:'a = אחד או אחת, והוא בא לפני המילה: a banana. לפני מילה שמתחילה בצליל של a, e, i, o, u אומרים an: an apple, an egg.',ex:[['an apple','תפוח'],['an egg','ביצה'],['a banana','בננה']],
+  q:[{s:'I want ___ apple',o:['an','a','am'],a:'an',he:'אני רוצה תפוח'},{s:'___ banana, please',o:['A','An','Am'],a:'A',he:'בננה, בבקשה'},{s:'I eat ___ egg',o:['an','a','am'],a:'an',he:'אני אוכל ביצה'}]},
+ {h:'I want',b:'I want = אני רוצה, ואחריו בא מה שרוצים: I want water.',ex:[['I want water','אני רוצה מים'],['I want an egg','אני רוצה ביצה'],['I want cheese','אני רוצה גבינה']],
+  q:[{s:'I ___ water',o:['want','wants','am'],a:'want',he:'אני רוצה מים'}]},
+ {h:'Do you want…?',b:'כדי לשאול "אתה רוצה…?" מתחילים ב-Do: Do you want coffee? עונים בנימוס: Yes, please (כן, בבקשה) או No, thank you (לא, תודה).',ex:[['Do you want coffee?','אתה רוצה קפה?'],['Yes, please','כן, בבקשה'],['No, thank you','לא, תודה']],
+  q:[{s:'___ you want a banana?',o:['Do','Are','Is'],a:'Do',he:'אתה רוצה בננה?'},{he:'לא, תודה',o:['No, thank you','No, please','No, you thank'],a:'No, thank you'}]}],
+ b:[['I want an apple','אני רוצה תפוח'],['Do you want water','אתה רוצה מים?']]},
+{t:'רבים וצבעים',e:'🚩',isl:'מספרים וצבעים',p:[
+ {h:'הרבה: s בסוף',b:'כשיש יותר מאחד מוסיפים s בסוף המילה: one sail ← three sails, one flag ← two flags.',ex:[['one ship','ספינה אחת'],['two ships','שתי ספינות'],['five cannons','חמישה תותחים']],
+  q:[{s:'three ___',o:['sails','sail','sailes'],a:'sails',he:'שלושה מפרשים'},{s:'one ___',o:['flag','flags','flages'],a:'flag',he:'דגל אחד'}]},
+ {h:'הצבע בא קודם',b:'באנגלית הצבע בא לפני הדבר, הפוך מעברית: a black flag = דגל שחור. והצבע לא מקבל s: two black flags.',ex:[['a black flag','דגל שחור'],['a red apple','תפוח אדום'],['two blue boats','שתי סירות כחולות']],
+  q:[{he:'דגל שחור',o:['a black flag','a flag black','a blacks flag'],a:'a black flag'},{he:'שתי סירות כחולות',o:['two blue boats','two boats blue','two blues boats'],a:'two blue boats'}]},
+ {h:'How many? What color?',b:'How many? = כמה? (לדברים שאפשר לספור). What color? = איזה צבע?',ex:[['How many sails?','כמה מפרשים?'],['What color is it?','באיזה צבע הוא?'],['It is black','הוא שחור']],
+  q:[{s:'How ___ cannons?',o:['many','much','color'],a:'many',he:'כמה תותחים?'},{s:'What ___ is the sea?',o:['color','many','name'],a:'color',he:'באיזה צבע הים?'}]}],
+ b:[['I have two red apples','יש לי שני תפוחים אדומים'],['What color is it','באיזה צבע הוא?']]},
+{t:'"in / on / at" ו-"not"',e:'🏝️',isl:'בבית',p:[
+ {h:'in, on, at, from',b:'in = בתוך (in a room). on = על (on a chair). at = ליד, או ב־ (at the table, at the market). from = מ־ (from the window).',ex:[['The captain is in a small room','הקפטן בחדר קטן'],['Sit on the chair','שב על הכיסא'],['We eat at the table','אנחנו אוכלים ליד השולחן']],
+  q:[{s:'The captain is ___ the room',o:['in','on','from'],a:'in',he:'הקפטן בתוך החדר'},{s:'Sit ___ the chair',o:['on','in','from'],a:'on',he:'שב על הכיסא'},{s:'I see a light ___ the window',o:['from','on','at'],a:'from',he:'אני רואה אור מהחלון'}]},
+ {h:'This is',b:'This is = זה או זאת. מצביעים על משהו קרוב: This is my house.',ex:[['This is my house','זה הבית שלי'],['This is my bed','זאת המיטה שלי'],['This is my family','זאת המשפחה שלי']],
+  q:[{s:'___ is my room',o:['This','These','Is'],a:'This',he:'זה החדר שלי'}]},
+ {h:'לא: not',b:'כדי להגיד "לא" עם is, am או are מוסיפים not אחריהם: It is not big = הוא לא גדול. I am not tired = אני לא עייף.',ex:[['It is not big','הוא לא גדול'],['The sea is not safe','הים לא בטוח'],['I am not tired','אני לא עייף']],
+  q:[{s:'My house is ___ big',o:['not','no','don\'t'],a:'not',he:'הבית שלי לא גדול'},{he:'אני לא עייף',o:['I am not tired','I not am tired','I am no tired'],a:'I am not tired'}]}],
+ b:[['This is my room','זה החדר שלי'],['It is not big','הוא לא גדול']]},
+{t:'"Let\'s", "can" ו-"do not"',e:'⚓',isl:'מה עושים?',p:[
+ {h:'הוראות ו-Let\'s',b:'כדי לבקש ממישהו לעשות משהו מתחילים בפועל: Eat! Drink! Go! כדי להציע "בוא נ…" אומרים Let\'s: Let\'s go! Let\'s play!',ex:[['Eat a banana!','תאכל בננה!'],['Let\'s go!','בוא נלך!'],['Let\'s read it!','בוא נקרא את זה!']],
+  q:[{s:'___ go to the ship!',o:['Let\'s','Is','Do'],a:'Let\'s',he:'בוא נלך לספינה!'},{he:'תשתה מים!',o:['Drink water!','Water drink!','You drinks water!'],a:'Drink water!'}]},
+ {h:'can',b:'can = יכול. אחריו בא פועל רגיל, בלי to ובלי s: I can speak English. He can help.',ex:[['I can speak English','אני יכול לדבר אנגלית'],['She can help','היא יכולה לעזור'],['He can take you','הוא יכול לקחת אותך']],
+  q:[{s:'I can ___ English',o:['speak','speaks','to speak'],a:'speak',he:'אני יכול לדבר אנגלית'},{s:'She ___ help you',o:['can','cans','is can'],a:'can',he:'היא יכולה לעזור לך'}]},
+ {h:'they, ו-do not',b:'they = הם. אחרי they הפועל בא בלי s: they eat, they sleep. כדי להגיד "לא" עם פועל רגיל אומרים do not (או don\'t): They do not speak Hebrew.',ex:[['They eat cheese','הם אוכלים גבינה'],['They sleep at night','הם ישנים בלילה'],['They do not speak Hebrew','הם לא מדברים עברית']],
+  q:[{s:'The pirates ___ Hebrew',o:['do not speak','not speak','speak not'],a:'do not speak',he:'הפיראטים לא מדברים עברית'},{s:'At night they ___',o:['sleep','sleeps','sleeping'],a:'sleep',he:'בלילה הם ישנים'}]}],
+ b:[['Let\'s go to the ship','בוא נלך לספינה'],['I can speak English','אני יכול לדבר אנגלית']]}
+];
 UNITS.forEach(u=>u.lvl=1);
 UNITS.push(
 {lvl:2,t:'זמן ומזג אוויר',d:'היום, מחר, חם וקר',c:'#1971c2',
@@ -856,6 +918,14 @@ function buildDW(id){
  ex.push({t:'pairs',ws:pick(W,5)});
  return ex;
 }
+/* grammar ship: the captain's logbook, page by page (rule, then its questions), then two sentences to build */
+const shipQ=q=>q.s?{t:'choice',h:'השלימו את המשפט',q:`<span class="en">${esc(q.s).replace('___','<span class="gap"></span>')}</span>`,sub:q.he,o:shuffle(q.o),a:q.a,ltrO:true,full:q.s.replace('___',q.a)}:{t:'choice',h:'בחרו את המשפט הנכון',q:esc(q.he),o:shuffle(q.o),a:q.a,ltrO:true,full:q.a};
+function buildShip(id){
+ const n=+id.split('-')[1],S=SHIPS[n],ex=[{t:'rule',h:`📖 יומן הקפטן · ${S.t}`,b:`אקו מפליג בספינה של הקפטן אל האי "${S.isl}". בתא של הקפטן הוא מוצא את היומן שלו, ובו טיפים שהקפטן השאיר לו לדרך.`,ex:[]}];
+ S.p.forEach(pg=>{ex.push({t:'rule',h:pg.h,b:pg.b,ex:pg.ex});shuffle(pg.q).forEach(q=>ex.push(shipQ(q)))});
+ S.b.forEach(x=>ex.push(mkBuild(x,ALLW)));
+ return ex;
+}
 function buildLesson(id){
  const[ui,li]=id.split('-').map(Number),u=UNITS[ui],p=P(),half=Math.ceil(u.words.length/2),ex=[];
  if(li<2){
@@ -886,7 +956,7 @@ function buildReview(){
 
 /* view state */
 const V={screen:S.cur&&P()?'home':'profiles',del:null};let L=null,R=null;
-const kindOf=id=>id==='daily'?'daily':id==='review'?'review':id.startsWith('a-')?'abc':id.startsWith('g-')?'gram':id.startsWith('st-')?'story':id.startsWith('dw-')?'dw':'path';
+const kindOf=id=>id==='daily'?'daily':id==='review'?'review':id.startsWith('a-')?'abc':id.startsWith('g-')?'gram':id.startsWith('st-')?'story':id.startsWith('dw-')?'dw':id.startsWith('sh-')?'sh':'path';
 const disp=w=>w.abc&&!w.combo?`${w.en} ${w.en.toLowerCase()}`:w.en;
 function buildAbc(i){
  const g=ABC[i],ls=g.ls,ex=[],pool=i<5?ABCALL:COMBOS;
@@ -911,7 +981,7 @@ function buildStory(i){
 function startLesson(id){
  const p=P(),kind=kindOf(id);refill(p);
  if(kind==='path'&&p.hearts<=0){V.screen='nohearts';render(true);return}
- const ex=kind==='daily'?buildDaily():kind==='review'?buildReview():kind==='abc'?buildAbc(+id.slice(2)):kind==='gram'?buildGram(+id.slice(2)):kind==='story'?buildStory(+id.slice(3)):kind==='dw'?buildDW(id):buildLesson(id);
+ const ex=kind==='daily'?buildDaily():kind==='review'?buildReview():kind==='abc'?buildAbc(+id.slice(2)):kind==='gram'?buildGram(+id.slice(2)):kind==='story'?buildStory(+id.slice(3)):kind==='dw'?buildDW(id):kind==='sh'?buildShip(id):buildLesson(id);
  L={id,kind,review:kind==='review',ex,i:0,mis:0,ok:0,combo:0,st:'ask',sel:null,built:[],pa:{l:null,r:null,m:[],bad:null},pr:''};
  V.screen='lesson';V.fx='enter';render(true);onEnter();
 }
@@ -940,7 +1010,8 @@ function finish(){
  if(k!=='abc')L.ex.forEach(e=>{if(e.w&&!e.w.abc)p.seen[e.w.en]=1;if(e.ws)e.ws.forEach(w=>p.seen[w.en]=1)});
  if(k==='review')p.hearts=Math.min(5,p.hearts+1);else if(k==='daily'){if(counts){const d=dState(p);d.heard=[1,1,1];d.done=true}}else p.done[L.id]=1;
  if(k!=='place')stat(p,k==='review'||k==='daily'?k:L.id,L.ok,L.mis,1);
- R={xp,kind:k,id:L.id,counts,skips:L.skips||0,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
+ let ship=null;if(k==='sh'){const n=+L.id.split('-')[1],acc=Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),got=acc>=70;if(!p.stk)p.stk={};const first=got&&!p.stk[n];if(got&&!p.stk[n])p.stk[n]=day();ship={n,got,first}}
+ R={ship,xp,kind:k,id:L.id,counts,skips:L.skips||0,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
  save();if(counts)remStudied();V.screen='result';render(true);if(counts){beep(true);celebrate();buzz([20,60,20])}
 }
 
@@ -1084,6 +1155,7 @@ function mergeP(a,b){
  if(a.daily&&b.daily&&a.daily.date===b.daily.date)m.daily={date:a.daily.date,heard:a.daily.heard.map((h,i)=>h||b.daily.heard[i]),done:a.daily.done||b.daily.done};
  m.placed=a.placed||b.placed;m.spent=Math.max(a.spent||0,b.spent||0);
  m.trCred={...(a.trCred||{}),...(b.trCred||{})};
+ if(a.stk||b.stk){const o={...(a.stk||{})};for(const[k,v]of Object.entries(b.stk||{}))o[k]=o[k]&&o[k]<v?o[k]:v;m.stk=o}
  if(a.st||b.st){const x=a.st||{},y=b.st||{},o={};for(const k of new Set([...Object.keys(x),...Object.keys(y)])){const u=x[k],w=y[k];o[k]=!u?w:!w?u:((u.n||0)!==(w.n||0)?((u.n||0)>(w.n||0)?u:w):((u.t||0)>=(w.t||0)?u:w))}m.st=o}
  if(a.trav||b.trav){const x=a.trav||{lv:{}},y=b.trav||{lv:{}},base=(m.trav||x),lv={};for(const k of new Set([...Object.keys(x.lv||{}),...Object.keys(y.lv||{})])){const u=(x.lv||{})[k]||{},w=(y.lv||{})[k]||{},bb=(base.lv||{})[k]||u;lv[k]={...bb,open:{...(u.open||{}),...(w.open||{})},lab:{...(u.lab||{}),...(w.lab||{})},alb:{...(u.alb||{}),...(w.alb||{})},stamp:Math.max(u.stamp||0,w.stamp||0)}}m.trav={...base,lv}}
  if(a.wk||b.wk){const x=a.wk,y=b.wk;m.wk=!x?y:!y?x:x.k===y.k?{k:x.k,base:Math.min(x.base,y.base)}:(x.k>y.k?x:y)}
@@ -1164,7 +1236,7 @@ function admMore(p){
  const Q=window.QUEST,st=p.st||{},open=V.admOpen===p.id;
  const isl=Q&&Q.report?Q.report(p.done,st):null;
  const names={review:'חזרה',daily:'משפטי היום'};
- GRAM.forEach((g,i)=>names['g-'+i]='דקדוק: '+g.t);STORIES.forEach((x,i)=>names['st-'+i]='סיפור: '+x.t);ABC.forEach((g,i)=>names['a-'+i]='אותיות: '+g.t);
+ GRAM.forEach((g,i)=>names['g-'+i]='דקדוק: '+g.t);SHIPS.forEach((x,i)=>names['sh-'+i]='ספינה: '+x.t);STORIES.forEach((x,i)=>names['st-'+i]='סיפור: '+x.t);ABC.forEach((g,i)=>names['a-'+i]='אותיות: '+g.t);
  if(isl)isl.forEach(I=>I.items.forEach(x=>{names[x.k]=(I.items.length<10?I.t+': ':'')+x.t+(x.en?' '+x.en:'');(x.sub||[]).forEach(y=>names[y.k]=x.t+' · '+y.t)}));
  const hard=Object.entries(st).filter(([k,s])=>s.t>=4&&pctOf(s)<80).sort((a,b)=>pctOf(a[1])-pctOf(b[1])).slice(0,3);
  let h='';
@@ -1178,9 +1250,20 @@ function admMore(p){
  const D=new Set(p.done),it=(k,t)=>({k,t,d:D.has(k),s:st[k]||null});
  const g=GRAM.map((x,i)=>it('g-'+i,x.t)).filter(x=>x.d||x.s),sto=STORIES.map((x,i)=>it('st-'+i,x.t)).filter(x=>x.d||x.s);
  h+=grp('דקדוק',g)+grp('סיפורים',sto);
+ const shp=SHIPS.map((x,i)=>it('sh-'+i,'⛵ '+x.t)).filter(x=>x.d||x.s);h+=grp('ספינות הקפטן (דקדוק)',shp);
  const ex=['review','daily'].filter(k=>st[k]).map(k=>({...it(k,names[k]),d:true}));if(ex.length)h+=grp('תרגול',ex);
  if(!Object.keys(st).length)h+=`<p class="note">אחוזי הצלחה נאספים מהשיעור הבא שהלומד/ת יסיים.</p>`;
  return h;
+}
+/* journal (ספר המסע): one symbol per grammar ship, earned with at least 70% */
+function vJournal(){
+ const p=P(),st=p.stk||{},n=Object.keys(st).length;
+ let h=subHead('📖 ספר המסע','home')+`<div class="wrap"><div class="jhead"><p>ביומן של הקפטן מחכים טיפים לדרך. בכל הפלגה בספינת הקפטן, בין אי לאי, לומדים דף אחד ומקבלים עליו סמל.</p><b>${n} מתוך ${SHIPS.length} סמלים</b></div><div class="jgrid">`;
+ SHIPS.forEach((S,i)=>{const got=!!st[i],op=V.jopen===i;
+  h+=`<div class="jcard${got?' got':''}${op?' op':''}"><button class="jtop" data-a="jopen" data-v="${i}" aria-expanded="${op}"><span class="jstk">${S.e}</span><span class="jtx"><b>${S.t}</b><small>${got?'הסמל נאסף ✓':`בספינה שלפני האי "${S.isl}"`}</small></span></button>`;
+  if(op)h+=`<div class="jpages">${S.p.map(pg=>`<div class="jpg"><h4>${pg.h}</h4><p>${bidi(pg.b)}</p>${pg.ex.map(x=>`<div class="exr">${spkB(x[0])}<div><span class="en">${esc(x[0])}</span><small>${x[1]}</small></div></div>`).join('')}</div>`).join('')}<button class="btn ${got?'ghost':'sun'}" data-a="start" data-v="sh-${i}">${got?'להפליג שוב':'להפליג ולקבל את הסמל'}</button></div>`;
+  h+='</div>'});
+ return h+'</div></div>';
 }
 function vAdmin(){
  const A=V.adm||{};let b;
@@ -1443,7 +1526,7 @@ function vHub(){
  const p=P();refill(p);save();
  const nx=LESSONS.find(id=>!p.done[id]),tx=todayXp(p),seenN=Object.keys(p.seen).length,weakN=Object.values(p.weak).filter(n=>n>0).length;
  const pathN=LESSONS.filter(id=>p.done[id]).length,abcN=cntDone(p,'a-',ABC.length),gN=cntDone(p,'g-',GRAM.length),sN=cntDone(p,'st-',STORIES.length);
- let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib stb" data-a="go" data-v="store" aria-label="חנות">🛍️</button><button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
+ let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib stb" data-a="go" data-v="journal" aria-label="ספר המסע">📖</button><button class="ib stb" data-a="go" data-v="store" aria-label="חנות">🛍️</button><button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
  h+=`<div class="goal"><div><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span>${Math.min(tx,GOAL)}/${GOAL} נקודות</span></div><div class="bar"><i style="width:${Math.min(100,tx/GOAL*100)}%"></i></div></div>`;
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
  const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
@@ -1722,13 +1805,14 @@ function vLesson(){
  if(L.st==='ask')f=e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
  else if(L.st==='right'){const t=e.s?e.s.en:e.t==='choice'?(e.ltrO?(e.full||e.a):''):e.w?e.w.en:'';f=`<div class="fb okc"><span class="fm hop">${mascot(62,'happy')}</span><div><b>${L.pr}</b>${t?`<div class="ans2"><span class="en">${esc(t)}</span>${e.w&&!e.w.abc&&S.pron?` · <span class="pron">${e.w.p}</span>`:''}</div>`:''}</div></div><button class="btn ok" data-a="next">המשך</button>`}
  else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${esc(e.full||e.a)}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה: ${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
- return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
+ return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום',dw:'מילים לשיחה',sh:'יומן הקפטן'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
 }
 function nextBtns(){
  const p=P(),k=R.kind||'path';
  if(k==='abc'||k==='gram'){const pre=k==='abc'?'a-':'g-',arr=k==='abc'?ABC:GRAM,i=arr.findIndex((_,j)=>!p.done[pre+j]);return (i>=0?`<button class="btn sun" data-a="start" data-v="${pre}${i}">לשיעור הבא: ${arr[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="${k}">${k==='abc'?'חזרה לאותיות':'חזרה לדקדוק'}</button>`}
  if(k==='story'){const i=STORIES.findIndex((_,j)=>!p.done['st-'+j]);return (i>=0?`<button class="btn sun" data-a="story" data-v="${i}">לסיפור הבא: ${STORIES[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="stories">חזרה לסיפורים</button>`}
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
+ if(k==='sh'){const sh=R.ship||{},S=SHIPS[sh.n]||{};return (sh.got?`<div class="stkwin"><span>${S.e}</span><b>${sh.first?'סמל חדש בספר המסע!':'הסמל כבר בספר המסע שלך'}</b></div>`:`<p class="note">כדי לקבל את הסמל לספר המסע צריך לפחות 70% תשובות נכונות. אפשר להפליג שוב מתי שרוצים.</p><button class="btn sun" data-a="start" data-v="sh-${sh.n}">להפליג שוב</button>`)+`<button class="btn ${sh.got?'sun':'ghost'}" data-a="go" data-v="journal">📖 לספר המסע</button><button class="btn ghost" data-a="go" data-v="qmap">חזרה למפה</button>`}
  const id=LESSONS.find(x=>!p.done[x]);
  if(!id&&!R.id)return `<button class="btn sun" data-a="go" data-v="qmap">חזרה למפה</button>`;
  return R.opened?`<button class="rchest" disabled aria-label="התיבה נפתחה">${chestSvg(true)}</button><p class="note">עוד חלק מהמפה! חוזרים לאי…</p>`:`<button class="rchest shut" data-a="rchest" aria-label="לפתוח את התיבה">${chestSvg(false)}</button><p class="note">פתחו את התיבה כדי לחזור לאי</p>`;
@@ -1765,7 +1849,7 @@ function chestSvg(open){
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
@@ -1882,6 +1966,7 @@ app.addEventListener('click',ev=>{
  else if(a==='remon')remOn();
  else if(a==='clogin')cloudLogin();
  else if(a==='admin'){V.screen='admin';render(true);adminLoad();loadQuest().then(()=>{if(V.screen==='admin')render()},()=>{})}
+ else if(a==='jopen'){V.jopen=V.jopen===+v?null:+v;render()}
  else if(a==='admexp'){V.admOpen=V.admOpen===v?null:v;render()}
  else if(a==='admload')adminLoad();
  else if(a==='shlvl')shopOpen(+v);
@@ -1989,9 +2074,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,SHIPS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='34';
+const QV='35';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
