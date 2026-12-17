@@ -238,6 +238,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-dend{display:grid;gap:10px;margin-top:18px}
 @keyframes qspop{50%{transform:scale(1.12)}}
 .qs-link.sh{height:120px}
+.qs-gship.gray .qs-ship{filter:grayscale(1) brightness(1.05) drop-shadow(0 4px 3px rgba(0,0,0,.3));opacity:.8}
 .qs-jbtn{animation:qsjpulse 1.8s ease-in-out infinite;padding:0;width:44px;height:44px}.qs-jbtn img{display:block;width:38px;height:38px;margin:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}@keyframes qsjpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
 .qs-gship{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;cursor:pointer;z-index:3}
 .qs-ship .shipimg{width:100%}.qs-gship .qs-ship{position:static;width:86px;animation:qsbob 3s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
@@ -331,7 +332,7 @@ function vMap(){
  h+=`<div class="qs-sea">${compass()}${waves(120,0)}${waves(420,-2)}${waves(760,-4)}${waves(1100,-1)}${waves(1450,-3)}`;
  L.forEach((I,i)=>{
   const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
-  if(i)h+=`<div class="qs-link${(A.SHIPS||[])[i-1]?' sh':''}"><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="${i%2?'M65 0 C65 20 35 14 35 34':'M35 0 C35 20 65 14 65 34'}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg>${(A.SHIPS||[])[i-1]?`<button class="qs-gship" data-a="start" data-v="sh-${i-1}" aria-label="ספינת הקפטן: דקדוק לפני האי ${A.esc(I.t)}">${ship()}</button>`:''}</div>`;
+  if(i)h+=`<div class="qs-link${(A.SHIPS||[])[i-1]?' sh':''}"><svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="${i%2?'M65 0 C65 20 35 14 35 34':'M35 0 C35 20 65 14 65 34'}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg>${(A.SHIPS||[])[i-1]?`<button class="qs-gship${(p.stk||{})[i-1]?'':' gray'}" data-a="start" data-v="sh-${i-1}" aria-label="ספינת הקפטן: דקדוק לפני האי ${A.esc(I.t)}">${ship()}</button>`:''}</div>`;
   const pc=f?'#f5b301':c?'#e5484d':o?'#3b82f6':'#9ca3af';
   h+=`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${c?`<span class="qs-here">${a?'ממשיכים כאן':'מתחילים כאן'}</span>`:''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${pin(pc,f)}${land(I.c,i,f?'done':'')}${o?'':fog()}</button>${c?`<span class="qs-echo">${A.mascot(54,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'🔒 נעול'}</small></div></div>`;
  });
