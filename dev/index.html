@@ -155,6 +155,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .jdoo{width:130px;height:130px;user-select:none}
 .jdoo:not(.got){filter:grayscale(1) contrast(.8);opacity:.28}
 .jpages h3{margin:0 0 8px;text-align:center}
+.jopen{justify-items:center;text-align:center}.jopen .shipimg{width:130px}.shipimg.gray{filter:grayscale(1);opacity:.8}
 .jhead{text-align:center;background:linear-gradient(135deg,#fff8e6,#f3d9a4);color:#5c3d1e;border-radius:20px;padding:14px 16px;margin:6px 0 14px;box-shadow:0 5px 0 #c99a52}.jhead p{margin:0 0 6px;font-weight:600}.jhead b{font-size:18px}
 .jgrid{display:grid;gap:10px}
 .jcard{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;overflow:hidden}
@@ -1278,7 +1279,7 @@ function vJournal(){
  h+='</div></div>';
  const i=V.jopen;
  if(i!=null&&SHIPS[i]){const S=SHIPS[i],got=!!st[i];
-  h+=`<div class="jpages"><h3>${S.t}</h3>${S.p.map(pg=>`<div class="jpg"><h4>${pg.h}</h4><p>${bidi(pg.b)}</p>${pg.ex.map(x=>`<div class="exr">${spkB(x[0])}<div><span class="en">${esc(x[0])}</span><small>${x[1]}</small></div></div>`).join('')}</div>`).join('')}<button class="btn ${got?'ghost':'sun'}" data-a="start" data-v="sh-${i}">${got?'להפליג שוב':'להפליג ולקבל את הסמל'}</button></div>`}
+  h+=`<div class="jpages jopen">${shipImg(null,got?'':'gray')}<h3>${S.t}</h3><button class="btn ${got?'ghost':'sun'}" data-a="start" data-v="sh-${i}">${got?'להפליג שוב':'להפליג לשיעור'}</button></div>`}
  return h+'</div>';
 }
 
@@ -2103,7 +2104,7 @@ document.addEventListener('keydown',ev=>{
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,SHIPS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='38';
+const QV='39';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
