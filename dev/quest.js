@@ -37,7 +37,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-isl.cur .qs-pin{animation:qsbob 1.1s ease-in-out infinite}
 @keyframes qsbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .qs-here{position:absolute;top:-62px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#c92a2a;font-weight:800;font-size:12px;border-radius:10px;padding:3px 9px;z-index:3;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.qs-ship{position:absolute;bottom:18px;width:64px;height:56px;z-index:2;pointer-events:none;animation:qsrock 2.4s ease-in-out infinite}
+.qs-ship{position:absolute;bottom:14px;width:66px;z-index:2;pointer-events:none;animation:qsrock 2.4s ease-in-out infinite}
 .qs-row:not(.r) .qs-ship{left:-44px;transform:scaleX(-1)}.qs-row.r .qs-ship{right:-44px}
 @keyframes qsrock{0%,100%{rotate:-4deg;translate:0 0}50%{rotate:4deg;translate:0 -4px}}
 .qs-echo{position:absolute;top:34px;left:14%;z-index:3;pointer-events:none;animation:qsbob 1.6s ease-in-out infinite}
@@ -237,9 +237,9 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-dopt.bad{animation:qsshk .4s}.qs-dopt.no{opacity:.35;text-decoration:line-through}
 .qs-dend{display:grid;gap:10px;margin-top:18px}
 @keyframes qspop{50%{transform:scale(1.12)}}
-.qs-link.sh{height:96px}
-.qs-gship{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;cursor:pointer;z-index:3}
-.qs-gship .qs-ship{position:static;width:64px;height:56px;animation:qsbob 3s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.qs-link.sh{height:140px}
+.qs-gship{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;cursor:pointer;z-index:3}
+.qs-ship .shipimg{width:100%}.qs-gship .qs-ship{position:static;width:86px;animation:qsbob 3s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
 .qs-gship small{margin-top:-4px;background:#fff8e6;color:#5c3d1e;border:2px solid #c99a52;border-radius:10px;padding:1px 8px;font-weight:800;font-size:12px;white-space:nowrap}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -303,7 +303,7 @@ const hut=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-11" y="-12" wi
 const flag=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0V-30" stroke="#5c3d1e" stroke-width="2.4" stroke-linecap="round"/><path d="M1 -30 Q10 -26 18 -29 Q14 -24 18 -19 Q10 -16 1 -20Z" fill="${c}"/></g>`;
 function land(c,i,st){const s=i%3,f=st==='done';return `<svg class="qs-land" viewBox="0 0 200 128" aria-hidden="true"><ellipse cx="100" cy="100" rx="96" ry="22" fill="#bfefff" opacity=".45"/><ellipse cx="100" cy="98" rx="86" ry="18" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/><ellipse cx="100" cy="92" rx="80" ry="20" fill="#e9be62"/><ellipse cx="100" cy="88" rx="76" ry="18" fill="#f7d98b"/><path d="M38 88 C52 ${54+s*4} 148 ${48-s*3} 164 88 Z" fill="#40a35a"/><path d="M58 86 C74 ${64+s*3} 128 60 146 86Z" fill="#5cbf6f"/><path d="M70 74 q8 -6 16 0" stroke="#2f8a47" stroke-width="2" fill="none" opacity=".6"/>${s===0?hut(78,84,c):s===1?`<circle cx="80" cy="80" r="9" fill="${c}"/><path d="M72 80 q8 -10 16 0" fill="rgba(255,255,255,.35)"/>`:`<path d="M66 86 l10 -16 l10 16z" fill="#8a96a3"/><path d="M76 70 l-3 6 h6z" fill="#fff"/>`}${palm(132-s*24,84,.95,s%2)}${s===2?palm(150,88,.7,0):''}<ellipse cx="56" cy="92" rx="5" ry="2.2" fill="#fff" opacity=".7"/><path d="M118 96 l3 -3 3 3 3-3 3 3" stroke="#c99a3c" stroke-width="1.6" fill="none"/>${f?flag(108,62,'#f5b301'):''}</svg>`}
 const fog=()=>`<svg class="qs-fog" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><g fill="#e2e8f0"><ellipse cx="60" cy="48" rx="46" ry="20"/><ellipse cx="110" cy="38" rx="52" ry="26"/><ellipse cx="150" cy="50" rx="40" ry="18"/><ellipse cx="96" cy="58" rx="70" ry="16"/></g></svg>`;
-const ship=()=>`<svg class="qs-ship" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4V40" stroke="#5c3d1e" stroke-width="2.4"/><path d="M33 6 Q52 14 50 34 L33 34Z" fill="#fff"/><path d="M31 10 Q16 18 18 34 L31 34Z" fill="#f1f3f5"/><path d="M33 4 l9 3 -9 3z" fill="#e03131"/><path d="M6 38 H58 L50 50 H14Z" fill="#8b5a2b"/><path d="M8 41 H56" stroke="#6b4423" stroke-width="2"/><circle cx="22" cy="45" r="2" fill="#5c3d1e"/><circle cx="32" cy="45" r="2" fill="#5c3d1e"/><circle cx="42" cy="45" r="2" fill="#5c3d1e"/><path d="M2 52 q8 -4 16 0 t16 0 t16 0 t14 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></svg>`;
+const ship=()=>`<span class="qs-ship">${A.shipImg?A.shipImg():''}</span>`;
 const compass=()=>`<svg class="qs-compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="rgba(255,248,230,.92)" stroke="#8b5a2b" stroke-width="2"/><circle cx="30" cy="30" r="21" fill="none" stroke="#c99a52" stroke-width="1" stroke-dasharray="2 3"/><path d="M30 7 L35 30 L30 53 L25 30Z" fill="#8b5a2b"/><path d="M30 7 L35 30 L25 30Z" fill="#e03131"/><path d="M7 30 L30 25 L53 30 L30 35Z" fill="#c99a52"/><circle cx="30" cy="30" r="3" fill="#fff" stroke="#8b5a2b"/><text x="30" y="6" font-size="7" font-weight="800" text-anchor="middle" fill="#8b5a2b" dy="-.5">N</text></svg>`;
 const waves=(top,d)=>`<svg class="qs-wave" style="top:${top}px;animation-delay:${d}s" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#fff" stroke-width="2" fill="none"/></svg>`;
 const CV='3'; /* bump when the captain artwork changes */

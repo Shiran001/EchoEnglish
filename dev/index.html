@@ -358,6 +358,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .stc .btn[disabled]{opacity:.55}
 .ostage{display:flex;flex-direction:column;align-items:center;margin:6px 0 4px}.ostage small{color:var(--mute);font-weight:700}
 .stcat{margin:16px 0 8px;font-size:16px;color:var(--mute)}
+.shipimg{position:relative;display:inline-block;width:120px}.shipimg>img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}.shipimg .shipflag{position:absolute;left:53.5%;top:-4%;width:38%;transform-origin:0 50%;animation:flagwave 2.6s ease-in-out infinite}
+@keyframes flagwave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-3deg) scaleX(.95)}}
+.fstage{display:flex;justify-content:center;margin:4px 0 10px}.fstage .shipimg{width:150px}.fimg{width:96px;height:auto;margin-bottom:4px}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .oc{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-radius:18px;padding:16px 8px 10px;background:var(--bg);text-align:center}.oc.on{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 10%,var(--bg))}.oc b{font-size:16px}.oc small{color:var(--mute);font-size:13px;min-height:18px}.oc .btn{margin-top:6px;padding:8px 10px;min-height:0;font-size:15px;width:100%}
 .ob2{width:100%}.ob2 .lnk{margin:4px 0 0}
@@ -1489,6 +1492,12 @@ const OUTFITS=[
  {id:'pircap',cat:'פיראטים',n:'הקפטן',d:'כובע קפטן, רטייה ועגיל זהב',price:70,svg:'<path d="M8 31 Q50 -18 92 31 Q50 17 8 31Z" fill="#1E3A8A" stroke="#0B1A4A" stroke-width="1.5"/><path d="M8 31 Q50 17 92 31" stroke="#FACC15" stroke-width="3.5" fill="none"/><path d="M22 22 Q50 2 78 22" stroke="#FACC15" stroke-width="1.5" fill="none" opacity=".7"/><circle cx="50" cy="13" r="5" fill="#F8FAFC"/><path d="M43 18 L57 24 M57 18 L43 24" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/><path d="M76 4 q10 6 14 20 q-8 -8 -14 -12z" fill="#E11D48"/><path d="M26 40 L80 47" stroke="#18181B" stroke-width="2.2"/><ellipse cx="61" cy="50" rx="8" ry="7" fill="#18181B"/><circle cx="83" cy="62" r="4" fill="none" stroke="#EAB308" stroke-width="2.2"/>'},
 ];
 const OCATS=['חגים','יום הולדת','עונות','הישגים','פיראטים'];
+/* flags for the captain's ship on the map (img/flags/ID.webp); 'echo' is free and the default */
+const FLAGS=[{id:'echo',n:'אקו הפיראט',price:0},{id:'jolly',n:"ג'ולי רוג'ר",price:30},{id:'compass',n:'שושנת הרוחות',price:30},{id:'moon',n:'ירח וכוכבים',price:40},{id:'hour',n:'שעון חול מכונף',price:50},{id:'red',n:'הדגל האדום',price:50},{id:'kraken',n:'הקרקן',price:60},{id:'capt',n:'גולגולת הקפטן',price:70},{id:'scholar',n:'הפיראט הלמדן',price:80}];
+const FGV='1';
+const flagOf=p=>{const f=p&&p.flag;return FLAGS.some(x=>x.id===f)?f:'echo'};
+const shipImg=(fid,cls='')=>`<span class="shipimg ${cls}" aria-hidden="true"><img src="img/ship.webp?v=${FGV}" alt="" draggable="false"><img class="shipflag" src="img/flags/${fid||flagOf(P())}.webp?v=${FGV}" alt="" draggable="false"></span>`;
+function buyFlag(id){const p=P(),f=FLAGS.find(x=>x.id===id),k='f-'+id;if(!f||(p.owned||{})[k]||bal(p)<f.price)return;p.spent=(p.spent||0)+f.price;p.owned={...(p.owned||{}),[k]:1};p.flag=id;V.obuy=null;save();render();toast(`הדגל החדש מתנופף על הספינה! 🏴‍☠️`)}
 const outfitOf=p=>p&&p.outfit&&OUTFITS.find(o=>o.id===p.outfit);
 function buyOutfit(id){const p=P(),o=OUTFITS.find(x=>x.id===id);if(!o||(p.owned||{})[id]||bal(p)<o.price)return;p.spent=(p.spent||0)+o.price;p.owned={...(p.owned||{}),[id]:1};p.outfit=id;V.obuy=null;save();render();toast(`אקו לובש עכשיו: ${o.n} 🎉`)}
 function vStore(){
@@ -1500,7 +1509,9 @@ function vStore(){
  const items=OCATS.map(c=>`<h3 class="stcat">${c}</h3><div class="ogrid">${OUTFITS.filter(o=>o.cat===c).map(o=>{const own=(p.owned||{})[o.id],on=p.outfit===o.id;
   return `<div class="oc${on?' on':''}">${mascot(74,null,o.id)}<b>${o.n}</b><small>${o.d}</small>${V.obuy===o.id?`<div class="ob2"><button class="btn sun" data-a="obuyy" data-v="${o.id}">לקנות</button><button class="lnk" data-a="obuyn">ביטול</button></div>`:own?`<button class="btn ${on?'':'ghost'}" data-a="owear" data-v="${o.id}">${on?'להוריד':'ללבוש'}</button>`:`<button class="btn ghost" data-a="obuy" data-v="${o.id}" ${b<o.price?'disabled':''}>${o.price} ${IC.gem}</button>`}</div>`}).join('')}</div>`).join('');
  return subHead('חנות','home')+`<div class="wrap"><div class="stbal">${IC.gem}<b>${b}</b><span>נקודות לבזבוז</span></div>${frz}
- <div class="stc"><div class="sth"><span class="sti">👗</span><div><b>המלתחה של אקו</b><small>מלבישים את אקו לחגים, לעונות ולאירועים. אקו לובש את מה שבחרת בכל האפליקציה.</small></div></div><div class="ostage">${mascot(120,'happy')}<small>${cur?`עכשיו: ${cur.n}`:'אקו בלי תחפושת'}</small></div>${items}</div></div>`;
+ <div class="stc"><div class="sth"><span class="sti">👗</span><div><b>המלתחה של אקו</b><small>מלבישים את אקו לחגים, לעונות ולאירועים. אקו לובש את מה שבחרת בכל האפליקציה.</small></div></div><div class="ostage">${mascot(120,'happy')}<small>${cur?`עכשיו: ${cur.n}`:'אקו בלי תחפושת'}</small></div>${items}</div>
+ <div class="stc"><div class="sth"><span class="sti">🏴‍☠️</span><div><b>דגלים לספינה</b><small>בוחרים איזה דגל יתנופף על הספינה של אקו במפת המטמון.</small></div></div><div class="fstage">${shipImg(flagOf(p))}</div><div class="ogrid fgrid">${FLAGS.map(f=>{const own=!f.price||(p.owned||{})['f-'+f.id],on=flagOf(p)===f.id,k='f-'+f.id;
+  return `<div class="oc${on?' on':''}"><img class="fimg" src="img/flags/${f.id}.webp?v=${FGV}" alt=""><b>${f.n}</b>${V.obuy===k?`<div class="ob2"><button class="btn sun" data-a="fbuyy" data-v="${f.id}">לקנות</button><button class="lnk" data-a="obuyn">ביטול</button></div>`:on?`<button class="btn" disabled>מתנופף עכשיו</button>`:own?`<button class="btn ghost" data-a="fuse" data-v="${f.id}">להניף</button>`:`<button class="btn ghost" data-a="obuy" data-v="${k}" ${b<f.price?'disabled':''}>${f.price} ${IC.gem}</button>`}</div>`}).join('')}</div></div></div>`;
 }
 function vRem(){
  let b;
@@ -1987,6 +1998,8 @@ app.addEventListener('click',ev=>{
  else if(a==='obuy'){V.obuy=v;render()}
  else if(a==='obuyn'){V.obuy=null;render()}
  else if(a==='obuyy')buyOutfit(v);
+ else if(a==='fbuyy')buyFlag(v);
+ else if(a==='fuse'){const p=P();p.flag=v;save();render()}
  else if(a==='owear'){const p=P();p.outfit=p.outfit===v?null:v;save();render()}
  else if(a==='shbuy'){V.shbuy=true;render()}
  else if(a==='shbuyn'){V.shbuy=false;render()}
@@ -2074,9 +2087,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,SHIPS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,SHIPS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='35';
+const QV='36';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
