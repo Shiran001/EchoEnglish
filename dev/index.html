@@ -52,7 +52,7 @@ input{flex:1;font:inherit;font-size:17px;min-height:54px;border:2px solid var(--
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 .tin{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:9px;padding:10px 14px}
 .tin .nm{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp{flex:1}
-.stat{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap}
+.stat{display:inline-flex;align-items:center;gap:4px;font-weight:700;white-space:nowrap;flex:none}.stat svg{flex:none}
 .goal{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
 .goal div:first-child{display:flex;justify-content:space-between;margin-bottom:8px}.goal span{color:var(--mute);font-weight:600}
 .bar{flex:1;height:16px;border-radius:9px;background:var(--lock);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .35s}
@@ -1537,7 +1537,7 @@ function vHub(){
  const p=P();refill(p);save();
  const nx=LESSONS.find(id=>!p.done[id]),tx=todayXp(p),seenN=Object.keys(p.seen).length,weakN=Object.values(p.weak).filter(n=>n>0).length;
  const pathN=LESSONS.filter(id=>p.done[id]).length,abcN=cntDone(p,'a-',ABC.length),gN=cntDone(p,'g-',GRAM.length),sN=cntDone(p,'st-',STORIES.length);
- let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib stb" data-a="go" data-v="journal" aria-label="ספר המסע">📖</button><button class="ib stb" data-a="go" data-v="store" aria-label="חנות">🛍️</button><button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
+ let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib stb" data-a="go" data-v="store" aria-label="חנות">🛍️</button><button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
  h+=`<div class="goal"><div><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span>${Math.min(tx,GOAL)}/${GOAL} נקודות</span></div><div class="bar"><i style="width:${Math.min(100,tx/GOAL*100)}%"></i></div></div>`;
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
  const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
@@ -2087,9 +2087,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,SHIPS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,SHIPS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='36';
+const QV='37';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
