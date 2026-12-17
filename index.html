@@ -146,6 +146,17 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes talk{to{transform:scaleY(2)}}
 .combo{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;color:#fff;background:#2f9e44;border-radius:20px;padding:3px 9px 3px 7px;white-space:nowrap}.combo svg{width:16px;height:16px}.combo svg path{stroke:#fff}.lpts{color:#0EA5E9}.bonus{text-align:center;font-weight:800;color:#0EA5E9;margin:10px 0 0}
 .jbook{display:block;margin:0 auto 6px;width:110px;height:110px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.jpaper{position:relative;background-color:#fdf8ea;background-image:linear-gradient(90deg,transparent calc(100% - 34px),#f0a3a3 calc(100% - 34px),#f0a3a3 calc(100% - 32px),transparent calc(100% - 32px)),repeating-linear-gradient(180deg,transparent 0 31px,#bcd3ea 31px 32px);border-radius:6px 18px 18px 6px;padding:22px 44px 22px 14px;margin:8px 0 14px;box-shadow:0 2px 0 #e6dcc2,0 4px 0 #fdf8ea,0 6px 0 #e6dcc2,0 10px 18px rgba(0,0,0,.25)}
+.jpaper .jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.jcell{background:none;border:0;padding:4px;cursor:pointer;display:flex;justify-content:center;border-radius:16px}
+.jcell:nth-child(odd){transform:rotate(-5deg)}.jcell:nth-child(even){transform:rotate(4deg)}.jcell:nth-child(3n){transform:rotate(-2deg)}
+.jcell.op{background:rgba(245,164,0,.16)}
+.jdoo{width:118px;height:118px;overflow:visible}
+.jink *{fill:none!important;stroke:#2b1d10;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.jwash *{stroke:none!important;opacity:.88}
+.jdoo:not(.got) .jink *{stroke:#9b9486;stroke-dasharray:5 6;stroke-width:2}
+.jdoo:not(.got){opacity:.55}
+.jpages h3{margin:0 0 8px;text-align:center}
 .jhead{text-align:center;background:linear-gradient(135deg,#fff8e6,#f3d9a4);color:#5c3d1e;border-radius:20px;padding:14px 16px;margin:6px 0 14px;box-shadow:0 5px 0 #c99a52}.jhead p{margin:0 0 6px;font-weight:600}.jhead b{font-size:18px}
 .jgrid{display:grid;gap:10px}
 .jcard{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;overflow:hidden}
@@ -154,7 +165,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .jcard:not(.got) .jstk{filter:grayscale(1) brightness(.35);opacity:.35}
 .jcard.got .jstk{box-shadow:inset 0 0 0 3px #f5a400,0 0 14px rgba(245,164,0,.45)}
 .jtx{display:flex;flex-direction:column;gap:2px}.jtx b{font-size:17px}.jtx small{color:var(--mute);font-weight:700}
-.jpages{padding:0 14px 14px;display:grid;gap:10px}.jpg h4{margin:6px 0 4px}.jpg p{margin:0 0 8px;font-size:14px}.jpg .exr{margin-top:6px}
+.jpages{padding:14px;display:grid;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:16px}.jpg h4{margin:6px 0 4px}.jpg p{margin:0 0 8px;font-size:14px}.jpg .exr{margin-top:6px}
 .stkwin{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}.stkwin span{font-size:64px;animation:pop .6s}.stkwin b{color:#d98e04;font-size:18px}
 .combo.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
 .opt{transition:transform .12s,border-color .12s,background .12s}.opt:active:not(:disabled){transform:scale(.95)}.opt.sel{transform:translateY(-3px)}
@@ -1258,15 +1269,27 @@ function admMore(p){
  return h;
 }
 /* journal (ספר המסע): one symbol per grammar ship, earned with at least 70% */
+/* hand-drawn notebook doodles for the journal symbols (same markup is drawn twice: a pencil-colour wash, then ink lines) */
+const JDOO=[
+ '<circle cx="50" cy="50" r="34" fill="#f6d27a"/><circle cx="50" cy="50" r="27" fill="#fff3cf"/><path d="M50 16v6M50 78v6M16 50h6M78 50h6" fill="none"/><path d="M50 22 L56 46 L78 50 L56 54 L50 78 L44 54 L22 50 L44 46Z" fill="#e8a33d"/><path d="M50 22 L56 46 L44 46Z" fill="#d9472b"/><circle cx="50" cy="50" r="3" fill="#2b1d10"/>',
+ '<circle cx="30" cy="50" r="16" fill="#f2c14e"/><circle cx="30" cy="50" r="6" fill="#fff3cf"/><path d="M46 45 H86 V55 H46Z" fill="#f2c14e"/><path d="M70 55 v12 h7 v-12 M80 55 v8 h6 v-8" fill="#f2c14e"/>',
+ '<path d="M50 34 C38 24 18 30 20 52 C22 74 38 88 50 82 C62 88 78 74 80 52 C82 30 62 24 50 34Z" fill="#e5533d"/><path d="M50 34 C50 26 52 20 56 15" fill="none"/><path d="M53 26 C60 16 72 15 77 19 C71 28 60 30 53 26Z" fill="#6bb04a"/><path d="M30 48 C31 42 34 39 38 37" fill="none"/>',
+ '<path d="M30 20 C44 12 56 28 70 20 C75 17 79 17 82 19 L82 50 C70 45 60 57 46 52 C40 50 35 50 30 52Z" fill="#e5533d"/><path d="M28 14 V86" fill="none" stroke-width="4"/><path d="M16 88 C22 80 34 80 40 88Z" fill="#a9d18e"/><path d="M48 30 l4 8 8 1 -6 5 2 8 -8 -4 -8 4 2 -8 -6 -5 8 -1z" fill="#fff3cf"/>',
+ '<circle cx="80" cy="22" r="9" fill="#f6c445"/><path d="M12 76 C26 58 74 58 88 76Z" fill="#f2d38b"/><path d="M50 68 C47 54 49 42 56 32" fill="none" stroke-width="4"/><path d="M56 32 C46 24 34 26 28 34 C38 30 48 32 56 32Z M56 32 C62 20 76 18 82 26 C72 24 64 28 56 32Z M56 32 C52 22 54 14 60 10 C62 18 60 26 56 32Z M56 32 C66 32 74 38 76 46 C68 40 62 36 56 32Z" fill="#6bb04a"/><path d="M6 86 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none"/>',
+ '<circle cx="50" cy="52" r="34" fill="#bfe0f2"/><circle cx="50" cy="20" r="7" fill="#fff3cf"/><path d="M50 27 V84 M36 38 H64" fill="none" stroke-width="4"/><path d="M22 62 C26 80 40 86 50 86 C60 86 74 80 78 62" fill="none" stroke-width="4"/><path d="M15 67 L22 56 L29 67Z M71 67 L78 56 L85 67Z" fill="#8a96a3"/>'];
+const jDoodle=(i,got)=>`<svg class="jdoo${got?' got':''}" viewBox="0 0 100 100" aria-hidden="true">${got?`<g class="jwash" transform="translate(2.5 2)">${JDOO[i]}</g>`:''}<g class="jink" filter="url(#jwob)">${JDOO[i]}</g></svg>`;
 function vJournal(){
- const p=P(),st=p.stk||{},n=Object.keys(st).length;
- let h=subHead('ספר המסע','home')+`<div class="wrap"><div class="jhead"><img class="jbook" src="img/journal.webp?v=1" alt="" width="110" height="110"><p>ביומן של הקפטן מחכים טיפים לדרך. בכל הפלגה בספינת הקפטן, בין אי לאי, לומדים דף אחד ומקבלים עליו סמל.</p><b>${n} מתוך ${SHIPS.length} סמלים</b></div><div class="jgrid">`;
- SHIPS.forEach((S,i)=>{const got=!!st[i],op=V.jopen===i;
-  h+=`<div class="jcard${got?' got':''}${op?' op':''}"><button class="jtop" data-a="jopen" data-v="${i}" aria-expanded="${op}"><span class="jstk">${S.e}</span><span class="jtx"><b>${S.t}</b><small>${got?'הסמל נאסף ✓':`בספינה שלפני האי "${S.isl}"`}</small></span></button>`;
-  if(op)h+=`<div class="jpages">${S.p.map(pg=>`<div class="jpg"><h4>${pg.h}</h4><p>${bidi(pg.b)}</p>${pg.ex.map(x=>`<div class="exr">${spkB(x[0])}<div><span class="en">${esc(x[0])}</span><small>${x[1]}</small></div></div>`).join('')}</div>`).join('')}<button class="btn ${got?'ghost':'sun'}" data-a="start" data-v="sh-${i}">${got?'להפליג שוב':'להפליג ולקבל את הסמל'}</button></div>`;
-  h+='</div>'});
- return h+'</div></div>';
+ const p=P(),st=p.stk||{};
+ let h=subHead('ספר המסע','home')+`<div class="wrap"><svg width="0" height="0" style="position:absolute"><filter id="jwob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg><div class="jpaper"><div class="jgrid">`;
+ SHIPS.forEach((S,i)=>{const got=!!st[i];
+  h+=`<button class="jcell${V.jopen===i?' op':''}" data-a="jopen" data-v="${i}" aria-label="${esc(S.t)}${got?'':' (עוד לא נאסף)'}" aria-expanded="${V.jopen===i}">${jDoodle(i,got)}</button>`});
+ h+='</div></div>';
+ const i=V.jopen;
+ if(i!=null&&SHIPS[i]){const S=SHIPS[i],got=!!st[i];
+  h+=`<div class="jpages"><h3>${S.t}</h3>${S.p.map(pg=>`<div class="jpg"><h4>${pg.h}</h4><p>${bidi(pg.b)}</p>${pg.ex.map(x=>`<div class="exr">${spkB(x[0])}<div><span class="en">${esc(x[0])}</span><small>${x[1]}</small></div></div>`).join('')}</div>`).join('')}<button class="btn ${got?'ghost':'sun'}" data-a="start" data-v="sh-${i}">${got?'להפליג שוב':'להפליג ולקבל את הסמל'}</button></div>`}
+ return h+'</div>';
 }
+
 function vAdmin(){
  const A=V.adm||{};let b;
  if(A.busy||!A.data&&!A.err)b=`<p class="note" style="text-align:center;margin-top:40px">טוענים את הנתונים…</p>`;
