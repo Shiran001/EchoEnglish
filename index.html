@@ -1271,7 +1271,7 @@ function vJournal(){
  h+='</div></div>';
  const i=V.jopen;
  if(i!=null&&GRAM[i]){const g=GRAM[i],got=!!st[i];
-  h+=`<div class="jpages jopen">${shipImg(null,got?'':'gray')}<h3>${esc(g.t)}</h3><small>${esc(g.d)}</small><button class="btn ${got?'ghost':'sun'}" data-a="gship" data-v="${i}">${got?'להפליג שוב':'להפליג לשיעור'}</button></div>`}
+  h+=`<div class="jpages jopen">${shipImg(null,got?'':'gray')}<h3>${esc(g.t)}</h3><small>${esc(g.d)}</small><button class="btn ${got?'ghost':'sun'}" data-a="gship" data-v="${i}">${got?'להפליג שוב':'להפליג לשיעור'}</button>${DEVBUILD?`<button class="btn ghost" data-a="devstk" data-v="${i}">🧪 לראות את ההנפשה</button>`:''}</div>`}
  return h+'</div>';
 }
 
@@ -1441,7 +1441,7 @@ function vLb(){
 /* test-only tools, shown only in the /dev/ build */
 function vDevTools(){
  return `<div class="remb devt"><h2>🧪 כלי בדיקה (רק בגרסת הבדיקה)</h2><p>הדמיה של שבירת רצף: הרצף שלך נשבר כאילו לא למדת כמה ימים, ודף האיבוד נפתח.</p>
- <div class="devg"><button class="btn ghost" data-a="devlost" data-v="1">פספוס של יום אחד</button><button class="btn ghost" data-a="devlost" data-v="2">פספוס של 2 ימים</button><button class="btn ghost" data-a="devlost" data-v="3">פספוס של 3 ימים</button><button class="btn ghost" data-a="devfrz">הקפאה מוכנה + פספוס יום</button><button class="btn ghost" data-a="devpts">+100 נקודות</button><button class="btn ghost" data-a="devmon">איפוס הקניות של החודש</button></div></div>`;
+ <div class="devg"><button class="btn ghost" data-a="devlost" data-v="1">פספוס של יום אחד</button><button class="btn ghost" data-a="devlost" data-v="2">פספוס של 2 ימים</button><button class="btn ghost" data-a="devlost" data-v="3">פספוס של 3 ימים</button><button class="btn ghost" data-a="devfrz">הקפאה מוכנה + פספוס יום</button><button class="btn ghost" data-a="devpts">+100 נקודות</button><button class="btn ghost" data-a="devmon">איפוס הקניות של החודש</button></div><h3 style="margin:16px 0 6px">הנפשת ציור חדש ביומן</h3><p>מפעילים את ההנפשה של סיום שיעור דקדוק, כמה פעמים שרוצים, בלי לשמור כלום.</p><div class="devg">${GRAM.map((g,n)=>`<button class="btn ghost" data-a="devstk" data-v="${n}">${esc(g.t)}</button>`).join('')}<button class="btn ghost" data-a="devcel">🎉 קונפטי של סיום שיעור</button></div></div>`;
 }
 function devLost(m,withFrz){
  const p=P(),d=new Date();d.setDate(d.getDate()-(m+1));
@@ -1999,6 +1999,8 @@ app.addEventListener('click',ev=>{
  else if(a==='lbleave'){const p=P();p.lb={on:0,at:Date.now()};save();cloudSync();render();toast('יצאת מטבלת המובילים')}
  else if(a==='devlost'&&DEVBUILD)devLost(+v);
  else if(a==='devfrz'&&DEVBUILD)devLost(1,true);
+ else if(a==='devstk'&&DEVBUILD)showStk(+v);
+ else if(a==='devcel'&&DEVBUILD){beep(true);celebrate();buzz([20,60,20])}
  else if(a==='devpts'&&DEVBUILD){P().xp+=100;save();render();toast('+100 נקודות')}
  else if(a==='devmon'&&DEVBUILD){const p=P();p.frzBuys={...(p.frzBuys||{}),[monthKey()]:0};save();render();toast('הקניות של החודש אופסו')}
  else if(a==='buyfrz')buyFreeze();
