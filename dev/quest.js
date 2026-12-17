@@ -589,8 +589,10 @@ function dPatch(g){
   if(String(ans?1:0)!==el.dataset.ans){const t=document.createElement('div');t.innerHTML=msgHtml(g,j,false);const nw=t.firstChild;nw.classList.add('filled');el.replaceWith(nw)}
   else el.classList.toggle('talk',g.say===j)});
  for(let j=chat.children.length;j<g.k;j++){chat.insertAdjacentHTML('beforeend',msgHtml(g,j,true));added=chat.lastElementChild}
- const fh=footHtml(g);if(foot.dataset.h!==fh){foot.dataset.h=fh;foot.innerHTML=fh;if(fh)foot.firstElementChild.classList.add('fresh')}
- const target=fh?foot:added;if(target&&(added||fh))try{(fh?foot:added).scrollIntoView({block:'end',behavior:'smooth'})}catch(e){}
+ const fh=footHtml(g),fch=foot.dataset.h!==fh;if(fch){foot.dataset.h=fh;foot.innerHTML=fh;if(fh)foot.firstElementChild.classList.add('fresh')}
+ /* follow the conversation: while everything is replayed, keep the line being read in view; otherwise show what just appeared */
+ if(g.all&&g.say!=null){const el=chat.querySelector(`.qs-msg[data-j="${g.say}"]`);if(el)try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+ else if(added||(fch&&fh))try{(fh?foot:added).scrollIntoView({block:'end',behavior:'smooth'})}catch(e){}
 }
 function actDlg(a,v,b,g){
  if(a==='dpl'){g.all=false;playLine(g,+v).then(()=>dPatch(g));dPatch(g);return true}
@@ -599,7 +601,7 @@ function actDlg(a,v,b,g){
    const p=playLine(g,j);dPatch(g);p.then(()=>{if(Q.g===g){dPatch(g);setTimeout(()=>dStep(g),450)}})}
   else{g.miss++;g.bad[j+':'+v]=1;A.beep(false);A.buzz(60);shakeEl(b);setTimeout(()=>{if(Q.g===g&&b.isConnected){b.classList.add('no');b.disabled=true}},420)}
   return true}
- if(a==='dall'){g.all=true;let j=0;const go=()=>{if(Q.g!==g||!g.all)return;if(j>=g.lines.length){g.all=false;dPatch(g);return}const el=document.querySelector(`.qs-msg[data-j="${j}"]`);if(el)try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}const p=playLine(g,j++);dPatch(g);p.then(()=>{dPatch(g);setTimeout(go,300)})};go();return true}
+ if(a==='dall'){g.all=true;let j=0;const go=()=>{if(Q.g!==g||!g.all)return;if(j>=g.lines.length){g.all=false;dPatch(g);return}const p=playLine(g,j++);dPatch(g);p.then(()=>{dPatch(g);setTimeout(go,300)})};go();return true}
  if(a==='dfin'){g.all=false;dtok++;try{if(dau)dau.pause()}catch(e){}g.step='chest';A.render(true);return true}
  return false;
 }
