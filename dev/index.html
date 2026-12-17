@@ -1355,7 +1355,7 @@ function admMore(p){
 const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=1" alt="" width="130" height="130" draggable="false">`;
 function vJournal(){
  const p=P(),st=p.stk||{};
- let h=subHead('ספר המסע','home')+`<div class="wrap"><div class="jpaper"><div class="jgrid">`;
+ let h=subHead('ספר המסע','qmap')+`<div class="wrap"><div class="jpaper"><div class="jgrid">`;
  GRAM.forEach((g,i)=>{const got=!!st[i];
   h+=`<button class="jcell${V.jopen===i?' op':''}" data-a="jopen" data-v="${i}" aria-label="${esc(g.t)}${got?'':' (עוד לא נאסף)'}" aria-expanded="${V.jopen===i}">${jDoodle(JSYM[i],got)}</button>`});
  h+='</div></div>';
