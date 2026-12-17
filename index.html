@@ -164,9 +164,13 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .jcard.got .jstk{box-shadow:inset 0 0 0 3px #f5a400,0 0 14px rgba(245,164,0,.45)}
 .jtx{display:flex;flex-direction:column;gap:2px}.jtx b{font-size:17px}.jtx small{color:var(--mute);font-weight:700}
 .jpages{padding:14px;display:grid;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;margin-bottom:16px}.jpg h4{margin:6px 0 4px}.jpg p{margin:0 0 8px;font-size:14px}.jpg .exr{margin-top:6px}
-.rw{position:fixed;inset:0;z-index:28;background:radial-gradient(circle at 50% 42%,rgba(52,36,12,.97),rgba(8,6,2,.99));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:rwin .4s ease-out;overflow:hidden}
+.rw{position:fixed;inset:0;z-index:28;background:radial-gradient(circle at 50% 42%,rgba(40,28,13,.98),rgba(8,6,2,.99));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:rwin .4s ease-out;overflow:hidden}
 .rw.out{animation:rwout .6s ease-in forwards}
 @keyframes rwin{from{opacity:0}}@keyframes rwout{to{opacity:0;transform:scale(.4) translate(-60%,-120%)}}
+.rw-vstage{direction:ltr;position:relative;width:min(400px,96vw);aspect-ratio:1}
+.rw-vid{display:block;width:100%;height:100%;-webkit-mask:radial-gradient(circle,#000 58%,transparent 72%);mask:radial-gradient(circle,#000 58%,transparent 72%)}
+.rw-vstage .rw-art{position:absolute;inset:auto;left:66.7%;top:48.5%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(1deg)}
+.rw-vstage .rw-art img{width:100%;height:100%}.rw-vstage .rw-halo{width:170%;height:170%}.rw-vstage .rw-rays{width:260%;height:260%}
 .rw-stage{direction:ltr;position:relative;width:min(330px,88vw);height:230px;perspective:1100px}
 .rw-closed{position:absolute;left:50%;top:50%;width:170px;height:auto;transform:translate(-50%,-50%);animation:rwdrop .8s cubic-bezier(.2,1.4,.5,1) both,rwshake .35s .8s ease-in-out,rwhide .25s 1.1s forwards;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
 @keyframes rwdrop{from{transform:translate(-50%,-260%) rotate(-25deg) scale(.5);opacity:0}}
@@ -182,9 +186,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .rw-art{position:absolute;inset:0}
 .rw-art>*{position:absolute;left:50%;top:50%;translate:-50% -50%}
 .rw-art img{width:128px;height:128px}
-.rw-sk{filter:grayscale(1) contrast(1.1);opacity:.7;clip-path:inset(0 0 100% 0);animation:rwdraw 1.1s 2.5s steps(14) forwards}
+.rw-sk{filter:grayscale(1) contrast(1.1);opacity:.7;clip-path:inset(0 0 100% 0)}.rw.draw .rw-sk{animation:rwdraw 1.1s steps(14) forwards}
 @keyframes rwdraw{to{clip-path:inset(0 0 0 0)}}
-.rw-col{opacity:0;animation:rwcol .9s 3.6s ease-out forwards}
+.rw-col{opacity:0}.rw.draw .rw-col{animation:rwcol .9s 1.1s ease-out forwards}
 @keyframes rwcol{from{opacity:0;filter:saturate(0)}to{opacity:1;filter:saturate(1)}}
 .rw-halo,.rw-rays{width:200px;height:200px;border-radius:50%;opacity:0;pointer-events:none}
 .rw-halo{background:radial-gradient(circle,rgba(255,214,90,.95) 0,rgba(255,190,40,.55) 38%,rgba(255,170,0,0) 70%)}
@@ -894,12 +898,21 @@ function shimmer(){[1568,1976,2349,2637,3136,3520,3951,4699].forEach((f,i)=>{ton
 function showStk(n){
  document.querySelector('.rw')?.remove();
  const el=document.createElement('div');el.className='rw';el.setAttribute('role','dialog');el.setAttribute('aria-label','ציור חדש ביומן');
- el.innerHTML=`<div class="rw-stage"><img class="rw-closed" src="img/journal.webp?v=1" alt=""><div class="rw-book"><div class="rw-pg l"></div><div class="rw-pg r"><div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""></div></div>${[0,1,2,3].map(i=>`<div class="rw-flip" style="--d:${1.35+i*.22}s"></div>`).join('')}<div class="rw-spine"></div></div></div><div class="rw-txt"><b>ציור חדש ביומן!</b><small>${esc(GRAM[n].t)}</small><button class="btn sun">איזה יופי!</button></div>`;
+ const art=`<div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""></div>`;
+ el.innerHTML=`<div class="rw-vstage"><video class="rw-vid" src="video/journal.mp4?v=1" playsinline preload="auto"></video>${art}</div><div class="rw-txt"><b>ציור חדש ביומן!</b><small>${esc(GRAM[n].t)}</small><button class="btn sun">איזה יופי!</button></div>`;
  document.body.appendChild(el);
- [1.35,1.57,1.79,2.01].forEach(t=>flipSnd(t));tone(330,.05,.25,.12,'triangle');tone(196,.75,.35,.14,'triangle');
- [2.6,2.8,3.0,3.2].forEach((t,i)=>tone(900+i*120,t,.12,.03,'sawtooth'));
- const T1=setTimeout(()=>{el.classList.add('glow');shimmer();const r=el.querySelector('.rw-art').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40,1.1);buzz([20,40,20])},4300);
- el.querySelector('button').onclick=()=>{clearTimeout(T1);el.classList.add('out');setTimeout(()=>el.remove(),650)};
+ let done=false;const tm=[];const at=(ms,f)=>tm.push(setTimeout(f,ms));
+ const glow=()=>{el.classList.add('glow');shimmer();const r=el.querySelector('.rw-art').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40,1.1);buzz([20,40,20])};
+ const draw=d=>{at(d,()=>{el.classList.add('draw');[0,.2,.4,.6].forEach((t,i)=>tone(900+i*120,t,.12,.03,'sawtooth'))});at(d+1900,glow)};
+ const v=el.querySelector('video');
+ /* the AI film of the logbook opening; if it can't play (offline, blocked) fall back to the drawn book */
+ const fallback=()=>{if(done)return;done=true;el.classList.add('css');el.querySelector('.rw-vstage').outerHTML=`<div class="rw-stage"><img class="rw-closed" src="img/journal.webp?v=1" alt=""><div class="rw-book"><div class="rw-pg l"></div><div class="rw-pg r">${art}</div>${[0,1,2,3].map(i=>`<div class="rw-flip" style="--d:${1.35+i*.22}s"></div>`).join('')}<div class="rw-spine"></div></div></div>`;
+  [1.35,1.57,1.79,2.01].forEach(t=>flipSnd(t));tone(330,.05,.25,.12,'triangle');tone(196,.75,.35,.14,'triangle');draw(2500)};
+ const go=()=>{if(done)return;done=true;v.onended=()=>draw(0);};
+ v.muted=!S.snd;
+ const p=v.play();if(p&&p.then)p.then(go).catch(()=>{v.muted=true;v.play().then(go).catch(fallback)});
+ v.onerror=fallback;at(2500,()=>{if(!done&&v.currentTime<.05)fallback()});
+ el.querySelector('button').onclick=()=>{tm.forEach(clearTimeout);v.pause();el.classList.add('out');setTimeout(()=>el.remove(),650)};
 }
 function countUp(){app.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM()){el.textContent=pre+to+suf;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=pre+Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function flyFrom(r,el){if(!el||!el.animate||RM())return;const r2=el.getBoundingClientRect();el.animate([{transform:`translate(${r.left-r2.left}px,${r.top-r2.top}px) scale(1.05)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.3,.8,.4,1)'})}
