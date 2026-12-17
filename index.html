@@ -441,6 +441,23 @@ const UNITS=[
  words:[['eat','לאכול','אִיט','🍴'],['drink','לשתות','דרִינק','🥤'],['sleep','לישון','סלִיפּ','😴'],['go','ללכת','גוֹ','➡️'],['read','לקרוא','רִיד','📖'],['play','לשחק','פְּלֵיי','⚽'],['work','לעבוד','וֶורק','💼'],['speak','לדבר','ספִּיק','🗣️']],
  sents:[['I am eating','אני אוכל/ת (עכשיו, ברגע זה)'],['We go to work','אנחנו הולכים לעבודה'],['I speak English','אני מדבר/ת אנגלית'],['My sister is sleeping','אחותי ישנה (עכשיו)'],['I read a book','אני קורא/ת ספר']]}
 ];
+/* dialogues after each words lesson: Echo talks with an island character. [who, en, he, wrong options]
+   who: 'c' = the character, 'e' = Echo. *x* marks the blank (in English and in Hebrew); 3rd item = wrong choices */
+const CHARS=[{n:'Kiwi',he:'קיווי',d:'התוכי של הנמל',e:'🦜'},{n:'Sam',he:'סם',d:'נער מלח',e:'⛵'},{n:'Grandpa Tom',he:'סבא טום',d:'הדייג של האי',e:'🎣'},{n:'Lily',he:'לילי',d:'ילדה מהכפר',e:'👧'},{n:'Rosa',he:'רוזה',d:'מוכרת הפירות בשוק',e:'🍎'},{n:'Max',he:'מקס',d:'הטבח של הספינה',e:'🍲'},{n:'Leo',he:'ליאו',d:'צייר הסירות',e:'🎨'},{n:'Nora',he:'נורה',d:'שומרת המגדלור',e:'🏮'},{n:'Ben',he:'בן',d:'הנגר של האי',e:'🔨'},{n:'Grandma Mae',he:'סבתא מיי',d:'הסבתא מהבית הקטן',e:'🫖'},{n:'Coco',he:'קוקו',d:'הקוף השובב',e:'🐒'},{n:'Finn',he:'פין',d:'ילד מהנמל',e:'🚤'}];
+const DLG=[
+[[['c','Hello! Hello!','שלום! שלום!'],['e','*Hello*, Kiwi!','*שלום*, קיווי!',['goodbye','no']],['c','A cookie? Yes or no?','עוגייה? כן או לא?'],['e','Yes, *please*!','כן, *בבקשה*!',['hello','goodbye']],['c','Here you are!','הנה, קח!'],['e','*Thank you*!','*תודה*!',['no','please']],['c','Goodbye, Echo! Goodbye!','להתראות, אקו! להתראות!'],['e','*Goodbye*, Kiwi!','*להתראות*, קיווי!',['yes','please']]],
+ [['c','Good morning! I am Sam.','בוקר טוב! אני סם.'],['e','Good *morning*, Sam!','*בוקר* טוב, סם!',['name','my']],['c','What is your name?','מה השם שלך?'],['e','*My* name is Echo.','השם *שלי* הוא אקו.',['I','good']],['c','Are you a sailor?','אתה מלח?'],['e','No. *I* am the captain\'s friend.','לא. *אני* החבר של הקפטן.',['my','name']],['c','Good luck, Echo!','בהצלחה, אקו!'],['e','Thank you, Sam. Goodbye!','תודה, סם. להתראות!']]],
+[[['c','Hello, Echo! Look, a photo of my family.','שלום, אקו! תראה, תמונה של המשפחה שלי.'],['e','Wow! A big *family*!','וואו! *משפחה* גדולה!',['brother','sister']],['c','Do you have a brother?','יש לך אח?'],['e','Yes, I have a *brother*.','כן, יש לי *אח*.',['family','father']],['c','And a sister?','וגם אחות?'],['e','No, I have no *sister*.','לא, אין לי *אחות*.',['father','family']],['c','Say hello to your mother and father!','תמסור דרישת שלום לאמא ולאבא שלך!'],['e','Thank you! Goodbye, Grandpa Tom!','תודה! להתראות, סבא טום!']],
+ [['c','Hi! I am Lily. This is my baby brother.','היי! אני לילי. וזה אח שלי, התינוק.'],['e','Hello! He is a cute *baby*!','שלום! הוא *תינוק* חמוד!',['friend','she']],['c','Are you a friend of the captain?','אתה חבר של הקפטן?'],['e','Yes! I am his *friend*.','כן! אני *חבר* שלו.',['baby','she']],['c','Where is the captain?','איפה הקפטן?'],['e','*He* is on the pirate ship!','*הוא* על ספינת הפיראטים!',['she','friend']],['c','Oh no! My sister is a sailor. She can help!','אוי לא! אחותי מלחית. היא יכולה לעזור!'],['e','Thank you, Lily! *She* is very kind.','תודה, לילי! *היא* מאוד נחמדה.',['he','baby']]]],
+[[['c','Good morning! Apples! Bread! Milk!','בוקר טוב! תפוחים! לחם! חלב!'],['e','Good morning! An *apple*, please.','בוקר טוב! *תפוח* אחד, בבקשה.',['bread','milk']],['c','Here you are. And bread?','הנה. וגם לחם?'],['e','Yes, *bread*, please!','כן, *לחם*, בבקשה!',['apple','coffee']],['c','Do you want coffee?','אתה רוצה קפה?'],['e','No, thank you. *Water*, please.','לא, תודה. *מים*, בבקשה.',['coffee','yes']],['c','Water and milk for you!','מים וחלב בשבילך!'],['e','Thank you, Rosa!','תודה, רוזה!']],
+ [['c','Ahoy, Echo! Are you hungry?','אהוי, אקו! אתה רעב?'],['e','Yes! I *want* an egg, please.','כן! אני *רוצה* ביצה, בבקשה.',['cheese','banana']],['c','One egg! And cheese?','ביצה אחת! וגם גבינה?'],['e','Yes, *cheese*, please!','כן, *גבינה*, בבקשה!',['egg','want']],['c','Do you want a banana too?','אתה רוצה גם בננה?'],['e','Yes! A *banana*, please.','כן! *בננה*, בבקשה.',['egg','want']],['c','Here you are. Good food for a long trip!','הנה. אוכל טוב למסע ארוך!'],['e','Thank you, Max!','תודה, מקס!']]],
+[[['c','Hello! I am Leo. I paint boats.','שלום! אני ליאו. אני מצייר סירות.'],['c','Count my boats with me! One, two…','ספור איתי את הסירות! אחת, שתיים…'],['e','*Three*!','*שלוש*!',['five','one']],['c','Very good! Four…','מצוין! ארבע…'],['e','*Five*!','*חמש*!',['two','three']],['c','How many eyes do you have?','כמה עיניים יש לך?'],['e','I have *two* eyes.','יש לי *שתי* עיניים.',['four','five']],['c','And how many noses?','וכמה אפים?'],['e','*One* nose!','אף *אחד*!',['three','five']]],
+ [['c','Welcome to my lighthouse! What color is the sea?','ברוך הבא למגדלור שלי! באיזה צבע הים?'],['e','The sea is *blue*.','הים *כחול*.',['red','black']],['c','And the sun?','והשמש?'],['e','The sun is *yellow*.','השמש *צהובה*.',['green','blue']],['c','Look! A pirate flag! What color is it?','תראה! דגל פיראטים! באיזה צבע הוא?'],['e','It is *black*!','הוא *שחור*!',['yellow','green']],['c','My light is red and green. Go, Echo! Good luck!','האור שלי אדום וירוק. קדימה, אקו! בהצלחה!'],['e','Thank you, Nora!','תודה, נורה!']]],
+[[['c','Hello! I am Ben. I make tables and chairs.','שלום! אני בן. אני מכין שולחנות וכיסאות.'],['c','What do you sit on?','על מה יושבים?'],['e','A *chair*!','על *כיסא*!',['door','room']],['c','And where do you eat?','ואיפה אוכלים?'],['e','At the *table*!','ליד ה*שולחן*!',['door','house']],['c','You open and close a…','פותחים וסוגרים…'],['e','A *door*!','*דלת*!',['chair','table']],['c','This is my house. Come in!','זה הבית שלי. בוא תיכנס!'],['e','Your *house* is beautiful!','ה*בית* שלך יפה!',['chair','door']]],
+ [['c','Come in, Echo! Is my house big?','היכנס, אקו! הבית שלי גדול?'],['e','No, it is *small*. But it is cute!','לא, הוא *קטן*. אבל הוא חמוד!',['big','bed']],['c','Are you tired? Sleep here.','אתה עייף? תישן כאן.'],['e','Thank you! What a soft *bed*!','תודה! איזו *מיטה* רכה!',['window','big']],['c','Echo! Where is the pirate ship?','אקו! איפה ספינת הפיראטים?'],['e','Look out of the *window*!','תסתכלי מה*חלון*!',['bed','small']],['c','Oh my! It is very big!','אוי! היא ממש גדולה!'],['e','Yes, a *big* ship!','כן, ספינה *גדולה*!',['small','bed']]]],
+[[['c','Hi! I am Coco. I am hungry!','היי! אני קוקו. אני רעב!'],['e','Here, *eat* a banana!','הנה, *תאכל* בננה!',['sleep','go']],['c','Yum! Now I am thirsty.','יאמי! עכשיו אני צמא.'],['e','*Drink* some water!','*תשתה* קצת מים!',['eat','go']],['c','Now I am tired…','עכשיו אני עייף…'],['e','Go to *sleep*, Coco!','לך *לישון*, קוקו!',['drink','eat']],['c','Wait! Where do you go?','רגע! לאן אתה הולך?'],['e','I *go* to the pirate ship!','אני *הולך* לספינת הפיראטים!',['eat','sleep']]],
+ [['c','Hi, Echo! Do you want to play with my boat?','היי, אקו! אתה רוצה לשחק עם הסירה שלי?'],['e','Yes! Let\'s *play*!','כן! בוא *נשחק*!',['read','work']],['c','You speak English very well!','אתה מדבר אנגלית ממש טוב!'],['e','Thank you! I *speak* a little.','תודה! אני *מדבר* קצת.',['work','read']],['c','Look! A letter from the captain!','תראה! מכתב מהקפטן!'],['e','Let\'s *read* it!','בוא *נקרא* אותו!',['play','speak']],['c','My dad works on a ship. He can take you!','אבא שלי עובד על ספינה. הוא יכול לקחת אותך!'],['e','Great! Thank you, Finn!','מעולה! תודה, פין!']]]
+];
 UNITS.forEach(u=>u.lvl=1);
 UNITS.push(
 {lvl:2,t:'זמן ומזג אוויר',d:'היום, מחר, חם וקר',c:'#1971c2',
@@ -820,7 +837,9 @@ function buildLesson(id){
   pick(ss.length?ss:u.sents,2).forEach(s=>ex.push(mkBuild(s,u.words)));
  }else{
   ex.push({t:'pairs',ws:pick(u.words,5)});
-  const rest=u.sents.map(s=>mkBuild(s,u.words));
+  /* the unit's sentences plus 3 short lines from its two dialogues */
+  const dl=(DLG[ui]||[]).flat().map(l=>[l[1].replace(/\*/g,''),l[2].replace(/\*/g,'')]).filter(x=>{const n=x[0].split(/\s+/).length;return n>=2&&n<=6&&!/…/.test(x[0])});
+  const rest=u.sents.concat(pick(dl,3)).map(s=>mkBuild(s,u.words));
   pick(u.words,4).forEach((w,i)=>rest.push(mcOf(w,u.words,['en2he','listen','he2en','listen'][i])));
   ex.push(...shuffle(rest));
  }
@@ -1117,7 +1136,7 @@ function admMore(p){
  const isl=Q&&Q.report?Q.report(p.done,st):null;
  const names={review:'חזרה',daily:'משפטי היום'};
  GRAM.forEach((g,i)=>names['g-'+i]='דקדוק: '+g.t);STORIES.forEach((x,i)=>names['st-'+i]='סיפור: '+x.t);ABC.forEach((g,i)=>names['a-'+i]='אותיות: '+g.t);
- if(isl)isl.forEach(I=>I.items.forEach(x=>{names[x.k]=(I.items.length===3?I.t+': ':'')+x.t+(x.en?' '+x.en:'');(x.sub||[]).forEach(y=>names[y.k]=x.t+' · '+y.t)}));
+ if(isl)isl.forEach(I=>I.items.forEach(x=>{names[x.k]=(I.items.length<10?I.t+': ':'')+x.t+(x.en?' '+x.en:'');(x.sub||[]).forEach(y=>names[y.k]=x.t+' · '+y.t)}));
  const hard=Object.entries(st).filter(([k,s])=>s.t>=4&&pctOf(s)<80).sort((a,b)=>pctOf(a[1])-pctOf(b[1])).slice(0,3);
  let h='';
  if(isl)h+=`<div class="adis">${isl.map(I=>`<div class="adi" style="--c:${esc(I.c)}"><span>${esc(I.t)}</span><i><b style="width:${Math.round(100*I.n/I.items.length)}%"></b></i><small>${I.n===I.items.length?'✓':I.n+'/'+I.items.length}</small></div>`).join('')}</div>`;
@@ -1940,9 +1959,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b)=>subHead(t,b),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='13';
-const QV='24';
+const QV='25';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();

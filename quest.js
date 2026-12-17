@@ -174,6 +174,60 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-mic.on{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.45),transparent 42%),#e5484d;box-shadow:0 0 0 4px rgba(229,72,77,.25),0 7px 0 #b02a2f;animation:qspulse 1.2s infinite}
 .qs-badmsg{text-align:center;color:var(--bad);font-weight:700;margin:8px 0}
 .qs-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qs-two .btn{margin:0}
+.qs-av{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff8e6,#f3d9a4)}
+.qs-av i{font-style:normal;font-size:34px}
+.qs-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.qs-av.sm{width:40px;height:40px;flex:none;box-shadow:0 0 0 2px #c99a52}.qs-av.sm i{font-size:22px}
+.qs-av.big{width:84px;height:84px;flex:none;box-shadow:0 0 0 3px #c99a52,0 6px 0 rgba(0,0,0,.15)}.qs-av.big i{font-size:46px}
+.qs-dnode>button.qs-st{padding:0;overflow:hidden;position:relative;background:#fff8e6}
+.qs-dnode.lock>button.qs-st .qs-av{filter:grayscale(1) opacity(.6)}
+.qs-dck{position:absolute;inset:auto 0 0 0;height:30px;display:grid;place-items:center;background:rgba(245,164,0,.92);color:#6b4500}.qs-dck svg{width:20px;height:20px}.qs-dck.lk{background:rgba(108,117,125,.85);color:#fff}
+.qs-scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:340px;margin:8px auto}
+.qs-lens{aspect-ratio:1;border-radius:50%;border:10px solid #5c3d1e;background:radial-gradient(circle at 35% 30%,#fff,#d0ebff 60%,#a5d8ff);box-shadow:0 0 0 4px #c99a52,0 8px 0 rgba(0,0,0,.2),inset 0 0 18px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.qs-lens span{font-size:58px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.qs-lens:active{transform:scale(.94)}.qs-lens.ok{border-color:#2f9e44;background:radial-gradient(circle at 35% 30%,#fff,#d3f9d8 60%,#8ce99a);animation:qspop .4s}.qs-lens.bad{animation:qsshk .4s}
+.qs-wem{font-size:26px}
+.qs-csea{height:330px}
+.qs-ship2 span{transform:none;font-size:46px}
+.qs-ship2 b{font:800 20px system-ui,sans-serif;padding:2px 10px;white-space:nowrap}
+.qs-ship2.splash span{animation:qsshk .4s}
+.qs-ship2.boom span{animation:qsboom .6s forwards}
+@keyframes qsboom{40%{transform:scale(1.5) rotate(-8deg)}100%{transform:scale(1.25) rotate(4deg) translateY(-6px)}}
+.qs-torn{text-align:center;padding:16px 14px 18px;margin:0 auto 16px;max-width:380px;border-radius:18px;clip-path:polygon(0 3%,8% 0,20% 4%,33% 0,47% 3%,60% 0,74% 4%,88% 0,100% 3%,98% 50%,100% 97%,86% 100%,72% 96%,58% 100%,44% 97%,30% 100%,16% 96%,0 100%,2% 50%)}
+.qs-tem{font-size:64px;line-height:1.1}
+.qs-the{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:19px;color:#5c3d1e;margin:4px 0 12px}
+.qs-slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.qs-slot{width:36px;height:46px;border-bottom:4px solid #8b5a2b;display:grid;place-items:center;font:900 30px Georgia,serif;color:#5c3d1e;background:rgba(139,90,43,.08);border-radius:8px 8px 0 0}
+.qs-slot.on{background:#d3f9d8;border-color:#2f9e44;animation:qspop .3s}
+.qs-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:380px;margin:0 auto}
+.qs-tile{width:54px;height:58px;border:0;border-radius:12px;background:linear-gradient(160deg,#fff8e6,#f3d9a4);box-shadow:0 5px 0 #c99a52;font:900 30px Georgia,serif;color:#5c3d1e;cursor:pointer}
+.qs-tile.used{visibility:hidden}.qs-tile.bad{animation:qsshk .4s;background:#ffe3e3}
+.qs-wmem .qs-mcard{height:96px}
+.qs-mw{display:block;font:800 19px system-ui,sans-serif;line-height:1.15;padding:0 4px;word-break:break-word}
+.qs-me{font-size:44px}
+.qs-dlgw{padding-bottom:30px}
+.qs-dhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff8e6,#f3d9a4);border-radius:22px;padding:12px 14px;margin:4px 0 14px;box-shadow:0 5px 0 #c99a52;color:#5c3d1e}
+.qs-dhead b{display:block;font-size:20px}.qs-dhead small{font-weight:700;opacity:.8}
+.qs-chat{display:flex;flex-direction:column;gap:12px}
+.qs-msg{display:flex;align-items:flex-end;gap:8px;animation:qsin .35s ease-out}
+.qs-msg.me{flex-direction:row-reverse}
+@keyframes qsin{from{opacity:0;transform:translateY(10px)}}
+.qs-mav{flex:none;width:44px;display:grid;place-items:center}
+.qs-bub{max-width:78%;background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:9px 12px;box-shadow:0 3px 0 var(--line)}
+.qs-msg.me .qs-bub{background:light-dark(#e7f5ff,#16325a);border-color:light-dark(#a5d8ff,#2b5d9a);border-radius:18px 18px 4px 18px}
+.qs-msg.talk .qs-bub{box-shadow:0 0 0 3px #ffd43b}
+.qs-en{display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:19px;font-weight:700;line-height:1.35;text-align:left}
+.qs-en .qs-spk.sm{flex:none}
+.qs-dhe{font-size:13px;color:var(--mute);margin-top:3px}
+.qs-blank{display:inline-block;min-width:54px;border-bottom:3px dashed #e8590c;color:transparent;line-height:1}
+.qs-fill{color:#2b8a3e;background:light-dark(#d3f9d8,#1f4d2c);border-radius:6px;padding:0 4px}
+.qs-dopts{position:sticky;bottom:0;margin-top:16px;background:var(--bg);padding:10px 0 6px;text-align:center}
+.qs-dopts small{display:block;font-weight:800;color:var(--mute);margin-bottom:8px}
+.qs-dopts>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.qs-dopt{min-width:96px;padding:12px 16px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--card);color:var(--ink);font:800 20px system-ui,sans-serif;cursor:pointer}
+.qs-dopt.bad{animation:qsshk .4s}.qs-dopt.no{opacity:.35;text-decoration:line-through}
+.qs-dend{display:grid;gap:10px;margin-top:18px}
+@keyframes qspop{50%{transform:scale(1.12)}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -202,9 +256,19 @@ const EX={a:['apple','🍎','תפוח'],b:['ball','⚽','כדור'],c:['cat','�
 const P=()=>A.P(),U=()=>A.UNITS;
 const isl=()=>[{k:'abc',t:'אי האותיות',d:'26 אותיות, צליל אחר צליל',c:'#f08c00'}].concat(U().map((u,ui)=>({k:'u',ui,t:u.t,d:u.d,c:u.c,tip:u.tip})));
 const hasUnits=p=>U().some((_,ui)=>[0,1,2].some(li=>p.done[ui+'-'+li]));
-const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];return[[0,1,2].filter(li=>p.done[I.ui+'-'+li]).length,3]};
+/* unit islands: words → 4 word games → dialogue, twice, then sentences */
+const WG=[{id:'scope',ic:'🔭',n:'משקפת'},{id:'cannon',ic:'💣',n:'תותח'},{id:'torn',ic:'🧩',n:'מפה קרועה'},{id:'wmem',ic:'🃏',n:'זיכרון'}];
+const wkey=(ui,li,id)=>'qw-'+ui+'-'+li+(id?'-'+id:''),dkey=(ui,li)=>'qd-'+ui+'-'+li;
+const USEQ=ui=>[['w',0],['g',0],['d',0],['w',1],['g',1],['d',1],['w',2]].map(([k,li])=>({k,li,ui}));
+const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
+const halfW=(ui,li)=>{const u=U()[ui],h=Math.ceil(u.words.length/2);return li===0?u.words.slice(0,h):u.words.slice(h)};
+const chOf=(ui,li)=>(A.CHARS||[])[ui*2+li]||{n:'Friend',he:'חבר',d:'',e:'🙂'};
+const CHV='1'; /* bump when character pictures change */
+const chImg=(ui,li,cls)=>{const C=chOf(ui,li);return `<span class="qs-av ${cls||''}"><i>${C.e}</i><img src="${A.root}img/ch/${ui*2+li}.webp?v=${CHV}" alt="" onerror="this.remove()"></span>`};
+const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];const S=USEQ(I.ui);return[S.filter(x=>p.done[ukey(x)]).length,S.length]};
+const core=(p,i)=>{const I=isl()[i];return I.k==='abc'?full(p,i):[0,1,2].every(li=>p.done[I.ui+'-'+li])};
 const full=(p,i)=>{const[a,b]=cnt(p,i);return a===b};
-const open=(p,i)=>i<=1||full(p,i-1)||cnt(p,i)[0]>0;
+const open=(p,i)=>i<=1||core(p,i-1)||cnt(p,i)[0]>0;
 const curIsl=p=>{const L=isl();let c=L.findIndex((_,i)=>open(p,i)&&!full(p,i)&&!(i===0&&hasUnits(p)));if(c<0&&!full(p,0))c=0;return c};
 const freed=p=>isl().filter((_,i)=>full(p,i)).length;
 
@@ -275,12 +339,18 @@ function vIsle(){
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
   h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
-  const ui=I.ui,nx=A.LESSONS.find(id=>!p.done[id]);
-  A.LABS.forEach((lab,li)=>{const id=ui+'-'+li,d=!!p.done[id],c=id===nx,o=d||c,x=X[li];
-   if(li)h+=conn(X[li-1],x);
-   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px;--c:${I.c}">${c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" aria-label="שלב ${li+1}: ${lab}${d?', הושלם':o?'':', מתקדם'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
-  const ud=[0,1,2].every(li=>p.done[ui+'-'+li]),op=!!(p.chest&&p.chest[ui]);
-  h+=conn(X[2],X[3])+`<div class="qs-node chest${ud&&!op?' ready':''}${ud?'':' lock'}" style="--x:${X[3]}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
+  const ui=I.ui,S=USEQ(ui),nx=S.findIndex(x=>!p.done[ukey(x)]),io=open(p,i);
+  S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o=d||(io&&(nx<0||j<=nx)),xx=X[j%4];
+   if(j)h+=conn(X[(j-1)%4],xx);
+   const tag=c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:'';
+   if(x.k==='g'){const n=WG.filter(G=>p.done[wkey(ui,x.li,G.id)]).length;
+    h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px">${tag}<div class="qs-quad" role="group" aria-label="משחקי מילים: 4 משחקים">${WG.map((G,gi)=>{const gd=!!p.done[wkey(ui,x.li,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:wg" data-v="${ui}:${x.li}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?'🗝️':A.IC.lock}</i></div><span class="qs-lab">משחקי מילים <small>${n}/4</small></span></div>`;return}
+   if(x.k==='d'){const C=chOf(ui,x.li);
+    h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
+   const id=key,lab=A.LABS[x.li];
+   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
+  const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
+  h+=conn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
  return h+`</div></div>`;
 }
@@ -305,6 +375,8 @@ function vLet(){
  const g=Q.g;if(!g)return vIsle();
  if(g.type==='r'&&g.step!=='chest')return vRead(g);
  if(g.type==='m'&&g.step!=='chest')return vMatch(g);
+ if(g.type==='w'&&g.step!=='chest')return vWord(g);
+ if(g.type==='d'&&g.step!=='chest')return vDlg(g);
  const pct=g.type!=='l'?100:Math.round(stepNo(g)/steps(g)*100);
  let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div></div><div class="wrap">`;
  if(g.step==='learn'){
@@ -394,6 +466,113 @@ function actMatch(a,v,b,g,p){
  return false;
 }
 
+/* ---------- word games (unit islands) ---------- */
+const wsay=t=>{try{if(au)au.pause()}catch(e){}A.say(t)};
+const others=(ui,w,n)=>pick(U()[ui].words.filter(x=>x.en!==w.en&&x.e!==w.e),n);
+function newWG(ui,li,id){
+ const W=halfW(ui,li),g={type:'w',ui,li,id,key:wkey(ui,li,id),isl:1+ui,step:'play',miss:0,okn:0,opened:false,r:0};
+ if(id==='scope')g.rounds=shuffle(W).map(w=>({w,opts:shuffle([w].concat(others(ui,w,3)))}));
+ if(id==='cannon')g.rounds=shuffle(W).map(w=>({w,opts:shuffle([w].concat(others(ui,w,2)))}));
+ if(id==='torn'){g.rounds=pick(W,Math.min(4,W.length)).map(w=>({w,pos:0,tiles:shuffle([...w.en.replace(/\s/g,'')].map(l=>({l,d:0})))}))}
+ if(id==='wmem'){const ws=pick(W,Math.min(6,W.length));g.cards=shuffle(ws.flatMap(w=>[{w,t:1},{w,t:0}])).map(c=>({...c,o:0,d:0}));g.open=[];g.flips=0}
+ g.n=g.rounds?g.rounds.length:0;return g;
+}
+function wWin(g){setTimeout(()=>{if(Q.g===g){g.step='chest';A.render(true)}},g.id==='wmem'?700:450)}
+function vWord(g){
+ const G=WG.find(x=>x.id===g.id);
+ const pct=g.id==='wmem'?Math.round(g.cards.filter(c=>c.d).length/g.cards.length*100):Math.round(g.r/g.n*100);
+ let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div><div class="wrap">`;
+ const R=g.rounds&&g.rounds[g.r];
+ if(g.id==='scope'){
+  h+=`<div class="qs-ask">🔭 מה שמעתם? מצאו את זה במשקפת<button class="qs-spk" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע שוב">${A.IC.spk}</button></div><div class="qs-scope">${R.opts.map((o,j)=>`<button class="qs-lens" data-a="q:scope" data-v="${j}" aria-label="${A.esc(o.he)}"><span>${o.e}</span></button>`).join('')}</div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
+ }else if(g.id==='cannon'){const dur=Math.max(5,8.5-g.r*.5);
+  h+=`<div class="qs-ask">💣 ירו בספינה של: <b>${A.esc(R.w.he)}</b> <span class="qs-wem">${R.w.e}</span></div><div class="qs-bsea qs-csea" style="--dur:${dur}s">${R.opts.map((o,j)=>`<button class="qs-bottle qs-ship2" data-a="q:fire" data-v="${j}" style="top:calc(${j} * (100% - 120px) / 2 + 10px);animation-delay:${(-j*dur/3-Math.random()*.8).toFixed(2)}s;${j%2?'animation-direction:reverse;':''}" aria-label="ספינה ${A.esc(o.en)}"><span>⛵</span><b><bdi>${A.esc(o.en)}</bdi></b></button>`).join('')}<div class="qs-bwave"></div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
+ }else if(g.id==='torn'){
+  const letters=[...R.w.en];let k=0;
+  h+=`<div class="qs-ask">🧩 הרכיבו את המילה ותקנו את המפה</div><div class="qs-torn qs-parch"><div class="qs-tem">${R.w.e}</div><div class="qs-the">${A.esc(R.w.he)} <button class="qs-spk sm" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע">${A.IC.spk}</button></div><div class="qs-slots" dir="ltr">${letters.map(ch=>{if(ch===' ')return '<span class="qs-gap"></span>';const on=k<R.pos;k++;return `<span class="qs-slot${on?' on':''}">${on?A.esc(ch):''}</span>`}).join('')}</div></div><div class="qs-tiles" dir="ltr">${R.tiles.map((t,j)=>`<button class="qs-tile${t.d?' used':''}${Q.fx===j?' bad':''}" data-a="q:tile" data-v="${j}" ${t.d?'disabled':''}>${A.esc(t.l)}</button>`).join('')}</div><p class="qs-hint" style="text-align:center">מילה ${g.r+1} מתוך ${g.n}</p>`;
+ }else{
+  h+=`<div class="qs-ask">🃏 מצאו זוגות: מילה באנגלית והתמונה שלה</div><div class="qs-mem qs-wmem">${g.cards.map((c,j)=>`<button class="qs-mcard${c.o||c.d?' op':''}${c.d?' dn':''}" data-a="q:wmem" data-v="${j}" ${c.d?'disabled':''} aria-label="${c.o||c.d?A.esc(c.t?c.w.en:c.w.he):'קלף הפוך'}"><span class="b">🧭</span><span class="f">${c.t?`<bdi class="qs-mw">${A.esc(c.w.en)}</bdi>`:`<span class="qs-me">${c.w.e}</span>`}</span></button>`).join('')}</div>`;
+ }
+ return h+'</div>';
+}
+function wGood(g,b,big){g.okn++;A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,big?46:24,big?1.15:.8)}catch(e){}}
+function wBad(g,b){g.miss++;A.beep(false);A.buzz(60);shakeEl(b)}
+function wNext(g,ms){setTimeout(()=>{if(Q.g!==g)return;g.r++;if(g.r>=g.n)wWin(g);else{A.render(false);if(g.id==='scope'||g.id==='torn')setTimeout(()=>wsay(g.rounds[g.r].w.en),250)}},ms)}
+function actWord(a,v,b,g){
+ if(a==='wsay'){wsay(v);return true}
+ const R=g.rounds&&g.rounds[g.r];
+ if(a==='scope'){const o=R.opts[+v];if(b.classList.contains('ok'))return true;
+  if(o.en===R.w.en){b.classList.add('ok');wGood(g,b);wsay(o.en);wNext(g,900)}else wBad(g,b);return true}
+ if(a==='fire'){const o=R.opts[+v];if(b.classList.contains('caught'))return true;
+  if(o.en===R.w.en){b.classList.add('caught','boom');wGood(g,b,1);A.buzz(30);wsay(o.en);wNext(g,1000)}
+  else{wBad(g,b);b.classList.add('splash');setTimeout(()=>b.classList.remove('splash'),600);wsay(o.en)}return true}
+ if(a==='tile'){const t=R.tiles[+v],need=R.w.en.replace(/\s/g,'')[R.pos];if(!t||t.d)return true;
+  if(t.l.toLowerCase()===need.toLowerCase()){t.d=1;R.pos++;g.okn++;A.beep(true);Q.fx=null;A.render(false);
+   if(R.pos>=R.tiles.length){try{const el=document.querySelector('.qs-slots');const[x,y]=A.mid(el);A.burst(x,y,36,1)}catch(e){}wsay(R.w.en);wNext(g,1300)}}
+  else{g.miss++;A.beep(false);A.buzz(60);Q.fx=+v;A.render(false);Q.fx=null}return true}
+ if(a==='wmem'){const c=g.cards[+v];if(!c||c.o||c.d||g.open.length>=2)return true;
+  c.o=1;g.open.push(+v);g.flips++;if(c.t)wsay(c.w.en);A.render(false);
+  if(g.open.length===2){const[i1,i2]=g.open,c1=g.cards[i1],c2=g.cards[i2];
+   if(c1.w.en===c2.w.en&&c1.t!==c2.t){g.okn++;c1.d=c2.d=1;c1.o=c2.o=0;g.open=[];A.beep(true);setTimeout(()=>{if(Q.g!==g)return;A.render(false);if(g.cards.every(x=>x.d)){const pr=g.cards.length/2;g.miss=Math.max(0,g.flips/2-pr-pr/1.5|0);wWin(g)}},350)}
+   else setTimeout(()=>{if(Q.g!==g)return;c1.o=c2.o=0;g.open=[];A.render(false)},1000)}
+  return true}
+ return false;
+}
+
+/* ---------- dialogues: Echo talks with an island character ---------- */
+const DV='1'; /* bump when dialogue recordings change */
+const plain=t=>t.replace(/\*/g,'');
+const blankOf=t=>{const m=/\*([^*]+)\*/.exec(t);return m?m[1]:null};
+let dau=null,dtok=0;
+function playLine(g,j){
+ const tok=++dtok,l=g.lines[j],txt=plain(l[1]);g.say=j;
+ return new Promise(res=>{
+  const done=()=>{if(tok===dtok){g.say=null;res()}else res()};
+  const est=()=>{wsay(txt);setTimeout(done,700+txt.split(/\s+/).length*420)};
+  try{speechSynthesis.cancel()}catch(e){}try{if(dau)dau.pause()}catch(e){}
+  try{dau=new Audio(A.root+`audio/dlg/${g.ui}-${g.li}-${j}.mp3?v=${DV}`);let ok=false;dau.onended=done;dau.onerror=()=>{if(!ok){ok=true;est()}};const pr=dau.play();if(pr&&pr.catch)pr.catch(()=>{if(!ok){ok=true;est()}})}catch(e){est()}
+ });
+}
+function newDlg(ui,li){
+ const lines=((A.DLG||[])[ui]||[])[li]||[];
+ return {type:'d',ui,li,key:dkey(ui,li),isl:1+ui,lines,k:0,ans:{},bad:{},opts:{},miss:0,okn:0,step:'talk',opened:false,end:false,say:null,all:false};
+}
+const needsAns=(g,j)=>{const l=g.lines[j];return l&&l[0]==='e'&&blankOf(l[1])&&!g.ans[j]};
+function dOpts(g,j){if(g.opts[j])return g.opts[j];const l=g.lines[j],c=blankOf(l[1]),cap=l[1][0]==='*';const fix=w=>cap?w[0].toUpperCase()+w.slice(1):w;return g.opts[j]=shuffle([c].concat((l[3]||[]).map(fix)))}
+/* show the next line, play it, and keep going until Echo has to answer */
+function dStep(g){
+ if(Q.g!==g)return;
+ if(g.k>=g.lines.length){g.end=true;A.render(false);return}
+ const j=g.k;g.k++;A.render(false);
+ if(needsAns(g,j))return;
+ playLine(g,j).then(()=>{if(Q.g===g&&!g.all){A.render(false);setTimeout(()=>dStep(g),350)}});
+}
+const hl=(t,ans,cls)=>A.esc(t).replace(/\*([^*]+)\*/,(m,x)=>ans?`<b class="qs-fill${cls||''}">${x}</b>`:'<span class="qs-blank">_____</span>');
+function vDlg(g){
+ const C=chOf(g.ui,g.li),n=g.lines.length,shown=g.lines.slice(0,g.k);
+ const pct=Math.round(g.k/n*100);
+ let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div><div class="wrap qs-dlgw">`;
+ h+=`<div class="qs-dhead">${chImg(g.ui,g.li,'big')}<div><b>${A.esc(C.he)} <bdi class="en">${A.esc(C.n)}</bdi></b><small>${A.esc(C.d)}</small></div></div><div class="qs-chat">`;
+ shown.forEach((l,j)=>{const me=l[0]==='e',ans=!blankOf(l[1])||!!g.ans[j],talking=g.say===j;
+  h+=`<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}">${me?`<span class="qs-mav">${A.mascot(40,'happy')}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],ans)}</div></div></div>`});
+ h+='</div>';
+ const j=g.k-1;
+ if(!g.end&&needsAns(g,j))h+=`<div class="qs-dopts"><small>מה אקו עונה?</small><div>${dOpts(g,j).map((o,x)=>`<button class="qs-dopt${g.bad[j+':'+x]?' no':''}" data-a="q:dans" data-v="${x}" ${g.bad[j+':'+x]?'disabled':''} dir="ltr">${A.esc(o)}</button>`).join('')}</div></div>`;
+ if(g.end)h+=`<div class="qs-dend"><button class="btn ghost" data-a="q:dall">🔊 להאזין לכל השיחה</button><button class="btn sun" data-a="q:dfin">לתיבת האוצר!</button></div>`;
+ return h+'</div>';
+}
+function actDlg(a,v,b,g){
+ if(a==='dpl'){g.all=false;playLine(g,+v).then(()=>{if(Q.g===g)A.render(false)});A.render(false);return true}
+ if(a==='dans'){const j=g.k-1,o=dOpts(g,j)[+v],c=blankOf(g.lines[j][1]);if(!needsAns(g,j))return true;
+  if(o===c){g.ans[j]=1;g.okn++;A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,30,.9)}catch(e){}A.render(false);
+   playLine(g,j).then(()=>{if(Q.g===g){A.render(false);setTimeout(()=>dStep(g),350)}});A.render(false)}
+  else{g.miss++;g.bad[j+':'+v]=1;A.beep(false);A.buzz(60);shakeEl(b);setTimeout(()=>{if(Q.g===g)A.render(false)},420)}
+  return true}
+ if(a==='dall'){g.all=true;let j=0;const go=()=>{if(Q.g!==g||!g.all)return;if(j>=g.lines.length){g.all=false;A.render(false);return}playLine(g,j++).then(()=>{A.render(false);setTimeout(go,250)});A.render(false)};go();return true}
+ if(a==='dfin'){g.all=false;dtok++;try{if(dau)dau.pause()}catch(e){}g.step='chest';A.render(true);return true}
+ return false;
+}
+
 /* ---------- short-word reading stage ---------- */
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 let REC=null;
@@ -448,13 +627,17 @@ function act(a,v,b){
   A.V.screen='qisle';A.render(true);return}
  if(a==='let'){Q.g=newGame(+v);Q.i=0;A.V.screen='qlet';A.render(true);setTimeout(()=>{if(Q.g&&Q.g.step==='learn')playL(Q.g.ls[0])},350);return}
  if(a==='mg'){const[m,id]=String(v).split(':');Q.g=newMatch(+m,id);Q.i=0;A.V.screen='qlet';A.render(true);return}
+ if(a==='wg'){const[ui,li,id]=String(v).split(':');Q.g=newWG(+ui,+li,id);A.V.screen='qlet';A.render(true);const g=Q.g;if(id==='scope'||id==='torn')setTimeout(()=>{if(Q.g===g)wsay(g.rounds[0].w.en)},400);return}
+ if(a==='dlg'){const[ui,li]=String(v).split(':');Q.g=newDlg(+ui,+li);A.V.screen='qlet';A.render(true);const g=Q.g;setTimeout(()=>dStep(g),500);return}
  if(a==='read'){try{if(REC)REC.abort()}catch(e){}Q.g=newRead(+v);Q.i=0;A.V.screen='qlet';A.render(true);return}
  if(a==='pl'){if(/^[a-z]$/.test(v))playL(v);return}
  if(a==='sw'){A.say(v);return}
- if(a==='quit'||a==='back'){try{if(REC)REC.abort()}catch(e){}Q.g=null;Q.i=0;A.V.screen='qisle';A.render(true);return}
+ if(a==='quit'||a==='back'){try{if(REC)REC.abort()}catch(e){}dtok++;try{if(dau)dau.pause()}catch(e){}const gi=Q.g&&Q.g.isl;Q.g=null;Q.i=gi||0;A.V.screen='qisle';A.render(true);return}
  if(a==='big'){if(!p.qchest)p.qchest={};if(p.qchest[v])return;p.qchest[v]=1;gain(p,20);A.save();try{const[x,y]=A.mid(b);A.burst(x,y,80,1.4);A.floatTxt(x,y-40,'+20')}catch(e){}A.beep(true);A.buzz([20,40,20]);A.render(false);setTimeout(()=>A.toast('אי האותיות הושלם! עוד חלק מהמפה בדרך לקפטן 🏴‍☠️'),500);return}
  const g=Q.g;if(!g)return;
  if(g.type==='m'&&g.step==='play'&&actMatch(a,v,b,g,p))return;
+ if(g.type==='w'&&g.step==='play'&&actWord(a,v,b,g))return;
+ if(g.type==='d'&&g.step==='talk'&&actDlg(a,v,b,g))return;
  if(a==='mic'){if(!g.rec)listen(g);return}
  if(a==='selfmode'){try{if(REC)REC.abort()}catch(e){}g.rec=false;g.self=true;g.heardSelf=false;A.render(false);return}
  if(a==='mic1'){g.self=false;A.render(false);return}
@@ -469,12 +652,13 @@ function act(a,v,b){
    if(g.found>=R.n)setTimeout(()=>{if(Q.g!==g)return;if(g.r<g.rounds.length-1){g.r++;g.tiles=null;A.render(false);playL(g.rounds[g.r].t)}else{g.step='chest';A.render(true)}},700);
   }else{g.miss++;A.beep(false);A.buzz(60);Q.fx=j;A.render(false);Q.fx=null;setTimeout(()=>playL(t.l),250)}
   return}
- if(a==='open'){if(g.opened)return;g.opened=true;try{A.stat(p,g.key,g.okn||0,g.miss||0,1)}catch(e){}const first=!p.done[g.key];p.done[g.key]=1;if(g.type==='m'&&MG.every(G=>p.done[mkey(g.m,G.id)]))p.done['qm-'+g.m]=1;const pts=10+(g.miss?0:5);gain(p,pts);try{A.bumpStreak(p)}catch(e){}A.save();
+ if(a==='open'){if(g.opened)return;g.opened=true;try{A.stat(p,g.key,g.okn||0,g.miss||0,1)}catch(e){}const first=!p.done[g.key];p.done[g.key]=1;if(g.type==='m'&&MG.every(G=>p.done[mkey(g.m,G.id)]))p.done['qm-'+g.m]=1;if(g.type==='w'&&WG.every(G=>p.done[wkey(g.ui,g.li,G.id)]))p.done[wkey(g.ui,g.li)]=1;const pts=10+(g.miss?0:5);gain(p,pts);try{A.bumpStreak(p)}catch(e){}A.save();
   try{const[x,y]=A.mid(b);A.burst(x,y,60,1.2);A.floatTxt(x,y-40,'+'+pts)}catch(e){}A.beep(true);A.buzz([20,40,20]);A.render(false);
-  setTimeout(()=>{if(Q.g!==g)return;Q.g=null;Q.i=0;A.V.screen='qisle';A.render(true)},2400);
-  if(first&&SEQ.every(x=>p.done[skey(x)]))setTimeout(()=>A.toast('אי האותיות הושלם! הקפטן קרוב יותר 🏴‍☠️'),600);return}
+  setTimeout(()=>{if(Q.g!==g)return;Q.g=null;Q.i=g.isl||0;A.V.screen='qisle';A.render(true)},2400);
+  if(first&&!g.isl&&SEQ.every(x=>p.done[skey(x)]))setTimeout(()=>A.toast('אי האותיות הושלם! הקפטן קרוב יותר 🏴‍☠️'),600);return}
 }
 function after(s,top){
+ if(s==='qlet'&&Q.g&&Q.g.type==='d'){const o=document.querySelector('.qs-dopts,.qs-dend')||[...document.querySelectorAll('.qs-msg')].pop();if(o)try{o.scrollIntoView({block:'end',behavior:top?'auto':'smooth'})}catch(e){}}
  if(s==='qlet')drawRopes();
  if(top&&s==='qmap'){const h=document.querySelector('.qs-isl.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(top&&s==='qisle'){const h=document.querySelector('.qs-node.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
@@ -483,6 +667,6 @@ function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
 /* admin dashboard: every island with its stages, done flags and stats (done = list of keys) */
 function report(done,st){const D=new Set(done||[]),S=st||{},it=(k,t)=>({k,t,d:D.has(k),s:S[k]||null});
  const abc=SEQ.map(x=>x.k==='l'?{...it('ql-'+x.s,'אותיות'),en:LST[x.s].join(' ')}:x.k==='r'?it('qr-'+x.r,'קריאת מילים '+(x.r+1)):{...it('qm-'+x.m,'גדולות וקטנות '+(x.m+1)),sub:MG.map(G=>it(mkey(x.m,G.id),G.ic+' '+G.n))});
- return isl().map((I,i)=>{const items=i===0?abc:A.LABS.map((lab,li)=>it(I.ui+'-'+li,lab));return{t:I.t,c:I.c,items,n:items.filter(x=>x.d).length}})}
+ return isl().map((I,i)=>{const items=i===0?abc:USEQ(I.ui).map(x=>x.k==='w'?it(ukey(x),A.LABS[x.li]):x.k==='g'?{...it(ukey(x),'משחקי מילים '+(x.li+1)),sub:WG.map(G=>it(wkey(I.ui,x.li,G.id),G.ic+' '+G.n))}:it(ukey(x),'שיחה עם '+chOf(I.ui,x.li).he));return{t:I.t,c:I.c,items,n:items.filter(x=>x.d).length}})}
 window.QUEST={view,act,after,LST,SEQ,RW,isl,freed,readOk,report};
 })();
