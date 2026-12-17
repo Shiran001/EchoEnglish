@@ -221,7 +221,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-bub{transition:box-shadow .25s}
 .qs-msg.me{flex-direction:row-reverse}
 @keyframes qsin{from{opacity:0;transform:translateY(14px) scale(.97)}}
-.qs-mav{flex:none;width:44px;display:grid;place-items:center}
+.qs-mav{flex:none;width:52px;display:grid;place-items:center}
 .qs-bub{max-width:78%;background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:9px 12px;box-shadow:0 3px 0 var(--line)}
 .qs-msg.me .qs-bub{background:light-dark(#e7f5ff,#16325a);border-color:light-dark(#a5d8ff,#2b5d9a);border-radius:18px 18px 4px 18px}
 .qs-msg.talk .qs-bub{box-shadow:0 0 0 3px #ffd43b}
@@ -567,7 +567,7 @@ function dStep(g){
 }
 const hl=(t,ans,cls)=>A.esc(t).replace(/\*([^*]+)\*/,(m,x)=>ans?`<b class="qs-fill${cls||''}">${x}</b>`:'<span class="qs-blank">_____</span>');
 function msgHtml(g,j,fresh){const l=g.lines[j],me=l[0]==='e',ans=!blankOf(l[1])||!!g.ans[j],talking=g.say===j;
- return `<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}${fresh?' fresh':''}" data-j="${j}" data-ans="${ans?1:0}">${me?`<span class="qs-mav">${A.mascot(40,l[4]||'happy')}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],true,ans?'':' pend')}</div></div></div>`}
+ return `<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}${fresh?' fresh':''}" data-j="${j}" data-ans="${ans?1:0}">${me?`<span class="qs-mav">${A.mascot(50,l[4]||null)}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],true,ans?'':' pend')}</div></div></div>`}
 function footHtml(g){const j=g.k-1;
  if(g.end)return `<div class="qs-dend"><button class="btn ghost" data-a="q:dall">🔊 להאזין לכל השיחה</button><button class="btn sun" data-a="q:dfin">לתיבת האוצר!</button></div>`;
  if(needsAns(g,j))return `<div class="qs-dopts"><small>מה אקו עונה?</small><div>${dOpts(g,j).map((o,x)=>`<button class="qs-dopt${g.bad[j+':'+x]?' no':''}" data-a="q:dans" data-v="${x}" ${g.bad[j+':'+x]?'disabled':''} dir="ltr">${A.esc(o)}</button>`).join('')}</div></div>`;
