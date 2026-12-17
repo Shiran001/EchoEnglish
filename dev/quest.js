@@ -214,9 +214,13 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-dhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff8e6,#f3d9a4);border-radius:22px;padding:12px 14px;margin:4px 0 14px;box-shadow:0 5px 0 #c99a52;color:#5c3d1e}
 .qs-dhead b{display:block;font-size:20px}.qs-dhead small{font-weight:700;opacity:.8}
 .qs-chat{display:flex;flex-direction:column;gap:12px}
-.qs-msg{display:flex;align-items:flex-end;gap:8px;animation:qsin .35s ease-out}
+.qs-msg{display:flex;align-items:flex-end;gap:8px}
+.qs-msg.fresh,.qs-dfoot>.fresh{animation:qsin .45s cubic-bezier(.2,.8,.3,1) both}
+.qs-msg.filled .qs-fill{animation:qspop .45s}
+.qs-fill.pend{color:#e8590c;background:light-dark(#fff4e6,#4a2a10)}
+.qs-bub{transition:box-shadow .25s}
 .qs-msg.me{flex-direction:row-reverse}
-@keyframes qsin{from{opacity:0;transform:translateY(10px)}}
+@keyframes qsin{from{opacity:0;transform:translateY(14px) scale(.97)}}
 .qs-mav{flex:none;width:44px;display:grid;place-items:center}
 .qs-bub{max-width:78%;background:var(--card);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:9px 12px;box-shadow:0 3px 0 var(--line)}
 .qs-msg.me .qs-bub{background:light-dark(#e7f5ff,#16325a);border-color:light-dark(#a5d8ff,#2b5d9a);border-radius:18px 18px 4px 18px}
@@ -555,37 +559,50 @@ function dOpts(g,j){if(g.opts[j])return g.opts[j];const l=g.lines[j],c=blankOf(l
 /* show the next line, play it, and keep going until Echo has to answer */
 function dStep(g){
  if(Q.g!==g)return;
- if(g.k>=g.lines.length){g.end=true;A.render(false);return}
- const j=g.k;g.k++;A.render(false);
- if(needsAns(g,j))return;
- playLine(g,j).then(()=>{if(Q.g===g&&!g.all){A.render(false);setTimeout(()=>dStep(g),350)}});
+ if(g.k>=g.lines.length){g.end=true;dPatch(g);return}
+ const j=g.k;g.k++;
+ if(needsAns(g,j)){dPatch(g);return}
+ const p=playLine(g,j);dPatch(g);
+ p.then(()=>{if(Q.g===g&&!g.all){dPatch(g);setTimeout(()=>dStep(g),550)}});
 }
 const hl=(t,ans,cls)=>A.esc(t).replace(/\*([^*]+)\*/,(m,x)=>ans?`<b class="qs-fill${cls||''}">${x}</b>`:'<span class="qs-blank">_____</span>');
+function msgHtml(g,j,fresh){const l=g.lines[j],me=l[0]==='e',ans=!blankOf(l[1])||!!g.ans[j],talking=g.say===j;
+ return `<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}${fresh?' fresh':''}" data-j="${j}" data-ans="${ans?1:0}">${me?`<span class="qs-mav">${A.mascot(40,l[4]||'happy')}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],true,ans?'':' pend')}</div></div></div>`}
+function footHtml(g){const j=g.k-1;
+ if(g.end)return `<div class="qs-dend"><button class="btn ghost" data-a="q:dall">🔊 להאזין לכל השיחה</button><button class="btn sun" data-a="q:dfin">לתיבת האוצר!</button></div>`;
+ if(needsAns(g,j))return `<div class="qs-dopts"><small>מה אקו עונה?</small><div>${dOpts(g,j).map((o,x)=>`<button class="qs-dopt${g.bad[j+':'+x]?' no':''}" data-a="q:dans" data-v="${x}" ${g.bad[j+':'+x]?'disabled':''} dir="ltr">${A.esc(o)}</button>`).join('')}</div></div>`;
+ return '';}
 function vDlg(g){
- const C=chOf(g.ui,g.li),n=g.lines.length,shown=g.lines.slice(0,g.k);
- const pct=Math.round(g.k/n*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div><div class="wrap qs-dlgw">`;
+ const C=chOf(g.ui,g.li),n=g.lines.length;g.drawn=g.k;
+ let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${Math.round(g.k/n*100)}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div><div class="wrap qs-dlgw">`;
  h+=`<div class="qs-dhead">${chImg(g.ui,g.li,'big')}<div><b>${A.esc(C.he)} <bdi class="en">${A.esc(C.n)}</bdi></b><small>${A.esc(C.d)}</small></div></div><div class="qs-chat">`;
- shown.forEach((l,j)=>{const me=l[0]==='e',ans=!blankOf(l[1])||!!g.ans[j],talking=g.say===j;
-  h+=`<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}">${me?`<span class="qs-mav">${A.mascot(40,l[4]||'happy')}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],ans)}</div></div></div>`});
- h+='</div>';
- const j=g.k-1;
- if(!g.end&&needsAns(g,j))h+=`<div class="qs-dopts"><small>מה אקו עונה?</small><div>${dOpts(g,j).map((o,x)=>`<button class="qs-dopt${g.bad[j+':'+x]?' no':''}" data-a="q:dans" data-v="${x}" ${g.bad[j+':'+x]?'disabled':''} dir="ltr">${A.esc(o)}</button>`).join('')}</div></div>`;
- if(g.end)h+=`<div class="qs-dend"><button class="btn ghost" data-a="q:dall">🔊 להאזין לכל השיחה</button><button class="btn sun" data-a="q:dfin">לתיבת האוצר!</button></div>`;
- return h+'</div>';
+ for(let j=0;j<g.k;j++)h+=msgHtml(g,j,false);
+ return h+`</div><div class="qs-dfoot">${footHtml(g)}</div></div>`;
+}
+/* update the conversation in place: add new lines, refresh changed ones, swap the answer buttons. No full redraw, so nothing flickers */
+function dPatch(g){
+ if(Q.g!==g)return;const chat=document.querySelector('.qs-chat'),foot=document.querySelector('.qs-dfoot');
+ if(!chat||!foot||A.V.screen!=='qlet'){A.render(false);return}
+ const bar=document.querySelector('.ltop .bar i');if(bar)bar.style.width=Math.round(g.k/g.lines.length*100)+'%';
+ let added=null;
+ chat.querySelectorAll('.qs-msg').forEach(el=>{const j=+el.dataset.j,l=g.lines[j],ans=!blankOf(l[1])||!!g.ans[j];
+  if(String(ans?1:0)!==el.dataset.ans){const t=document.createElement('div');t.innerHTML=msgHtml(g,j,false);const nw=t.firstChild;nw.classList.add('filled');el.replaceWith(nw)}
+  else el.classList.toggle('talk',g.say===j)});
+ for(let j=chat.children.length;j<g.k;j++){chat.insertAdjacentHTML('beforeend',msgHtml(g,j,true));added=chat.lastElementChild}
+ const fh=footHtml(g);if(foot.dataset.h!==fh){foot.dataset.h=fh;foot.innerHTML=fh;if(fh)foot.firstElementChild.classList.add('fresh')}
+ const target=fh?foot:added;if(target&&(added||fh))try{(fh?foot:added).scrollIntoView({block:'end',behavior:'smooth'})}catch(e){}
 }
 function actDlg(a,v,b,g){
- if(a==='dpl'){g.all=false;playLine(g,+v).then(()=>{if(Q.g===g)A.render(false)});A.render(false);return true}
+ if(a==='dpl'){g.all=false;playLine(g,+v).then(()=>dPatch(g));dPatch(g);return true}
  if(a==='dans'){const j=g.k-1,o=dOpts(g,j)[+v],c=blankOf(g.lines[j][1]);if(!needsAns(g,j))return true;
-  if(o===c){g.ans[j]=1;g.okn++;A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,30,.9)}catch(e){}A.render(false);
-   playLine(g,j).then(()=>{if(Q.g===g){A.render(false);setTimeout(()=>dStep(g),350)}});A.render(false)}
-  else{g.miss++;g.bad[j+':'+v]=1;A.beep(false);A.buzz(60);shakeEl(b);setTimeout(()=>{if(Q.g===g)A.render(false)},420)}
+  if(o===c){g.ans[j]=1;g.okn++;A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,30,.9)}catch(e){}
+   const p=playLine(g,j);dPatch(g);p.then(()=>{if(Q.g===g){dPatch(g);setTimeout(()=>dStep(g),450)}})}
+  else{g.miss++;g.bad[j+':'+v]=1;A.beep(false);A.buzz(60);shakeEl(b);setTimeout(()=>{if(Q.g===g&&b.isConnected){b.classList.add('no');b.disabled=true}},420)}
   return true}
- if(a==='dall'){g.all=true;let j=0;const go=()=>{if(Q.g!==g||!g.all)return;if(j>=g.lines.length){g.all=false;A.render(false);return}playLine(g,j++).then(()=>{A.render(false);setTimeout(go,250)});A.render(false)};go();return true}
+ if(a==='dall'){g.all=true;let j=0;const go=()=>{if(Q.g!==g||!g.all)return;if(j>=g.lines.length){g.all=false;dPatch(g);return}const el=document.querySelector(`.qs-msg[data-j="${j}"]`);if(el)try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}const p=playLine(g,j++);dPatch(g);p.then(()=>{dPatch(g);setTimeout(go,300)})};go();return true}
  if(a==='dfin'){g.all=false;dtok++;try{if(dau)dau.pause()}catch(e){}g.step='chest';A.render(true);return true}
  return false;
 }
-
 /* ---------- short-word reading stage ---------- */
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 let REC=null;
@@ -671,7 +688,7 @@ function act(a,v,b){
   if(first&&!g.isl&&SEQ.every(x=>p.done[skey(x)]))setTimeout(()=>A.toast('אי האותיות הושלם! הקפטן קרוב יותר 🏴‍☠️'),600);return}
 }
 function after(s,top){
- if(s==='qlet'&&Q.g&&Q.g.type==='d'){const o=document.querySelector('.qs-dopts,.qs-dend')||[...document.querySelectorAll('.qs-msg')].pop();if(o)try{o.scrollIntoView({block:'end',behavior:top?'auto':'smooth'})}catch(e){}}
+ if(s==='qlet'&&top&&Q.g&&Q.g.type==='d'){const o=document.querySelector('.qs-dopts,.qs-dend')||[...document.querySelectorAll('.qs-msg')].pop();if(o)try{o.scrollIntoView({block:'end',behavior:top?'auto':'smooth'})}catch(e){}}
  if(s==='qlet')drawRopes();
  if(top&&s==='qmap'){const h=document.querySelector('.qs-isl.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(top&&s==='qisle'){const h=document.querySelector('.qs-node.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
