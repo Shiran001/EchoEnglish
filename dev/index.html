@@ -152,11 +152,8 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .jcell{background:none;border:0;padding:4px;cursor:pointer;display:flex;justify-content:center;border-radius:16px}
 .jcell:nth-child(odd){transform:rotate(-5deg)}.jcell:nth-child(even){transform:rotate(4deg)}.jcell:nth-child(3n){transform:rotate(-2deg)}
 .jcell.op{background:rgba(245,164,0,.16)}
-.jdoo{width:118px;height:118px;overflow:visible}
-.jink *{fill:none!important;stroke:#2b1d10;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.jwash *{stroke:none!important;opacity:.88}
-.jdoo:not(.got) .jink *{stroke:#9b9486;stroke-dasharray:5 6;stroke-width:2}
-.jdoo:not(.got){opacity:.55}
+.jdoo{width:130px;height:130px;user-select:none}
+.jdoo:not(.got){filter:grayscale(1) contrast(.8);opacity:.28}
 .jpages h3{margin:0 0 8px;text-align:center}
 .jhead{text-align:center;background:linear-gradient(135deg,#fff8e6,#f3d9a4);color:#5c3d1e;border-radius:20px;padding:14px 16px;margin:6px 0 14px;box-shadow:0 5px 0 #c99a52}.jhead p{margin:0 0 6px;font-weight:600}.jhead b{font-size:18px}
 .jgrid{display:grid;gap:10px}
@@ -1271,18 +1268,11 @@ function admMore(p){
  return h;
 }
 /* journal (ספר המסע): one symbol per grammar ship, earned with at least 70% */
-/* hand-drawn notebook doodles for the journal symbols (same markup is drawn twice: a pencil-colour wash, then ink lines) */
-const JDOO=[
- '<circle cx="50" cy="50" r="34" fill="#f6d27a"/><circle cx="50" cy="50" r="27" fill="#fff3cf"/><path d="M50 16v6M50 78v6M16 50h6M78 50h6" fill="none"/><path d="M50 22 L56 46 L78 50 L56 54 L50 78 L44 54 L22 50 L44 46Z" fill="#e8a33d"/><path d="M50 22 L56 46 L44 46Z" fill="#d9472b"/><circle cx="50" cy="50" r="3" fill="#2b1d10"/>',
- '<circle cx="30" cy="50" r="16" fill="#f2c14e"/><circle cx="30" cy="50" r="6" fill="#fff3cf"/><path d="M46 45 H86 V55 H46Z" fill="#f2c14e"/><path d="M70 55 v12 h7 v-12 M80 55 v8 h6 v-8" fill="#f2c14e"/>',
- '<path d="M50 34 C38 24 18 30 20 52 C22 74 38 88 50 82 C62 88 78 74 80 52 C82 30 62 24 50 34Z" fill="#e5533d"/><path d="M50 34 C50 26 52 20 56 15" fill="none"/><path d="M53 26 C60 16 72 15 77 19 C71 28 60 30 53 26Z" fill="#6bb04a"/><path d="M30 48 C31 42 34 39 38 37" fill="none"/>',
- '<path d="M30 20 C44 12 56 28 70 20 C75 17 79 17 82 19 L82 50 C70 45 60 57 46 52 C40 50 35 50 30 52Z" fill="#e5533d"/><path d="M28 14 V86" fill="none" stroke-width="4"/><path d="M16 88 C22 80 34 80 40 88Z" fill="#a9d18e"/><path d="M48 30 l4 8 8 1 -6 5 2 8 -8 -4 -8 4 2 -8 -6 -5 8 -1z" fill="#fff3cf"/>',
- '<circle cx="80" cy="22" r="9" fill="#f6c445"/><path d="M12 76 C26 58 74 58 88 76Z" fill="#f2d38b"/><path d="M50 68 C47 54 49 42 56 32" fill="none" stroke-width="4"/><path d="M56 32 C46 24 34 26 28 34 C38 30 48 32 56 32Z M56 32 C62 20 76 18 82 26 C72 24 64 28 56 32Z M56 32 C52 22 54 14 60 10 C62 18 60 26 56 32Z M56 32 C66 32 74 38 76 46 C68 40 62 36 56 32Z" fill="#6bb04a"/><path d="M6 86 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none"/>',
- '<circle cx="50" cy="52" r="34" fill="#bfe0f2"/><circle cx="50" cy="20" r="7" fill="#fff3cf"/><path d="M50 27 V84 M36 38 H64" fill="none" stroke-width="4"/><path d="M22 62 C26 80 40 86 50 86 C60 86 74 80 78 62" fill="none" stroke-width="4"/><path d="M15 67 L22 56 L29 67Z M71 67 L78 56 L85 67Z" fill="#8a96a3"/>'];
-const jDoodle=(i,got)=>`<svg class="jdoo${got?' got':''}" viewBox="0 0 100 100" aria-hidden="true">${got?`<g class="jwash" transform="translate(2.5 2)">${JDOO[i]}</g>`:''}<g class="jink" filter="url(#jwob)">${JDOO[i]}</g></svg>`;
+/* journal symbols: AI-drawn notebook doodles img/jsym/N.webp (white background, blended onto the lined page) */
+const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=1" alt="" width="130" height="130" draggable="false">`;
 function vJournal(){
  const p=P(),st=p.stk||{};
- let h=subHead('ספר המסע','home')+`<div class="wrap"><svg width="0" height="0" style="position:absolute"><filter id="jwob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg><div class="jpaper"><div class="jgrid">`;
+ let h=subHead('ספר המסע','home')+`<div class="wrap"><div class="jpaper"><div class="jgrid">`;
  SHIPS.forEach((S,i)=>{const got=!!st[i];
   h+=`<button class="jcell${V.jopen===i?' op':''}" data-a="jopen" data-v="${i}" aria-label="${esc(S.t)}${got?'':' (עוד לא נאסף)'}" aria-expanded="${V.jopen===i}">${jDoodle(i,got)}</button>`});
  h+='</div></div>';
