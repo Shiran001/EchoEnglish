@@ -26,6 +26,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 | `audio/letters/` | 26 recorded clips (letter name + sound, ElevenLabs voice Odette). `tools/mkdev.py` copies them into `dev/audio/` too. When you replace a clip, bump `AV` in quest.js (and `QV`). |
 | `img/logo.webp` | Shiran's "ECHO" logo (Echo holding the word). Use it wherever a logo is needed (welcome screen, story screen); the app icon stays separate. |
 | `img/` | Captain artwork: `captain.webp` (neutral), `captain-sad*.webp` (caged), `captain-happy*.webp` (freed), each with a `-head` bust, made with ElevenLabs gpt-image and background removed. Used by quest.js; bump `CV` there when replaced. `tools/mkdev.py` copies `img/` into `dev/`. |
+| `img/ch/` | The 12 dialogue characters (`N.webp` full body, `N-h.webp` head), N = unit×2 + lesson, cut from the approved ElevenLabs lineup sheet. Bump `CHV` in quest.js when replaced. |
 | `video/` | `story.mp4`: Shiran's final intro film ("Echo_Rescue", re-encoded to 720p) shown on the map's first-visit story screen, plus its poster. Bump `?v=` in quest.js when replaced; `tools/mkdev.py` copies it into `dev/`. |
 | `chestSvg(open)` | (in index.html, also `EchoAPI.chestSvg`) the treasure-chest drawing used at the end of every lesson/stage and on islands. |
 | `sw.js` | Service worker: offline cache and reminder notifications. |
@@ -59,6 +60,8 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
   - Supermarket game (`SHOP`, 10 levels) and the photo-trip game (`travel.js`).
   - Store with streak freeze and mascot outfits (`OUTFITS`/`OCATS`, incl. a pirate category), plus the streak-lost screen. Echo (with the worn outfit) stands by the current island on the map and the current stage on the island.
   - Leaderboard, reminders, and the admin dashboard.
+
+**Unit islands (quest.js `USEQ`):** words (`U-0`) → word games circle (`qw-U-L-scope|cannon|torn|wmem`, all 4 = `qw-U-L`) → dialogue (`qd-U-L`) → more words (`U-1`) → games → dialogue → sentences (`U-2`, includes 3 short dialogue lines) → chest. The next island opens once the previous one's 3 core lessons are done. Dialogues are `DLG`/`CHARS` in index.html (one continuing story, Echo following the pirates); `*x*` marks the blank in English and Hebrew, item 4 = wrong choices, item 5 = Echo's mood. Audio: `audio/dlg/U-L-N.mp3?v=DV` (N = line index), falling back to the app voice while recordings don't exist.
 
 **Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app, and a reused `.qs-card` (memory cards) once broke the letter-learning card. Before adding a class, grep that the name is not already used.
 

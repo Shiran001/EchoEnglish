@@ -264,7 +264,7 @@ const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
 const halfW=(ui,li)=>{const u=U()[ui],h=Math.ceil(u.words.length/2);return li===0?u.words.slice(0,h):u.words.slice(h)};
 const chOf=(ui,li)=>(A.CHARS||[])[ui*2+li]||{n:'Friend',he:'חבר',d:'',e:'🙂'};
 const CHV='1'; /* bump when character pictures change */
-const chImg=(ui,li,cls)=>{const C=chOf(ui,li);return `<span class="qs-av ${cls||''}"><i>${C.e}</i><img src="${A.root}img/ch/${ui*2+li}.webp?v=${CHV}" alt="" onerror="this.remove()"></span>`};
+const chImg=(ui,li,cls)=>{const C=chOf(ui,li);return `<span class="qs-av ${cls||''}"><i>${C.e}</i><img src="${A.root}img/ch/${ui*2+li}-h.webp?v=${CHV}" alt="" onerror="this.remove()"></span>`};
 const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];const S=USEQ(I.ui);return[S.filter(x=>p.done[ukey(x)]).length,S.length]};
 const core=(p,i)=>{const I=isl()[i];return I.k==='abc'?full(p,i):[0,1,2].every(li=>p.done[I.ui+'-'+li])};
 const full=(p,i)=>{const[a,b]=cnt(p,i);return a===b};
@@ -554,7 +554,7 @@ function vDlg(g){
  let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div><div class="wrap qs-dlgw">`;
  h+=`<div class="qs-dhead">${chImg(g.ui,g.li,'big')}<div><b>${A.esc(C.he)} <bdi class="en">${A.esc(C.n)}</bdi></b><small>${A.esc(C.d)}</small></div></div><div class="qs-chat">`;
  shown.forEach((l,j)=>{const me=l[0]==='e',ans=!blankOf(l[1])||!!g.ans[j],talking=g.say===j;
-  h+=`<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}">${me?`<span class="qs-mav">${A.mascot(40,'happy')}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],ans)}</div></div></div>`});
+  h+=`<div class="qs-msg ${me?'me':'them'}${talking?' talk':''}">${me?`<span class="qs-mav">${A.mascot(40,l[4]||'happy')}</span>`:chImg(g.ui,g.li,'sm')}<div class="qs-bub"><div class="qs-en" dir="ltr"><span>${hl(l[1],ans)}</span>${ans?`<button class="qs-spk sm" data-a="q:dpl" data-v="${j}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:''}</div><div class="qs-dhe">${hl(l[2],ans)}</div></div></div>`});
  h+='</div>';
  const j=g.k-1;
  if(!g.end&&needsAns(g,j))h+=`<div class="qs-dopts"><small>מה אקו עונה?</small><div>${dOpts(g,j).map((o,x)=>`<button class="qs-dopt${g.bad[j+':'+x]?' no':''}" data-a="q:dans" data-v="${x}" ${g.bad[j+':'+x]?'disabled':''} dir="ltr">${A.esc(o)}</button>`).join('')}</div></div>`;
