@@ -190,9 +190,13 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-csea{height:330px}
 .qs-ship2 span{transform:none;font-size:46px}
 .qs-ship2 b{font:800 20px system-ui,sans-serif;padding:2px 10px;white-space:nowrap}
-.qs-ship2.splash span{animation:qsshk .4s}
-.qs-ship2.boom span{animation:qsboom .6s forwards}
-@keyframes qsboom{40%{transform:scale(1.5) rotate(-8deg)}100%{transform:scale(1.25) rotate(4deg) translateY(-6px)}}
+.qs-ship2.caught span{animation:qsmoor 1s ease-in-out infinite}
+@keyframes qsmoor{50%{transform:rotate(-4deg) translateY(2px)}}
+.qs-anc{position:absolute;left:50%;top:100%;z-index:3;font-style:normal;font-size:26px;transform:translateX(-50%);animation:qsdrop .55s cubic-bezier(.4,1.6,.6,1) forwards;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+@keyframes qsdrop{from{transform:translate(-50%,-40px);opacity:0}to{transform:translate(-50%,2px);opacity:1}}
+.qs-ship2.sink{animation-play-state:paused}
+.qs-ship2.sink span,.qs-ship2.sink b{animation:qssink .85s ease-in forwards}
+@keyframes qssink{30%{transform:rotate(-18deg)}100%{transform:translateY(70px) rotate(28deg);opacity:0}}
 .qs-torn{text-align:center;padding:16px 14px 18px;margin:0 auto 16px;max-width:380px;border-radius:18px;clip-path:polygon(0 3%,8% 0,20% 4%,33% 0,47% 3%,60% 0,74% 4%,88% 0,100% 3%,98% 50%,100% 97%,86% 100%,72% 96%,58% 100%,44% 97%,30% 100%,16% 96%,0 100%,2% 50%)}
 .qs-tem{font-size:64px;line-height:1.1}
 .qs-the{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:19px;color:#5c3d1e;margin:4px 0 12px}
@@ -258,7 +262,7 @@ const P=()=>A.P(),U=()=>A.UNITS;
 const isl=()=>[{k:'abc',t:'אי האותיות',d:'26 אותיות, צליל אחר צליל',c:'#f08c00'}].concat(U().map((u,ui)=>({k:'u',ui,t:u.t,d:u.d,c:u.c,tip:u.tip})));
 const hasUnits=p=>U().some((_,ui)=>[0,1,2].some(li=>p.done[ui+'-'+li]));
 /* unit islands: words → 4 word games → dialogue, twice, then sentences */
-const WG=[{id:'scope',ic:'🔭',n:'משקפת'},{id:'cannon',ic:'💣',n:'תותח'},{id:'torn',ic:'🧩',n:'מפה קרועה'},{id:'wmem',ic:'🃏',n:'זיכרון'}];
+const WG=[{id:'scope',ic:'🔭',n:'משקפת'},{id:'cannon',ic:'⚓',n:'עוגן'},{id:'torn',ic:'🧩',n:'מפה קרועה'},{id:'wmem',ic:'🃏',n:'זיכרון'}];
 const wkey=(ui,li,id)=>'qw-'+ui+'-'+li+(id?'-'+id:''),dkey=(ui,li)=>'qd-'+ui+'-'+li;
 const USEQ=ui=>[['w',0],['g',0],['d',0],['w',1],['g',1],['d',1],['w',2]].map(([k,li])=>({k,li,ui}));
 const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
@@ -487,7 +491,7 @@ function vWord(g){
  if(g.id==='scope'){
   h+=`<div class="qs-ask">🔭 מה שמעתם? מצאו את זה במשקפת<button class="qs-spk" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע שוב">${A.IC.spk}</button></div><div class="qs-scope">${R.opts.map((o,j)=>`<button class="qs-lens" data-a="q:scope" data-v="${j}" aria-label="${A.esc(o.he)}"><span>${o.e}</span></button>`).join('')}</div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
  }else if(g.id==='cannon'){const dur=Math.max(5,8.5-g.r*.5);
-  h+=`<div class="qs-ask">💣 ירו בספינה של: <b>${A.esc(R.w.he)}</b> <span class="qs-wem">${R.w.e}</span></div><div class="qs-bsea qs-csea" style="--dur:${dur}s">${R.opts.map((o,j)=>`<button class="qs-bottle qs-ship2" data-a="q:fire" data-v="${j}" style="top:calc(${j} * (100% - 120px) / 2 + 10px);animation-delay:${(-j*dur/3-Math.random()*.8).toFixed(2)}s;${j%2?'animation-direction:reverse;':''}" aria-label="ספינה ${A.esc(o.en)}"><span>⛵</span><b><bdi>${A.esc(o.en)}</bdi></b></button>`).join('')}<div class="qs-bwave"></div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
+  h+=`<div class="qs-ask">⚓ עצרו את הספינה של: <b>${A.esc(R.w.he)}</b> <span class="qs-wem">${R.w.e}</span></div><div class="qs-bsea qs-csea" style="--dur:${dur}s">${R.opts.map((o,j)=>`<button class="qs-bottle qs-ship2" data-a="q:fire" data-v="${j}" style="top:calc(${j} * (100% - 120px) / 2 + 10px);animation-delay:${(-j*dur/3-Math.random()*.8).toFixed(2)}s;${j%2?'animation-direction:reverse;':''}" aria-label="ספינה ${A.esc(o.en)}"><span>⛵</span><b><bdi>${A.esc(o.en)}</bdi></b></button>`).join('')}<div class="qs-bwave"></div></div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
  }else if(g.id==='torn'){
   const letters=[...R.w.en];let k=0;
   h+=`<div class="qs-ask">🧩 הרכיבו את המילה ותקנו את המפה</div><div class="qs-torn qs-parch"><div class="qs-tem">${R.w.e}</div><div class="qs-the">${A.esc(R.w.he)} <button class="qs-spk sm" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע">${A.IC.spk}</button></div><div class="qs-slots" dir="ltr">${letters.map(ch=>{if(ch===' ')return '<span class="qs-gap"></span>';const on=k<R.pos;k++;return `<span class="qs-slot${on?' on':''}">${on?A.esc(ch):''}</span>`}).join('')}</div></div><div class="qs-tiles" dir="ltr">${R.tiles.map((t,j)=>`<button class="qs-tile${t.d?' used':''}${Q.fx===j?' bad':''}" data-a="q:tile" data-v="${j}" ${t.d?'disabled':''}>${A.esc(t.l)}</button>`).join('')}</div><p class="qs-hint" style="text-align:center">מילה ${g.r+1} מתוך ${g.n}</p>`;
@@ -499,14 +503,22 @@ function vWord(g){
 function wGood(g,b,big){g.okn++;A.beep(true);try{const[x,y]=A.mid(b);A.burst(x,y,big?46:24,big?1.15:.8)}catch(e){}}
 function wBad(g,b){g.miss++;A.beep(false);A.buzz(60);shakeEl(b)}
 function wNext(g,ms){setTimeout(()=>{if(Q.g!==g)return;g.r++;if(g.r>=g.n)wWin(g);else{A.render(false);if(g.id==='scope'||g.id==='torn')setTimeout(()=>wsay(g.rounds[g.r].w.en),250)}},ms)}
+/* a wrong ship sinks, and a new ship with another word sails in */
+function sinkShip(g,b,j){
+ if(b.classList.contains('sink'))return;b.classList.add('sink');b.disabled=true;
+ setTimeout(()=>{if(Q.g!==g)return;const R=g.rounds[g.r],used=R.opts.map(o=>o.en);
+  const pool=U()[g.ui].words.filter(w=>w.en!==R.w.en&&!used.includes(w.en)),nw=pool.length?pool[Math.floor(Math.random()*pool.length)]:R.opts[j];
+  R.opts[j]=nw;const lb=b.querySelector('b bdi');if(lb)lb.textContent=nw.en;b.setAttribute('aria-label','ספינה '+nw.en);
+  b.classList.remove('sink');b.disabled=false;b.style.animationDelay='0s';b.style.animation='none';void b.offsetWidth;b.style.animation=''},900);
+}
 function actWord(a,v,b,g){
  if(a==='wsay'){wsay(v);return true}
  const R=g.rounds&&g.rounds[g.r];
  if(a==='scope'){const o=R.opts[+v];if(b.classList.contains('ok'))return true;
   if(o.en===R.w.en){b.classList.add('ok');wGood(g,b);wsay(o.en);wNext(g,900)}else wBad(g,b);return true}
  if(a==='fire'){const o=R.opts[+v];if(b.classList.contains('caught'))return true;
-  if(o.en===R.w.en){b.classList.add('caught','boom');wGood(g,b,1);A.buzz(30);wsay(o.en);wNext(g,1000)}
-  else{wBad(g,b);b.classList.add('splash');setTimeout(()=>b.classList.remove('splash'),600);wsay(o.en)}return true}
+  if(o.en===R.w.en){b.classList.add('caught','anch');const an=document.createElement('i');an.className='qs-anc';an.textContent='⚓';b.appendChild(an);wGood(g,b,1);A.buzz(30);wsay(o.en);wNext(g,1300)}
+  else{g.miss++;A.beep(false);A.buzz(60);sinkShip(g,b,+v)}return true}
  if(a==='tile'){const t=R.tiles[+v],need=R.w.en.replace(/\s/g,'')[R.pos];if(!t||t.d)return true;
   if(t.l.toLowerCase()===need.toLowerCase()){t.d=1;R.pos++;g.okn++;A.beep(true);Q.fx=null;A.render(false);
    if(R.pos>=R.tiles.length){try{const el=document.querySelector('.qs-slots');const[x,y]=A.mid(el);A.burst(x,y,36,1)}catch(e){}wsay(R.w.en);wNext(g,1300)}}
