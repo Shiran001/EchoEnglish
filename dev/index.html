@@ -193,7 +193,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gs-line .en{font-size:22px;font-weight:800;direction:ltr}.gs-line small{color:#555}.gs-who{font-size:13px;font-weight:800;color:#888}
 .gs-cast{display:flex;justify-content:space-around;align-items:flex-end;flex:1;padding:30px 4px 10px;direction:ltr}
 .gs-ch{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transition:transform .3s,filter .3s;filter:saturate(.85) brightness(.95)}
-.gs-ch img{height:140px;width:auto}.gs-k img{height:104px}.gs-ch b{background:rgba(0,0,0,.45);color:#fff;font-size:12px;border-radius:8px;padding:1px 8px;margin-top:2px}
+.gs-ch img{height:140px;width:auto}.gs-cs-k img{height:104px}.gs-ch b{background:rgba(0,0,0,.45);color:#fff;font-size:12px;border-radius:8px;padding:1px 8px;margin-top:2px}
 .gs-ch.gs-on{transform:scale(1.12);filter:none;z-index:2}.gs-ch.gs-on>img,.gs-ch.gs-on>.gs-m{animation:gstalk .35s ease-in-out infinite alternate}
 .gs-ch.tgt{filter:drop-shadow(0 0 8px #ffd43b) drop-shadow(0 0 3px #ffd43b)}
 .gs-pt{position:absolute;top:-22px;color:#ffd43b;font-style:normal;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.5);animation:gsptb .6s ease-in-out infinite alternate}
@@ -1314,9 +1314,9 @@ const GSC={0:{
 }};
 /* AI drawings (character style) for the props in the sky; an emoji without a drawing stays an emoji.
    A prop can also be 'name:color1:color2' — recolourable parts (img/gp/NAME-m.webp, lighthouse light NAME-c.webp) are painted with the colour */
-const GPV='3',GPIMG={'📦':'crate','🔑':'key','🗺️':'map','🏝️':'island','⛵':'boat','🍎':'apple','🍌':'banana','🐒':'monkey','👨‍✈️':'sailor','🖼️':'painting','🗼':'lighthouse','🎨':'palette','🛑':'stop','🏴‍☠️':'pflag','❤️':'heart'};
+const GPV='4',GPIMG={'📦':'crate','🔑':'key','🗺️':'map','🏝️':'island','⛵':'boat','🍎':'apple','🍌':'banana','🐒':'monkey','👨‍✈️':'sailor','🖼️':'painting','🗼':'lighthouse','🎨':'palette','🛑':'stop','🏴‍☠️':'pflag','❤️':'heart'};
 const GPCOL={red:'#e03131',green:'#2fb344',blue:'#1c7ed6',yellow:'#fcc419',black:'#343a40',white:'#ffffff',light:'#fff3bf'};
-const GPREC={boat:['white'],apple:['red'],painting:['yellow'],lighthouse:['yellow','light',39,11],pflag:['black'],heart:['red']};
+const GPREC={boat:['white'],apple:['red'],painting:['yellow'],lighthouse:['yellow','light',39,20],pflag:['black'],heart:['red']};
 const gpImg=e=>{const[nm0,...cs]=e.split(':'),nm=GPIMG[nm0]||(GPREC[nm0]||/^[a-z]+$/.test(nm0)?nm0:null);if(!nm)return e;
  const R=GPREC[nm],src=k=>`img/gp/${nm}${k}.webp?v=${GPV}`;if(!R)return`<img class="gs-pimg" src="${src('')}" alt="">`;
  const col=i=>{const c=cs[i]||R[i];return GPCOL[c]||c},msk=k=>`style="-webkit-mask-image:url(${src(k)});mask-image:url(${src(k)})"`;
@@ -2195,7 +2195,7 @@ function vScene(e){
   const bub=s.he?`<div class="gs-bub">${bidi(s.he)}</div>`:'';
   return `<div class="gs gs-a${again?' gs-still':''}"><div class="gs-side">${side}</div><div class="gs-echo">${bub}<span class="gs-m talk">${mascot(96,s.mood||'happy')}</span></div></div>`}
  const l=st[n],who=l[0],tg=fin?[]:l[4],fl=fin?'':(l[5]||'');
- const ch=id=>{const c=GCAST[id],t=tg.includes(id);return `<div class="gs-ch gs-${id}${!fin&&who===id?' gs-on':''}${t?' tgt':''}">${t?'<i class="gs-pt">▼</i>':''}${c.img?`<img src="${c.img}?v=1" alt="">`:`<span class="gs-m">${mascot(86,'happy')}</span>`}<b>${c.n}</b></div>`};
+ const ch=id=>{const c=GCAST[id],t=tg.includes(id);return `<div class="gs-ch gs-cs-${id}${!fin&&who===id?' gs-on':''}${t?' tgt':''}">${t?'<i class="gs-pt">▼</i>':''}${c.img?`<img src="${c.img}?v=1" alt="">`:`<span class="gs-m">${mascot(86,'happy')}</span>`}<b>${c.n}</b></div>`};
  const words=fl==='fix'?(l[1].match(/\{[svod]:(?:[^{}]|\{[^{}]*\})*\}[^\s]*|[^\s{]+/g)||[]).map((w,i)=>`<span class="gs-w" style="--i:${i}">${gmk(w)}</span>`).join(' '):gmk(l[1]);
  return `${fin?'':`<div class="gs-nav"><button class="gs-play gs-prev" data-a="gsback" aria-label="חזרה למשפט הקודם" ${n?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M29 14.5v19l-15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button><button class="gs-play${L.scWait?' wait':''}" data-a="gsadv" aria-label="המשך למשפט הבא"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M19 14.5v19l15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>`}<div class="gs gs-b"><div class="gs-sky"><img class="gs-ship${tg.includes('ship')?' tgt':''}" src="img/ship.webp?v=1" alt="">${!fin&&l[6]?`<div class="gs-props${tg.includes('p')?' tgt':''}${again?' gs-still':''}">${l[6].map((p,i)=>`<span class="gs-prop${/ghost/.test(p)?' ghost':''}" style="--i:${i}">${gpImg(p.replace('ghost',''))}</span>`).join('')}</div>`:''}</div>
  <div class="gs-line${fl==='x'?' mix':''}${again?' gs-still':''}" aria-live="polite">${fin?`<b>${G.end}</b>`:`<span class="gs-who">${GCAST[who].n}:</span><span class="en">${fl==='x'?'❌ ':''}${words}</span><small>${l[2]}</small>`}</div>
