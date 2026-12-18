@@ -210,6 +210,14 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gcr-row{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr;border-bottom:3px dashed #c99a52;padding-bottom:8px}.gcr-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
 .gs-props{position:absolute;left:12px;right:118px;justify-content:center;top:22px;display:flex;gap:2px;direction:ltr}
 .gs-pimg{width:1.6em;height:1.6em;object-fit:contain;display:block}
+.gs-pc{position:relative;isolation:isolate}
+.gs-pc img{width:100%;height:100%;object-fit:contain;display:block}
+.gs-pm{position:absolute;inset:0;background:var(--c1);mix-blend-mode:multiply;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.gs-pm.c2{background:var(--c2)}
+.gs-pimg.gs-p-lighthouse{width:2.2em;height:2.2em;margin-top:-6px}
+.gs-pglow{position:absolute;width:120%;z-index:1;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c2) 75%,transparent) 0,color-mix(in srgb,var(--c2) 40%,transparent) 22%,transparent 62%);animation:gsglow 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes gsglow{50%{opacity:.55;scale:.85}}
+@media (prefers-reduced-motion:reduce){.gs-pglow{animation:none}}
 .gs-props:has(.gs-prop:nth-child(4)){gap:0}
 .gs-props:has(.gs-prop:nth-child(4)) .gs-pimg{width:1.35em;height:1.35em}
 .gs-prop{font-size:38px;animation:gsprop .5s calc(var(--i)*.35s) cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
@@ -1233,17 +1241,17 @@ const GSC={0:{
  rule:[['am {v:not}, is {v:not}, are {v:not}','אחרי am / is / are מוסיפים not'],["{s:I / you / we / they} {v:don't}","לפני הפעולה מוסיפים don't"]],
  note:'אקו, ליאו הוא צייר מצוין, אבל הוא אף פעם לא זוכר צבעים. בקש מנורה לעזור לו.',
  cast:['e','v','n'],end:'הציור מוכן! 🎨',title:'במגדלור של נורה',
- b:[['v','Look, Nora! My painting of your lighthouse!','תראי, נורה! הציור שלי של המגדלור שלך!','l1',['p'],'',['🖼️','🗼']],
-  ['n','My lighthouse is {v:not} blue! It is yellow.','המגדלור שלי לא כחול! הוא צהוב.','n1',['p'],'',['🗼']],
+ b:[['v','Look, Nora! My painting of your lighthouse!','תראי, נורה! הציור שלי של המגדלור שלך!','l1',['p'],'',['painting:blue','lighthouse:yellow']],
+  ['n','My lighthouse is {v:not} blue! It is yellow.','המגדלור שלי לא כחול! הוא צהוב.','n1',['p'],'',['lighthouse:yellow']],
   ['v',"Oh no! I {v:don't} have yellow.",'אוי לא! אין לי צהוב.','l2',['v'],'',['🎨']],
   ['e','I have yellow! Here, Leo.','לי יש צהוב! הנה, ליאו.','e1',['v'],'',['🎨']],
-  ['n','And my light is {v:not} green now. It is red!','והאור שלי לא ירוק עכשיו. הוא אדום!','n2',['p'],'',['🔴']],
-  ['v',"Red? I {v:don't} like red…",'אדום? אני לא אוהב אדום…','l3',['v'],'',['🔴']],
+  ['n','And my light is {v:not} green now. It is red!','והאור שלי לא ירוק עכשיו. הוא אדום!','n2',['p'],'',['lighthouse:yellow:red']],
+  ['v',"Red? I {v:don't} like red…",'אדום? אני לא אוהב אדום…','l3',['v'],'',['lighthouse:yellow:red']],
   ['n',"Red is stop. We {v:don't} see the pirate ship now.",'אדום זה עצור. אנחנו לא רואים עכשיו את ספינת הפיראטים.','n3',['ship'],'',['🛑']],
-  ['v',"And the pirates' flags? Red?",'והדגלים של הפיראטים? אדומים?','l4',['p'],'',['🏴‍☠️','🏴‍☠️']],
+  ['v',"And the pirates' flags? Red?",'והדגלים של הפיראטים? אדומים?','l4',['p'],'',['pflag:red','pflag:red']],
   ['e','No! They are {v:not} red. They are black!','לא! הם לא אדומים. הם שחורים!','e2',['p'],'',['🏴‍☠️','🏴‍☠️']],
-  ['v','Now my painting is very good!','עכשיו הציור שלי ממש טוב!','l5',['p'],'',['🖼️']],
-  ['n',"I {v:don't} like your painting, Leo… I love it!",'אני לא אוהבת את הציור שלך, ליאו… אני מתה עליו!','n4',['v'],'',['🖼️','❤️']]],
+  ['v','Now my painting is very good!','עכשיו הציור שלי ממש טוב!','l5',['p'],'',['painting:yellow']],
+  ['n',"I {v:don't} like your painting, Leo… I love it!",'אני לא אוהבת את הציור שלך, ליאו… אני מתה עליו!','n4',['v'],'',['painting:yellow','❤️']]],
  game:'paint',
  q:[['☀️','hue-rotate(75deg)','The sun ___ green.',['is not',"don't"],'is not','השמש לא ירוקה'],
   ['🍌','hue-rotate(180deg)','The banana ___ blue.',['is not',"don't"],'is not','הבננה לא כחולה'],
@@ -1254,9 +1262,15 @@ const GSC={0:{
   ['🐶','hue-rotate(190deg)',"I ___ like a blue dog!",["don't",'am not'],"don't",'אני לא אוהב כלב כחול!']],
  order:[['My lighthouse is not blue','המגדלור שלי לא כחול'],["I don't like red",'אני לא אוהב אדום']]
 }};
-/* AI doodles (journal style) for the props in the sky; an emoji without a drawing stays an emoji */
-const GPV='2',GPIMG={'📦':'crate','🔑':'key','🗺️':'map','🏝️':'island','⛵':'boat','🍎':'apple','🍌':'banana','🐒':'monkey','👨‍✈️':'sailor','🖼️':'painting','🗼':'lighthouse','🎨':'palette','🔴':'lantern','🛑':'stop','🏴‍☠️':'pflag','❤️':'heart'};
-const gpImg=e=>GPIMG[e]?`<img class="gs-pimg" src="img/gp/${GPIMG[e]}.webp?v=${GPV}" alt="">`:e;
+/* AI drawings (character style) for the props in the sky; an emoji without a drawing stays an emoji.
+   A prop can also be 'name:color1:color2' — recolourable parts (img/gp/NAME-m.webp, lighthouse light NAME-c.webp) are painted with the colour */
+const GPV='3',GPIMG={'📦':'crate','🔑':'key','🗺️':'map','🏝️':'island','⛵':'boat','🍎':'apple','🍌':'banana','🐒':'monkey','👨‍✈️':'sailor','🖼️':'painting','🗼':'lighthouse','🎨':'palette','🛑':'stop','🏴‍☠️':'pflag','❤️':'heart'};
+const GPCOL={red:'#e03131',green:'#2fb344',blue:'#1c7ed6',yellow:'#fcc419',black:'#343a40',white:'#ffffff',light:'#fff3bf'};
+const GPREC={boat:['white'],apple:['red'],painting:['yellow'],lighthouse:['yellow','light',39,11],pflag:['black'],heart:['red']};
+const gpImg=e=>{const[nm0,...cs]=e.split(':'),nm=GPIMG[nm0]||(GPREC[nm0]||/^[a-z]+$/.test(nm0)?nm0:null);if(!nm)return e;
+ const R=GPREC[nm],src=k=>`img/gp/${nm}${k}.webp?v=${GPV}`;if(!R)return`<img class="gs-pimg" src="${src('')}" alt="">`;
+ const col=i=>{const c=cs[i]||R[i];return GPCOL[c]||c},msk=k=>`style="-webkit-mask-image:url(${src(k)});mask-image:url(${src(k)})"`;
+ return`<span class="gs-pimg gs-pc gs-p-${nm}" style="--c1:${col(0)}${R[2]!=null?`;--c2:${col(1)}`:''}"><img src="${src('')}" alt=""><i class="gs-pm" ${msk('-m')}></i>${R[2]!=null?`<i class="gs-pm c2" ${msk('-c')}></i><i class="gs-pglow" style="left:${R[2]}%;top:${R[3]}%"></i>`:''}</span>`};
 const gmk=t=>esc(t).replace(/\{([svod]):([^{}]*)\}/g,'<b class="gc-$1">$2</b>').replace(/\{([svod]):([^{}]*)\}/g,'<b class="gc-$1">$2</b>');
 const gplain=t=>t.replace(/\{[svod]:/g,'').replace(/\}/g,'');
 function buildGram(i){
