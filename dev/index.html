@@ -1048,7 +1048,7 @@ function jOpenFx(){
 function showStk(n,after){
  document.querySelector('.rw')?.remove();
  const el=document.createElement('div');el.className='rw';el.setAttribute('role','dialog');el.setAttribute('aria-label','ציור חדש ביומן');
- const art=`<div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""></div>`;
+ const art=`<div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=2" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=2" alt=""></div>`;
  el.innerHTML=`<div class="rw-vstage"><video class="rw-vid" src="video/journal.mp4?v=1" playsinline preload="auto"></video>${art}</div><div class="rw-txt"><b>ציור חדש ביומן!</b><small>${esc(GRAM[n].t)}</small><button class="btn sun">איזה יופי!</button></div>`;
  document.body.appendChild(el);
  let done=false;const tm=[];const at=(ms,f)=>tm.push(setTimeout(f,ms));
@@ -1520,7 +1520,7 @@ function admMore(p){
 }
 /* journal (ספר המסע): one symbol per grammar ship, earned with at least 70% */
 /* journal symbols: AI-drawn notebook doodles img/jsym/N.webp (white background, blended onto the lined page) */
-const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=1" alt="" width="130" height="130" draggable="false">`;
+const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=2" alt="" width="130" height="130" draggable="false">`;
 function vJournal(){
  const p=P(),st=p.stk||{};
  let h=subHead('ספר המסע','qmap')+`<div class="wrap"><div class="jsheet"><div class="jpaper"><div class="jgrid">`;
@@ -2121,7 +2121,7 @@ function vLesson(){
 }
 function nextBtns(){
  const p=P(),k=R.kind||'path';
- if(k==='gram'&&R.ship&&R.ship.map){const sh=R.ship;return (sh.got?`<div class="stkwin"><img src="img/jsym/${JSYM[sh.n]}.webp?v=1" alt="" width="110" height="110"><b>${sh.first?'ציור חדש ביומן!':'הציור כבר ביומן שלך'}</b></div>`:`<p class="note">כדי לקבל את הציור ליומן צריך לפחות 70% תשובות נכונות. אפשר להפליג שוב מתי שרוצים.</p><button class="btn sun" data-a="gship" data-v="${sh.n}">להפליג שוב</button>`)+`<button class="btn ${sh.got?'sun':'ghost'}" data-a="go" data-v="qmap">חזרה למפה</button><button class="btn ghost" data-a="go" data-v="journal">ליומן</button>`}
+ if(k==='gram'&&R.ship&&R.ship.map){const sh=R.ship;return (sh.got?`<div class="stkwin"><img src="img/jsym/${JSYM[sh.n]}.webp?v=2" alt="" width="110" height="110"><b>${sh.first?'ציור חדש ביומן!':'הציור כבר ביומן שלך'}</b></div>`:`<p class="note">כדי לקבל את הציור ליומן צריך לפחות 70% תשובות נכונות. אפשר להפליג שוב מתי שרוצים.</p><button class="btn sun" data-a="gship" data-v="${sh.n}">להפליג שוב</button>`)+`<button class="btn ${sh.got?'sun':'ghost'}" data-a="go" data-v="qmap">חזרה למפה</button><button class="btn ghost" data-a="go" data-v="journal">ליומן</button>`}
  if(k==='abc'||k==='gram'){const pre=k==='abc'?'a-':'g-',arr=k==='abc'?ABC:GRAM,i=arr.findIndex((_,j)=>!p.done[pre+j]);return (i>=0?`<button class="btn sun" data-a="start" data-v="${pre}${i}">לשיעור הבא: ${arr[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="${k}">${k==='abc'?'חזרה לאותיות':'חזרה לדקדוק'}</button>`}
  if(k==='story'){const i=STORIES.findIndex((_,j)=>!p.done['st-'+j]);return (i>=0?`<button class="btn sun" data-a="story" data-v="${i}">לסיפור הבא: ${STORIES[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="stories">חזרה לסיפורים</button>`}
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
