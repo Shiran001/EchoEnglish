@@ -318,12 +318,12 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .glg-ink{display:inline-block;color:#1f3a6b;clip-path:inset(0 100% 0 0);animation:glgwrite 1.2s steps(24) .1s forwards}
 @keyframes glgwrite{to{clip-path:inset(0 0 0 0)}}
 .glg-quill{position:absolute;right:10px;bottom:8px;font-size:28px;transform:rotate(-20deg);opacity:.85}
-.glg.ok .glg-quill{animation:glgq 1.2s ease-in-out}
+.glg.ok .glg-quill,.glg.bad .glg-quill{animation:glgq 1.2s ease-in-out}
 @keyframes glgq{0%,100%{transform:rotate(-20deg) translateX(0)}50%{transform:rotate(-8deg) translateX(-10px)}}
-.glg-blot{position:absolute;right:40px;bottom:16px;width:34px;height:26px;border-radius:50% 40% 55% 45%;background:#1c2a44;opacity:0;box-shadow:12px 6px 0 -6px #1c2a44,-10px 8px 0 -8px #1c2a44}
-.glg.bad .glg-blot{animation:gplblot .35s ease-out forwards}
-.glg-sub{color:var(--mut,#8a8a8a)}
-@media (prefers-reduced-motion:reduce){.glg-ink{animation:none;clip-path:none}.glg.ok .glg-quill,.glg.bad .glg-blot{animation:none}.glg.bad .glg-blot{opacity:.85}}
+.glg-no{text-decoration:line-through 3px transparent;animation:glgwrite 1.2s steps(24) .1s forwards,glgstrike .4s ease-out 1.3s forwards}
+@keyframes glgstrike{to{text-decoration-color:#d63031}}
+.glg-sub{color:var(--mut,#8a8a8a);font-size:17px}
+@media (prefers-reduced-motion:reduce){.glg-ink{animation:none;clip-path:none}.glg.ok .glg-quill{animation:none}.glg-no{animation:none;text-decoration-color:#d63031}}
 .gst{position:relative;margin:6px auto 14px;max-width:300px;display:flex;flex-direction:column;align-items:center}
 .gst-aw{width:100%;height:34px;border-radius:10px 10px 4px 4px;background:repeating-linear-gradient(90deg,#e03131 0 26px,#fff5f5 26px 52px);box-shadow:0 4px 8px rgba(0,0,0,.2);clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,91% 70%,86% 100%,81% 70%,76% 100%,71% 70%,66% 100%,61% 70%,56% 100%,51% 70%,46% 100%,41% 70%,36% 100%,31% 70%,26% 100%,21% 70%,16% 100%,11% 70%,6% 100%,0 70%)}
 .gst-board{width:92%;min-height:96px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:10px;background:#b5762f repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px);border:3px solid #7a4a1c;border-top:0;border-radius:0 0 10px 10px}
@@ -1515,7 +1515,7 @@ function buildGram(i){
   if(G.game==='chest'){shuffle(G.q).forEach(q=>ex.push({t:'choice',chest:1,h:'פתחו את תיבת האוצר',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[2],o:shuffle(['am','is','are']),a:q[1],ltrO:true,full:q[0].replace('___',q[1])}));g.b.forEach(s=>ex.push(mkBuild(s,ALLW)))}
   else if(G.game==='stall'){shuffle(G.q).forEach(q=>ex.push({t:'choice',stall:1,h:'הדוכן של רוזה: איך אומרים "הרבה"?',em:q[0],q:`<span class="en">${q[1]}</span>`,o:shuffle(q[2]),a:q[3],ltrO:true,full:q[3]}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else if(G.game==='log'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',log:1,prev:qs.slice(Math.max(0,k-2),k).map(p=>p[0].replace('___',p[2])),h:'יומן המסע של אקו',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
+  else if(G.game==='log'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',log:1,tpl:q[0],h:'יומן המסע של אקו',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
   else if(G.game==='plan'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',plan:1,k,n:qs.length,h:'מפת התוכנית של רובי',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
@@ -2409,7 +2409,7 @@ function vLesson(){
   b=`<h3>${e.title||'התאימו את הזוגות'}</h3><div class="pairs"><div class="col">${e.B.map(w=>cell(w,'r')).join('')}</div><div class="col">${e.A.map(w=>cell(w,'l')).join('')}</div></div>`;
  }
  else if(e.t==='scene'){b=`<h3>${e.part==='a'?'אקו מגלה חוק חדש':GSC[e.g].title}</h3>${vScene(e)}`}
- else if(e.t==='choice'&&e.log){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="glg${op?' ok':''}${L.st==='wrong'?' bad':''}"><div class="glg-page">${e.prev.map(t=>`<p class="glg-old">${esc(t)}</p>`).join('')}<p class="glg-cur">${op?`<span class="glg-ink">${esc(e.full)}</span>`:e.q}</p><i class="glg-blot" aria-hidden="true"></i><span class="glg-quill" aria-hidden="true">🪶</span></div><small class="glg-sub">${esc(e.sub)}</small></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
+ else if(e.t==='choice'&&e.log){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="glg${op?' ok':''}${L.st==='wrong'?' bad':''}"><div class="glg-page"><p class="glg-cur">${op?`<span class="glg-ink">${esc(e.full)}</span>`:L.st==='wrong'?`<span class="glg-ink glg-no">${esc(e.tpl.replace('___',L.sel))}</span>`:e.q}</p><span class="glg-quill" aria-hidden="true">🪶</span></div><small class="glg-sub">${esc(e.sub)}</small></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.plan){const op=L.st==='right',pos=e.k+(op?1:0),N=e.n,P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([24+t*250,92-Math.sin(t*Math.PI*2.2)*34-t*20])}
   const done=P.slice(0,pos+1).map(p=>p.join(',')).join(' '),all=P.map(p=>p.join(',')).join(' '),cur=P[pos],X=P[N];
   b=`<h3>${e.h}</h3><div class="gpl${op?' go':''}${L.st==='wrong'?' bad':''}"><svg class="gpl-map" viewBox="0 0 300 120" aria-hidden="true"><rect x="3" y="3" width="294" height="114" rx="10" class="gpl-pap"/><polyline points="${all}" class="gpl-all"/><polyline points="${done}" class="gpl-done"/><g class="gpl-x" transform="translate(${X[0]},${X[1]})"><path d="M-9-9L9 9M9-9L-9 9"/></g><circle cx="${cur[0]}" cy="${cur[1]}" r="7" class="gpl-dot"/>${L.st==='wrong'?`<g class="gpl-blot" transform="translate(${cur[0]+16},${cur[1]-6})"><circle r="9"/><circle cx="8" cy="5" r="4"/><circle cx="-7" cy="6" r="3"/><circle cx="3" cy="-9" r="2.5"/></g>`:''}</svg><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
