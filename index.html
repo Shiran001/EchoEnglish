@@ -1043,7 +1043,7 @@ function jOpenFx(){
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)});
  setTimeout(()=>{if(!gone&&v.currentTime<.05)end()},2500);
 }
-function showStk(n){
+function showStk(n,after){
  document.querySelector('.rw')?.remove();
  const el=document.createElement('div');el.className='rw';el.setAttribute('role','dialog');el.setAttribute('aria-label','ציור חדש ביומן');
  const art=`<div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=1" alt=""></div>`;
@@ -1060,7 +1060,7 @@ function showStk(n){
  v.muted=!S.snd;
  const p=v.play();if(p&&p.then)p.then(go).catch(()=>{v.muted=true;v.play().then(go).catch(fallback)});
  v.onerror=fallback;at(2500,()=>{if(!done&&v.currentTime<.05)fallback()});
- el.querySelector('button').onclick=()=>{tm.forEach(clearTimeout);v.pause();el.classList.add('out');setTimeout(()=>el.remove(),650)};
+ el.querySelector('button').onclick=()=>{tm.forEach(clearTimeout);v.pause();el.classList.add('out');if(after)after();setTimeout(()=>el.remove(),650)};
 }
 function countUp(){app.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM()){el.textContent=pre+to+suf;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=pre+Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function flyFrom(r,el){if(!el||!el.animate||RM())return;const r2=el.getBoundingClientRect();el.animate([{transform:`translate(${r.left-r2.left}px,${r.top-r2.top}px) scale(1.05)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.3,.8,.4,1)'})}
@@ -1270,7 +1270,11 @@ function finish(){
  if(k!=='place')stat(p,k==='review'||k==='daily'?k:L.id,L.ok,L.mis,1);
  let ship=null;if(k==='gram'){const n=+L.id.split('-')[1],acc=Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),got=acc>=70;if(!p.stk)p.stk={};const first=got&&!p.stk[n];if(got&&!p.stk[n])p.stk[n]=day();ship={n,got,first,map:!!L.fromMap}}
  R={ship,xp,kind:k,id:L.id,counts,secs:L.t0?Math.round((Date.now()-L.t0)/1000):0,skips:L.skips||0,acc:Math.round(L.ok/Math.max(1,L.ok+L.mis)*100),streak:p.streak,review:k==='review',perfect:k!=='review'&&L.mis===0};
- save();if(counts)remStudied();V.screen='result';render(true);if(ship&&ship.first)setTimeout(()=>showStk(ship.n),250);else if(counts){beep(true);celebrate();buzz([20,60,20])}if(counts&&!(ship&&ship.first))[0,1,2,3,4].forEach(i=>tone(2093+i*60,.9+i*.22,.25,.05,'triangle'))
+ save();if(counts)remStudied();
+ /* a new journal doodle: the reward film comes first, the result log only after its button */
+ const res=()=>{V.screen='result';render(true)};
+ if(ship&&ship.first){showStk(ship.n,res);return}
+ res();if(counts){beep(true);celebrate();buzz([20,60,20]);[0,1,2,3,4].forEach(i=>tone(2093+i*60,.9+i*.22,.25,.05,'triangle'))}
 }
 
 /* daily sentences: 3 a day, matched to the learner's level */
@@ -2386,7 +2390,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='Escape'&&V.modal){V.modal=null;render();return}
  if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&(ev.target.classList.contains('flip')||ev.target.classList.contains('gw'))){ev.preventDefault();ev.target.click();return}
  if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('dw')){ev.preventDefault();ev.target.click();return}
- if(V.screen!=='lesson'||ev.key!=='Enter'||ev.target.closest('button'))return;
+ if(V.screen!=='lesson'||ev.key!=='Enter'||ev.target.closest('button')||document.querySelector('.rw'))return;
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
