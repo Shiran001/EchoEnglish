@@ -306,6 +306,23 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gpl-blot circle{fill:#1c2a44;opacity:.85}.gpl-blot{animation:gplblot .35s ease-out both}
 @keyframes gplblot{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.gpl.go .gpl-done,.gpl.go .gpl-dot,.gpl-blot{animation:none}}
+/* GRAM 8 pairs page (now → past) and log game: Echo's travel log fills line by line in handwriting; a wrong answer leaves an ink smudge */
+.gs-pairs .gs-pl{padding:2px 0}.gs-pairs .gs-pl .en{font-size:18px}.gs-pairs .gs-arr{color:#b08850;font-weight:700;margin:0 4px}
+.glg{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px auto 14px;max-width:340px}
+.glg-page{position:relative;width:100%;min-height:150px;padding:14px 16px 12px;box-sizing:border-box;direction:ltr;border-radius:8px;background:repeating-linear-gradient(#f3e2b8 0 31px,#d9c08c 31px 32px),#f3e2b8;box-shadow:inset 0 0 0 2px #c99a52,0 4px 10px rgba(0,0,0,.25)}
+.glg-page p{margin:0;line-height:32px;color:#3b2a12;font-size:22px}
+.glg-old,.glg-ink{font-family:'Amatic SC',cursive;font-size:28px!important;font-weight:700}
+.glg-old{opacity:.6}
+.glg-cur{font-weight:700}
+.glg-ink{display:inline-block;color:#1f3a6b;clip-path:inset(0 100% 0 0);animation:glgwrite 1.2s steps(24) .1s forwards}
+@keyframes glgwrite{to{clip-path:inset(0 0 0 0)}}
+.glg-quill{position:absolute;right:10px;bottom:8px;font-size:28px;transform:rotate(-20deg);opacity:.85}
+.glg.ok .glg-quill,.glg.bad .glg-quill{animation:glgq 1.2s ease-in-out}
+@keyframes glgq{0%,100%{transform:rotate(-20deg) translateX(0)}50%{transform:rotate(-8deg) translateX(-10px)}}
+.glg-no{text-decoration:line-through 3px transparent;animation:glgwrite 1.2s steps(24) .1s forwards,glgstrike .4s ease-out 1.3s forwards}
+@keyframes glgstrike{to{text-decoration-color:#d63031}}
+.ans2 .glg-fix,.glg-fix{display:inline!important;color:#d63031;font-weight:800;font-size:inherit}.glg-sub{display:inline-block;margin-top:4px;padding:8px 18px;border-radius:8px;background:#6d4520;color:#fff6dc;font-size:19px;font-weight:700;box-shadow:inset 0 0 0 2px #c99a52,0 3px 8px rgba(0,0,0,.22)}
+@media (prefers-reduced-motion:reduce){.glg-ink{animation:none;clip-path:none}.glg.ok .glg-quill{animation:none}.glg-no{animation:none;text-decoration-color:#d63031}}
 .gst{position:relative;margin:6px auto 14px;max-width:300px;display:flex;flex-direction:column;align-items:center}
 .gst-aw{width:100%;height:34px;border-radius:10px 10px 4px 4px;background:repeating-linear-gradient(90deg,#e03131 0 26px,#fff5f5 26px 52px);box-shadow:0 4px 8px rgba(0,0,0,.2);clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,91% 70%,86% 100%,81% 70%,76% 100%,71% 70%,66% 100%,61% 70%,56% 100%,51% 70%,46% 100%,41% 70%,36% 100%,31% 70%,26% 100%,21% 70%,16% 100%,11% 70%,6% 100%,0 70%)}
 .gst-board{width:92%;min-height:96px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:10px;background:#b5762f repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px);border:3px solid #7a4a1c;border-top:0;border-radius:0 0 10px 10px}
@@ -1412,6 +1429,42 @@ const GSC={0:{
   ['I will ___ the cage.',['open','to open','opens'],'open','אני אפתח את הכלוב'],
   ['He ___ going to sleep a lot.',['is','are','will'],'is','הוא הולך לישון הרבה']],
  order:[['I will help you','אני אעזור לך'],['We are going to find the captain','אנחנו הולכים למצוא את הקפטן']]
+},8:{
+ a:[{show:'book',mood:'wow',he:'עוד דף ביומן! went… ate… was… מה קרה פה?',au:'intro'},
+  {show:'page',n:1,au:'x1'},{show:'page',n:2,au:'x2'},{show:'page',n:3,au:'x3'},{show:'page',n:4,au:'x4'},{show:'page',n:5,au:'x5'},{show:'page',n:6,au:'x6'},
+  {show:'rule',mood:'happy',he:'גיליתי!',au:'rule'},
+  {show:'pairs',n:0,mood:'wow',he:'עכשיו תראו את ההבדל!',au:'p0'},{show:'pairs',n:1,au:'p1'},{show:'pairs',n:2,au:'p2'},{show:'pairs',n:3,au:'p3'},{show:'pairs',n:4,au:'p4'},{show:'pairs',n:5,au:'p5'},{show:'pairs',n:6,au:'p6'},{show:'pairs',n:7,au:'p7'},{show:'pairs',n:99,mood:'happy',he:'שניהם הופכים ל־had',au:'p8'},
+  {show:'note',mood:'wow',au:'note'}],
+ page:[['{s:I} {v:played} a game yesterday','שיחקתי משחק אתמול'],['{s:We} {v:looked} at the sea','הסתכלנו על הים'],['{s:I} {v:went} to the island','הלכתי לאי'],['{s:She} {v:ate} cheese','היא אכלה גבינה'],['{s:I} {v:was} tired','הייתי עייף'],['{s:They} {v:were} happy','הם היו שמחים']],
+ rule:[['play → {v:played} · look → {v:looked}','רוב הפעולות מקבלות ed (ובעבר אין s: he played)'],['go → {v:went} · eat → {v:ate} · see → {v:saw} · have → {v:had}','יש פעולות שמשתנות לגמרי'],['is → {v:was} · are → {v:were}','גם is ו-are משתנים']],
+ pairs:[['I {v:play}','I {v:played}'],['We {v:go}','We {v:went}'],['She {v:eats}','She {v:ate}'],['He {v:is} tired','He {v:was} tired'],['We {v:are} eating','We {v:were} eating'],['I {v:have} the key','I {v:had} the key'],['She {v:has} the key','She {v:had} the key']],
+ note:'אקו, יומן טוב מספר מה כבר קרה. כשתפליג פעם עם רובי, תכתוב גם אתה מה ראית ומה עשית. ותזכור: went, ולא goed!',
+ av:2,cast:['e','k','r'],end:'יש לנו את המפתח! 🗝️',title:'בבוקר, על הספינה של רובי',
+ b:[['r','Good morning, Echo! Where {v:were} you?','בוקר טוב, אקו! איפה היית?','r1',['e'],'',['☀️']],
+  ['e','At night, I {v:went} to the pirate island with Kiwi!','בלילה הלכתי לאי הפיראטים עם קיווי!','e1',['k'],'',['🏝️','🌙']],
+  ['k','We goed! We goed!','(מבולבל!)','k1',['k'],'x'],
+  ['k','We {v:went}!','הלכנו!','k2',['k'],'fix'],
+  ['r','And the pirates?','והפיראטים?','r2',['e'],'',['🏴‍☠️']],
+  ['e','They {v:ate} a lot of cheese. Then they {v:were} very tired.','הם אכלו הרבה גבינה. ואז הם היו מאוד עייפים.','e2',['p'],'',['🧀','😴']],
+  ['k','I {v:saw} the sister. She {v:had} the key!','ראיתי את האחות. היה לה את המפתח!','k3',['p'],'',['🔑']],
+  ['e','We {v:waited}… and Kiwi {v:looked} at the key. Then I {v:opened} the cage…','חיכינו… וקיווי הסתכל על המפתח. ואז פתחתי את הכלוב…','e3',['k'],'',['🔑']],
+  ['e','But the captain {v:was} not there!','אבל הקפטן לא היה שם!','e4',['e'],'',[]],
+  ['r','Not there? Where is he?','לא היה שם? איפה הוא?','r3',['e'],'',[]],
+  ['e','I {v:saw} a map in the cage. The captain is on a big island!','ראיתי מפה בכלוב. הקפטן נמצא על אי גדול!','e5',['p'],'',['🗺️','🏝️']],
+  ['r','Kiwi, do you have the key?','קיווי, המפתח אצלך?','r4',['k'],'',['🔑']],
+  ['k','Yes! I {v:had} the key… and I {v:have} the key now! Ha ha!','כן! המפתח היה אצלי… והוא אצלי גם עכשיו! חה חה!','k4',['p'],'',['🔑']],
+  ['e','Captain, we have the key. We will find you!','קפטן, המפתח אצלנו. אנחנו נמצא אותך!','e6',['ship'],'',['🔑','🗺️']]],
+ game:'log',
+ q:[['Yesterday I ___ to the island.',['went','go','goed'],'went','אתמול הלכתי לאי'],
+  ['The pirates ___ a lot of cheese.',['ate','eat','eated'],'ate','הפיראטים אכלו הרבה גבינה'],
+  ['I ___ the sister.',['saw','see','seed'],'saw','ראיתי את האחות'],
+  ['She ___ the key.',['had','have','haved'],'had','היה לה את המפתח'],
+  ['We ___ very tired.',['were','was','are'],'were','היינו מאוד עייפים'],
+  ['Kiwi ___ at the map.',['looked','look','looks'],'looked','קיווי הסתכל על המפה'],
+  ['I ___ the cage.',['opened','open','opens'],'opened','פתחתי את הכלוב'],
+  ['She ___ the key yesterday.',['had','has','have'],'had','אתמול היה לה את המפתח'],
+  ['I ___ a map now.',['have','had','has'],'have','יש לי מפה עכשיו']],
+ order:[['I went to the island','הלכתי לאי'],['It was a good day','זה היה יום טוב']]
 },7:{
  a:[{show:'book',mood:'wow',he:'עוד דף ביומן! כל המילים פה נגמרות ב-ing… eating, sleeping… מה זה אומר?',au:'intro'},
   {show:'page',n:1,au:'x1'},{show:'page',n:2,au:'x2'},{show:'page',n:3,au:'x3'},{show:'page',n:4,au:'x4'},
@@ -1457,27 +1510,29 @@ const gplain=t=>t.replace(/\{[svod]:/g,'').replace(/\}/g,'');
 function buildGram(i){
  const g=GRAM[i],G=GSC[i];
  if(G){const ex=[{t:'scene',part:'a',g:i},{t:'scene',part:'b',g:i}];
-  if(G.game==='chest'){shuffle(G.q).forEach(q=>ex.push({t:'choice',chest:1,h:'פתחו את תיבת האוצר',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[2],o:shuffle(['am','is','are']),a:q[1],ltrO:true,full:q[0].replace('___',q[1])}));g.b.forEach(s=>ex.push(mkBuild(s,ALLW)))}
+  if(G.game==='chest'){shuffle(G.q).forEach(q=>ex.push({t:'choice',chest:1,h:'פתחו את תיבת האוצר',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[2],o:shuffle(['am','is','are']),a:q[1],ltrO:true,tpl:q[0],full:q[0].replace('___',q[1])}));g.b.forEach(s=>ex.push(mkBuild(s,ALLW)))}
   else if(G.game==='stall'){shuffle(G.q).forEach(q=>ex.push({t:'choice',stall:1,h:'הדוכן של רוזה: איך אומרים "הרבה"?',em:q[0],q:`<span class="en">${q[1]}</span>`,o:shuffle(q[2]),a:q[3],ltrO:true,full:q[3]}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else if(G.game==='plan'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',plan:1,k,n:qs.length,h:'מפת התוכנית של רובי',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
+  else if(G.game==='log'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',log:1,h:'יומן המסע של אקו',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,tpl:q[0],full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else if(G.game==='kiwi'){shuffle(G.q).forEach(q=>ex.push({t:'choice',kiwi:1,h:'השאלות המבולבלות של קיווי',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
+  else if(G.game==='plan'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',plan:1,k,n:qs.length,h:'מפת התוכנית של רובי',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,tpl:q[0],full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else if(G.game==='boat'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',boat:1,k,n:qs.length,h:'סירת הצעצוע של בילי: הפליגו לאי הפיראטים',em:q[0],q:`<span class="en">${esc(q[1]).replace('___','<span class="gap"></span>')}</span>`,sub:q[4],o:shuffle(q[2]),a:q[3],ltrO:true,full:q[1].replace('___',q[3])}));
+  else if(G.game==='kiwi'){shuffle(G.q).forEach(q=>ex.push({t:'choice',kiwi:1,h:'השאלות המבולבלות של קיווי',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,tpl:q[0],full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else if(G.game==='window'){shuffle(G.q).forEach(q=>ex.push({t:'choice',win:1,h:'מהחלון של סבתא מיי: מה קורה עכשיו?',em:q[0],q:`<span class="en">${esc(q[1]).replace('___','<span class="gap"></span>')}</span>`,sub:q[4],o:shuffle(q[2]),a:q[3],ltrO:true,full:q[1].replace('___',q[3])}));
+  else if(G.game==='boat'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',boat:1,k,n:qs.length,h:'סירת הצעצוע של בילי: הפליגו לאי הפיראטים',em:q[0],q:`<span class="en">${esc(q[1]).replace('___','<span class="gap"></span>')}</span>`,sub:q[4],o:shuffle(q[2]),a:q[3],ltrO:true,tpl:q[1],full:q[1].replace('___',q[3])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else if(G.game==='paint'){shuffle(G.q).forEach(q=>ex.push({t:'choice',paint:1,h:'המכחול של נורה: תקנו את הציור של ליאו',em:q[0],flt:q[1],q:`<span class="en">${esc(q[2]).replace('___','<span class="gap"></span>')}</span>`,sub:q[5],o:shuffle(q[3]),a:q[4],ltrO:true,full:q[2].replace('___',q[4])}));
+  else if(G.game==='window'){shuffle(G.q).forEach(q=>ex.push({t:'choice',win:1,h:'מהחלון של סבתא מיי: מה קורה עכשיו?',em:q[0],q:`<span class="en">${esc(q[1]).replace('___','<span class="gap"></span>')}</span>`,sub:q[4],o:shuffle(q[2]),a:q[3],ltrO:true,tpl:q[1],full:q[1].replace('___',q[3])}));
+   G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
+  else if(G.game==='paint'){shuffle(G.q).forEach(q=>ex.push({t:'choice',paint:1,h:'המכחול של נורה: תקנו את הציור של ליאו',em:q[0],flt:q[1],q:`<span class="en">${esc(q[2]).replace('___','<span class="gap"></span>')}</span>`,sub:q[5],o:shuffle(q[3]),a:q[4],ltrO:true,tpl:q[2],full:q[2].replace('___',q[4])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
   else if(G.game==='net'){shuffle(G.q).forEach(q=>ex.push({t:'choice',net:1,h:'לאיזו רשת זה נכנס?',em:q[0],q:`<span class="en">${q[1]}</span>`,o:['a','an'],a:q[2],ltrO:true,full:q[2]+' '+q[1]}));
-   shuffle(G.qs).forEach(q=>ex.push({t:'choice',net:1,h:'השלימו את המשפט',em:'🎣',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
+   shuffle(G.qs).forEach(q=>ex.push({t:'choice',net:1,h:'השלימו את המשפט',em:'🎣',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,tpl:q[0],full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
-  else{shuffle(G.q).forEach(q=>ex.push({t:'choice',crate:1,h:'איזה ארגז עולה לספינה?',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
+  else{shuffle(G.q).forEach(q=>ex.push({t:'choice',crate:1,h:'איזה ארגז עולה לספינה?',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,tpl:q[0],full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',crate:1,s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
   return ex}
  const ex=[{t:'rule',h:g.r[0],b:g.r[1],ex:g.r[2]}];
- shuffle(g.q).forEach(q=>ex.push({t:'choice',h:'השלימו את המשפט',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
+ shuffle(g.q).forEach(q=>ex.push({t:'choice',h:'השלימו את המשפט',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,tpl:q[0],full:q[0].replace('___',q[2])}));
  g.b.forEach(s=>ex.push(mkBuild(s,ALLW)));
  return ex;
 }
@@ -2327,6 +2382,7 @@ function vScene(e){
  if(e.part==='a'){const s=st[n];let side='';
   if(s.show==='book')side=`<img class="gs-book" src="img/journal.webp?v=1" alt="">`;
   else if(s.show==='page')side=`<div class="gs-page still">${G.page.map((x,i)=>`<div class="gs-pl${i===s.n-1?' now':i>=s.n?' hid':''}"><span class="en">${gmk(x[0])}</span><small>${x[1]}</small></div>`).join('')}</div>`;
+  else if(s.show==='pairs')side=`<div class="gs-page still gs-pairs">${G.pairs.map((x,i)=>`<div class="gs-pl${i===s.n-1?' now':i>=s.n?' hid':''}"><span class="en">${gmk(x[0])} <b class="gs-arr">→</b> ${gmk(x[1])}</span></div>`).join('')}</div>`;
   else if(s.show==='rule')side=`<div class="gs-rule">${G.rule.map((r,i)=>`<div class="gs-rr" style="--i:${i}"><span class="${/[א-ת]/.test(r[0])?'':'en'}">${gmk(r[0])}</span><small dir="rtl">${r[1]}</small></div>`).join('')}</div>`;
   else if(s.show==='note')side=`<div class="gs-note"><img src="img/captain-happy-head.webp?v=1" alt=""><p>${G.note}</p><i>— הקפטן</i></div>`;
   const bub=s.he?`<div class="gs-bub">${bidi(s.he)}</div>`:'';
@@ -2351,6 +2407,7 @@ function vLesson(){
   b=`<h3>${e.title||'התאימו את הזוגות'}</h3><div class="pairs"><div class="col">${e.B.map(w=>cell(w,'r')).join('')}</div><div class="col">${e.A.map(w=>cell(w,'l')).join('')}</div></div>`;
  }
  else if(e.t==='scene'){b=`<h3>${e.part==='a'?'אקו מגלה חוק חדש':GSC[e.g].title}</h3>${vScene(e)}`}
+ else if(e.t==='choice'&&e.log){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="glg${op?' ok':''}${L.st==='wrong'?' bad':''}"><div class="glg-page"><p class="glg-cur">${op?`<span class="glg-ink">${esc(e.full)}</span>`:L.st==='wrong'?`<span class="glg-ink glg-no">${esc(e.tpl.replace('___',L.sel))}</span>`:e.q}</p><span class="glg-quill" aria-hidden="true">🪶</span></div><small class="glg-sub">${esc(e.sub)}</small></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.plan){const op=L.st==='right',pos=e.k+(op?1:0),N=e.n,P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([24+t*250,92-Math.sin(t*Math.PI*2.2)*34-t*20])}
   const done=P.slice(0,pos+1).map(p=>p.join(',')).join(' '),all=P.map(p=>p.join(',')).join(' '),cur=P[pos],X=P[N];
   b=`<h3>${e.h}</h3><div class="gpl${op?' go':''}${L.st==='wrong'?' bad':''}"><svg class="gpl-map" viewBox="0 0 300 120" aria-hidden="true"><rect x="3" y="3" width="294" height="114" rx="10" class="gpl-pap"/><polyline points="${all}" class="gpl-all"/><polyline points="${done}" class="gpl-done"/><g class="gpl-x" transform="translate(${X[0]},${X[1]})"><path d="M-9-9L9 9M9-9L-9 9"/></g><circle cx="${cur[0]}" cy="${cur[1]}" r="7" class="gpl-dot"/>${L.st==='wrong'?`<g class="gpl-blot" transform="translate(${cur[0]+16},${cur[1]-6})"><circle r="9"/><circle cx="8" cy="5" r="4"/><circle cx="-7" cy="6" r="3"/><circle cx="3" cy="-9" r="2.5"/></g>`:''}</svg><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
@@ -2370,9 +2427,9 @@ function vLesson(){
  else if(e.t==='build'){b=`<h3>כתבו באנגלית</h3><div class="mb-he"><span class="mb-hem">${mascot(58)}</span><div class="mb-hep">${esc(e.s.he)}</div></div><div class="mb${L.st==='right'?' mb-go':''}${L.st==='wrong'?' bad':''}"><div class="mb-letter ans" aria-label="המכתב שלכם">${L.built.length?'':'<span class="mb-ph">הקישו על המילים בים…</span>'}${L.built.map((ti,k)=>`<button class="tile" data-a="untile" data-v="${k}" ${dis}>${esc(e.tiles[ti])}</button>`).join('')}</div></div><div class="mb-sea bank">${e.tiles.map((t,i)=>{const u=L.built.includes(i);return `<button class="tile${u?' used':''}" style="--d:${(i*.37)%1.8}s" data-a="tile" data-v="${i}" ${u||dis?'disabled':''}>${esc(t)}</button>`}).join('')}</div>`;can=L.built.length>0}
  const pct=Math.round(L.i/L.ex.length*100);
  let f;
- if(L.st==='ask')f=e.t==='scene'?(L.scEnd?`<div class="two"><button class="btn ghost" data-a="gsre">🔁 שוב</button><button class="btn sun" data-a="gsnext">${e.part==='a'?'לנמל!':'בואו נתרגל'}</button></div>`:e.part==='b'?'':`<button class="btn ghost" data-a="gsskip">דלגו</button>`):e.t==='choice'&&e.chest?`<button class="btn" disabled>בחרו את המפתח שפותח את התיבה</button>`:e.t==='choice'&&e.crate?`<button class="btn" disabled>בחרו את הארגז הנכון</button>`:e.t==='choice'&&e.net?`<button class="btn" disabled>בחרו רשת</button>`:e.t==='choice'&&(e.stall||e.paint||e.win||e.boat||e.kiwi||e.plan)?`<button class="btn" disabled>בחרו את המילה הנכונה</button>`:e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
+ if(L.st==='ask')f=e.t==='scene'?(L.scEnd?`<div class="two"><button class="btn ghost" data-a="gsre">🔁 שוב</button><button class="btn sun" data-a="gsnext">${e.part==='a'?'לנמל!':'בואו נתרגל'}</button></div>`:e.part==='b'?'':`<button class="btn ghost" data-a="gsskip">דלגו</button>`):e.t==='choice'&&e.chest?`<button class="btn" disabled>בחרו את המפתח שפותח את התיבה</button>`:e.t==='choice'&&e.crate?`<button class="btn" disabled>בחרו את הארגז הנכון</button>`:e.t==='choice'&&e.net?`<button class="btn" disabled>בחרו רשת</button>`:e.t==='choice'&&(e.stall||e.paint||e.win||e.boat||e.kiwi||e.plan||e.log)?`<button class="btn" disabled>בחרו את המילה הנכונה</button>`:e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
  else if(L.st==='right'){const t=e.s?e.s.en:e.t==='choice'?(e.ltrO?(e.full||e.a):''):e.w?e.w.en:'';f=`<div class="fb okc"><span class="fm hop">${mascot(62,'happy')}</span><div><b>${L.pr}</b>${t?`<div class="ans2"><span class="en">${esc(t)}</span>${e.w&&!e.w.abc&&S.pron?` · <span class="pron">${e.w.p}</span>`:''}</div>`:''}</div></div><button class="btn ok" data-a="next">המשך</button>`}
- else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${esc(e.full||e.a)}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה: ${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
+ else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${e.tpl?esc(e.tpl).replace('___',`<b class="glg-fix">${esc(e.a)}</b>`):e.full&&e.full!==e.a?esc(e.full).replace(new RegExp('\\b'+esc(e.a).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b'),m=>`<b class="glg-fix">${m}</b>`):`<b class="glg-fix">${esc(e.full||e.a)}</b>`}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה:<br>${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
  return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום',dw:'מילים לשיחה',sh:'יומן הקפטן'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
 }
 function nextBtns(){
@@ -2623,7 +2680,7 @@ app.addEventListener('click',ev=>{
  else if(a==='gsback'){gsStop();L.scWait=0;L.sc=Math.max(0,(L.sc||0)-1);L.scK=null;render()}
  else if(a==='gsadv'){gsStop();const e=L.ex[L.i],st=gsSteps(e);L.scWait=0;L.sc=(L.sc||0)+1;if(L.sc>=st.length){L.sc=st.length-1;L.scEnd=1}render()}
  else if(a==='gsskip'){gsStop();const e=L.ex[L.i];L.sc=gsSteps(e).length-1;L.scEnd=1;render()}
- else if(a==='opt'){if(L.st!=='ask')return;L.sel=v;const e=L.ex[L.i];if(e.chest||e.crate||e.net||e.stall||e.paint||e.win||e.boat||e.kiwi||e.plan){check();if(L.st==='right')setTimeout(()=>{try{const c=app.querySelector('.gk-chest,.gcr-ship,.gn-catch,.gst-board,.gpt-frame,.gwn-win,.gtb-boat,.gkw-bird,.gpl-map');const[x,y]=mid(c);burst(x,y,40,1)}catch(er){}},150);return}if((e.t==='mc'&&e.dir==='he2en')||e.t==='listen'){const o=e.o.find(x=>x.en===v);say(o?sp(o):v)}else if(e.t==='choice'&&e.ltrO&&v!=='—'&&!e.full)say(sayL(v));render()}
+ else if(a==='opt'){if(L.st!=='ask')return;L.sel=v;const e=L.ex[L.i];if(e.chest||e.crate||e.net||e.stall||e.paint||e.win||e.boat||e.kiwi||e.plan||e.log){check();if(L.st==='right')setTimeout(()=>{try{const c=app.querySelector('.gk-chest,.gcr-ship,.gn-catch,.gst-board,.gpt-frame,.gwn-win,.gtb-boat,.gkw-bird,.gpl-map,.glg-page');const[x,y]=mid(c);burst(x,y,40,1)}catch(er){}},150);return}if((e.t==='mc'&&e.dir==='he2en')||e.t==='listen'){const o=e.o.find(x=>x.en===v);say(o?sp(o):v)}else if(e.t==='choice'&&e.ltrO&&v!=='—'&&!e.full)say(sayL(v));render()}
  else if(a==='tile'){const r=b.getBoundingClientRect();L.built.push(+v);say(L.ex[L.i].tiles[+v]);render();flyFrom(r,app.querySelector('.ans .tile:last-child'))}
  else if(a==='untile'){const r=b.getBoundingClientRect(),ti=L.built[+v];L.built.splice(+v,1);render();flyFrom(r,app.querySelector(`.bank .tile[data-v="${ti}"]`))}
  else if(a==='pl'||a==='pr')pair(a==='pl'?'l':'r',v,b);
