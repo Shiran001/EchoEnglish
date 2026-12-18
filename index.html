@@ -275,6 +275,22 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes gtbsp{0%{opacity:0;transform:translateY(10px) scale(.6)}40%{opacity:1;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-24px) scale(1)}}
 .gtb-card{display:flex;align-items:center;gap:10px;justify-content:center}.gtb-em{font-size:44px;line-height:1}
 @media (prefers-reduced-motion:reduce){.gtb-boat{transition:none;animation:none}}
+/* GRAM 4 Kiwi game: Kiwi holds a question scroll missing its first word; right = he flaps happily, wrong = feathers fly */
+.gkw{display:flex;align-items:center;gap:10px;margin:4px auto 16px;max-width:360px;direction:ltr}
+.gkw-bird{position:relative;flex:none;width:96px;height:120px;display:grid;place-items:end center}
+.gkw-bird img{height:116px;width:auto;transform-origin:50% 100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.gkw.ok .gkw-bird img{animation:gkwhop .45s ease-in-out 3 alternate}
+@keyframes gkwhop{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-14px) rotate(6deg)}}
+.gkw.bad .gkw-bird img{animation:gkshake .45s}
+.gkw-f{position:absolute;left:45%;top:40%;font-style:normal;font-size:22px;opacity:0;pointer-events:none}
+.gkw.bad .gkw-f{animation:gkwfe 1s ease-out both;animation-delay:calc(var(--i)*.08s)}
+.gkw-f[style*="--i:0"]{--dx:-38px}.gkw-f[style*="--i:1"]{--dx:6px}.gkw-f[style*="--i:2"]{--dx:42px}
+@keyframes gkwfe{0%{opacity:0;transform:translate(0,0) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-50px) rotate(160deg)}}
+.gkw-scroll{flex:1;background:#f6e7c1;border-radius:6px;padding:14px 12px;box-shadow:inset 0 0 0 2px #d9bf86,0 4px 10px rgba(0,0,0,.22);position:relative;direction:rtl}
+.gkw-scroll::before,.gkw-scroll::after{content:"";position:absolute;left:-6px;right:-6px;height:10px;background:#c99a52;border-radius:6px}
+.gkw-scroll::before{top:-6px}.gkw-scroll::after{bottom:-6px}
+.gkw-scroll .gpt-q{color:#3b2a12}.gkw-scroll .gpt-q small{color:#7a6340}
+@media (prefers-reduced-motion:reduce){.gkw.ok .gkw-bird img,.gkw.bad .gkw-f{animation:none}}
 .gst{position:relative;margin:6px auto 14px;max-width:300px;display:flex;flex-direction:column;align-items:center}
 .gst-aw{width:100%;height:34px;border-radius:10px 10px 4px 4px;background:repeating-linear-gradient(90deg,#e03131 0 26px,#fff5f5 26px 52px);box-shadow:0 4px 8px rgba(0,0,0,.2);clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,91% 70%,86% 100%,81% 70%,76% 100%,71% 70%,66% 100%,61% 70%,56% 100%,51% 70%,46% 100%,41% 70%,36% 100%,31% 70%,26% 100%,21% 70%,16% 100%,11% 70%,6% 100%,0 70%)}
 .gst-board{width:92%;min-height:96px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:10px;background:#b5762f repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.12) 22px 24px);border:3px solid #7a4a1c;border-top:0;border-radius:0 0 10px 10px}
@@ -1321,6 +1337,37 @@ const GSC={0:{
   ['🇮🇱',"He ___ speak Hebrew.",["doesn't","don't"],"doesn't",'הוא לא מדבר עברית'],
   ['🇬🇧','We ___ English.',['speak','speaks'],'speak','אנחנו מדברים אנגלית']],
  order:[['Coco eats bananas','קוקו אוכל בננות'],["She doesn't sleep at night",'היא לא ישנה בלילה']]
+},4:{
+ a:[{show:'book',mood:'wow',he:'עוד דף ביומן! Are you… Do you… איך שואלים שאלה באנגלית?',au:'intro'},
+  {show:'page',n:1,au:'x1'},{show:'page',n:2,au:'x2'},{show:'page',n:3,au:'x3'},{show:'page',n:4,au:'x4'},{show:'page',n:5,au:'x5'},{show:'page',n:6,au:'x6'},
+  {show:'rule',mood:'happy',he:'גיליתי!',au:'rule'},
+  {show:'note',mood:'wow',au:'note'}],
+ page:[['{s:You} {v:are} tired → {v:Are} {s:you} tired?','אתה עייף ← אתה עייף?'],['{s:She} {v:is} happy → {v:Is} {s:she} happy?','היא שמחה ← היא שמחה?'],['{v:Do} {s:you} like music?','אתה אוהב מוזיקה?'],['{v:Does} {s:she} swim?','היא שוחה?'],['{v:What} is your name?','מה השם שלך?'],['{v:Where} is the map?','איפה המפה?']],
+ rule:[['{s:You} {v:are} → {v:Are} {s:you}…?','עם am / is / are מחליפים את הסדר'],['{v:Do} {s:you}…? · {v:Does} {s:he / she}…?','עם פעולה רגילה מוסיפים Do / Does בהתחלה'],['{v:What · Where · Who · Why}','מילות שאלה באות ראשונות']],
+ note:'אקו, רובי יודעת לשאול את השאלות הנכונות. ותיזהר מקיווי: הוא תמיד מבלבל את הסדר בשאלות.',
+ cast:['e','k','r'],end:'לאי הפיראטים! 🏴‍☠️',title:'בלילה בים, עם רובי וקיווי',
+ b:[['r','Ahoy, Echo! {v:Are} you OK?','אהוי, אקו! אתה בסדר?','r1',['e'],'',['🌙']],
+  ['e','Captain Ruby! Kiwi! Yes, I am OK.','קפטנית רובי! קיווי! כן, אני בסדר.','e1',['r','k'],'',['🌙']],
+  ['k','You are tired? You are tired?','(מבולבל!)','k1',['k'],'x'],
+  ['k','{v:Are} you tired?','אתה עייף?','k2',['e'],'fix'],
+  ['e','No! I am not tired. You are tired, Kiwi! Ha ha!','לא! אני לא עייף. אתה עייף, קיווי! חה חה!','e2',['k']],
+  ['r','{v:Do} you have the map?','יש לך את המפה?','r2',['e'],'',['🗺️']],
+  ['e','Yes! And Coco told me a secret.','כן! וקוקו סיפר לי סוד.','e3',['r'],'',['🗺️','🤫']],
+  ['r','{v:What} is the secret?','מה הסוד?','r3',['e'],'',['🤫']],
+  ['e','The pirates eat a lot of cheese. Then they sleep.','הפיראטים אוכלים הרבה גבינה. ואז הם ישנים.','e4',['p'],'',['🧀','😴']],
+  ['k','The sister sleeps? The sister sleeps?','(מבולבל!)','k3',['k'],'x'],
+  ['k','{v:Does} the sister sleep?','האחות ישנה?','k4',['e'],'fix'],
+  ['e','Yes! She sleeps with the key.','כן! היא ישנה עם המפתח.','e5',['p'],'',['😴','🔑']],
+  ['r','{v:Where} is the pirate island? Then we go now!','איפה אי הפיראטים? אז יוצאים עכשיו!','r4',['ship'],'',['🏝️']]],
+ game:'kiwi',
+ q:[['___ you tired?',['Are','Do','Is'],'Are','אתה עייף?'],
+  ['___ you like music?',['Do','Are','Does'],'Do','אתה אוהב מוזיקה?'],
+  ['___ she swim?',['Does','Do','Is'],'Does','היא שוחה?'],
+  ['___ he happy?',['Is','Does','Are'],'Is','הוא שמח?'],
+  ['___ is the key?',['Where','What','Who'],'Where','איפה המפתח?'],
+  ['___ is your name?',['What','Where','Who'],'What','מה השם שלך?'],
+  ['___ are you sad?',['Why','What','Where'],'Why','למה אתה עצוב?']],
+ order:[['Are you tired?','אתה עייף?'],['Where is the key?','איפה המפתח?']]
 },7:{
  a:[{show:'book',mood:'wow',he:'עוד דף ביומן! כל המילים פה נגמרות ב-ing… eating, sleeping… מה זה אומר?',au:'intro'},
   {show:'page',n:1,au:'x1'},{show:'page',n:2,au:'x2'},{show:'page',n:3,au:'x3'},{show:'page',n:4,au:'x4'},
@@ -1368,6 +1415,8 @@ function buildGram(i){
  if(G){const ex=[{t:'scene',part:'a',g:i},{t:'scene',part:'b',g:i}];
   if(G.game==='chest'){shuffle(G.q).forEach(q=>ex.push({t:'choice',chest:1,h:'פתחו את תיבת האוצר',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[2],o:shuffle(['am','is','are']),a:q[1],ltrO:true,full:q[0].replace('___',q[1])}));g.b.forEach(s=>ex.push(mkBuild(s,ALLW)))}
   else if(G.game==='stall'){shuffle(G.q).forEach(q=>ex.push({t:'choice',stall:1,h:'הדוכן של רוזה: איך אומרים "הרבה"?',em:q[0],q:`<span class="en">${q[1]}</span>`,o:shuffle(q[2]),a:q[3],ltrO:true,full:q[3]}));
+   G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
+  else if(G.game==='kiwi'){shuffle(G.q).forEach(q=>ex.push({t:'choice',kiwi:1,h:'השאלות המבולבלות של קיווי',q:`<span class="en">${esc(q[0]).replace('___','<span class="gap"></span>')}</span>`,sub:q[3],o:shuffle(q[1]),a:q[2],ltrO:true,full:q[0].replace('___',q[2])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
   else if(G.game==='boat'){const qs=shuffle(G.q);qs.forEach((q,k)=>ex.push({t:'choice',boat:1,k,n:qs.length,h:'סירת הצעצוע של בילי: הפליגו לאי הפיראטים',em:q[0],q:`<span class="en">${esc(q[1]).replace('___','<span class="gap"></span>')}</span>`,sub:q[4],o:shuffle(q[2]),a:q[3],ltrO:true,full:q[1].replace('___',q[3])}));
    G.order.forEach(s=>ex.push({t:'build',s:{en:s[0],he:s[1]},tiles:shuffle(toks(s[0]))}))}
@@ -2256,6 +2305,7 @@ function vLesson(){
   b=`<h3>${e.title||'התאימו את הזוגות'}</h3><div class="pairs"><div class="col">${e.B.map(w=>cell(w,'r')).join('')}</div><div class="col">${e.A.map(w=>cell(w,'l')).join('')}</div></div>`;
  }
  else if(e.t==='scene'){b=`<h3>${e.part==='a'?'אקו מגלה חוק חדש':GSC[e.g].title}</h3>${vScene(e)}`}
+ else if(e.t==='choice'&&e.kiwi){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gkw${op?' ok':''}${L.st==='wrong'?' bad':''}"><div class="gkw-bird"><img src="img/ch/0.webp?v=1" alt="קיווי"><i class="gkw-f" style="--i:0">🪶</i><i class="gkw-f" style="--i:1">🪶</i><i class="gkw-f" style="--i:2">🪶</i></div><div class="gkw-scroll"><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.boat){const op=L.st==='right',pos=e.k+(op?1:0),x=Math.round(pos/e.n*66);b=`<h3>${e.h}</h3><div class="gtb${op?' go':''}${L.st==='wrong'?' bad':''}"><div class="gtb-sea" style="--x:${x}%"><span class="gtb-isl">${gpImg('🏝️')}</span><span class="gtb-boat">${gpImg('⛵')}</span><i class="gtb-splash" aria-hidden="true">💦</i></div><div class="gtb-card"><span class="gtb-em">${e.em}</span><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.win){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gwn${op?' open':''}${L.st==='wrong'?' bad':''}"><div class="gwn-win"><div class="gwn-view">${e.em.map((p,i)=>`<span class="gwn-em" style="--i:${i}">${gpImg(p)}</span>`).join('')}</div><i class="gwn-sh l"></i><i class="gwn-sh r"></i></div><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.paint){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gpt${op?' fixed':''}${L.st==='wrong'?' bad':''}"><div class="gpt-frame"><span class="gpt-em" style="--f:${e.flt}">${e.em}</span><i class="gpt-brush" aria-hidden="true">🖌️</i></div><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
@@ -2271,7 +2321,7 @@ function vLesson(){
  else if(e.t==='build'){b=`<h3>כתבו באנגלית</h3><div class="mb-he"><span class="mb-hem">${mascot(58)}</span><div class="mb-hep">${esc(e.s.he)}</div></div><div class="mb${L.st==='right'?' mb-go':''}${L.st==='wrong'?' bad':''}"><div class="mb-letter ans" aria-label="המכתב שלכם">${L.built.length?'':'<span class="mb-ph">הקישו על המילים בים…</span>'}${L.built.map((ti,k)=>`<button class="tile" data-a="untile" data-v="${k}" ${dis}>${esc(e.tiles[ti])}</button>`).join('')}</div></div><div class="mb-sea bank">${e.tiles.map((t,i)=>{const u=L.built.includes(i);return `<button class="tile${u?' used':''}" style="--d:${(i*.37)%1.8}s" data-a="tile" data-v="${i}" ${u||dis?'disabled':''}>${esc(t)}</button>`}).join('')}</div>`;can=L.built.length>0}
  const pct=Math.round(L.i/L.ex.length*100);
  let f;
- if(L.st==='ask')f=e.t==='scene'?(L.scEnd?`<div class="two"><button class="btn ghost" data-a="gsre">🔁 שוב</button><button class="btn sun" data-a="gsnext">${e.part==='a'?'לנמל!':'בואו נתרגל'}</button></div>`:e.part==='b'?'':`<button class="btn ghost" data-a="gsskip">דלגו</button>`):e.t==='choice'&&e.chest?`<button class="btn" disabled>בחרו את המפתח שפותח את התיבה</button>`:e.t==='choice'&&e.crate?`<button class="btn" disabled>בחרו את הארגז הנכון</button>`:e.t==='choice'&&e.net?`<button class="btn" disabled>בחרו רשת</button>`:e.t==='choice'&&(e.stall||e.paint||e.win||e.boat)?`<button class="btn" disabled>בחרו את המילה הנכונה</button>`:e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
+ if(L.st==='ask')f=e.t==='scene'?(L.scEnd?`<div class="two"><button class="btn ghost" data-a="gsre">🔁 שוב</button><button class="btn sun" data-a="gsnext">${e.part==='a'?'לנמל!':'בואו נתרגל'}</button></div>`:e.part==='b'?'':`<button class="btn ghost" data-a="gsskip">דלגו</button>`):e.t==='choice'&&e.chest?`<button class="btn" disabled>בחרו את המפתח שפותח את התיבה</button>`:e.t==='choice'&&e.crate?`<button class="btn" disabled>בחרו את הארגז הנכון</button>`:e.t==='choice'&&e.net?`<button class="btn" disabled>בחרו רשת</button>`:e.t==='choice'&&(e.stall||e.paint||e.win||e.boat||e.kiwi)?`<button class="btn" disabled>בחרו את המילה הנכונה</button>`:e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
  else if(L.st==='right'){const t=e.s?e.s.en:e.t==='choice'?(e.ltrO?(e.full||e.a):''):e.w?e.w.en:'';f=`<div class="fb okc"><span class="fm hop">${mascot(62,'happy')}</span><div><b>${L.pr}</b>${t?`<div class="ans2"><span class="en">${esc(t)}</span>${e.w&&!e.w.abc&&S.pron?` · <span class="pron">${e.w.p}</span>`:''}</div>`:''}</div></div><button class="btn ok" data-a="next">המשך</button>`}
  else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${esc(e.full||e.a)}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה: ${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
  return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום',dw:'מילים לשיחה',sh:'יומן הקפטן'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
@@ -2524,7 +2574,7 @@ app.addEventListener('click',ev=>{
  else if(a==='gsback'){gsStop();L.scWait=0;L.sc=Math.max(0,(L.sc||0)-1);L.scK=null;render()}
  else if(a==='gsadv'){gsStop();const e=L.ex[L.i],st=gsSteps(e);L.scWait=0;L.sc=(L.sc||0)+1;if(L.sc>=st.length){L.sc=st.length-1;L.scEnd=1}render()}
  else if(a==='gsskip'){gsStop();const e=L.ex[L.i];L.sc=gsSteps(e).length-1;L.scEnd=1;render()}
- else if(a==='opt'){if(L.st!=='ask')return;L.sel=v;const e=L.ex[L.i];if(e.chest||e.crate||e.net||e.stall||e.paint||e.win||e.boat){check();if(L.st==='right')setTimeout(()=>{try{const c=app.querySelector('.gk-chest,.gcr-ship,.gn-catch,.gst-board,.gpt-frame,.gwn-win,.gtb-boat');const[x,y]=mid(c);burst(x,y,40,1)}catch(er){}},150);return}if((e.t==='mc'&&e.dir==='he2en')||e.t==='listen'){const o=e.o.find(x=>x.en===v);say(o?sp(o):v)}else if(e.t==='choice'&&e.ltrO&&v!=='—'&&!e.full)say(sayL(v));render()}
+ else if(a==='opt'){if(L.st!=='ask')return;L.sel=v;const e=L.ex[L.i];if(e.chest||e.crate||e.net||e.stall||e.paint||e.win||e.boat||e.kiwi){check();if(L.st==='right')setTimeout(()=>{try{const c=app.querySelector('.gk-chest,.gcr-ship,.gn-catch,.gst-board,.gpt-frame,.gwn-win,.gtb-boat,.gkw-bird');const[x,y]=mid(c);burst(x,y,40,1)}catch(er){}},150);return}if((e.t==='mc'&&e.dir==='he2en')||e.t==='listen'){const o=e.o.find(x=>x.en===v);say(o?sp(o):v)}else if(e.t==='choice'&&e.ltrO&&v!=='—'&&!e.full)say(sayL(v));render()}
  else if(a==='tile'){const r=b.getBoundingClientRect();L.built.push(+v);say(L.ex[L.i].tiles[+v]);render();flyFrom(r,app.querySelector('.ans .tile:last-child'))}
  else if(a==='untile'){const r=b.getBoundingClientRect(),ti=L.built[+v];L.built.splice(+v,1);render();flyFrom(r,app.querySelector(`.bank .tile[data-v="${ti}"]`))}
  else if(a==='pl'||a==='pr')pair(a==='pl'?'l':'r',v,b);
