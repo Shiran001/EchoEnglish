@@ -210,6 +210,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @keyframes gcrup{50%{transform:translateY(-60px) scale(.8)}100%{transform:translateY(-150px) scale(.3);opacity:0}}
 .gcr-row{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr;border-bottom:3px dashed #c99a52;padding-bottom:8px}.gcr-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
 .gs-props{position:absolute;left:50%;translate:-42% 0;top:22px;display:flex;gap:2px;direction:ltr}
+.gs-pimg{width:1.6em;height:1.6em;object-fit:contain;display:block}
+.gs-props:has(.gs-prop:nth-child(4)){left:56%;gap:0}
+.gs-props:has(.gs-prop:nth-child(4)) .gs-pimg{width:1.35em;height:1.35em}
 .gs-prop{font-size:38px;animation:gsprop .5s calc(var(--i)*.35s) cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .gs-props.tgt .gs-prop:not(.ghost){filter:drop-shadow(0 0 8px #ffd43b) drop-shadow(0 0 3px #ffd43b)}
 .gs-prop.ghost{opacity:.4;filter:grayscale(.5)}.gs-props:has(.gs-prop:nth-child(4)) .gs-prop{font-size:30px}.gs-still .gs-prop{animation:none}
@@ -1253,6 +1256,9 @@ const GSC={0:{
   ['🐶','hue-rotate(190deg)',"I ___ like a blue dog!",["don't",'am not'],"don't",'אני לא אוהב כלב כחול!']],
  order:[['My lighthouse is not blue','המגדלור שלי לא כחול'],["I don't like red",'אני לא אוהב אדום']]
 }};
+/* AI doodles (journal style) for the props in the sky; an emoji without a drawing stays an emoji */
+const GPV='1',GPIMG={'📦':'crate','🔑':'key','🗺️':'map','🏝️':'island','⛵':'boat','🍎':'apple','🍌':'banana','🐒':'monkey','👨‍✈️':'sailor','🖼️':'painting','🗼':'lighthouse','🎨':'palette','🔴':'lantern','🛑':'stop','🏴‍☠️':'pflag','❤️':'heart'};
+const gpImg=e=>GPIMG[e]?`<img class="gs-pimg" src="img/gp/${GPIMG[e]}.webp?v=${GPV}" alt="">`:e;
 const gmk=t=>esc(t).replace(/\{([svod]):([^{}]*)\}/g,'<b class="gc-$1">$2</b>').replace(/\{([svod]):([^{}]*)\}/g,'<b class="gc-$1">$2</b>');
 const gplain=t=>t.replace(/\{[svod]:/g,'').replace(/\}/g,'');
 function buildGram(i){
@@ -2127,7 +2133,7 @@ function vScene(e){
  const l=st[n],who=l[0],tg=fin?[]:l[4],fl=fin?'':(l[5]||'');
  const ch=id=>{const c=GCAST[id],t=tg.includes(id);return `<div class="gs-ch gs-${id}${!fin&&who===id?' gs-on':''}${t?' tgt':''}">${t?'<i class="gs-pt">▼</i>':''}${c.img?`<img src="${c.img}?v=1" alt="">`:`<span class="gs-m">${mascot(86,'happy')}</span>`}<b>${c.n}</b></div>`};
  const words=fl==='fix'?(l[1].match(/\{[svod]:(?:[^{}]|\{[^{}]*\})*\}[^\s]*|[^\s{]+/g)||[]).map((w,i)=>`<span class="gs-w" style="--i:${i}">${gmk(w)}</span>`).join(' '):gmk(l[1]);
- return `<div class="gs gs-b">${fin?'':`<div class="gs-nav"><button class="gs-play gs-prev" data-a="gsback" aria-label="חזרה למשפט הקודם" ${n?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M29 14.5v19l-15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button><button class="gs-play${L.scWait?' wait':''}" data-a="gsadv" aria-label="המשך למשפט הבא"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M19 14.5v19l15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>`}<div class="gs-sky"><img class="gs-ship${tg.includes('ship')?' tgt':''}" src="img/ship.webp?v=1" alt="">${!fin&&l[6]?`<div class="gs-props${tg.includes('p')?' tgt':''}${again?' gs-still':''}">${l[6].map((p,i)=>`<span class="gs-prop${/ghost/.test(p)?' ghost':''}" style="--i:${i}">${p.replace('ghost','')}</span>`).join('')}</div>`:''}</div>
+ return `<div class="gs gs-b">${fin?'':`<div class="gs-nav"><button class="gs-play gs-prev" data-a="gsback" aria-label="חזרה למשפט הקודם" ${n?'':'disabled'}><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M29 14.5v19l-15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button><button class="gs-play${L.scWait?' wait':''}" data-a="gsadv" aria-label="המשך למשפט הבא"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2fb344" stroke="#fff" stroke-width="3"/><path d="M19 14.5v19l15-9.5z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></button></div>`}<div class="gs-sky"><img class="gs-ship${tg.includes('ship')?' tgt':''}" src="img/ship.webp?v=1" alt="">${!fin&&l[6]?`<div class="gs-props${tg.includes('p')?' tgt':''}${again?' gs-still':''}">${l[6].map((p,i)=>`<span class="gs-prop${/ghost/.test(p)?' ghost':''}" style="--i:${i}">${gpImg(p.replace('ghost',''))}</span>`).join('')}</div>`:''}</div>
  <div class="gs-line${fl==='x'?' mix':''}${again?' gs-still':''}" aria-live="polite">${fin?`<b>${G.end}</b>`:`<span class="gs-who">${GCAST[who].n}:</span><span class="en">${fl==='x'?'❌ ':''}${words}</span><small>${l[2]}</small>`}</div>
  <div class="gs-cast">${G.cast.map(ch).join('')}</div></div>`;
 }
