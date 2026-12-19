@@ -810,8 +810,22 @@ function act(a,v,b){
 function after(s,top){
  if(s==='qlet'&&top&&Q.g&&Q.g.type==='d'){const o=document.querySelector('.qs-dopts,.qs-dend')||[...document.querySelectorAll('.qs-msg')].pop();if(o)try{o.scrollIntoView({block:'end',behavior:top?'auto':'smooth'})}catch(e){}}
  if(s==='qlet')drawRopes();
- if(top&&s==='qmap'){const h=document.querySelector('.qs-isl.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
- if(top&&s==='qisle'){const h=document.querySelector('.qs-node.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
+ if(top&&(s==='qmap'||s==='qisle'))centerCur(s);
+}
+/* put the current island / station in the middle of the visible area (between the sticky top bar and the fixed bottom card),
+   and again once the pictures above it have loaded and pushed it down */
+function centerCur(s){
+ const sel=s==='qmap'?'.qs-isl.cur':'.qs-node.cur';
+ const go=()=>{const el=document.querySelector(sel);if(!el||A.V.screen!==s)return;
+  const tb=document.querySelector('.qs-m2top'),cd=document.querySelector('.qs-m2card');
+  const t=tb?tb.getBoundingClientRect().bottom:0,b=cd?cd.getBoundingClientRect().top:innerHeight;
+  const r=el.getBoundingClientRect(),mid=t+(b-t)/2;
+  window.scrollTo(0,Math.max(0,window.scrollY+r.top+r.height/2-mid))};
+ go();requestAnimationFrame(go);
+ const imgs=[...document.querySelectorAll('.qs-m2 img,.qs-i2 img')].filter(i=>!i.complete);
+ let left=imgs.length,done=false;const fin=()=>{if(!done&&--left<=0){done=true;go()}};
+ imgs.forEach(i=>{i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true})});
+ setTimeout(()=>{if(!done){done=true;go()}},1500);
 }
 function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
 /* admin dashboard: every island with its stages, done flags and stats (done = list of keys) */
