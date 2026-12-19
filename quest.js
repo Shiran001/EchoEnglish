@@ -327,6 +327,11 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-m2cap .qs-bars{display:block;height:auto;margin:0;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
 .qs-m2capt .qs-bars{inset:-4% -6% -10%;background:repeating-linear-gradient(90deg,transparent 0 16%,#333 16% 20%,#888 20% 21.5%,transparent 21.5% 25%);box-shadow:inset 0 4px 0 #3a3a3a,inset 0 -4px 0 #3a3a3a}
 .qs-i2 .qs-node.chest>button.qs-st svg{width:110px;height:100px}
+.qs-wr{position:absolute;top:20px;width:48px;height:48px;border-radius:50%;border:3px solid #b8862f;background:radial-gradient(circle at 35% 30%,#fffaf0,#f1dfb4 70%);box-shadow:0 3px 5px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:2}
+.qs-wr span{font-size:20px;line-height:1}.qs-wr small{font:800 9px system-ui;color:#6b4500;margin-top:1px}
+.qs-wr.done{border-color:#2f9e44}.qs-wr.done::after{content:"✓";position:absolute;top:-6px;inset-inline-end:-6px;width:20px;height:20px;border-radius:50%;background:#2f9e44;color:#fff;font:900 12px/20px system-ui;text-align:center}
+.qs-wr:disabled{filter:grayscale(.9) opacity(.55);cursor:default}
+.qs-acb{font:800 24px system-ui;direction:ltr}.qs-aic{font-size:36px;line-height:1}
 .qs-i2 .wrap{display:flex;flex-direction:column}.qs-i2 .qs-path{order:1}.qs-i2 .qs-ib2{order:2;margin:14px 0 0}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -335,12 +340,24 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 const LST=[['s','a','t','p'],['i','n','m','d'],['g','o','c','k'],['e','u','r','h'],['b','f','l'],['j','v','w','y'],['x','q','z'],['b','d','p','q']];
 const BOSS=7;
 /* the island's stage order: a short-word reading stage after every ~8 letters learned */
-const SEQ=[{k:'l',s:0},{k:'l',s:1},{k:'r',r:0},{k:'m',m:0},{k:'l',s:2},{k:'l',s:3},{k:'r',r:1},{k:'m',m:1},{k:'l',s:4},{k:'l',s:5},{k:'r',r:2},{k:'m',m:2},{k:'l',s:6},{k:'r',r:3},{k:'m',m:3},{k:'l',s:7}];
+/* k:'a' = letter lesson station (flip cards, listen/choose, upper/lower, first letter; lesson id 'qa-N' built by index.html buildAbc) right before letter stage N;
+   k:'c' = letter-combos lesson (sh ch th ee oo ph, id 'qa-c') at the end of the island */
+const SEQ=[{k:'a',s:0},{k:'l',s:0},{k:'a',s:1},{k:'l',s:1},{k:'r',r:0},{k:'m',m:0},{k:'a',s:2},{k:'l',s:2},{k:'a',s:3},{k:'l',s:3},{k:'r',r:1},{k:'m',m:1},{k:'a',s:4},{k:'l',s:4},{k:'a',s:5},{k:'l',s:5},{k:'r',r:2},{k:'m',m:2},{k:'a',s:6},{k:'l',s:6},{k:'r',r:3},{k:'m',m:3},{k:'a',s:7},{k:'l',s:7},{k:'c'}];
 /* upper/lower-case matching stages: 4 games each, played in any order; letters = the ~8 taught just before */
 const MSET=[['s','a','t','p','i','n','m','d'],['g','o','c','k','e','u','r','h'],['b','f','l','j','v','w','y'],['x','q','z','a','b','d','e','g','h','r']];
 const MG=[{id:'lock',ic:'🔒',n:'מפתח למנעול'},{id:'rope',ic:'🪢',n:'חבלים בין ספינות'},{id:'bottle',ic:'🍾',n:'בקבוקים בים'},{id:'mem',ic:'🃏',n:'זיכרון אוצרות'}];
 const mkey=(m,id)=>'qm-'+m+'-'+id;
-const skey=x=>x.k==='l'?'ql-'+x.s:x.k==='r'?'qr-'+x.r:'qm-'+x.m;
+const skey=x=>x.k==='l'?'ql-'+x.s:x.k==='a'?'qa-'+x.s:x.k==='c'?'qa-c':x.k==='r'?'qr-'+x.r:'qm-'+x.m;
+/* the letter lessons joined the island in Dec 2026: a letter stage already passed (or the old ABC-module lessons for the same letters)
+   counts its lesson station as done; a learner who had already finished the island gets the new combos station as done too (once, p.qmig2) */
+const ABCG=['abcde','fghij','klmno','pqrst','uvwxyz'];
+function qaFix(p){
+ let ch=0;const set=k=>{if(!p.done[k]){p.done[k]=1;ch=1}};
+ LST.forEach((ls,n)=>{if(p.done['ql-'+n]||ls.every(c=>ABCG.some((g,i)=>g.includes(c)&&p.done['a-'+i])))set('qa-'+n)});
+ if(p.done['a-5'])set('qa-c');
+ if(!p.qmig2){p.qmig2=1;ch=1;if(SEQ.every(x=>x.k==='a'||x.k==='c'||p.done[skey(x)]))set('qa-c')}
+ if(ch)A.save();
+}
 /* reading words: at most 4 letters, only letters taught before the stage. [word, emoji, Hebrew] */
 const RW=[
  [['map','🗺️','מפה'],['sad','😢','עצוב'],['pin','📌','סיכה'],['man','👨','איש'],['pan','🍳','מחבת'],['dad','👨‍👧','אבא'],['ant','🐜','נמלה'],['sit','🪑','לשבת'],['nap','😴','תנומה'],['mint','🌿','נענע'],['sand','🏖️','חול'],['tap','🚰','ברז']],
@@ -468,8 +485,12 @@ function vIsle(){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
   SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
    if(j)h+=cn(X[(j-1)%4],x);
+   if(S.k==='a'||S.k==='c'){const cb=S.k==='c',UL=cb?'':LST[S.s].map(l=>l.toUpperCase()).join(' ');
+    h+=`<div class="qs-node qs-anode${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px;--c:#e8590c">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${skey(S)}" ${o?'':'disabled'} aria-label="${cb?'שיעור צירופי אותיות':'שיעור האותיות '+UL}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:!o?A.IC.lock:cb?'<bdi class="qs-acb">sh</bdi>':'<span class="qs-aic">🃏</span>'}</button><span class="qs-lab">${cb?'צירופי אותיות':`שיעור: <bdi class="en">${UL}</bdi>`}</span></div>`;return}
+   const wg=S.k==='l'?A.wrGlyphs(LST[S.s]):[],wd=wg.length&&wg.every(g=>p.wr&&p.wr.done&&p.wr.done[g]),
+    wb=wg.length?`<button class="qs-wr${wd?' done':''}" style="${x<0?'left':'right'}:calc(50% + 50px)" data-a="q:wr" data-v="${S.s}" ${o?'':'disabled'} aria-label="בונוס: כתיבת האותיות ${LST[S.s].join(' ')}${wd?', הושלם':''}"><span>✍️</span><small>בונוס</small></button>`:'';
    if(S.k==='m'){h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px">${c?`<span class="qs-tag">ממשיכים כאן</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}<div class="qs-quad" role="group" aria-label="אות גדולה ואות קטנה: 4 משחקים">${MG.map((G,gi)=>{const gd=!!p.done[mkey(S.m,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:mg" data-v="${S.m}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?`<bdi>Aa</bdi>`:A.IC.lock}</i></div><span class="qs-lab">אות גדולה וקטנה <small>${MG.filter(G=>p.done[mkey(S.m,G.id)]).length}/4</small></span></div>`;return}
-   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
+   h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span>${wb}</div>`});
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
   h+=cn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
@@ -775,7 +796,8 @@ function migrate(p){
  p.qmig=1;A.save();
 }
 function act(a,v,b){
- const p=P();
+ const p=P();qaFix(p);
+ if(a==='wr'){Q.i=0;A.wrLet(LST[+v]||[]);return}
  if(a==='intro'){const first=!p.qintro;p.qintro=1;Q.story=0;A.save();
   /* first visit: after the story go straight into the island the learner has reached (letters island for a new learner; a later island after the placement test) */
   if(first){const nx=A.LESSONS.find(id=>!p.done[id]);const c=hasUnits(p)&&nx?1+(+nx.split('-')[0]):curIsl(p);if(c>=0){Q.i=c;A.V.screen='qisle'}}
@@ -839,10 +861,10 @@ function centerCur(s){
  imgs.forEach(i=>{i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true})});
  setTimeout(()=>{if(!done){done=true;go()}},1500);
 }
-function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
+function view(s){qaFix(P());return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
 /* admin dashboard: every island with its stages, done flags and stats (done = list of keys) */
 function report(done,st){const D=new Set(done||[]),S=st||{},it=(k,t)=>({k,t,d:D.has(k),s:S[k]||null});
- const abc=SEQ.map(x=>x.k==='l'?{...it('ql-'+x.s,'אותיות'),en:LST[x.s].join(' ')}:x.k==='r'?it('qr-'+x.r,'קריאת מילים '+(x.r+1)):{...it('qm-'+x.m,'גדולות וקטנות '+(x.m+1)),sub:MG.map(G=>it(mkey(x.m,G.id),G.ic+' '+G.n))});
+ const abc=SEQ.map(x=>x.k==='a'?{...it('qa-'+x.s,'שיעור אותיות'),en:LST[x.s].join(' ')}:x.k==='c'?it('qa-c','צירופי אותיות'):x.k==='l'?{...it('ql-'+x.s,'אותיות'),en:LST[x.s].join(' ')}:x.k==='r'?it('qr-'+x.r,'קריאת מילים '+(x.r+1)):{...it('qm-'+x.m,'גדולות וקטנות '+(x.m+1)),sub:MG.map(G=>it(mkey(x.m,G.id),G.ic+' '+G.n))});
  return isl().map((I,i)=>{const items=i===0?abc:USEQ(I.ui).map(x=>x.k==='w'?it(ukey(x),A.LABS[x.li]):x.k==='v'?it(ukey(x),'מילים לשיחה עם '+chOf(I.ui,x.li).he):x.k==='g'?{...it(ukey(x),'משחקי מילים '+(x.li+1)),sub:WG.map(G=>it(wkey(I.ui,x.li,G.id),G.ic+' '+G.n))}:it(ukey(x),'שיחה עם '+chOf(I.ui,x.li).he));return{t:I.t,c:I.c,items,n:items.filter(x=>x.d).length}})}
 window.QUEST={view,act,after,LST,SEQ,RW,isl,freed,readOk,report};
 })();
