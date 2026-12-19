@@ -829,6 +829,19 @@ body.nl .wrap{background:#ecd9aa radial-gradient(ellipse at 20% 10%,rgba(255,255
 body.nl .wrap :is(.card,.pcard,.unit,.gcard,.scard,.set,.tog,.item,.row,.lbrow,.lb-row,.gm,.gl,.st,.dcard){box-shadow:0 2px 6px rgba(110,70,30,.18)}
 body.nl input,body.nl select,body.nl textarea{background:#fff8e6;color:#3b2a12;border-color:#d9bf86}
 body.nl .note{color:#7a6340}
+
+/* new look: pop-ups and notes on parchment */
+body.nlx .modal{background:rgba(25,14,4,.6)}
+body.nlx .modal .box{background:#f3e2b5 radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.4),transparent 45%);color:#3b2a12;border-radius:10px;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 30px rgba(120,70,20,.35),0 14px 30px rgba(0,0,0,.55);--card:#fbf1d6;--ink:#3b2a12;--mute:#7a6340;--line:#d9bf86;--bg:#f3e2b5;--selBg:#f0d99a;--lock:#e3d3ad}
+body.nlx .modal p,body.nlx .modal small{color:#7a6340}
+body.nlx .toast{background:#f3e2b5;color:#3b2a12;border:0;border-radius:10px;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 22px rgba(120,70,20,.35),0 10px 24px rgba(0,0,0,.5)}
+body.nlx .toast span{color:#5c4528}
+body.nlx .tnote{background:#3b2a12;color:#fff3d6;box-shadow:inset 0 0 0 1.5px #c99a52,0 8px 20px rgba(0,0,0,.45)}
+body.nl .ltop .x{color:#fff3d6}
+body.nl .ltop{color:#fff3d6}
+.sp2 .ltop{color:#fff3d6}.sp2 .bar{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1.5px #c99a52}.sp2 .bar i{background:linear-gradient(90deg,#f5d36b,#d99a1e)}
+.sp2 .secs,.sp2 .score,.sp2 .sphead{color:#fff3d6;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.sp2 .card,.sp2 .spq,.sp2 .prompt{background:#f6e7c1;color:#3b2a12;border:0;box-shadow:inset 0 0 22px rgba(138,90,43,.4),0 6px 14px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -2615,7 +2628,8 @@ function vSpeed(){
  const q=SP.q,mult=1+Math.min(3,Math.floor(SP.combo/3));
  const prompt=q.dir==='en2he'?`<div class="w en">${q.w.en}</div>${pronH(q.w)}<div class="row2">${spkB(q.w.en)}</div>`:`<div class="em">${q.w.e}</div><div class="w">${q.w.he}</div>`;
  const op=q.o.map(o=>`<button class="opt${q.dir==='he2en'?' en':''}${SP.mark&&SP.mark.good===o.en?' good':''}${SP.mark&&SP.mark.bad===o.en?' badx':''}" data-a="spans" data-v="${esc(o.en)}" ${SP.mark?'disabled':''}>${q.dir==='en2he'?`<span class="em">${o.e}</span>${o.he}`:o.en}</button>`).join('');
- return `<div class="ltop"><button class="x" data-a="spquit" aria-label="יציאה מהאתגר">${IC.close}</button><div class="bar" id="spbar"><i style="width:${Math.max(0,(SP.end-Date.now())/SP.dur*100)}%"></i></div><span class="secs" id="spsec">${Math.ceil(Math.max(0,SP.end-Date.now())/1000)}</span></div><div class="q${V.fx==='enter'?' enter':''}"><div class="sphead"><div class="score">${SP.score}</div>${mult>1?`<div class="mult">×${mult}</div>`:''}</div><div class="spq">${prompt}</div><div class="opts">${op}</div></div>`;
+ const nl=useHome2();
+ return (nl?'<div class="ls2 sp2">':'')+`<div class="ltop">${nl?'<button class="x ls-x" data-a="spquit" aria-label="יציאה מהאתגר"></button>':`<button class="x" data-a="spquit" aria-label="יציאה מהאתגר">${IC.close}</button>`}<div class="bar" id="spbar"><i style="width:${Math.max(0,(SP.end-Date.now())/SP.dur*100)}%"></i></div><span class="secs" id="spsec">${Math.ceil(Math.max(0,SP.end-Date.now())/1000)}</span></div><div class="q${V.fx==='enter'?' enter':''}"><div class="sphead"><div class="score">${SP.score}</div>${mult>1?`<div class="mult">×${mult}</div>`:''}</div><div class="spq">${prompt}</div><div class="opts">${op}</div></div>`+(nl?'</div>':'');
 }
 function vStart(){
  const p=P();
@@ -2631,12 +2645,12 @@ function chestSvg(open){
  return `<svg viewBox="0 0 120 110" aria-hidden="true">${open?`<g class="chglow"><circle cx="60" cy="50" r="40" fill="#fff3bf" opacity=".6"/><g fill="#ffe066" opacity=".55">${[0,40,80,120,160,200,240,280,320].map(ray).join('')}</g></g>`:''}<ellipse cx="60" cy="102" rx="46" ry="6" fill="rgba(0,0,0,.18)"/>${open?'<path d="M16 54 L24 18 Q60 6 96 18 L104 54Z" fill="#5c3a1a"/><path d="M20 30 Q60 18 100 30" stroke="#d4a017" stroke-width="4" fill="none"/><path d="M24 18 Q60 6 96 18" stroke="#8b5a2b" stroke-width="3" fill="none"/>':''}<rect x="12" y="52" width="96" height="46" rx="6" fill="#8b5a2b"/><path d="M14 68h92M14 84h92" stroke="#6b4423" stroke-width="2"/>${open?'<g stroke="#e0a800" stroke-width="2"><circle cx="34" cy="50" r="9" fill="#ffd43b"/><circle cx="50" cy="45" r="9" fill="#ffe066"/><circle cx="68" cy="44" r="9" fill="#ffd43b"/><circle cx="84" cy="48" r="9" fill="#ffe066"/><circle cx="58" cy="52" r="9" fill="#fcc419"/></g><path d="M74 36 l6 -7 6 7 -6 8z" fill="#4dabf7" stroke="#1c7ed6" stroke-width="1.5"/><path d="M40 40 l4 -5 4 5 -4 5z" fill="#ff6b6b" stroke="#c92a2a" stroke-width="1.5"/>':'<path d="M12 54 Q12 22 60 20 Q108 22 108 54Z" fill="#a0672f"/><path d="M18 46 Q22 28 60 26" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>'}<rect x="24" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="87" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="12" y="50" width="96" height="7" fill="#6b4423"/>${open?'':'<rect x="50" y="44" width="20" height="22" rx="4" fill="#ffd43b" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="53" r="3" fill="#5c3a1a"/><rect x="58.8" y="54" width="2.4" height="6" fill="#5c3a1a"/>'}</svg>`;
 }
 /* screens that get the desk + parchment look in the new design (the others draw their own backgrounds) */
-const NLS=['games','store','settings','gram','abc','stories','path','lb','wrmenu','write','shopl','shop','travel','admin'];
+const NLS=['games','store','settings','gram','abc','stories','path','lb','wrmenu','write','shopl','shop','travel','admin','qlet','profiles','lost','read','start','nohearts'];
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
  const VIEWS={profiles:vProfiles,home:()=>useHome2()?vHub2():vHub(),path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
- document.body.classList.toggle('nl',useHome2()&&NLS.includes(s));
+ document.body.classList.toggle('nl',useHome2()&&NLS.includes(s));document.body.classList.toggle('nlx',useHome2());
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
