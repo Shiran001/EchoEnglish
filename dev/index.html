@@ -1155,6 +1155,7 @@ let cState='idle',cPend=0;
 const talk=on=>{try{document.body.classList.toggle('talking',!!on)}catch(e){}};
 function stopAll(){
  cur=null;let did=false;
+ try{if(LA&&!LA.paused){LA.pause();did=true}}catch(e){}
  try{if(hasSS&&(speechSynthesis.speaking||speechSynthesis.pending)){speechSynthesis.cancel();did=true}}catch(e){}
  try{if(ctts&&(cState!=='idle'||cPend>0)){ctts.stop();did=true}}catch(e){}
  talk(false);return did;
@@ -1182,10 +1183,18 @@ function hook(){
   }
  })}catch(e){}
 }
+/* a lone letter (or the word "I") is played from a recording: iPhone voices read "A" as "capital A" */
+const LNV='1';let LA=null;
+const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));return m?m[1].toLowerCase():null};
+function sayLetter(c,t,slow,vo){
+ try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
+  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/name/${c}.mp3?v=${LNV}`;const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
+}
 function say(t,slow,vo){
  const my=++seq;
  if(cur)cur.dead=true;
  const did=stopAll();
+ {const c=oneLetter(t);if(c){sayLetter(c,t,slow,vo);return}}
  if(ctts&&!cttsBad){hook();cur={t,slow,vo,my,id:'w'+(++idc)};const r=cur;setTimeout(()=>{if(cur===r)cSpeak(r)},did?160:0);return}
  ssSay(t,slow,vo);
 }
