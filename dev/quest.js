@@ -277,7 +277,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-m2img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 4px rgba(40,60,60,.35))}
 .qs-m2 .qs-isl.lock .qs-m2img{filter:grayscale(.75) brightness(.92) drop-shadow(0 5px 4px rgba(40,60,60,.3))}
 .qs-m2 .qs-isl{width:56%;max-width:220px}.qs-m2 .qs-capisl{width:64%;max-width:250px}
-.qs-m2capw{position:relative;display:block}.qs-m2capt{position:absolute;left:30%;top:25%;width:12%;height:auto;z-index:1}
+.qs-m2capw{position:relative;display:block}.qs-m2capt{position:absolute;left:33%;top:28%;width:15%;z-index:1}.qs-m2capt img{display:block;width:100%;height:auto}
 .qs-m2 .qs-isl.lock .qs-fog{opacity:.55}
 .qs-m2deco{position:absolute;top:50%;width:64px;height:auto;transform:translateY(-50%);opacity:.95;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,60,60,.3))}.qs-m2deco.l{left:4%}.qs-m2deco.r{right:4%}
 .qs-m2 .qs-link{z-index:0}
@@ -322,6 +322,11 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{padding:11px}.qs-i2 .qs-dnode.cur>button.qs-st{padding:13px}
 .qs-i2 .qs-dnode .qs-av{background:#f3e2b5}
 .qs-i2 .qs-dnode .qs-av img{object-fit:cover;object-position:50% 50%}
+.qs-m2hw{position:relative;display:block;width:34px;height:34px;flex:none}.qs-m2hw img{width:34px;height:34px;object-fit:contain}
+.qs-bars{position:absolute;inset:-2px -1px;pointer-events:none;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
+.qs-m2cap .qs-bars{display:block;height:auto;margin:0;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
+.qs-m2capt .qs-bars{inset:-4% -6% -10%;background:repeating-linear-gradient(90deg,transparent 0 16%,#333 16% 20%,#888 20% 21.5%,transparent 21.5% 25%);box-shadow:inset 0 4px 0 #3a3a3a,inset 0 -4px 0 #3a3a3a}
+.qs-i2 .qs-node.chest>button.qs-st svg{width:110px;height:100px}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -359,7 +364,7 @@ const USEQ=ui=>(hasDlg(ui)?[['w',0],['g',0],['v',0],['d',0],['w',1],['g',1],['v'
 const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='v'?'dw-'+x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
 const halfW=(ui,li)=>{const u=U()[ui],h=Math.ceil(u.words.length/2);return li===0?u.words.slice(0,h):u.words.slice(h)};
 const chOf=(ui,li)=>(A.CHARS||[])[ui*2+li]||{n:'Friend',he:'חבר',d:'',e:'🙂'};
-const CHV='1'; /* bump when character pictures change */
+const CHV='2'; /* bump when character pictures change */
 const chImg=(ui,li,cls)=>{const C=chOf(ui,li);return `<span class="qs-av ${cls||''}"><i>${C.e}</i><img src="${A.root}img/ch/${ui*2+li}-h.webp?v=${CHV}" alt="" onerror="this.remove()"></span>`};
 const chImgC=(ui,li)=>`<span class="qs-av"><img src="${A.root}img/ch/${ui*2+li}-c.webp?v=${CHV}" alt=""></span>`; /* centred head crop for the coin frame (new look) */
 const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];const S=USEQ(I.ui);return[S.filter(x=>p.done[ukey(x)]).length,S.length]};
@@ -420,9 +425,9 @@ function vMap2(p){
  });
  const all=fr>=L.length;
  blocks.push(link(0,1));
- blocks.push(`<div class="qs-row c"><div class="qs-isl qs-capisl${all?' done':''}"><span class="qs-m2capw"><img class="qs-m2img" src="${R}img/isl/13.webp?v=${IV}" alt=""><img class="qs-m2capt" src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt=""></span><b>אי הקפטן</b><small>${all?'🎉 הקפטן חופשי!':'הקפטן מחכה כאן'}</small></div></div>`);
+ blocks.push(`<div class="qs-row c"><div class="qs-isl qs-capisl${all?' done':''}"><span class="qs-m2capw"><img class="qs-m2img" src="${R}img/isl/13.webp?v=${IV}" alt=""><span class="qs-m2capt"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt="">${all?'':'<i class="qs-bars"></i>'}</span></span><b>אי הקפטן</b><small>${all?'🎉 הקפטן חופשי!':'הקפטן מחכה כאן'}</small></div></div>`);
  const pct=Math.round(fr/L.length*100);
- let h=`<div class="qs-m2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="home" aria-label="חזרה למסך הראשי"></button><button class="qs-m2j" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${R}img/journal.webp?v=1" alt=""></button><button class="qs-m2cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt=""><span style="flex:1;min-width:0">${all?'הקפטן חופשי!':`${fr}/${L.length} איים`}<i><i style="width:${pct}%"></i></i></span></button><span class="qs-m2st"><img src="${R}img/home/buoy.webp?v=1" alt="">${p.hearts}</span><span class="qs-m2st"><img src="${R}img/home/coins.webp?v=1" alt="">${A.bal?A.bal(p):p.xp}</span></div>`;
+ let h=`<div class="qs-m2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="home" aria-label="חזרה למסך הראשי"></button><button class="qs-m2j" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${R}img/journal.webp?v=1" alt=""></button><button class="qs-m2cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן"><span class="qs-m2hw"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt="">${all?'':'<i class="qs-bars"></i>'}</span><span style="flex:1;min-width:0">${all?'הקפטן חופשי!':`${fr}/${L.length} איים`}<i><i style="width:${pct}%"></i></i></span></button><span class="qs-m2st"><img src="${R}img/home/buoy.webp?v=1" alt="">${p.hearts}</span><span class="qs-m2st"><img src="${R}img/home/coins.webp?v=1" alt="">${A.bal?A.bal(p):p.xp}</span></div>`;
  h+=`<div class="qs-m2map"><div class="qs-sea">${compass()}${blocks.reverse().join('')}</div></div>`;
  if(cur>=0){const I=L[cur],[a,b]=cnt(p,cur);
   const dots=I.k==='u'?[0,1,2].map(li=>`<i class="${p.done[I.ui+'-'+li]?'on':''}"></i>`).join('')+'<span>שיעורים</span>':`<span>${a}/${b} שלבים</span>`;
@@ -477,7 +482,7 @@ function vIsle(){
     h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${nl?chImgC(ui,x.li):chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
    const id=key,lab=x.k==='v'?'מילים לשיחה':A.LABS[x.li];
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${x.k==='v'?'#7048e8':I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
-  const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
+  const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=nl?0:X[S.length%4];
   h+=cn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
  return h+`</div></div>`+(nl?'</div>':'');
