@@ -1182,7 +1182,7 @@ function hook(){
  })}catch(e){}
 }
 /* a lone letter (or the word "I") is played from a recording: iPhone voices read "A" as "capital A" */
-const LNV='3';let LA=null;
+const LNV='4';let LA=null;
 const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));return m?m[1].toLowerCase():null};
 function sayLetter(c,t,slow,vo){
  try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
