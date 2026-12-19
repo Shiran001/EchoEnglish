@@ -764,6 +764,11 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .ls2 .bub .slow,.ls2 .face .slow{background:#8a5a2b}
 .ls2 .q:has(~.foot.wrong) .opt.sel{color:#a52a1c;filter:drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 8px rgba(230,70,60,.8))}
 .ls2 .q:has(~.foot.right) .opt.sel{color:#1f6b4a;filter:drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 8px rgba(60,200,120,.8))}
+.jn2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;padding-bottom:30px}
+.jtop{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:8px 12px;background:linear-gradient(#6b4a22,#4a3113);box-shadow:inset 0 -2px 0 #c99a52,0 4px 10px rgba(0,0,0,.35)}
+.jtop h1{flex:1;margin:0;text-align:center;color:#fff3d6;font:700 30px 'Amatic SC',Rubik,system-ui,sans-serif;letter-spacing:.5px;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.jtop-x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:url(img/btn/r-x.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.jtop-n{flex:none;min-width:40px;text-align:center;padding:3px 10px;border-radius:10px;background:rgba(255,236,200,.14);color:#ffe08a;font:800 15px Rubik,system-ui,sans-serif}
 /* ===== AI home: the captain's desk (vHub2, prefix hm-) ===== */
 .hm{min-height:100vh;padding:10px 12px 40px;box-sizing:border-box;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
 .hm-i{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
@@ -1930,14 +1935,15 @@ function admMore(p){
 const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=2" alt="" width="130" height="130" draggable="false">`;
 function vJournal(){
  const p=P(),st=p.stk||{};
- let h=subHead('ספר המסע','qmap')+`<div class="wrap"><div class="jsheet"><div class="jpaper"><div class="jgrid">`;
+ const nl=useHome2(),nGot=GRAM.filter((_,k)=>st[k]).length;
+ let h=(nl?`<div class="jn2"><div class="jtop"><button class="jtop-x" data-a="go" data-v="qmap" aria-label="חזרה למפה"></button><h1>ספר המסע</h1><span class="jtop-n" title="ציורים שנאספו">${nGot}/${GRAM.length}</span></div>`:subHead('ספר המסע','qmap'))+`<div class="wrap"><div class="jsheet"><div class="jpaper"><div class="jgrid">`;
  GRAM.forEach((g,i)=>{const got=!!st[i];
   h+=`<button class="jcell${V.jopen===i?' op':''}" data-a="jopen" data-v="${i}" aria-label="${esc(g.t)}${got?'':' (עוד לא נאסף)'}" aria-expanded="${V.jopen===i}">${jDoodle(JSYM[i],got)}</button>`});
  h+='</div></div></div>';
  const i=V.jopen;
  if(i!=null&&GRAM[i]){const g=GRAM[i],got=!!st[i];
   h+=`<div class="jpages jopen">${shipImg(null,got?'':'gray')}<h3>${esc(g.t)}</h3><small>${esc(g.d)}</small><button class="btn ${got?'ghost':'sun'}" data-a="gship" data-v="${i}">${got?'להפליג שוב':'להפליג לשיעור'}</button>${DEVBUILD?`<button class="btn ghost" data-a="devstk" data-v="${i}">🧪 לראות את ההנפשה</button>`:''}</div>`}
- return h+'</div>';
+ return h+'</div>'+(nl?'</div>':'');
 }
 
 function vAdmin(){
