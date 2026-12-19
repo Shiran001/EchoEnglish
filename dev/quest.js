@@ -272,6 +272,15 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-m2dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:700;color:#7a6340}
 .qs-m2dots i{width:14px;height:14px;border-radius:50%;background:#d9c59a;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.qs-m2dots i.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a526 60%,#a8700f)}
 .qs-m2card .btn{width:100%}
+.qs-m2 .qs-sea{background:url(img/isl/sea.webp?v=1) center top/100% auto repeat-y;box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.55),inset 0 0 18px rgba(110,60,15,.35)}
+.qs-m2 .qs-sea::before{display:none}
+.qs-m2img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 4px rgba(40,60,60,.35))}
+.qs-m2 .qs-isl.lock .qs-m2img{filter:grayscale(.75) brightness(.92) drop-shadow(0 5px 4px rgba(40,60,60,.3))}
+.qs-m2 .qs-isl{width:56%;max-width:220px}.qs-m2 .qs-capisl{width:64%;max-width:250px}
+.qs-m2capw{position:relative;display:block}.qs-m2capt{position:absolute;left:30%;top:25%;width:12%;height:auto;z-index:1}
+.qs-m2 .qs-isl.lock .qs-fog{opacity:.55}
+.qs-m2deco{position:absolute;top:50%;width:64px;height:auto;transform:translateY(-50%);opacity:.95;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,60,60,.3))}.qs-m2deco.l{left:4%}.qs-m2deco.r{right:4%}
+.qs-m2 .qs-link{z-index:0}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -351,18 +360,20 @@ function vStory(p){
  return A.subHead('מפת המטמון',p.qintro?'qmap':'home')+`<div class="wrap"><div class="qs-story"><img class="qs-logo" src="${A.root}img/logo.webp?v=1" alt="Echo" width="240" height="122"><video class="qs-vid" src="${A.root}video/story.mp4?v=3" poster="${A.root}video/story-poster.jpg?v=3" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">${p.qintro?'חזרה למפה':'יוצאים למסע!'}</button></div>`;
 }
 /* new map (EchoAPI.nl(): the new look switch): parchment treasure map on the desk, route goes bottom → top, captain's island at the top, a parchment card with "המשך במסע" fixed at the bottom */
+const IV='1'; /* bump when img/isl changes */
 function vMap2(p){
  const L=isl(),fr=freed(p),cur=curIsl(p),R=A.root,blocks=[];
  const link=(i,end)=>`<div class="qs-link"><svg viewBox="0 0 100 ${end?38:34}" preserveAspectRatio="none" aria-hidden="true"><path d="${end?(L.length%2?'M65 0 C65 22 50 16 50 38':'M35 0 C35 22 50 16 50 38'):(i%2?'M65 0 C65 20 35 14 35 34':'M35 0 C35 20 65 14 65 34')}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div>`;
  L.forEach((I,i)=>{
   const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
   const gs=i?(A.SHIPAT||{})[i-1]:null;
-  if(i)blocks.push(gs!=null?link(i).replace('class="qs-link"','class="qs-link sh"').replace('</svg>',`</svg><button class="qs-gship${(p.stk||{})[gs]?'':' gray'}" data-a="gship" data-v="${gs}" aria-label="ספינת דקדוק: ${A.esc(A.GRAM[gs].t)}">${ship()}</button>`):link(i));
-  blocks.push(`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${f?'<span class="qs-m2seal" aria-hidden="true">✓</span>':''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${land(I.c,i,f?'done':'')}${o?'':fog()+'<span class="qs-m2lock">🔒</span>'}</button>${c?`<span class="qs-echo">${A.mascot(50,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'נעול'}</small></div></div>`);
+  const deco=n=>`<img class="qs-m2deco ${n%2?'l':'r'}" src="${R}img/isl/${14+n%3}.webp?v=${IV}" alt="" aria-hidden="true">`;
+ if(i)blocks.push(gs!=null?link(i).replace('class="qs-link"','class="qs-link sh"').replace('</svg>',`</svg><button class="qs-gship${(p.stk||{})[gs]?'':' gray'}" data-a="gship" data-v="${gs}" aria-label="ספינת דקדוק: ${A.esc(A.GRAM[gs].t)}">${ship()}</button>`):(i%2?link(i):link(i).replace('</svg>','</svg>'+deco(i/2|0))));
+  blocks.push(`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${f?'<span class="qs-m2seal" aria-hidden="true">✓</span>':''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}"><img class="qs-m2img" src="${R}img/isl/${Math.min(i+1,12)}.webp?v=${IV}" alt="">${o?'':fog()+'<span class="qs-m2lock">🔒</span>'}</button>${c?`<span class="qs-echo">${A.mascot(50,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'נעול'}</small></div></div>`);
  });
  const all=fr>=L.length;
  blocks.push(link(0,1));
- blocks.push(`<div class="qs-row c"><div class="qs-isl qs-capisl${all?' done':''}">${capIsland(fr,L.length)}<b>אי הקפטן</b><small>${all?'🎉 הקפטן חופשי!':'הקפטן מחכה כאן'}</small></div></div>`);
+ blocks.push(`<div class="qs-row c"><div class="qs-isl qs-capisl${all?' done':''}"><span class="qs-m2capw"><img class="qs-m2img" src="${R}img/isl/13.webp?v=${IV}" alt=""><img class="qs-m2capt" src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt=""></span><b>אי הקפטן</b><small>${all?'🎉 הקפטן חופשי!':'הקפטן מחכה כאן'}</small></div></div>`);
  const pct=Math.round(fr/L.length*100);
  let h=`<div class="qs-m2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="home" aria-label="חזרה למסך הראשי"></button><button class="qs-m2j" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${R}img/journal.webp?v=1" alt=""></button><button class="qs-m2cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt=""><span style="flex:1;min-width:0">${all?'הקפטן חופשי!':`${fr}/${L.length} איים`}<i><i style="width:${pct}%"></i></i></span></button><span class="qs-m2st"><img src="${R}img/home/buoy.webp?v=1" alt="">${p.hearts}</span><span class="qs-m2st"><img src="${R}img/home/coins.webp?v=1" alt="">${A.bal?A.bal(p):p.xp}</span></div>`;
  h+=`<div class="qs-m2map"><div class="qs-sea">${compass()}${blocks.reverse().join('')}</div></div>`;
