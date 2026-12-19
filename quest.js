@@ -243,6 +243,35 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-gship{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;cursor:pointer;z-index:3}
 .qs-ship .shipimg{width:100%}.qs-gship .qs-ship{position:static;width:86px;animation:qsbob 3s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
 .qs-gship small{margin-top:-4px;background:#fff8e6;color:#5c3d1e;border:2px solid #c99a52;border-radius:10px;padding:1px 8px;font-weight:800;font-size:12px;white-space:nowrap}
+.qs-m2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;padding:0 0 200px}
+.qs-m2top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto;padding:8px 12px;background:linear-gradient(#6b4a22,#4a3113);box-shadow:inset 0 -2px 0 #c99a52,0 4px 10px rgba(0,0,0,.35)}
+.qs-m2x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:url(img/btn/r-x.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.qs-m2j{width:40px;height:40px;flex:none;border:0;background:none;padding:0}.qs-m2j img{width:40px;height:40px;object-fit:contain}
+.qs-m2cap{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff3d6;font:800 13px Rubik,system-ui,sans-serif;text-align:start;padding:0;cursor:pointer}
+.qs-m2cap img{width:34px;height:34px;object-fit:contain;flex:none}
+.qs-m2cap i{display:block;height:6px;margin-top:3px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden}.qs-m2cap i i{margin:0;height:100%;background:linear-gradient(90deg,#f5d36b,#e0a526)}
+.qs-m2st{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:10px;background:rgba(255,236,200,.14);color:#fff3d6;font:800 15px Rubik,system-ui,sans-serif;white-space:nowrap}.qs-m2st img{width:24px;height:24px;object-fit:contain}
+.qs-m2map{max-width:540px;margin:12px auto 0;width:calc(100% - 24px);padding:12px;border-radius:8px;background:#ead6a6 radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(120,70,20,.35));box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 30px rgba(110,60,15,.45),0 10px 24px rgba(0,0,0,.5)}
+.qs-m2 .qs-sea{border-radius:4px;padding:26px 6px 30px;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.25),transparent 45%),radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.18),transparent 40%),linear-gradient(#a9dcd6,#7cc4c6 40%,#62afbc);box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.55),inset 0 0 24px rgba(40,90,100,.35)}
+.qs-m2 .qs-sea::before{opacity:.5}
+.qs-m2 .qs-compass{top:auto;bottom:14px;left:12px;opacity:.55}
+.qs-m2 .qs-link svg{transform:scaleY(-1)}
+.qs-m2 .qs-link svg path{stroke:#b3261e}
+.qs-m2 .qs-isl b{display:inline-block;margin-top:2px;padding:1px 10px;border-radius:6px;background:rgba(246,231,193,.92);color:#3b2a12;text-shadow:none;font-size:15px;box-shadow:0 2px 4px rgba(60,30,0,.3)}
+.qs-m2 .qs-isl small{display:block;width:max-content;margin:4px auto 0;background:rgba(59,42,18,.7);color:#fff3d6}
+.qs-m2 .qs-isl.done small{background:#e0a526;color:#3b2a12}
+.qs-m2 .qs-isl.cur>button{filter:drop-shadow(0 0 14px rgba(255,214,90,.95)) drop-shadow(0 0 4px rgba(255,236,160,.9))}
+.qs-m2 .qs-isl.lock{opacity:.85}
+.qs-m2seal{position:absolute;top:2px;right:8%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 20px system-ui;color:#fff7e0;background:radial-gradient(circle at 35% 30%,#f5d36b,#c98a14 70%);box-shadow:inset 0 0 0 3px rgba(120,70,0,.45),0 2px 4px rgba(0,0,0,.35);z-index:3}
+.qs-m2lock{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:26px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.qs-m2boat{position:absolute;bottom:18px;width:70px;z-index:2;pointer-events:none;animation:qsrock 2.4s ease-in-out infinite}.qs-m2boat .shipimg{width:100%}
+.qs-row:not(.r) .qs-m2boat{left:-40px}.qs-row.r .qs-m2boat{right:-40px;transform:scaleX(-1)}
+.qs-m2card{position:fixed;bottom:0;left:0;right:0;z-index:9;max-width:540px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:#f3e2b5 radial-gradient(ellipse at 50% 120%,rgba(120,80,30,.2),transparent 60%);border-radius:14px 14px 0 0;box-shadow:0 -8px 20px rgba(0,0,0,.4);color:#3b2a12;text-align:center}
+.qs-m2card::before{content:"";position:absolute;left:0;right:0;top:-8px;height:12px;border-radius:8px;background:linear-gradient(#e9cf91,#c9a35a 60%,#a7803c)}
+.qs-m2card h3{margin:0 0 6px;font-size:19px}
+.qs-m2dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:700;color:#7a6340}
+.qs-m2dots i{width:14px;height:14px;border-radius:50%;background:#d9c59a;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.qs-m2dots i.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a526 60%,#a8700f)}
+.qs-m2card .btn{width:100%}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -321,11 +350,33 @@ function vStory(p){
  const kept=Object.keys(p.done||{}).length>0;
  return A.subHead('מפת המטמון',p.qintro?'qmap':'home')+`<div class="wrap"><div class="qs-story"><img class="qs-logo" src="${A.root}img/logo.webp?v=1" alt="Echo" width="240" height="122"><video class="qs-vid" src="${A.root}video/story.mp4?v=3" poster="${A.root}video/story-poster.jpg?v=3" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">${p.qintro?'חזרה למפה':'יוצאים למסע!'}</button></div>`;
 }
+/* new map (EchoAPI.nl(): the new look switch): parchment treasure map on the desk, route goes bottom → top, captain's island at the top, a parchment card with "המשך במסע" fixed at the bottom */
+function vMap2(p){
+ const L=isl(),fr=freed(p),cur=curIsl(p),R=A.root,blocks=[];
+ const link=(i,end)=>`<div class="qs-link"><svg viewBox="0 0 100 ${end?38:34}" preserveAspectRatio="none" aria-hidden="true"><path d="${end?(L.length%2?'M65 0 C65 22 50 16 50 38':'M35 0 C35 22 50 16 50 38'):(i%2?'M65 0 C65 20 35 14 35 34':'M35 0 C35 20 65 14 65 34')}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div>`;
+ L.forEach((I,i)=>{
+  const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
+  const gs=i?(A.SHIPAT||{})[i-1]:null;
+  if(i)blocks.push(gs!=null?link(i).replace('class="qs-link"','class="qs-link sh"').replace('</svg>',`</svg><button class="qs-gship${(p.stk||{})[gs]?'':' gray'}" data-a="gship" data-v="${gs}" aria-label="ספינת דקדוק: ${A.esc(A.GRAM[gs].t)}">${ship()}</button>`):link(i));
+  blocks.push(`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${f?'<span class="qs-m2seal" aria-hidden="true">✓</span>':''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${land(I.c,i,f?'done':'')}${o?'':fog()+'<span class="qs-m2lock">🔒</span>'}</button>${c?`<span class="qs-m2boat">${A.shipImg?A.shipImg():''}</span><span class="qs-echo">${A.mascot(50,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'נעול'}</small></div></div>`);
+ });
+ const all=fr>=L.length;
+ blocks.push(link(0,1));
+ blocks.push(`<div class="qs-row c"><div class="qs-isl qs-capisl${all?' done':''}">${capIsland(fr,L.length)}<b>אי הקפטן</b><small>${all?'🎉 הקפטן חופשי!':'הקפטן מחכה כאן'}</small></div></div>`);
+ const pct=Math.round(fr/L.length*100);
+ let h=`<div class="qs-m2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="home" aria-label="חזרה למסך הראשי"></button><button class="qs-m2j" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${R}img/journal.webp?v=1" alt=""></button><button class="qs-m2cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt=""><span style="flex:1;min-width:0">${all?'הקפטן חופשי!':`${fr}/${L.length} איים`}<i><i style="width:${pct}%"></i></i></span></button><span class="qs-m2st"><img src="${R}img/home/buoy.webp?v=1" alt="">${p.hearts}</span><span class="qs-m2st"><img src="${R}img/home/coins.webp?v=1" alt="">${A.bal?A.bal(p):p.xp}</span></div>`;
+ h+=`<div class="qs-m2map"><div class="qs-sea">${compass()}${blocks.reverse().join('')}</div></div>`;
+ if(cur>=0){const I=L[cur],[a,b]=cnt(p,cur);
+  const dots=I.k==='u'?[0,1,2].map(li=>`<i class="${p.done[I.ui+'-'+li]?'on':''}"></i>`).join('')+'<span>שיעורים</span>':`<span>${a}/${b} שלבים</span>`;
+  h+=`<div class="qs-m2card"><h3>${A.esc(I.t)}</h3><div class="qs-m2dots">${dots}</div><button class="btn sun" data-a="q:isle" data-v="${cur}">${a?'המשך במסע':'יוצאים לאי'}</button></div>`}
+ return h+`</div>`;
+}
 function vMap(){
  const p=P();
  if(!p.qmig)migrate(p);
  if(Q.story){Q.story=0;return vStory(p)}
  if(!p.qintro)return vStory(p);
+ if(A.nl&&A.nl())return vMap2(p);
  const L=isl(),fr=freed(p),cur=curIsl(p);
  let h=A.subHead('מפת המטמון','home',`<button class="ib qs-jbtn" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${A.root}img/journal.webp?v=1" alt="" width="38" height="38"></button><span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap">`;
  h+=`<button class="qs-cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן">${captain(fr,L.length)}<div><b>${fr>=L.length?'הקפטן חופשי! 🎉':'הצילו את הקפטן'}</b><small>${fr} מתוך ${L.length} איים הושלמו</small><div class="qs-bar"><i style="width:${Math.round(fr/L.length*100)}%"></i></div></div><span class="qs-capmore">▶ הסיפור</span></button>`;
