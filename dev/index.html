@@ -2032,7 +2032,7 @@ function vShop(){
  const head=subHead(`קניות בסופר · רמה ${c.L}`,'shopl');
  if(c.stage==='cards'){
   const x=shopP(c.cards[c.ci]);
-  return head+`<div class="wrap shw"><div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div><h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
+  return head+`<div class="wrap shw">${useHome2()?seaBar(c.ci,c.cards.length):`<div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div>`}<h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
   <div class="flip${c.flip?' on':''}" data-a="shflip" role="button" tabindex="0" aria-label="הפכו את הכרטיס כדי לראות את המוצר"><div class="face front"><div class="big en">${esc(x.en)}</div><div class="row2">${spkB(x.en)}${slowB(x.en)}</div><div class="hint">הקישו על הכרטיס כדי לראות את המוצר</div></div><div class="face back"><div class="emo" style="font-size:110px">${x.e}</div><div class="big en" style="font-size:34px">${esc(x.en)}</div><div class="pron">${esc(x.he)}</div></div></div>
   <div class="shfoot">${c.flip?`<button class="btn sun" data-a="shnext">${c.ci<4?'לקלף הבא':'לקניות! 🛒'}</button>`:`<button class="btn sun" data-a="shflip">הפכו את הכרטיס</button>`}<button class="lnk" data-a="shskip">כבר מכיר/ה את המילים · ישר לקניות</button></div></div>`;
  }
@@ -2225,7 +2225,10 @@ const HMV='1';
 const useHome2=()=>S.home?S.home==='new':HOME2DEF;
 /* new lesson look (same switch as the new home): the top progress bar becomes a ship sailing buoy to buoy toward an island; CSS block "AI lessons" (prefix ls-) */
 const ISLE='<svg viewBox="0 0 48 34" aria-hidden="true"><ellipse cx="24" cy="28" rx="22" ry="6" fill="#e9c77f"/><ellipse cx="24" cy="26.5" rx="17" ry="4.2" fill="#f4dca0"/><path d="M22 26 q1-10 5-17" stroke="#7a4a1f" stroke-width="2.4" fill="none"/><path d="M27 9 q-8-3-13 2 q6-1 13-2zM27 9 q8-4 13 1 q-7-1-13-1zM27 9 q-3 7-9 9 q4-5 9-9zM27 9 q5 6 4 11 q-1-6-4-11z" fill="#3f9b4a"/><path d="M30 22l5 5M35 22l-5 5" stroke="#d63031" stroke-width="2.4" stroke-linecap="round"/></svg>';
-function seaBar(i,n,enter){const at=k=>((k+.5)/n).toFixed(4);let d='';for(let k=0;k<n;k++)d+=`<i class="ls-b${k<i?' on':k===i?' cur':''}" style="--x:${at(k)}"></i>`;
+/* the same ship progress strip for games and other step-by-step screens (new look only) */
+const seaHead=(quit,i,n,extra='')=>`<div class="ltop ls-top"><button class="x ls-x" data-a="${quit}" aria-label="יציאה"></button><div class="ls-st">${extra}</div></div>${seaBar(i,n)}`;
+let seaLast=null;
+function seaBar(i,n,enter){const at=k=>((k+.5)/n).toFixed(4);if(!enter&&seaLast&&seaLast.n===n&&seaLast.i===i-1)enter=true;seaLast={i,n};let d='';for(let k=0;k<n;k++)d+=`<i class="ls-b${k<i?' on':k===i?' cur':''}" style="--x:${at(k)}"></i>`;
  return `<div class="ls-sea" role="progressbar" aria-label="ההתקדמות בשיעור" aria-valuenow="${Math.round(i/n*100)}" aria-valuemin="0" aria-valuemax="100"><span class="ls-line"></span>${d}<span class="ls-isle">${ISLE}</span><img class="ls-ship${enter&&i>0?' sail':''}" src="img/ship.webp?v=1" alt="" style="--p:${at(Math.min(i,n-1))};--p0:${at(Math.max(0,i-1))}"></div>`}
 const hmImg=(n,c='',alt='')=>`<img class="hm-i ${c}" src="img/home/${n}.webp?v=${HMV}" alt="${alt}" draggable="false">`;
 function vHub2(){
@@ -2382,7 +2385,7 @@ function vWrite(){
  const foot=x.stage===0?`<button class="btn sun" data-a="wrgo">✍️ ננסה לכתוב</button><button class="btn ghost" data-a="wrwatch">▶ לראות שוב</button>`
   :x.k>=S.length?`<div class="wrdone">✓ כל הכבוד!</div><button class="btn sun" data-a="wrnext">${x.stage===1?'עכשיו לבד ←':x.i<x.list.length-1?'לאות הבאה ←':'סיום'}</button>`
   :`<div class="two eq"><button class="btn ghost" data-a="wrclear">↺ מההתחלה</button><button class="btn ghost" data-a="wrhint">💡 להראות שוב</button></div>`;
- return `<div class="ltop"><button class="x" data-a="wrquit" aria-label="יציאה מתרגול הכתיבה">${IC.close}</button><div class="wrdots">${dots}</div></div>
+ return (useHome2()?seaHead('wrquit',x.i,x.list.length):`<div class="ltop"><button class="x" data-a="wrquit" aria-label="יציאה מתרגול הכתיבה">${IC.close}</button><div class="wrdots">${dots}</div></div>`)+`
  <div class="wrap wrw"><div class="wrhead"><span class="wrg en">${g}</span><div><b>${up?'אות גדולה':'אות קטנה'} · ${stageTxt}</b><small>${S.length>1?`${S.length} קווים, לפי המספרים`:'קו אחד'}</small></div>${spkB(sayL(g.toUpperCase()))}</div>
  <div class="wrpad${x.bad?' bad':''}"><svg id="wrsvg" viewBox="0 0 100 100" aria-label="משטח כתיבה">${wrLines}${art}<path id="wrink" d="" class="wrink"/></svg></div>
  <div class="wrfoot">${foot}</div></div>`;
@@ -2843,9 +2846,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),nl:()=>useHome2(),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
-const TRV='13';
-const QV='44';
+window.EchoAPI={P:()=>P(),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+const TRV='14';
+const QV='45';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();

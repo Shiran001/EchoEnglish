@@ -505,7 +505,7 @@ function vLet(){
  if(g.type==='w'&&g.step!=='chest')return vWord(g);
  if(g.type==='d'&&g.step!=='chest')return vDlg(g);
  const pct=g.type!=='l'?100:Math.round(stepNo(g)/steps(g)*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div></div><div class="wrap">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',g.type!=='l'?1:stepNo(g),g.type!=='l'?1:steps(g)):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div></div>`)+`<div class="wrap">`;
  if(g.step==='learn'){
   const l=g.ls[g.k],[w,e,he]=EX[l];
   h+=`<div class="qs-card qs-parch"><div class="qs-big"><span class="qs-L">${l.toUpperCase()} ${l}</span><button class="qs-spk" data-a="q:pl" data-v="${l}" aria-label="להשמיע את האות">${A.IC.spk}</button></div><div class="qs-ex"><div class="qs-em">${e}</div><div class="qs-word">${[...w].map(ch=>ch===' '?'<span class="qs-gap"></span>':`<button class="qs-ch${ch===l?' hit':''}" data-a="q:pl" data-v="${ch}">${ch}</button>`).join('')}<button class="qs-spk sm" data-a="q:sw" data-v="${w}" aria-label="להשמיע את המילה">${A.IC.spk}</button></div><div class="qs-he">${he}</div><p class="qs-hint">לחצו על כל אות כדי לשמוע אותה, ועל הרמקול כדי לשמוע את כל המילה</p></div></div><button class="btn sun" style="margin-top:16px" data-a="q:next">${g.k<g.ls.length-1?'לאות הבאה':'לחפש את האותיות בחוף!'}</button>`;
@@ -538,7 +538,7 @@ function vMatch(g){
  if(g.id==='lock'||g.id==='bottle')pct=Math.round(g.r/g.n*100);
  if(g.id==='rope')pct=Math.round(Object.keys(g.pairs).length/5*100);
  if(g.id==='mem')pct=Math.round(g.cards.filter(c=>c.d).length/12*100);
- h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div><div class="wrap">`;
+ h=(A.nl&&A.nl()?A.seaHead('q:quit',Math.round(pct/10),10,`<span class="qs-gic" aria-hidden="true">${G.ic}</span>`):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div>`)+`<div class="wrap">`;
  if(g.id==='lock'){const R=g.rounds[g.r];
   h+=`<div class="qs-ask">איזה מפתח פותח את <bdi class="en">${UP(R.t)}</bdi>?</div><div class="qs-lockbox"><div class="qs-lchest">${A.chestSvg(false)}<span class="qs-plate"><bdi>${UP(R.t)}</bdi></span></div></div><div class="qs-keys">${R.opts.map((o,j)=>`<button class="qs-key" data-a="q:mkey" data-v="${j}" aria-label="מפתח ${o}">${keySvg(o)}</button>`).join('')}</div><p class="qs-hint" style="text-align:center">תיבה ${g.r+1} מתוך ${g.n}</p>`;
  }else if(g.id==='rope'){
@@ -608,7 +608,7 @@ function wWin(g){setTimeout(()=>{if(Q.g===g){g.step='chest';A.render(true)}},g.i
 function vWord(g){
  const G=WG.find(x=>x.id===g.id);
  const pct=g.id==='wmem'?Math.round(g.cards.filter(c=>c.d).length/g.cards.length*100):Math.round(g.r/g.n*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div><div class="wrap">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',Math.round(pct/10),10,`<span class="qs-gic" aria-hidden="true">${G.ic}</span>`):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div>`)+`<div class="wrap">`;
  const R=g.rounds&&g.rounds[g.r];
  if(g.id==='scope'){
   h+=`<div class="qs-ask">🔭 מה שמעתם? מצאו את זה במשקפת<button class="qs-spk" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע שוב">${A.IC.spk}</button></div><div class="qs-scope">${R.opts.map((o,j)=>`<button class="qs-lens" data-a="q:scope" data-v="${j}" aria-label="${A.esc(o.he)}"><span>${o.e}</span></button>`).join('')}</div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
@@ -692,7 +692,7 @@ function footHtml(g){const j=g.k-1;
  return '';}
 function vDlg(g){
  const C=chOf(g.ui,g.li),n=g.lines.length;g.drawn=g.k;
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${Math.round(g.k/n*100)}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div><div class="wrap qs-dlgw">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',g.k,n,'<span class="qs-gic" aria-hidden="true">💬</span>'):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${Math.round(g.k/n*100)}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div>`)+`<div class="wrap qs-dlgw">`;
  h+=`<div class="qs-dhead">${chImg(g.ui,g.li,'big')}<div><b>${A.esc(C.he)} <bdi class="en">${A.esc(C.n)}</bdi></b><small>${A.esc(C.d)}</small></div></div><div class="qs-chat">`;
  for(let j=0;j<g.k;j++)h+=msgHtml(g,j,false);
  return h+`</div><div class="qs-dfoot">${footHtml(g)}</div></div>`;
@@ -734,7 +734,7 @@ const readOk=(w,alts)=>alts.some(a=>{const t=toks(a);return t.includes(w)||(HOMO
 function vRead(g){
  if(g.step==='fail')return `<div class="wrap qs-win">${A.mascot(110,'sad')}<h1>השיעור לא הושלם</h1><p>היו ${TRIES} הקראות לא נכונות. לא נורא! אפשר לחזור לאותיות, להקשיב לצלילים, ולנסות שוב.</p><button class="btn sun" data-a="q:read" data-v="${g.r}">לנסות שוב</button><button class="btn ghost" data-a="q:back">חזרה לאי</button></div>`;
  const [w,e,he]=g.words[g.i],pct=Math.round(g.i/RN*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span></div><div class="wrap">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',Math.round(pct/10),10,`<span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span>`):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span></div>`)+`<div class="wrap">`;
  h+=`<div class="qs-card qs-parch"><p class="qs-hint" style="margin:0 0 8px">${g.ok?'נכון מאוד!':'קראו את המילה בקול'}</p>${g.ok?`<div class="qs-em">${e}</div>`:''}<div class="qs-word qs-rw">${[...w].map(ch=>`<button class="qs-ch" data-a="q:pl" data-v="${ch}">${ch}</button>`).join('')}</div>${g.ok?`<div class="qs-he">${he}</div>`:'<p class="qs-hint">נתקעתם? לחצו על אות כדי לשמוע את הצליל שלה</p>'}</div>`;
  if(g.ok)h+=`<button class="btn ok" style="margin-top:16px" data-a="q:rnext">${g.i<RN-1?'למילה הבאה':'לתיבת האוצר!'}</button>`;
  else if(g.self){
