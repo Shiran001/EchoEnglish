@@ -112,3 +112,12 @@ cd /tmp/wm && git merge dev -m "Release: ..." && git -c push.negotiate=true push
 gh api repos/Shiran001/EchoEnglish/actions/runs --jq '.workflow_runs[0:2][]|[.head_sha[0:7],.status,.conclusion]|@tsv'
 ```
 After a release, tell Shiran that phones may need the app closed and reopened once or twice to pick up the new version.
+
+## Future idea (not started): an app for adults
+Shiran (Dec 19 2026) wants, some day, a **separate app for adults**: a full copy in a new repo (e.g. `EchoEnglishPro`), not a mode of this app, because the islands, captain story and journal can't simply be reworded. Ideas we discussed:
+- Real-life topics: work and job interviews, emails, phone calls to customer service, doctor, airport and hotel, bank, renting.
+- Realistic dialogues instead of the pirate story; direct grammar (short rule + table + examples), with no long scenes.
+- Placement test that skips the letters, calm tone (fewer celebrations), a text-size setting, a calmer look.
+- Daily goal in minutes, stats (words known, weak spots), slower playback, pronunciation feedback, a "my words" list.
+- Costs: GitHub Pages is free for a public repo. Supabase free = 2 active projects (free ones pause after a week of low activity; Pro is $25/month). Recommended: reuse the existing Supabase project with separate tables. Google sign-in only needs the new URL added (she does that herself). The real cost is ElevenLabs credits for new art and voices.
+- First step when she's ready: pick a name and a visual concept, then build a skeleton with 2–3 sample topics.
