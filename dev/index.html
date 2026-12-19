@@ -811,6 +811,15 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .hm-lamp{animation:hmflick 3s ease-in-out infinite}
 @keyframes hmflick{0%,100%{filter:brightness(1)}45%{filter:brightness(1.18)}55%{filter:brightness(.95)}}
 @media (prefers-reduced-motion:reduce){.hm-seal,.hm-lamp{animation:none}.hm-ndl{transition:none}}
+
+/* ===== torn map-paper headers (new look; Shiran picked option 2 instead of the brass bars) ===== */
+.qs-m2top,.jtop,.hm-top{background:none!important;box-shadow:none!important;isolation:isolate;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));padding-bottom:14px!important}
+.qs-m2top::before,.jtop::before,.hm-top::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 30%,rgba(255,255,255,.35),transparent 45%),radial-gradient(ellipse at 85% 70%,rgba(150,95,35,.22),transparent 50%),linear-gradient(90deg,rgba(130,80,25,.35),transparent 12%,transparent 88%,rgba(130,80,25,.35)),#ead6a6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V51.9 L400 51.9 L394 54.9 L388 53.8 L380 49.5 L370 49.3 L361 49.6 L355 52.8 L343 50.1 L336 54.6 L322 54.2 L314 57.8 L308 56.7 L301 50.3 L295 51.8 L282 50.6 L272 54.8 L264 53.9 L258 49.5 L251 55.1 L243 51.8 L232 53.1 L225 56.1 L213 51.2 L203 53.7 L190 55.6 L183 57.8 L177 52.8 L165 50.4 L155 49.4 L144 55.9 L134 56.9 L126 55.3 L116 54.2 L107 56.6 L93 53.3 L82 49.5 L71 54.8 L57 56.4 L50 52.5 L39 49.2 L29 50.5 L23 49.5 L12 50.2 L4 52.5 L0 53Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V51.9 L400 51.9 L394 54.9 L388 53.8 L380 49.5 L370 49.3 L361 49.6 L355 52.8 L343 50.1 L336 54.6 L322 54.2 L314 57.8 L308 56.7 L301 50.3 L295 51.8 L282 50.6 L272 54.8 L264 53.9 L258 49.5 L251 55.1 L243 51.8 L232 53.1 L225 56.1 L213 51.2 L203 53.7 L190 55.6 L183 57.8 L177 52.8 L165 50.4 L155 49.4 L144 55.9 L134 56.9 L126 55.3 L116 54.2 L107 56.6 L93 53.3 L82 49.5 L71 54.8 L57 56.4 L50 52.5 L39 49.2 L29 50.5 L23 49.5 L12 50.2 L4 52.5 L0 53Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.hm-top{position:relative;border-radius:0!important;margin:-10px -12px 0!important}
+.qs-m2top .qs-i2t,.qs-i2t,.jtop h1{color:#3b2a12!important;text-shadow:0 1px 0 rgba(255,245,215,.7)!important}
+.qs-m2st,.jtop-n,.hm-cnt{background:rgba(110,70,30,.14)!important;color:#3b2a12!important;box-shadow:inset 0 0 0 1px rgba(110,70,30,.35)}
+.qs-m2cap{color:#3b2a12!important}.qs-m2cap>span>i{background:rgba(110,70,30,.22)!important}
+.hm-top .hm-ib{color:#5c3d1e!important}
 </style>
 </head>
 <body>
