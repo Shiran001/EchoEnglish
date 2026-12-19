@@ -79,6 +79,8 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 **Headers (new look):** Shiran dislikes the brass bars. `.hm-top`, `.qs-m2top`, `.jtop` and every `subHead` (it returns `.jtop.jsub` in the new look, so all list/menu screens and travel.js get it) are drawn as a torn strip of old map paper (block "torn map-paper headers" at the end of the main `<style>`: parchment in `::before` clipped by an SVG torn-edge mask, drop-shadow on the element, dark ink text, parchment chips). Wherever these notes say "brass top bar" it now looks like this.
 
+**List/menu screens (new look):** `render` adds `body.nl` for the screens in `NLS` (games, store, settings, grammar, letters, stories, path, leaderboard, writing, shop, travel, admin): desk background, the `.wrap` page becomes a parchment sheet, and the colour variables are switched to parchment/ink (block "new look for list/menu screens" at the end of the main `<style>`), the same in light and dark mode.
+
 **Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app, and a reused `.qs-card` (memory cards) once broke the letter-learning card. Before adding a class, grep that the name is not already used.
 
 ## Testing
