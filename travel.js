@@ -293,7 +293,7 @@ function vPhoto(){
  const w=WD(l,tn.id),n=albCount(l.id);
  const opts=tn.opts.map(id=>{const x=WD(l,id),wr=tn.wrong.includes(id),hit=tn.shot&&id===tn.id,show=tn.hint>=2&&id===tn.id&&!tn.shot;
   return `<button class="trop${wr?' wr':''}${hit?' hit':''}${show?' show':''}" data-a="tr:snap" data-v="${id}" aria-label="${wr||hit?x.en+' · '+x.he:'תמונה לבחירה'}">${pic(id)}${wr||hit?`<span class="trlab"><b class="en">${x.en}</b> · ${x.he}</span>`:''}${hit?'<span class="frame"></span><span class="tick">✓</span>':''}</button>`}).join('');
- return head(`${l.flag} ${l.n} · מצלמים`,'games')+`<div class="wrap trw"><div class="trtop"><span>📷 ${n}/10</span>${tn.type==='rev'?'<span class="trrev">↻ חזרה</span>':''}</div>
+ return head(`${l.flag} ${l.n} · מצלמים`,'games')+`<div class="wrap trw">${A.nl&&A.nl()&&A.seaBar?A.seaBar(n,10):''}<div class="trtop"><span>📷 ${n}/10</span>${tn.type==='rev'?'<span class="trrev">↻ חזרה</span>':''}</div>
  <div class="trword"><small>צלמו את</small><b class="en">${w.en}</b>${spkSmall(w.en)}</div>
  ${tn.hint>=1&&!tn.shot?`<div class="trhint"><b class="en">${w.en}</b> · ${w.he}</div>`:''}
  <div class="trview"><span class="trvf tl"></span><span class="trvf tr"></span><span class="trvf bl"></span><span class="trvf br"></span><div class="trgrid g${tn.opts.length}">${opts}</div></div>
