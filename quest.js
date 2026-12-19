@@ -358,7 +358,7 @@ function vMap2(p){
   const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
   const gs=i?(A.SHIPAT||{})[i-1]:null;
   if(i)blocks.push(gs!=null?link(i).replace('class="qs-link"','class="qs-link sh"').replace('</svg>',`</svg><button class="qs-gship${(p.stk||{})[gs]?'':' gray'}" data-a="gship" data-v="${gs}" aria-label="ספינת דקדוק: ${A.esc(A.GRAM[gs].t)}">${ship()}</button>`):link(i));
-  blocks.push(`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${f?'<span class="qs-m2seal" aria-hidden="true">✓</span>':''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${land(I.c,i,f?'done':'')}${o?'':fog()+'<span class="qs-m2lock">🔒</span>'}</button>${c?`<span class="qs-m2boat">${A.shipImg?A.shipImg():''}</span><span class="qs-echo">${A.mascot(50,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'נעול'}</small></div></div>`);
+  blocks.push(`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${f?'<span class="qs-m2seal" aria-hidden="true">✓</span>':''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}">${land(I.c,i,f?'done':'')}${o?'':fog()+'<span class="qs-m2lock">🔒</span>'}</button>${c?`<span class="qs-echo">${A.mascot(50,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'נעול'}</small></div></div>`);
  });
  const all=fr>=L.length;
  blocks.push(link(0,1));
