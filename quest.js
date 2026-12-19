@@ -327,6 +327,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-m2cap .qs-bars{display:block;height:auto;margin:0;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
 .qs-m2capt .qs-bars{inset:-4% -6% -10%;background:repeating-linear-gradient(90deg,transparent 0 16%,#333 16% 20%,#888 20% 21.5%,transparent 21.5% 25%);box-shadow:inset 0 4px 0 #3a3a3a,inset 0 -4px 0 #3a3a3a}
 .qs-i2 .qs-node.chest>button.qs-st svg{width:110px;height:100px}
+.qs-i2 .wrap{display:flex;flex-direction:column}.qs-i2 .qs-path{order:1}.qs-i2 .qs-ib2{order:2;margin:14px 0 0}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
