@@ -321,7 +321,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-i2 .qs-dnode .qs-av:has(img) i{display:none}
 .qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{padding:11px}.qs-i2 .qs-dnode.cur>button.qs-st{padding:13px}
 .qs-i2 .qs-dnode .qs-av{background:#f3e2b5}
-.qs-i2 .qs-dnode .qs-av img{transform:scale(1.32);transform-origin:50% 30%;object-position:50% 8%}
+.qs-i2 .qs-dnode .qs-av img{object-fit:cover;object-position:50% 50%}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -361,6 +361,7 @@ const halfW=(ui,li)=>{const u=U()[ui],h=Math.ceil(u.words.length/2);return li===
 const chOf=(ui,li)=>(A.CHARS||[])[ui*2+li]||{n:'Friend',he:'חבר',d:'',e:'🙂'};
 const CHV='1'; /* bump when character pictures change */
 const chImg=(ui,li,cls)=>{const C=chOf(ui,li);return `<span class="qs-av ${cls||''}"><i>${C.e}</i><img src="${A.root}img/ch/${ui*2+li}-h.webp?v=${CHV}" alt="" onerror="this.remove()"></span>`};
+const chImgC=(ui,li)=>`<span class="qs-av"><img src="${A.root}img/ch/${ui*2+li}-c.webp?v=${CHV}" alt=""></span>`; /* centred head crop for the coin frame (new look) */
 const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];const S=USEQ(I.ui);return[S.filter(x=>p.done[ukey(x)]).length,S.length]};
 const core=(p,i)=>{const I=isl()[i];return I.k==='abc'?full(p,i):[0,1,2].every(li=>p.done[I.ui+'-'+li])};
 const full=(p,i)=>{const[a,b]=cnt(p,i);return a===b};
@@ -473,7 +474,7 @@ function vIsle(){
    if(x.k==='g'){const n=WG.filter(G=>p.done[wkey(ui,x.li,G.id)]).length;
     h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px">${tag}<div class="qs-quad" role="group" aria-label="משחקי מילים: 4 משחקים">${WG.map((G,gi)=>{const gd=!!p.done[wkey(ui,x.li,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:wg" data-v="${ui}:${x.li}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?'🗝️':A.IC.lock}</i></div><span class="qs-lab">משחקי מילים <small>${n}/4</small></span></div>`;return}
    if(x.k==='d'){const C=chOf(ui,x.li),o=o0||!!A.DEV;
-    h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
+    h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${nl?chImgC(ui,x.li):chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
    const id=key,lab=x.k==='v'?'מילים לשיחה':A.LABS[x.li];
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${x.k==='v'?'#7048e8':I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
   const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
