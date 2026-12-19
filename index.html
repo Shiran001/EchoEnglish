@@ -845,6 +845,9 @@ body.nl .ltop{color:#fff3d6}
 .ls2 .mb-hep .spk,.ls2 .parch .spk{background:url(img/btn/r-spk.webp?v=1) center/contain no-repeat!important;border:0!important;box-shadow:none!important}
 .ls2 .two .btn{font-size:16px}
 .ls2 .q p{color:#ead7ae}
+.hm-top .hm-cnt{flex:none;white-space:nowrap;padding:2px 6px 2px 3px!important;font-size:15px!important;min-width:0}.hm-top .hm-cnt .hm-ico{width:24px;height:24px}.hm-top .hm-cnt b{font-variant-numeric:tabular-nums}
+.hm-top{gap:5px!important}.hm-top .hm-ib{width:36px;min-width:0;padding:0}
+@media(max-width:390px){.hm-top .hm-cnt{font-size:13px!important;gap:2px}.hm-top .hm-cnt .hm-ico{width:20px;height:20px}.hm-top .hm-av{width:36px;height:36px}.hm-top .hm-ib{width:30px}}
 </style>
 </head>
 <body>
@@ -2891,7 +2894,7 @@ document.addEventListener('keydown',ev=>{
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='14';
-const QV='49';
+const QV='50';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();

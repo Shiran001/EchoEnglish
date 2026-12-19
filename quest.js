@@ -272,7 +272,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-m2dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:700;color:#7a6340}
 .qs-m2dots i{width:14px;height:14px;border-radius:50%;background:#d9c59a;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.qs-m2dots i.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a526 60%,#a8700f)}
 .qs-m2card .btn{width:100%}
-.qs-m2 .qs-sea{background:url(img/isl/sea.webp?v=1) center top/100% auto repeat-y;box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.55),inset 0 0 18px rgba(110,60,15,.35)}
+.qs-m2 .qs-sea{background:url(img/isl/sea.webp?v=2) center top/100% auto repeat-y;box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.55),inset 0 0 18px rgba(110,60,15,.35)}
 .qs-m2 .qs-sea::before{display:none}
 .qs-m2img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 4px rgba(40,60,60,.35))}
 .qs-m2 .qs-isl.lock .qs-m2img{filter:grayscale(.75) brightness(.92) drop-shadow(0 5px 4px rgba(40,60,60,.3))}
@@ -288,7 +288,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-ib2 h2{margin:0;font-size:21px}.qs-ib2 p{margin:3px 0 0;color:#7a6340;font-size:14px}
 .qs-ib2 .qs-prog{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;color:#3b2a12;background:#e0b553;border-radius:20px;padding:2px 12px}
 .qs-ib2 details{margin-top:6px}.qs-ib2 summary{font-weight:700;font-size:14px;cursor:pointer}
-.qs-i2 .qs-path{display:flex;flex-direction:column-reverse;padding:26px 0 22px;border-radius:8px;background:#c9b58e url(img/isl/land.webp?v=1) center top/100% auto repeat-y;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 26px rgba(110,60,15,.4),0 10px 24px rgba(0,0,0,.5)}
+.qs-i2 .qs-path{display:flex;flex-direction:column-reverse;padding:26px 0 22px;border-radius:8px;background:#c9b58e url(img/isl/land.webp?v=2) center top/100% auto repeat-y;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 26px rgba(110,60,15,.4),0 10px 24px rgba(0,0,0,.5)}
 .qs-i2 .qs-path .qs-deco{display:none}
 .qs-i2 .qs-conn svg{transform:scaleY(-1)}.qs-i2 .qs-conn path{stroke:#b3261e;stroke-dasharray:6 7;opacity:.85}
 .qs-i2 .qs-node>button.qs-st{width:90px;height:90px;border:0;border-radius:50%;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;box-shadow:none;color:#5c3d1e;text-shadow:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));animation:none}
@@ -403,7 +403,7 @@ const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidd
 /* footprints between stations (new island look): prints along the same curve, alternating left/right, pointing to the next station */
 const connF=(x1,x2)=>{const H=46,P=(t)=>{const u=1-t;return[u*u*u*x1+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x2,3*u*t*t*(H*.5)+3*u*u*t*(H*.5)+t*t*t*H]};let f='';
  [.14,.38,.62,.86].forEach((t,k)=>{const[a,b]=P(t),[c,d]=P(t+.02),ang=Math.atan2(d-b,c-a)*180/Math.PI-90,s=k%2?6:-6;
-  f+=`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${ang.toFixed(1)}) translate(${s} 0)"><ellipse cx="0" cy="0" rx="3.6" ry="5.6"/><ellipse cx="0" cy="7.4" rx="2.6" ry="2.4"/></g>`});
+  f+=`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${ang.toFixed(1)}) translate(${s} 0)"><ellipse cx="0" cy="0" rx="3.6" ry="5.6"/><ellipse cx="0" cy="-7.4" rx="2.6" ry="2.4"/></g>`});
  return `<div class="qs-conn qs-fp"><svg viewBox="-160 0 320 ${H}" aria-hidden="true"><g fill="#6b4422" opacity=".6">${f}</g></svg></div>`};
 
 /* ---------- views ---------- */
