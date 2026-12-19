@@ -704,6 +704,150 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .foot.wrong .fb::after{content:"✗";background:radial-gradient(circle at 35% 30%,#e8705e,#a52a1c 70%)}
 @keyframes seal{from{transform:scale(2.2) rotate(-25deg);opacity:0}}
 .foot.right .fb.okc{color:#1f6b4a}.foot.wrong .fb.badc{color:#a52a1c}.foot.right .fb .ans2,.foot.wrong .fb .ans2{color:#3b2a1a}
+
+/* ===== AI-painted buttons (img/btn, cut from Shiran's approved sheet; 9-slice: the ends keep their rivets, the middle stretches) ===== */
+.btn{border-style:solid;border-color:transparent;border-width:0 34px;border-image:url(img/btn/wood.webp?v=1) 0 80 fill/0 34px stretch;background:none;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.28));color:#fff6e0;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none;border-image-source:url(img/btn/wood-p.webp?v=1)}
+.btn.sun{border-image-source:url(img/btn/sun.webp?v=1);background:none;border-color:transparent;color:#3d2400;text-shadow:0 1px 0 rgba(255,240,190,.75)}
+.btn.sun:active:not(:disabled){border-image-source:url(img/btn/sun-p.webp?v=1)}
+.btn.ok,.btn.ok:active:not(:disabled){border-image-source:url(img/btn/ok.webp?v=1);background:none;border-color:transparent;color:#fff}
+.btn.bad,.btn.bad:active:not(:disabled){border-image-source:url(img/btn/bad.webp?v=1);background:none;border-color:transparent;color:#fff}
+.btn.ghost,.btn.ghost:active:not(:disabled){border-style:solid;border-color:transparent;border-width:0 34px;border-image:url(img/btn/navy.webp?v=1) 0 80 fill/0 34px stretch;background:none;color:#ffe08a;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:none}
+.btn:disabled,.btn.sun:disabled,.btn.ghost:disabled{border-image-source:url(img/btn/off.webp?v=1);background:none;color:#eceae4;filter:none;opacity:.85}
+.two .btn,.two .btn.ghost{border-width:0 24px;border-image-width:0 24px;padding:0 2px;white-space:nowrap}
+.btn.ggl{border:2px solid #dadce0;border-image:none;background:#fff;color:#1f1f1f;text-shadow:none;filter:none;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.gst-tag{border-style:solid;border-color:transparent;border-width:0 14px 0 36px;border-image:url(img/btn/tag.webp?v=1) 0 30 0 80 fill/0 14px 0 36px stretch;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));padding:14px 8px}
+.gst-tag::before{display:none}
+.gst-tag.sel{background:none;border-image-source:url(img/btn/tag-sel.webp?v=1)}
+.gs-play{background:url(img/btn/r-play.webp?v=1) center/contain no-repeat}.gs-play svg{opacity:0}
+.gs-play.gs-prev{background-image:url(img/btn/r-back.webp?v=1)}
+
+/* ===== AI lessons: new lesson look (body/.ls2 wrapper when useHome2(); prefix ls-) ===== */
+.ls2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y}
+.ls-top{padding:10px 14px 4px;gap:8px}
+.ls-x{width:42px;height:42px;flex:none;background:url(img/btn/r-x.webp?v=1) center/contain no-repeat;border-radius:50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.ls-x:active{transform:scale(.92)}
+.ls-st{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
+.ls-st .stat{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 6px;border-radius:12px;background:rgba(30,18,6,.55);box-shadow:inset 0 0 0 1.5px #c99a52;color:#fff3d6;font-weight:800;font-size:15px;white-space:nowrap}
+.ls-ic{width:24px;height:24px;object-fit:contain}
+.ls-sea{position:relative;max-width:528px;height:58px;margin:4px auto 6px;width:calc(100% - 32px);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse 14px 4px at 30% 70%,rgba(255,255,255,.22) 50%,transparent 52%) 0 0/46px 22px,radial-gradient(ellipse 10px 3px at 70% 30%,rgba(255,255,255,.16) 50%,transparent 52%) 0 0/38px 18px,linear-gradient(#5cc6c9,#2a8fa6);box-shadow:inset 0 0 0 2.5px #c99a52,inset 0 0 0 5px #4a3113,inset 0 -8px 14px rgba(0,40,60,.25),0 4px 10px rgba(0,0,0,.35)}
+.ls-line{position:absolute;top:38px;right:18px;left:52px;border-top:2.5px dashed rgba(255,226,140,.9)}
+.ls-b{position:absolute;top:33px;right:calc(18px + var(--x)*(100% - 70px));width:11px;height:11px;margin-right:-5.5px;border-radius:50%;background:#d8ecee;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.3)}
+.ls-b.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#f0b429 55%,#b7791f);box-shadow:0 0 6px rgba(255,214,90,.8)}
+.ls-b.cur{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 10px #fff}
+.ls-isle{position:absolute;left:4px;top:12px;width:48px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.ls-isle svg{width:100%;height:100%}
+.ls-ship{position:absolute;top:0;height:44px;width:auto;right:calc(18px + var(--p)*(100% - 70px));margin-right:-21px;filter:drop-shadow(0 3px 2px rgba(0,30,50,.35));animation:lsBob 2.6s ease-in-out infinite}
+.ls-ship.sail{animation:lsSail .9s cubic-bezier(.4,.1,.3,1) both,lsBob 2.6s ease-in-out .9s infinite}
+@keyframes lsBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(2px) rotate(1.5deg)}}
+@keyframes lsSail{from{right:calc(18px + var(--p0)*(100% - 70px))}to{right:calc(18px + var(--p)*(100% - 70px))}}
+@media(prefers-reduced-motion:reduce){.ls-ship,.ls-ship.sail{animation:none}}
+.ls2 .q h3{color:#fff3d6;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+.ls2 .bub{background:#f6e7c1;color:#3b2a12;border:0;border-radius:14px;box-shadow:inset 0 0 18px rgba(138,90,43,.35),0 5px 12px rgba(0,0,0,.35)}
+.ls2 .bub .pron,.ls2 .bub .en{color:#3b2a12}
+.ls2 .face{background:#f6e7c1;color:#3b2a12;border:0;box-shadow:inset 0 0 26px rgba(138,90,43,.4),0 8px 18px rgba(0,0,0,.4)}
+.ls2 .face .pron,.ls2 .face .hint{color:#7a6340}.ls2 .face .he,.ls2 .face .en,.ls2 .face .big{color:#3b2a12}
+.ls2 .skipa{color:#ffe08a}
+.ls2 .opts{gap:12px 10px}
+.ls2 .opt{border-style:solid;border-color:transparent;border-width:9px 20px;border-radius:0;border-image:url(img/btn/parch.webp?v=1) 26 56 fill/9px 20px stretch;background:none;box-shadow:none;padding:8px 0 4px;min-height:74px;color:#3b2a12;text-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.38));transition:transform .12s,filter .12s}
+.ls2 .opt .pron{color:#7a6340}
+.ls2 .opt.sel,.ls2 .opt.sel:active{background:none;box-shadow:none;color:#5a3200;transform:translateY(-3px);filter:drop-shadow(0 0 1.5px #f0b429) drop-shadow(0 0 1.5px #f0b429) drop-shadow(0 0 8px rgba(255,200,60,.9))}
+.ls2 .opt.good{background:none;color:#1f6b4a;filter:drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 8px rgba(60,200,120,.8))}
+.ls2 .opt.badx,.ls2 .opt.no{background:none;color:#a52a1c;filter:drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 8px rgba(230,70,60,.8))}
+.ls2 .opt.m{opacity:.4}
+
+.ls2 .foot:not(.right):not(.wrong){background:linear-gradient(rgba(30,18,6,0),rgba(30,18,6,.75) 40%);border-top:0}
+.ls2 .spk{background:url(img/btn/r-spk.webp?v=1) center/contain no-repeat;border-radius:50%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.ls2 .spk svg{opacity:0}
+.ls2 .lis .spk{width:104px;height:104px;border-radius:50%;box-shadow:none;background-color:transparent}
+.ls2 .slow{border:0;border-radius:12px;background:#6d4520;color:#fff3d6;box-shadow:inset 0 0 0 1.5px #c99a52,0 2px 4px rgba(0,0,0,.3)}
+.ls2 .bub .slow,.ls2 .face .slow{background:#8a5a2b}
+.ls2 .q:has(~.foot.wrong) .opt.sel{color:#a52a1c;filter:drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 8px rgba(230,70,60,.8))}
+.ls2 .q:has(~.foot.right) .opt.sel{color:#1f6b4a;filter:drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 8px rgba(60,200,120,.8))}
+.jn2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;padding-bottom:30px}
+.jtop{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto;padding:8px 12px;background:linear-gradient(#6b4a22,#4a3113);box-shadow:inset 0 -2px 0 #c99a52,0 4px 10px rgba(0,0,0,.35)}
+.jtop h1{flex:1;margin:0;text-align:center;color:#fff3d6;font:700 30px 'Amatic SC',Rubik,system-ui,sans-serif;letter-spacing:.5px;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.jtop-x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:url(img/btn/r-x.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.jtop-n{flex:none;min-width:40px;text-align:center;padding:3px 10px;border-radius:10px;background:rgba(255,236,200,.14);color:#ffe08a;font:800 15px Rubik,system-ui,sans-serif}
+/* ===== AI home: the captain's desk (vHub2, prefix hm-) ===== */
+.hm{min-height:100vh;padding:10px 12px 40px;box-sizing:border-box;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.hm-i{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.hm-top{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:linear-gradient(#6b4a22,#4a3113);box-shadow:inset 0 0 0 2px #c99a52,inset 0 0 0 4px #3a2410,0 4px 10px rgba(0,0,0,.35)}
+.hm-av{width:42px;height:42px;flex:none;border:3px solid #e2b35a;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.hm-cnt{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border:0;border-radius:10px;background:rgba(255,236,200,.14);color:#fff3d6;font:800 17px Rubik,system-ui,sans-serif;cursor:pointer}
+.hm-ico{width:30px;height:30px;object-fit:contain}
+.hm-ib{color:#ffe08a}
+.hm-row{display:flex;gap:10px;align-items:stretch}
+.hm-log{flex:1;min-width:0}
+.hm-log .daily{margin:0;background:#f6e7c1;color:#3b2a12;border-radius:6px 14px 14px 6px;box-shadow:inset 6px 0 0 #6d4520,inset 0 0 18px rgba(138,90,43,.35),0 5px 12px rgba(0,0,0,.35);border:0}
+.hm-log .daily small,.hm-log .daily .dn{color:#7a6340}
+.hm-log .ds{background:#fff8e6;color:#3b2a12;border-color:#d9bf86;box-shadow:0 2px 6px rgba(109,69,32,.25)}.hm-log .ds .den,.hm-log .ds .dw{color:#1f3a6b}.hm-log .ds .dn,.hm-log .ds .dpr{color:#7a6340}
+.hm-log .dmini{background:#f6e7c1;color:#3b2a12;border-radius:12px}
+.hm-goal{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 10px;border-radius:14px;background:rgba(20,12,4,.45);box-shadow:inset 0 0 0 1px rgba(201,154,82,.5)}
+.hm-gtx{flex:1;display:flex;flex-direction:column;gap:5px;color:#fff3d6}.hm-gtx b{font-size:16px}.hm-gtx small{color:#e9d6ac;font-size:13px}
+.hm-gbar{display:block;height:10px;border-radius:6px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(201,154,82,.6);overflow:hidden}.hm-gbar i{display:block;height:100%;background:linear-gradient(90deg,#2f9d72,#5fd3a2)}
+.hm-cmp{position:relative;flex:none;width:58px;aspect-ratio:248/300}
+.hm-cmpb{width:100%;height:100%;object-fit:contain}
+.hm-ring{position:absolute;left:50%;top:58.7%;width:84%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(#3fb98b calc(var(--p)*360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%,#000 69%,transparent 71%);mask:radial-gradient(circle,transparent 60%,#000 62%,#000 69%,transparent 71%);opacity:.9}
+.hm-ndl{position:absolute;left:50%;top:58.7%;height:52%;width:auto;transform:translate(-50%,-50%) rotate(calc(var(--p)*360deg));transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
+.hm-plate-x{min-width:70px;padding:4px 8px;text-align:center;border-radius:8px;background:linear-gradient(#ffe9a8,#e8b13a 60%,#b98113);color:#3d2400;font:800 14px Rubik,system-ui,sans-serif;box-shadow:inset 0 0 0 1px #7a5200,0 2px 4px rgba(0,0,0,.35)}
+.hm-map{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.hm-mapbg{width:100%;border-radius:10px}
+.hm-seal{position:absolute;left:50%;top:44%;width:26%;transform:translate(-50%,-50%);animation:hmseal 2.6s ease-in-out infinite}
+@keyframes hmseal{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.hm-cap{position:absolute;left:8%;right:8%;bottom:7%;display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(59,42,18,.82);color:#fff3d6;text-align:center}
+.hm-cap small{font-size:13px;color:#ffe08a}.hm-cap b{font-size:17px}
+.hm-echo{position:absolute;right:-4px;top:-26px}
+.hm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hm-tile{position:relative;aspect-ratio:1/1.12;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff3d6;font-family:Rubik,system-ui,sans-serif}
+.hm-tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.hm-tobj{position:relative;width:62%;margin-bottom:auto;margin-top:14%;transition:transform .2s}
+.hm-tile:active .hm-tobj{transform:scale(.94)}
+.hm-tile b{position:relative;font-size:14px;margin-bottom:12%;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.hm-tile small{position:absolute;top:6%;inset-inline-end:8%;font-size:11px;color:#ffe08a;font-weight:700}
+.hm-more{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm-more .btn{margin:0;font-size:15px;white-space:nowrap;border-width:0 24px;border-image-width:0 24px;padding:0 2px;display:flex;align-items:center;justify-content:center;gap:6px}
+.hm-bi{width:28px;height:28px;object-fit:contain}
+.hm-lamp{animation:hmflick 3s ease-in-out infinite}
+@keyframes hmflick{0%,100%{filter:brightness(1)}45%{filter:brightness(1.18)}55%{filter:brightness(.95)}}
+@media (prefers-reduced-motion:reduce){.hm-seal,.hm-lamp{animation:none}.hm-ndl{transition:none}}
+
+/* ===== torn map-paper headers (new look; Shiran picked option 2 instead of the brass bars) ===== */
+.qs-m2top,.jtop,.hm-top{background:none!important;box-shadow:none!important;isolation:isolate;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));padding-bottom:14px!important}
+.qs-m2top::before,.jtop::before,.hm-top::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 30%,rgba(255,255,255,.35),transparent 45%),radial-gradient(ellipse at 85% 70%,rgba(150,95,35,.22),transparent 50%),linear-gradient(90deg,rgba(130,80,25,.35),transparent 12%,transparent 88%,rgba(130,80,25,.35)),#ead6a6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V51.9 L400 51.9 L394 54.9 L388 53.8 L380 49.5 L370 49.3 L361 49.6 L355 52.8 L343 50.1 L336 54.6 L322 54.2 L314 57.8 L308 56.7 L301 50.3 L295 51.8 L282 50.6 L272 54.8 L264 53.9 L258 49.5 L251 55.1 L243 51.8 L232 53.1 L225 56.1 L213 51.2 L203 53.7 L190 55.6 L183 57.8 L177 52.8 L165 50.4 L155 49.4 L144 55.9 L134 56.9 L126 55.3 L116 54.2 L107 56.6 L93 53.3 L82 49.5 L71 54.8 L57 56.4 L50 52.5 L39 49.2 L29 50.5 L23 49.5 L12 50.2 L4 52.5 L0 53Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V51.9 L400 51.9 L394 54.9 L388 53.8 L380 49.5 L370 49.3 L361 49.6 L355 52.8 L343 50.1 L336 54.6 L322 54.2 L314 57.8 L308 56.7 L301 50.3 L295 51.8 L282 50.6 L272 54.8 L264 53.9 L258 49.5 L251 55.1 L243 51.8 L232 53.1 L225 56.1 L213 51.2 L203 53.7 L190 55.6 L183 57.8 L177 52.8 L165 50.4 L155 49.4 L144 55.9 L134 56.9 L126 55.3 L116 54.2 L107 56.6 L93 53.3 L82 49.5 L71 54.8 L57 56.4 L50 52.5 L39 49.2 L29 50.5 L23 49.5 L12 50.2 L4 52.5 L0 53Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.hm-top{position:relative;border-radius:0!important;margin:-10px -12px 0!important}
+.qs-m2top .qs-i2t,.qs-i2t,.jtop h1{color:#3b2a12!important;text-shadow:0 1px 0 rgba(255,245,215,.7)!important}
+.qs-m2st,.jtop-n,.hm-cnt{background:rgba(110,70,30,.14)!important;color:#3b2a12!important;box-shadow:inset 0 0 0 1px rgba(110,70,30,.35)}
+.qs-m2cap{color:#3b2a12!important}.qs-m2cap>span>i{background:rgba(110,70,30,.22)!important}
+.hm-top .hm-ib{color:#5c3d1e!important}
+.jsub{margin-bottom:6px}.jsub h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.jsub .stat,.jsub .ib{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:10px;background:rgba(110,70,30,.14)!important;color:#3b2a12!important;box-shadow:inset 0 0 0 1px rgba(110,70,30,.35);font-weight:800}
+.jsub .stat svg,.jsub .ib svg{width:20px;height:20px}
+
+/* ===== new look for list/menu screens (body.nl): desk background, the page is a parchment sheet, cards are lighter parchment ===== */
+body.nl{--bg:#f3e2b5;--card:#fbf1d6;--ink:#3b2a12;--mute:#7a6340;--line:#d9bf86;--selBg:#f0d99a;--lock:#e3d3ad;--okBg:#d8ecc8;--badBg:#f6d3c8;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;color:#3b2a12}
+body.nl .wrap{background:#ecd9aa radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.35),transparent 40%);border-radius:6px;box-shadow:inset 0 0 0 1.5px #b8925a,inset 0 0 28px rgba(120,70,20,.35),0 10px 24px rgba(0,0,0,.5);margin:10px auto 30px;width:calc(100% - 24px);box-sizing:border-box;padding-top:14px;padding-bottom:22px}
+body.nl .wrap :is(.card,.pcard,.unit,.gcard,.scard,.set,.tog,.item,.row,.lbrow,.lb-row,.gm,.gl,.st,.dcard){box-shadow:0 2px 6px rgba(110,70,30,.18)}
+body.nl input,body.nl select,body.nl textarea{background:#fff8e6;color:#3b2a12;border-color:#d9bf86}
+body.nl .note{color:#7a6340}
+
+/* new look: pop-ups and notes on parchment */
+body.nlx .modal{background:rgba(25,14,4,.6)}
+body.nlx .modal .box{background:#f3e2b5 radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.4),transparent 45%);color:#3b2a12;border-radius:10px;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 30px rgba(120,70,20,.35),0 14px 30px rgba(0,0,0,.55);--card:#fbf1d6;--ink:#3b2a12;--mute:#7a6340;--line:#d9bf86;--bg:#f3e2b5;--selBg:#f0d99a;--lock:#e3d3ad}
+body.nlx .modal p,body.nlx .modal small{color:#7a6340}
+body.nlx .toast{background:#f3e2b5;color:#3b2a12;border:0;border-radius:10px;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 22px rgba(120,70,20,.35),0 10px 24px rgba(0,0,0,.5)}
+body.nlx .toast span{color:#5c4528}
+body.nlx .tnote{background:#3b2a12;color:#fff3d6;box-shadow:inset 0 0 0 1.5px #c99a52,0 8px 20px rgba(0,0,0,.45)}
+body.nl .ltop .x{color:#fff3d6}
+body.nl .ltop{color:#fff3d6}
+.sp2 .ltop{color:#fff3d6}.sp2 .bar{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1.5px #c99a52}.sp2 .bar i{background:linear-gradient(90deg,#f5d36b,#d99a1e)}
+.sp2 .secs,.sp2 .score,.sp2 .sphead{color:#fff3d6;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.sp2 .card,.sp2 .spq,.sp2 .prompt{background:#f6e7c1;color:#3b2a12;border:0;box-shadow:inset 0 0 22px rgba(138,90,43,.4),0 6px 14px rgba(0,0,0,.4)}
+.ls2 .mb-hep .spk,.ls2 .parch .spk{background:url(img/btn/r-spk.webp?v=1) center/contain no-repeat!important;border:0!important;box-shadow:none!important}
+.ls2 .two .btn{font-size:16px}
+.ls2 .q p{color:#ead7ae}
+.hm-top .hm-cnt{flex:none;white-space:nowrap;padding:2px 6px 2px 3px!important;font-size:15px!important;min-width:0}.hm-top .hm-cnt .hm-ico{width:24px;height:24px}.hm-top .hm-cnt b{font-variant-numeric:tabular-nums}
+.hm-top{gap:5px!important}.hm-top .hm-ib{width:36px;min-width:0;padding:0}
+@media(max-width:390px){.hm-top .hm-cnt{font-size:13px!important;gap:2px}.hm-top .hm-cnt .hm-ico{width:20px;height:20px}.hm-top .hm-av{width:36px;height:36px}.hm-top .hm-ib{width:30px}}
 </style>
 </head>
 <body>
@@ -1236,7 +1380,7 @@ function buildAbc(i){
    an animated scene (b), then themed games (q). Audio in audio/gram/N/.
    Text markup: {s:..} who (blue), {v:..} verb (orange), {o:..} object (green), {d:..} describing word (purple).
    Scene lines: [who, text, hebrew, audio, [targets], flags] — 'x' flag = Kiwi's mixed-up sentence. Targets may include 'ship'. */
-const GCAST={e:{n:'אקו'},k:{n:'קיווי',img:'img/ch/0.webp'},r:{n:'רובי',img:'img/ch/ruby.webp'},s:{n:'סם',img:'img/ch/1.webp'},t:{n:'סבא טום',img:'img/ch/2.webp'},l:{n:'לילי',img:'img/ch/3.webp'},o:{n:'רוזה',img:'img/ch/4.webp'},x:{n:'מקס',img:'img/ch/5.webp'},v:{n:'ליאו',img:'img/ch/6.webp'},n:{n:'נורה',img:'img/ch/7.webp'},b:{n:'בן',img:'img/ch/8.webp'},m:{n:'סבתא מיי',img:'img/ch/9.webp'},c:{n:'קוקו',img:'img/ch/10.webp'},y:{n:'בילי',img:'img/ch/11.webp'}};
+const GCAST={e:{n:'אקו'},k:{n:'קיווי',img:'img/ch/0.webp?v=2'},r:{n:'רובי',img:'img/ch/ruby.webp'},s:{n:'סם',img:'img/ch/1.webp?v=2'},t:{n:'סבא טום',img:'img/ch/2.webp?v=2'},l:{n:'לילי',img:'img/ch/3.webp?v=2'},o:{n:'רוזה',img:'img/ch/4.webp?v=2'},x:{n:'מקס',img:'img/ch/5.webp?v=2'},v:{n:'ליאו',img:'img/ch/6.webp?v=2'},n:{n:'נורה',img:'img/ch/7.webp?v=2'},b:{n:'בן',img:'img/ch/8.webp?v=2'},m:{n:'סבתא מיי',img:'img/ch/9.webp?v=2'},c:{n:'קוקו',img:'img/ch/10.webp?v=2'},y:{n:'בילי',img:'img/ch/11.webp?v=2'}};
 const GSC={0:{
  a:[{show:'book',mood:'wow',he:'מצאתי ביומן של הקפטן דף מוזר! כתוב פה I am, he is, they are… למה זה משתנה?',au:'intro'},
   {show:'page',n:1,au:'x1'},{show:'page',n:2,au:'x2'},{show:'page',n:3,au:'x3'},
@@ -1827,14 +1971,15 @@ function admMore(p){
 const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=2" alt="" width="130" height="130" draggable="false">`;
 function vJournal(){
  const p=P(),st=p.stk||{};
- let h=subHead('ספר המסע','qmap')+`<div class="wrap"><div class="jsheet"><div class="jpaper"><div class="jgrid">`;
+ const nl=useHome2(),nGot=GRAM.filter((_,k)=>st[k]).length;
+ let h=(nl?`<div class="jn2"><div class="jtop"><button class="jtop-x" data-a="go" data-v="qmap" aria-label="חזרה למפה"></button><h1>ספר המסע</h1><span class="jtop-n" title="ציורים שנאספו">${nGot}/${GRAM.length}</span></div>`:subHead('ספר המסע','qmap'))+`<div class="wrap"><div class="jsheet"><div class="jpaper"><div class="jgrid">`;
  GRAM.forEach((g,i)=>{const got=!!st[i];
   h+=`<button class="jcell${V.jopen===i?' op':''}" data-a="jopen" data-v="${i}" aria-label="${esc(g.t)}${got?'':' (עוד לא נאסף)'}" aria-expanded="${V.jopen===i}">${jDoodle(JSYM[i],got)}</button>`});
  h+='</div></div></div>';
  const i=V.jopen;
  if(i!=null&&GRAM[i]){const g=GRAM[i],got=!!st[i];
   h+=`<div class="jpages jopen">${shipImg(null,got?'':'gray')}<h3>${esc(g.t)}</h3><small>${esc(g.d)}</small><button class="btn ${got?'ghost':'sun'}" data-a="gship" data-v="${i}">${got?'להפליג שוב':'להפליג לשיעור'}</button>${DEVBUILD?`<button class="btn ghost" data-a="devstk" data-v="${i}">🧪 לראות את ההנפשה</button>`:''}</div>`}
- return h+'</div>';
+ return h+'</div>'+(nl?'</div>':'');
 }
 
 function vAdmin(){
@@ -1929,7 +2074,7 @@ function vShop(){
  const head=subHead(`קניות בסופר · רמה ${c.L}`,'shopl');
  if(c.stage==='cards'){
   const x=shopP(c.cards[c.ci]);
-  return head+`<div class="wrap shw"><div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div><h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
+  return head+`<div class="wrap shw">${useHome2()?seaBar(c.ci,c.cards.length):`<div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div>`}<h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
   <div class="flip${c.flip?' on':''}" data-a="shflip" role="button" tabindex="0" aria-label="הפכו את הכרטיס כדי לראות את המוצר"><div class="face front"><div class="big en">${esc(x.en)}</div><div class="row2">${spkB(x.en)}${slowB(x.en)}</div><div class="hint">הקישו על הכרטיס כדי לראות את המוצר</div></div><div class="face back"><div class="emo" style="font-size:110px">${x.e}</div><div class="big en" style="font-size:34px">${esc(x.en)}</div><div class="pron">${esc(x.he)}</div></div></div>
   <div class="shfoot">${c.flip?`<button class="btn sun" data-a="shnext">${c.ci<4?'לקלף הבא':'לקניות! 🛒'}</button>`:`<button class="btn sun" data-a="shflip">הפכו את הכרטיס</button>`}<button class="lnk" data-a="shskip">כבר מכיר/ה את המילים · ישר לקניות</button></div></div>`;
  }
@@ -2100,7 +2245,7 @@ function vProfiles(){
 }
 const bal=p=>(p.xp||0)-(p.spent||0); /* points to spend = earned − spent */
 const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${bal(p)}</span><span class="stat" title="גלגלי הצלה">${IC.heart}${p.hearts}</span>`;
-const subHead=(t,back,extra='')=>`<div class="sub"><div class="tin"><button class="ib" data-a="go" data-v="${back}" aria-label="חזרה">${IC.back}</button><h1>${t}</h1>${extra}</div></div>`;
+const subHead=(t,back,extra='')=>useHome2()?`<div class="jtop jsub"><button class="jtop-x" data-a="go" data-v="${back}" aria-label="חזרה"></button><h1>${t}</h1>${extra}</div>`:`<div class="sub"><div class="tin"><button class="ib" data-a="go" data-v="${back}" aria-label="חזרה">${IC.back}</button><h1>${t}</h1>${extra}</div></div>`;
 const cntDone=(p,pre,n)=>{let c=0;for(let i=0;i<n;i++)if(p.done[pre+i])c++;return c};
 function vHub(){
  const p=P();refill(p);save();
@@ -2113,6 +2258,38 @@ function vHub(){
  h+=`<div class="hub">${T('qmap','#0369a1','🗺️','מפת המטמון',`${pathN}/${LESSONS.length} · הצילו את הקפטן`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
  h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר גלגל הצלה`:'מחזיר גלגל הצלה אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button><button class="lbfab" data-a="lbopen" aria-label="טבלת המובילים" title="טבלת המובילים">🏆</button></div>`;
  return h;
+}
+/* ===== new home screen: the captain's desk (rollback: set HOME2DEF=false, or the settings toggle "העיצוב החדש"; it also switches the lesson screens, see seaTop) =====
+   Art in img/home/ (cut from Shiran's approved AI sheet), CSS prefix hm- ("AI home" block at the end of the main <style>). The classic vHub stays untouched. */
+const HOME2DEF=true;          /* default design: the new look (released echo-v22); rollback = false, or each user can switch in settings */
+const HOME2TOG=true;          /* show the classic/new switch in settings */
+const HMV='1';
+const useHome2=()=>S.home?S.home==='new':HOME2DEF;
+/* new lesson look (same switch as the new home): the top progress bar becomes a ship sailing buoy to buoy toward an island; CSS block "AI lessons" (prefix ls-) */
+const ISLE='<svg viewBox="0 0 48 34" aria-hidden="true"><ellipse cx="24" cy="28" rx="22" ry="6" fill="#e9c77f"/><ellipse cx="24" cy="26.5" rx="17" ry="4.2" fill="#f4dca0"/><path d="M22 26 q1-10 5-17" stroke="#7a4a1f" stroke-width="2.4" fill="none"/><path d="M27 9 q-8-3-13 2 q6-1 13-2zM27 9 q8-4 13 1 q-7-1-13-1zM27 9 q-3 7-9 9 q4-5 9-9zM27 9 q5 6 4 11 q-1-6-4-11z" fill="#3f9b4a"/><path d="M30 22l5 5M35 22l-5 5" stroke="#d63031" stroke-width="2.4" stroke-linecap="round"/></svg>';
+/* the same ship progress strip for games and other step-by-step screens (new look only) */
+const seaHead=(quit,i,n,extra='')=>`<div class="ltop ls-top"><button class="x ls-x" data-a="${quit}" aria-label="יציאה"></button><div class="ls-st">${extra}</div></div>${seaBar(i,n)}`;
+let seaLast=null;
+function seaBar(i,n,enter){const at=k=>((k+.5)/n).toFixed(4);if(!enter&&seaLast&&seaLast.n===n&&seaLast.i===i-1)enter=true;seaLast={i,n};let d='';for(let k=0;k<n;k++)d+=`<i class="ls-b${k<i?' on':k===i?' cur':''}" style="--x:${at(k)}"></i>`;
+ return `<div class="ls-sea" role="progressbar" aria-label="ההתקדמות בשיעור" aria-valuenow="${Math.round(i/n*100)}" aria-valuemin="0" aria-valuemax="100"><span class="ls-line"></span>${d}<span class="ls-isle">${ISLE}</span><img class="ls-ship${enter&&i>0?' sail':''}" src="img/ship.webp?v=1" alt="" style="--p:${at(Math.min(i,n-1))};--p0:${at(Math.max(0,i-1))}"></div>`}
+const hmImg=(n,c='',alt='')=>`<img class="hm-i ${c}" src="img/home/${n}.webp?v=${HMV}" alt="${alt}" draggable="false">`;
+function vHub2(){
+ const p=P();refill(p);save();
+ const nx=LESSONS.find(id=>!p.done[id]),tx=todayXp(p),pct=Math.min(1,tx/GOAL),pathN=LESSONS.filter(id=>p.done[id]).length;
+ const seenN=Object.keys(p.seen).length,weakN=Object.values(p.weak).filter(n=>n>0).length;
+ let h=`<div class="hm"><div class="hm-top"><button class="av hm-av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button>
+ <button class="hm-cnt" data-a="streak" aria-label="רצף של ${streakNow(p)} ימים">${hmImg('lantern','hm-ico hm-lamp')}<b>${streakNow(p)}</b></button>
+ <span class="hm-cnt" title="גלגלי הצלה">${hmImg('buoy','hm-ico')}<b>${p.hearts}</b></span>
+ <span class="hm-cnt" title="נקודות">${hmImg('coins','hm-ico')}<b>${bal(p)}</b></span>
+ <span class="sp"></span><button class="ib hm-ib" data-a="lbopen" aria-label="טבלת המובילים">🏆</button><button class="ib hm-ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div>
+ <div class="hm-goal" role="img" aria-label="היעד היומי: ${Math.min(tx,GOAL)} מתוך ${GOAL} נקודות"><div class="hm-cmp" style="--p:${pct}">${hmImg('compass','hm-cmpb')}<i class="hm-ring"></i>${hmImg('needle','hm-ndl')}</div><div class="hm-gtx"><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span class="hm-gbar"><i style="width:${Math.round(pct*100)}%"></i></span><small>${Math.min(tx,GOAL)}/${GOAL} נקודות</small></div></div>`;
+ const nxt=nx?(()=>{const[ui,li]=nx.split('-').map(Number);return `${UNITS[ui].t} · ${LABS[li]}`})():'כל המסע הושלם!';
+ h+=`<button class="hm-map" data-a="${nx?'startnext':'go'}" ${nx?'':'data-v="qmap"'}>${hmImg('map','hm-mapbg')}<span class="hm-seal">${hmImg('seal')}</span><span class="hm-cap"><small>${pathN?'ממשיכים במסע':'המסע מתחיל כאן'}</small><b>${nxt}</b></span><span class="hm-echo">${mascot(58)}</span></button>`;
+ const t=(sc,img,lab,sub)=>`<button class="hm-tile" data-a="go" data-v="${sc}">${hmImg('tile','hm-tbg')}${hmImg(img,'hm-tobj')}<b>${lab}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+ h+=`<div class="hm-tiles">${t('abc','abc','אותיות')}${t('qmap','spyglass','המפה',`${pathN}/${LESSONS.length}`)}${t('games','dice','משחקים')}${t('store','chest','חנות')}</div>`;
+ h+=`<div class="hm-more"><button class="btn" data-a="go" data-v="gram">${hmImg('ship','hm-bi')}דקדוק</button><button class="btn" data-a="go" data-v="stories">${IC.book} סיפורים</button><button class="btn ghost" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop} ${weakN?`חזרה (${weakN})`:'חזרה'}</button><button class="btn ghost" data-a="speed">${IC.bolt} 60 שניות</button></div>`;
+ h+=`<div class="hm-log">${vDaily(p)}</div>`;
+ return h+`</div>`;
 }
 function vPath(){
  const p=P();refill(p);save();
@@ -2134,7 +2311,7 @@ function vPath(){
 }
 function vSettings(){
  const p=P();
- return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
+ return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button>${HOME2TOG?`<button class="tog" data-a="thome" aria-pressed="${useHome2()}">העיצוב החדש (בית + שיעורים): <b>${useHome2()?'חדש (שולחן הקפטן)':'קלאסי'}</b></button>`:''}<button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
 function vAbc(){
  const p=P();
@@ -2250,7 +2427,7 @@ function vWrite(){
  const foot=x.stage===0?`<button class="btn sun" data-a="wrgo">✍️ ננסה לכתוב</button><button class="btn ghost" data-a="wrwatch">▶ לראות שוב</button>`
   :x.k>=S.length?`<div class="wrdone">✓ כל הכבוד!</div><button class="btn sun" data-a="wrnext">${x.stage===1?'עכשיו לבד ←':x.i<x.list.length-1?'לאות הבאה ←':'סיום'}</button>`
   :`<div class="two eq"><button class="btn ghost" data-a="wrclear">↺ מההתחלה</button><button class="btn ghost" data-a="wrhint">💡 להראות שוב</button></div>`;
- return `<div class="ltop"><button class="x" data-a="wrquit" aria-label="יציאה מתרגול הכתיבה">${IC.close}</button><div class="wrdots">${dots}</div></div>
+ return (useHome2()?seaHead('wrquit',x.i,x.list.length):`<div class="ltop"><button class="x" data-a="wrquit" aria-label="יציאה מתרגול הכתיבה">${IC.close}</button><div class="wrdots">${dots}</div></div>`)+`
  <div class="wrap wrw"><div class="wrhead"><span class="wrg en">${g}</span><div><b>${up?'אות גדולה':'אות קטנה'} · ${stageTxt}</b><small>${S.length>1?`${S.length} קווים, לפי המספרים`:'קו אחד'}</small></div>${spkB(sayL(g.toUpperCase()))}</div>
  <div class="wrpad${x.bad?' bad':''}"><svg id="wrsvg" viewBox="0 0 100 100" aria-label="משטח כתיבה">${wrLines}${art}<path id="wrink" d="" class="wrink"/></svg></div>
  <div class="wrfoot">${foot}</div></div>`;
@@ -2411,7 +2588,7 @@ function vLesson(){
  else if(e.t==='choice'&&e.plan){const op=L.st==='right',pos=e.k+(op?1:0),N=e.n,P=[];for(let i=0;i<=N;i++){const t=i/N;P.push([24+t*250,92-Math.sin(t*Math.PI*2.2)*34-t*20])}
   const done=P.slice(0,pos+1).map(p=>p.join(',')).join(' '),all=P.map(p=>p.join(',')).join(' '),cur=P[pos],X=P[N];
   b=`<h3>${e.h}</h3><div class="gpl${op?' go':''}${L.st==='wrong'?' bad':''}"><svg class="gpl-map" viewBox="0 0 300 120" aria-hidden="true"><rect x="3" y="3" width="294" height="114" rx="10" class="gpl-pap"/><polyline points="${all}" class="gpl-all"/><polyline points="${done}" class="gpl-done"/><g class="gpl-x" transform="translate(${X[0]},${X[1]})"><path d="M-9-9L9 9M9-9L-9 9"/></g><circle cx="${cur[0]}" cy="${cur[1]}" r="7" class="gpl-dot"/>${L.st==='wrong'?`<g class="gpl-blot" transform="translate(${cur[0]+16},${cur[1]-6})"><circle r="9"/><circle cx="8" cy="5" r="4"/><circle cx="-7" cy="6" r="3"/><circle cx="3" cy="-9" r="2.5"/></g>`:''}</svg><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
- else if(e.t==='choice'&&e.kiwi){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gkw${op?' ok':''}${L.st==='wrong'?' bad':''}"><div class="gkw-bird"><img src="img/ch/0.webp?v=1" alt="קיווי"><i class="gkw-f" style="--i:0">🪶</i><i class="gkw-f" style="--i:1">🪶</i><i class="gkw-f" style="--i:2">🪶</i></div><div class="gkw-scroll"><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
+ else if(e.t==='choice'&&e.kiwi){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gkw${op?' ok':''}${L.st==='wrong'?' bad':''}"><div class="gkw-bird"><img src="img/ch/0.webp?v=2" alt="קיווי"><i class="gkw-f" style="--i:0">🪶</i><i class="gkw-f" style="--i:1">🪶</i><i class="gkw-f" style="--i:2">🪶</i></div><div class="gkw-scroll"><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.boat){const op=L.st==='right',pos=e.k+(op?1:0),x=Math.round(pos/e.n*66);b=`<h3>${e.h}</h3><div class="gtb${op?' go':''}${L.st==='wrong'?' bad':''}"><div class="gtb-sea" style="--x:${x}%"><span class="gtb-isl">${gpImg('🏝️')}</span><span class="gtb-boat">${gpImg('⛵')}</span><i class="gtb-splash" aria-hidden="true">💦</i></div><div class="gtb-card"><span class="gtb-em">${e.em}</span><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.win){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gwn${op?' open':''}${L.st==='wrong'?' bad':''}"><div class="gwn-win"><div class="gwn-view">${e.em.map((p,i)=>`<span class="gwn-em" style="--i:${i}">${gpImg(p)}</span>`).join('')}</div><i class="gwn-sh l"></i><i class="gwn-sh r"></i></div><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
  else if(e.t==='choice'&&e.paint){const op=L.st==='right';b=`<h3>${e.h}</h3><div class="gpt${op?' fixed':''}${L.st==='wrong'?' bad':''}"><div class="gpt-frame"><span class="gpt-em" style="--f:${e.flt}">${e.em}</span><i class="gpt-brush" aria-hidden="true">🖌️</i></div><div class="gpt-q">${op?`<span class="en">${esc(e.full)}</span>`:e.q}<small>${esc(e.sub)}</small></div></div><div class="gst-tags">${e.o.map(o=>`<button class="gst-tag${L.sel===o?' sel':''}" data-a="opt" data-v="${esc(o)}" ${dis}><b class="en">${esc(o)}</b></button>`).join('')}</div>`}
@@ -2427,10 +2604,11 @@ function vLesson(){
  else if(e.t==='build'){b=`<h3>כתבו באנגלית</h3><div class="mb-he"><span class="mb-hem">${mascot(58)}</span><div class="mb-hep">${esc(e.s.he)}</div></div><div class="mb${L.st==='right'?' mb-go':''}${L.st==='wrong'?' bad':''}"><div class="mb-letter ans" aria-label="המכתב שלכם">${L.built.length?'':'<span class="mb-ph">הקישו על המילים בים…</span>'}${L.built.map((ti,k)=>`<button class="tile" data-a="untile" data-v="${k}" ${dis}>${esc(e.tiles[ti])}</button>`).join('')}</div></div><div class="mb-sea bank">${e.tiles.map((t,i)=>{const u=L.built.includes(i);return `<button class="tile${u?' used':''}" style="--d:${(i*.37)%1.8}s" data-a="tile" data-v="${i}" ${u||dis?'disabled':''}>${esc(t)}</button>`}).join('')}</div>`;can=L.built.length>0}
  const pct=Math.round(L.i/L.ex.length*100);
  let f;
- if(L.st==='ask')f=e.t==='scene'?(L.scEnd?`<div class="two"><button class="btn ghost" data-a="gsre">🔁 שוב</button><button class="btn sun" data-a="gsnext">${e.part==='a'?'לנמל!':'בואו נתרגל'}</button></div>`:e.part==='b'?'':`<button class="btn ghost" data-a="gsskip">דלגו</button>`):e.t==='choice'&&e.chest?`<button class="btn" disabled>בחרו את המפתח שפותח את התיבה</button>`:e.t==='choice'&&e.crate?`<button class="btn" disabled>בחרו את הארגז הנכון</button>`:e.t==='choice'&&e.net?`<button class="btn" disabled>בחרו רשת</button>`:e.t==='choice'&&(e.stall||e.paint||e.win||e.boat||e.kiwi||e.plan||e.log)?`<button class="btn" disabled>בחרו את המילה הנכונה</button>`:e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר עכשיו</button><button class="btn ghost" data-a="skip">דילוג על התרגיל</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
+ if(L.st==='ask')f=e.t==='scene'?(L.scEnd?`<div class="two"><button class="btn ghost" data-a="gsre">🔁 שוב</button><button class="btn sun" data-a="gsnext">${e.part==='a'?'לנמל!':'בואו נתרגל'}</button></div>`:e.part==='b'?'':`<button class="btn ghost" data-a="gsskip">דלגו</button>`):e.t==='choice'&&e.chest?`<button class="btn" disabled>בחרו את המפתח שפותח את התיבה</button>`:e.t==='choice'&&e.crate?`<button class="btn" disabled>בחרו את הארגז הנכון</button>`:e.t==='choice'&&e.net?`<button class="btn" disabled>בחרו רשת</button>`:e.t==='choice'&&(e.stall||e.paint||e.win||e.boat||e.kiwi||e.plan||e.log)?`<button class="btn" disabled>בחרו את המילה הנכונה</button>`:e.t==='rule'?`<button class="btn sun" data-a="next">הבנתי, בואו נתרגל</button>`:e.t==='intro'?(L.flip?`<button class="btn sun" data-a="next">הבנתי, ממשיכים</button>`:`<button class="btn sun" data-a="flip">הפכו את הכרטיס</button>`):e.t==='pairs'?`<button class="btn" disabled>בחרו מילה ואת התרגום שלה</button>`:L.place?`<div class="two"><button class="btn ghost" data-a="idk">לא יודע/ת</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`:L.kind==='daily'?(e.t==='speak'?`<div class="two eq"><button class="btn ghost" data-a="nomic">לא יכול/ה לדבר</button><button class="btn ghost" data-a="skip">דילוג</button></div>`:`<div class="two"><button class="btn ghost" data-a="skip">דילוג</button><button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button></div>`):`<button class="btn sun" data-a="check" ${can?'':'disabled'}>בדיקה</button>`;
  else if(L.st==='right'){const t=e.s?e.s.en:e.t==='choice'?(e.ltrO?(e.full||e.a):''):e.w?e.w.en:'';f=`<div class="fb okc"><span class="fm hop">${mascot(62,'happy')}</span><div><b>${L.pr}</b>${t?`<div class="ans2"><span class="en">${esc(t)}</span>${e.w&&!e.w.abc&&S.pron?` · <span class="pron">${e.w.p}</span>`:''}</div>`:''}</div></div><button class="btn ok" data-a="next">המשך</button>`}
  else{const a=e.s?`<span class="en">${esc(e.s.en)}</span>`:e.t==='choice'?(e.ltrO?`<span class="en">${e.tpl?esc(e.tpl).replace('___',`<b class="glg-fix">${esc(e.a)}</b>`):e.full&&e.full!==e.a?esc(e.full).replace(new RegExp('\\b'+esc(e.a).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b'),m=>`<b class="glg-fix">${m}</b>`):`<b class="glg-fix">${esc(e.full||e.a)}</b>`}</span>`:esc(e.a)):e.w.abc?`<span class="en">${e.w.en}</span> (${e.w.he})`:e.t==='mc'&&e.dir==='en2he'?e.w.he:`<span class="en">${e.w.en}</span> (${e.w.he})`;f=`<div class="fb badc"><span class="fm droop">${mascot(62,'sad')}</span><div><b>לא בדיוק</b><div class="ans2">התשובה הנכונה:<br>${a}</div></div></div><button class="btn bad" data-a="next">הבנתי</button>`}
- return `<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום',dw:'מילים לשיחה',sh:'יומן הקפטן'}[L.kind]}</span>`}</div><div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`;
+ const nl=useHome2(),top=nl?`<div class="ltop ls-top"><button class="x ls-x" data-a="quit" aria-label="יציאה מהשיעור"></button><div class="ls-st">${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום"><img class="ls-ic" src="img/home/coins.webp?v=1" alt="">${lessonPts()}</span>${L.kind==='path'?`<span class="stat"><img class="ls-ic" src="img/home/buoy.webp?v=1" alt="">${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום',dw:'מילים לשיחה',sh:'יומן הקפטן'}[L.kind]}</span>`}</div></div>${seaBar(L.i,L.ex.length,V.fx==='enter')}`:`<div class="ltop"><button class="x" data-a="quit" aria-label="יציאה מהשיעור">${IC.close}</button><div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${L.combo>=2?`<span class="combo${V.fx==='judge'?' pop':''}" title="תשובות נכונות ברצף">${IC.check}${L.combo} ברצף</span>`:''}<span class="stat lpts" title="נקודות שיתקבלו בסיום">${IC.gem}${lessonPts()}</span>${L.kind==='path'?`<span class="stat">${IC.heart}${p.hearts}</span>`:`<span class="stat">${{place:'מבחן רמה',review:'חזרה',abc:'אותיות',gram:'דקדוק',story:'סיפור',daily:'משפטי היום',dw:'מילים לשיחה',sh:'יומן הקפטן'}[L.kind]}</span>`}</div>`;
+ return (nl?'<div class="ls2">':'')+top+`<div class="q${V.fx==='enter'?' enter':''}${V.fx==='judge'&&L.st==='wrong'?' shake':''}">${b}</div><div class="foot ${L.st}"><div class="in">${f}</div></div>`+(nl?'</div>':'');
 }
 function nextBtns(){
  const p=P(),k=R.kind||'path';
@@ -2456,7 +2634,8 @@ function vSpeed(){
  const q=SP.q,mult=1+Math.min(3,Math.floor(SP.combo/3));
  const prompt=q.dir==='en2he'?`<div class="w en">${q.w.en}</div>${pronH(q.w)}<div class="row2">${spkB(q.w.en)}</div>`:`<div class="em">${q.w.e}</div><div class="w">${q.w.he}</div>`;
  const op=q.o.map(o=>`<button class="opt${q.dir==='he2en'?' en':''}${SP.mark&&SP.mark.good===o.en?' good':''}${SP.mark&&SP.mark.bad===o.en?' badx':''}" data-a="spans" data-v="${esc(o.en)}" ${SP.mark?'disabled':''}>${q.dir==='en2he'?`<span class="em">${o.e}</span>${o.he}`:o.en}</button>`).join('');
- return `<div class="ltop"><button class="x" data-a="spquit" aria-label="יציאה מהאתגר">${IC.close}</button><div class="bar" id="spbar"><i style="width:${Math.max(0,(SP.end-Date.now())/SP.dur*100)}%"></i></div><span class="secs" id="spsec">${Math.ceil(Math.max(0,SP.end-Date.now())/1000)}</span></div><div class="q${V.fx==='enter'?' enter':''}"><div class="sphead"><div class="score">${SP.score}</div>${mult>1?`<div class="mult">×${mult}</div>`:''}</div><div class="spq">${prompt}</div><div class="opts">${op}</div></div>`;
+ const nl=useHome2();
+ return (nl?'<div class="ls2 sp2">':'')+`<div class="ltop">${nl?'<button class="x ls-x" data-a="spquit" aria-label="יציאה מהאתגר"></button>':`<button class="x" data-a="spquit" aria-label="יציאה מהאתגר">${IC.close}</button>`}<div class="bar" id="spbar"><i style="width:${Math.max(0,(SP.end-Date.now())/SP.dur*100)}%"></i></div><span class="secs" id="spsec">${Math.ceil(Math.max(0,SP.end-Date.now())/1000)}</span></div><div class="q${V.fx==='enter'?' enter':''}"><div class="sphead"><div class="score">${SP.score}</div>${mult>1?`<div class="mult">×${mult}</div>`:''}</div><div class="spq">${prompt}</div><div class="opts">${op}</div></div>`+(nl?'</div>':'');
 }
 function vStart(){
  const p=P();
@@ -2471,10 +2650,13 @@ function chestSvg(open){
  const ray=a=>{const r=Math.PI/180,p=(d)=>`${(60+56*Math.cos(d*r)).toFixed(1)} ${(50+56*Math.sin(d*r)).toFixed(1)}`;return `<path d="M60 50 L${p(a-7)} L${p(a+7)}Z"/>`};
  return `<svg viewBox="0 0 120 110" aria-hidden="true">${open?`<g class="chglow"><circle cx="60" cy="50" r="40" fill="#fff3bf" opacity=".6"/><g fill="#ffe066" opacity=".55">${[0,40,80,120,160,200,240,280,320].map(ray).join('')}</g></g>`:''}<ellipse cx="60" cy="102" rx="46" ry="6" fill="rgba(0,0,0,.18)"/>${open?'<path d="M16 54 L24 18 Q60 6 96 18 L104 54Z" fill="#5c3a1a"/><path d="M20 30 Q60 18 100 30" stroke="#d4a017" stroke-width="4" fill="none"/><path d="M24 18 Q60 6 96 18" stroke="#8b5a2b" stroke-width="3" fill="none"/>':''}<rect x="12" y="52" width="96" height="46" rx="6" fill="#8b5a2b"/><path d="M14 68h92M14 84h92" stroke="#6b4423" stroke-width="2"/>${open?'<g stroke="#e0a800" stroke-width="2"><circle cx="34" cy="50" r="9" fill="#ffd43b"/><circle cx="50" cy="45" r="9" fill="#ffe066"/><circle cx="68" cy="44" r="9" fill="#ffd43b"/><circle cx="84" cy="48" r="9" fill="#ffe066"/><circle cx="58" cy="52" r="9" fill="#fcc419"/></g><path d="M74 36 l6 -7 6 7 -6 8z" fill="#4dabf7" stroke="#1c7ed6" stroke-width="1.5"/><path d="M40 40 l4 -5 4 5 -4 5z" fill="#ff6b6b" stroke="#c92a2a" stroke-width="1.5"/>':'<path d="M12 54 Q12 22 60 20 Q108 22 108 54Z" fill="#a0672f"/><path d="M18 46 Q22 28 60 26" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>'}<rect x="24" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="87" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="12" y="50" width="96" height="7" fill="#6b4423"/>${open?'':'<rect x="50" y="44" width="20" height="22" rx="4" fill="#ffd43b" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="53" r="3" fill="#5c3a1a"/><rect x="58.8" y="54" width="2.4" height="6" fill="#5c3a1a"/>'}</svg>`;
 }
+/* screens that get the desk + parchment look in the new design (the others draw their own backgrounds) */
+const NLS=['games','store','settings','gram','abc','stories','path','lb','wrmenu','write','shopl','shop','travel','admin','qlet','profiles','lost','read','start','nohearts'];
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:()=>useHome2()?vHub2():vHub(),path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ document.body.classList.toggle('nl',useHome2()&&NLS.includes(s));document.body.classList.toggle('nlx',useHome2());
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
@@ -2690,6 +2872,7 @@ app.addEventListener('click',ev=>{
  else if(a==='next')next();
  else if(a==='tpron'){S.pron=!S.pron;save();render()}
  else if(a==='tsnd'){S.snd=!S.snd;save();render()}
+ else if(a==='thome'){S.home=useHome2()?'classic':'new';save();render()}
 });
 app.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='remh')remHour(+ev.target.value)});
 app.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='wr'&&L){L.typed=ev.target.value;const c=app.querySelector('.foot [data-a=check]');if(c)c.disabled=!L.typed.trim()}});
@@ -2709,9 +2892,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
-const TRV='13';
-const QV='41';
+window.EchoAPI={P:()=>P(),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+const TRV='14';
+const QV='51';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();

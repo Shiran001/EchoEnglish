@@ -243,6 +243,91 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-gship{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:none;cursor:pointer;z-index:3}
 .qs-ship .shipimg{width:100%}.qs-gship .qs-ship{position:static;width:86px;animation:qsbob 3s ease-in-out infinite;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
 .qs-gship small{margin-top:-4px;background:#fff8e6;color:#5c3d1e;border:2px solid #c99a52;border-radius:10px;padding:1px 8px;font-weight:800;font-size:12px;white-space:nowrap}
+.qs-m2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;padding:0 0 200px}
+.qs-m2top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto;padding:8px 12px;background:linear-gradient(#6b4a22,#4a3113);box-shadow:inset 0 -2px 0 #c99a52,0 4px 10px rgba(0,0,0,.35)}
+.qs-m2x{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:url(img/btn/r-x.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.qs-m2j{width:40px;height:40px;flex:none;border:0;background:none;padding:0}.qs-m2j img{width:40px;height:40px;object-fit:contain}
+.qs-m2cap{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff3d6;font:800 13px Rubik,system-ui,sans-serif;text-align:start;padding:0;cursor:pointer}
+.qs-m2cap img{width:34px;height:34px;object-fit:contain;flex:none}
+.qs-m2cap i{display:block;height:6px;margin-top:3px;border-radius:4px;background:rgba(0,0,0,.35);overflow:hidden}.qs-m2cap i i{margin:0;height:100%;background:linear-gradient(90deg,#f5d36b,#e0a526)}
+.qs-m2st{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:10px;background:rgba(255,236,200,.14);color:#fff3d6;font:800 15px Rubik,system-ui,sans-serif;white-space:nowrap}.qs-m2st img{width:24px;height:24px;object-fit:contain}
+.qs-m2map{max-width:540px;margin:12px auto 0;width:calc(100% - 24px);padding:12px;border-radius:8px;background:#ead6a6 radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(120,70,20,.35));box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 30px rgba(110,60,15,.45),0 10px 24px rgba(0,0,0,.5)}
+.qs-m2 .qs-sea{border-radius:4px;padding:26px 6px 30px;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.25),transparent 45%),radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.18),transparent 40%),linear-gradient(#a9dcd6,#7cc4c6 40%,#62afbc);box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.55),inset 0 0 24px rgba(40,90,100,.35)}
+.qs-m2 .qs-sea::before{opacity:.5}
+.qs-m2 .qs-compass{top:auto;bottom:14px;left:12px;opacity:.55}
+.qs-m2 .qs-link svg{transform:scaleY(-1)}
+.qs-m2 .qs-link svg path{stroke:#b3261e}
+.qs-m2 .qs-isl b{display:inline-block;margin-top:2px;padding:1px 10px;border-radius:6px;background:rgba(246,231,193,.92);color:#3b2a12;text-shadow:none;font-size:15px;box-shadow:0 2px 4px rgba(60,30,0,.3)}
+.qs-m2 .qs-isl small{display:block;width:max-content;margin:4px auto 0;background:rgba(59,42,18,.7);color:#fff3d6}
+.qs-m2 .qs-isl.done small{background:#e0a526;color:#3b2a12}
+.qs-m2 .qs-isl.cur>button{filter:drop-shadow(0 0 14px rgba(255,214,90,.95)) drop-shadow(0 0 4px rgba(255,236,160,.9))}
+.qs-m2 .qs-isl.lock{opacity:.85}
+.qs-m2seal{position:absolute;top:2px;right:8%;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 20px system-ui;color:#fff7e0;background:radial-gradient(circle at 35% 30%,#f5d36b,#c98a14 70%);box-shadow:inset 0 0 0 3px rgba(120,70,0,.45),0 2px 4px rgba(0,0,0,.35);z-index:3}
+.qs-m2lock{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:26px;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.qs-m2boat{position:absolute;bottom:18px;width:70px;z-index:2;pointer-events:none;animation:qsrock 2.4s ease-in-out infinite}.qs-m2boat .shipimg{width:100%}
+.qs-row:not(.r) .qs-m2boat{left:-40px}.qs-row.r .qs-m2boat{right:-40px;transform:scaleX(-1)}
+.qs-m2card{position:fixed;bottom:0;left:0;right:0;z-index:9;max-width:540px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:#f3e2b5 radial-gradient(ellipse at 50% 120%,rgba(120,80,30,.2),transparent 60%);border-radius:14px 14px 0 0;box-shadow:0 -8px 20px rgba(0,0,0,.4);color:#3b2a12;text-align:center}
+.qs-m2card::before{content:"";position:absolute;left:0;right:0;top:-8px;height:12px;border-radius:8px;background:linear-gradient(#e9cf91,#c9a35a 60%,#a7803c)}
+.qs-m2card h3{margin:0 0 6px;font-size:19px}
+.qs-m2dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;font-weight:700;color:#7a6340}
+.qs-m2dots i{width:14px;height:14px;border-radius:50%;background:#d9c59a;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}.qs-m2dots i.on{background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a526 60%,#a8700f)}
+.qs-m2card .btn{width:100%}
+.qs-m2 .qs-sea{background:url(img/isl/sea.webp?v=2) center top/100% auto repeat-y;box-shadow:inset 0 0 0 1.5px rgba(110,70,30,.55),inset 0 0 18px rgba(110,60,15,.35)}
+.qs-m2 .qs-sea::before{display:none}
+.qs-m2img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 4px rgba(40,60,60,.35))}
+.qs-m2 .qs-isl.lock .qs-m2img{filter:grayscale(.75) brightness(.92) drop-shadow(0 5px 4px rgba(40,60,60,.3))}
+.qs-m2 .qs-isl{width:56%;max-width:220px}.qs-m2 .qs-capisl{width:64%;max-width:250px}
+.qs-m2capw{position:relative;display:block}.qs-m2capt{position:absolute;left:33%;top:28%;width:15%;z-index:1}.qs-m2capt img{display:block;width:100%;height:auto}
+.qs-m2 .qs-isl.lock .qs-fog{opacity:.55}
+.qs-m2deco{position:absolute;top:50%;width:64px;height:auto;transform:translateY(-50%);opacity:.95;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,60,60,.3))}.qs-m2deco.l{left:4%}.qs-m2deco.r{right:4%}
+.qs-m2 .qs-link{z-index:0}
+.qs-i2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;padding-bottom:40px}
+.qs-i2t{flex:1;min-width:0;margin:0;color:#fff3d6;font-size:19px;text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-ib2{display:flex;align-items:center;gap:12px;margin:12px 0 14px;padding:12px 14px;border-radius:10px;background:#f3e2b5;color:#3b2a12;box-shadow:inset 0 0 22px rgba(138,90,43,.4),0 6px 14px rgba(0,0,0,.4)}
+.qs-ib2>img{width:118px;flex:none;height:auto;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.qs-ib2 h2{margin:0;font-size:21px}.qs-ib2 p{margin:3px 0 0;color:#7a6340;font-size:14px}
+.qs-ib2 .qs-prog{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;color:#3b2a12;background:#e0b553;border-radius:20px;padding:2px 12px}
+.qs-ib2 details{margin-top:6px}.qs-ib2 summary{font-weight:700;font-size:14px;cursor:pointer}
+.qs-i2 .qs-path{display:flex;flex-direction:column-reverse;padding:26px 0 22px;border-radius:8px;background:#c9b58e url(img/isl/land.webp?v=2) center top/100% auto repeat-y;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 26px rgba(110,60,15,.4),0 10px 24px rgba(0,0,0,.5)}
+.qs-i2 .qs-path .qs-deco{display:none}
+.qs-i2 .qs-conn svg{transform:scaleY(-1)}.qs-i2 .qs-conn path{stroke:#b3261e;stroke-dasharray:6 7;opacity:.85}
+.qs-i2 .qs-node>button.qs-st{width:90px;height:90px;border:0;border-radius:50%;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;box-shadow:none;color:#5c3d1e;text-shadow:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));animation:none}
+.qs-i2 .qs-node>button.qs-st svg{width:32px;height:32px}
+.qs-i2 .qs-node.done>button.qs-st{background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;color:#2f7a4a;box-shadow:none}
+.qs-i2 .qs-node.done>button.qs-st::after{content:"✓";position:absolute;top:-4px;inset-inline-end:-4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 16px system-ui;color:#fff7e0;background:radial-gradient(circle at 35% 30%,#f5d36b,#c98a14 70%);box-shadow:inset 0 0 0 2px rgba(120,70,0,.45),0 2px 3px rgba(0,0,0,.35)}
+.qs-i2 .qs-node.lock>button.qs-st{background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;box-shadow:none;color:#8a7350;filter:grayscale(.85) opacity(.7)}
+.qs-i2 .qs-node.cur>button.qs-st{width:104px;height:104px;background-image:url(img/isl/f-cmp.webp?v=1);color:#6b3d00;animation:qs2glow 1.8s ease-in-out infinite}
+@keyframes qs2glow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,214,90,.9)) drop-shadow(0 5px 4px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 0 16px rgba(255,214,90,1)) drop-shadow(0 5px 4px rgba(0,0,0,.35))}}
+.qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{background:url(img/isl/f-coin.webp?v=1) center/100% 100% no-repeat;padding:14%;overflow:visible}
+.qs-i2 .qs-dnode.cur>button.qs-st{background:url(img/isl/f-coin.webp?v=1) center/100% 100% no-repeat}
+.qs-i2 .qs-dnode.done>button.qs-st::after{z-index:2}
+.qs-i2 .qs-dnode .qs-av{box-shadow:none}
+.qs-i2 .qs-dck{display:none}
+.qs-i2 .qs-node .qs-x{display:none}
+.qs-i2 .qs-node .qs-lab{background:rgba(246,236,210,.96);color:#3b2a12;border-radius:6px;box-shadow:0 2px 4px rgba(60,30,0,.3)}
+.qs-i2 .qs-node.lock .qs-lab{color:#8a7350}
+.qs-i2 .qs-node .qs-tag{background:#6d4520;color:#fff3d6;box-shadow:inset 0 0 0 1.5px #c99a52,0 2px 6px rgba(0,0,0,.3);top:-30px}
+.qs-i2 .qs-mnode::before{content:"";position:absolute;top:-17px;left:50%;width:146px;height:146px;margin-left:-73px;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));pointer-events:none}
+.qs-i2 .qs-mnode.cur::before{background-image:url(img/isl/f-cmp.webp?v=1);top:-21px;width:154px;height:154px;margin-left:-77px;animation:qs2glow 1.8s ease-in-out infinite}
+.qs-i2 .qs-mnode.lock::before{filter:grayscale(.85) opacity(.7)}
+.qs-i2 .qs-mnode .qs-lab{margin-top:22px}
+.qs-i2 .qs-quad{z-index:1;box-shadow:none}
+.qs-i2 .qs-quad .q0{background:#c97b3a}.qs-i2 .qs-quad .q1{background:#3f7f8c}.qs-i2 .qs-quad .q2{background:#6f8f3e}.qs-i2 .qs-quad .q3{background:#9a6a4a}
+.qs-i2 .qs-quad>button.gd{background:linear-gradient(160deg,#f5d36b,#d99a1e)}
+.qs-i2 .qs-quad>button:disabled{background:#cbbd9c;color:#8a7350}
+.qs-i2 .qs-node.chest>button.qs-st,.qs-i2 .qs-node.chest.lock>button.qs-st{width:110px;height:100px;background:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35))}.qs-i2 .qs-node.chest.lock>button.qs-st{filter:grayscale(.85) opacity(.7)}.qs-i2 .qs-node.chest>button.qs-st::after{display:none}
+.qs-i2 .qs-node .vchip{background:#f6e7c1;border-color:#b8925a;color:#3b2a12}
+.qs-i2 .qs-fp{height:46px}.qs-i2 .qs-fp svg{height:46px}
+.qs-i2 .qs-dnode .qs-av:has(img) i{display:none}
+.qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{padding:11px}.qs-i2 .qs-dnode.cur>button.qs-st{padding:13px}
+.qs-i2 .qs-dnode .qs-av{background:#f3e2b5}
+.qs-i2 .qs-dnode .qs-av img{object-fit:cover;object-position:50% 50%}
+.qs-m2hw{position:relative;display:block;width:34px;height:34px;flex:none}.qs-m2hw img{width:34px;height:34px;object-fit:contain}
+.qs-bars{position:absolute;inset:-2px -1px;pointer-events:none;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
+.qs-m2cap .qs-bars{display:block;height:auto;margin:0;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
+.qs-m2capt .qs-bars{inset:-4% -6% -10%;background:repeating-linear-gradient(90deg,transparent 0 16%,#333 16% 20%,#888 20% 21.5%,transparent 21.5% 25%);box-shadow:inset 0 4px 0 #3a3a3a,inset 0 -4px 0 #3a3a3a}
+.qs-i2 .qs-node.chest>button.qs-st svg{width:110px;height:100px}
+.qs-i2 .wrap{display:flex;flex-direction:column}.qs-i2 .qs-path{order:1}.qs-i2 .qs-ib2{order:2;margin:14px 0 0}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -280,8 +365,9 @@ const USEQ=ui=>(hasDlg(ui)?[['w',0],['g',0],['v',0],['d',0],['w',1],['g',1],['v'
 const ukey=x=>x.k==='w'?x.ui+'-'+x.li:x.k==='v'?'dw-'+x.ui+'-'+x.li:x.k==='g'?wkey(x.ui,x.li):dkey(x.ui,x.li);
 const halfW=(ui,li)=>{const u=U()[ui],h=Math.ceil(u.words.length/2);return li===0?u.words.slice(0,h):u.words.slice(h)};
 const chOf=(ui,li)=>(A.CHARS||[])[ui*2+li]||{n:'Friend',he:'חבר',d:'',e:'🙂'};
-const CHV='1'; /* bump when character pictures change */
+const CHV='2'; /* bump when character pictures change */
 const chImg=(ui,li,cls)=>{const C=chOf(ui,li);return `<span class="qs-av ${cls||''}"><i>${C.e}</i><img src="${A.root}img/ch/${ui*2+li}-h.webp?v=${CHV}" alt="" onerror="this.remove()"></span>`};
+const chImgC=(ui,li)=>`<span class="qs-av"><img src="${A.root}img/ch/${ui*2+li}-c.webp?v=${CHV}" alt=""></span>`; /* centred head crop for the coin frame (new look) */
 const cnt=(p,i)=>{const I=isl()[i];if(I.k==='abc')return[SEQ.filter(x=>p.done[skey(x)]).length,SEQ.length];const S=USEQ(I.ui);return[S.filter(x=>p.done[ukey(x)]).length,S.length]};
 const core=(p,i)=>{const I=isl()[i];return I.k==='abc'?full(p,i):[0,1,2].every(li=>p.done[I.ui+'-'+li])};
 const full=(p,i)=>{const[a,b]=cnt(p,i);return a===b};
@@ -315,17 +401,46 @@ function captain(fr,tot){const free=tot&&fr>=tot;return `<span class="qs-capf${f
 function capIsland(fr,tot){const free=fr>=tot;return `<svg class="qs-land" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="124" rx="96" ry="20" fill="#bfefff" opacity=".4"/><path d="M14 122 C24 80 60 54 100 50 C140 54 176 80 186 122Z" fill="#495057"/><path d="M30 122 C40 90 70 68 100 66 C130 68 160 90 170 122Z" fill="#6c757d"/><path d="M48 92 l8 -6 6 8 M140 88 l6 -8 8 6" stroke="#343a40" stroke-width="2" fill="none"/><ellipse cx="100" cy="122" rx="84" ry="12" fill="#e9be62"/><ellipse cx="100" cy="122" rx="30" ry="5" fill="rgba(0,0,0,.25)"/><image class="qs-capimg${free?' free':''}" href="${capSrc(free?'captain-happy':'captain-sad')}" x="${free?58:66}" y="${free?6:22}" width="${free?84:68}" height="${free?114:100}" preserveAspectRatio="xMidYMax meet"/>${free?flag(160,86,'#f5b301'):cageBars(53.35,145.05,16,124,7)+`<image class="qs-capimg" href="${capSrc('captain-sad-hands')}" x="66" y="22" width="68" height="100" preserveAspectRatio="xMidYMax meet"/>`}${free?'':'<path d="M24 30 l6 -18 l4 10 l6 -14" stroke="#ffd43b" stroke-width="3" fill="none" stroke-linejoin="round" opacity=".9"/>'}</svg>`}
 function scene(){return `<svg class="qs-scene" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#0b1d3a"/><circle cx="300" cy="36" r="16" fill="#fff3bf"/><circle cx="306" cy="31" r="14" fill="#0b1d3a"/><g fill="#fff" opacity=".8"><circle cx="40" cy="24" r="1.4"/><circle cx="90" cy="14" r="1"/><circle cx="150" cy="30" r="1.2"/><circle cx="230" cy="18" r="1"/><circle cx="340" cy="70" r="1.2"/></g><g fill="#334155"><ellipse cx="90" cy="46" rx="56" ry="18"/><ellipse cx="140" cy="38" rx="44" ry="20"/><ellipse cx="190" cy="50" rx="50" ry="16"/></g><path d="M150 54 l-10 22 h10 l-8 22 22 -30 h-11 l9 -14z" fill="#ffd43b"/><path d="M0 120 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V170 H0Z" fill="#0c4a6e"/><g transform="translate(232 82) rotate(12)"><path d="M28 0V40" stroke="#5c3d1e" stroke-width="3"/><path d="M29 4 Q48 14 44 34 L29 34Z" fill="#e9ecef"/><path d="M27 8 Q12 18 14 34 L27 34Z" fill="#dee2e6"/><path d="M0 38 H56 L48 52 H8Z" fill="#8b5a2b"/></g><path d="M10 132 C14 100 40 86 66 84 C92 86 116 100 120 132Z" fill="#334155"/><image href="${capSrc('captain-sad')}" x="44" y="58" width="44" height="72" preserveAspectRatio="xMidYMax meet"/>${cageBars(41.9,88.9,56,130,5)}<image href="${capSrc('captain-sad-hands')}" x="44" y="58" width="44" height="72" preserveAspectRatio="xMidYMax meet"/><path d="M0 140 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V170 H0Z" fill="#075985"/><path d="M20 132 q10 -6 20 0 M200 136 q12 -7 24 0 M300 128 q10 -6 20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/></svg>`}
 const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidden="true"><path d="M${x1} 0 C${x1} 16 ${x2} 14 ${x2} 30" stroke="#b07d3c" stroke-width="3.2" stroke-dasharray="1 8" stroke-linecap="round" fill="none" opacity=".75"/></svg></div>`;
+/* footprints between stations (new island look): prints along the same curve, alternating left/right, pointing to the next station */
+const connF=(x1,x2)=>{const H=46,P=(t)=>{const u=1-t;return[u*u*u*x1+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x2,3*u*t*t*(H*.5)+3*u*u*t*(H*.5)+t*t*t*H]};let f='';
+ [.14,.38,.62,.86].forEach((t,k)=>{const[a,b]=P(t),[c,d]=P(t+.02),ang=Math.atan2(d-b,c-a)*180/Math.PI-90,s=k%2?6:-6;
+  f+=`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${ang.toFixed(1)}) translate(${s} 0)"><ellipse cx="0" cy="0" rx="3.6" ry="5.6"/><ellipse cx="0" cy="-7.4" rx="2.6" ry="2.4"/></g>`});
+ return `<div class="qs-conn qs-fp"><svg viewBox="-160 0 320 ${H}" aria-hidden="true"><g fill="#6b4422" opacity=".6">${f}</g></svg></div>`};
 
 /* ---------- views ---------- */
 function vStory(p){
  const kept=Object.keys(p.done||{}).length>0;
  return A.subHead('מפת המטמון',p.qintro?'qmap':'home')+`<div class="wrap"><div class="qs-story"><img class="qs-logo" src="${A.root}img/logo.webp?v=1" alt="Echo" width="240" height="122"><video class="qs-vid" src="${A.root}video/story.mp4?v=3" poster="${A.root}video/story-poster.jpg?v=3" playsinline controls preload="metadata"></video><h1>הקפטן נחטף!</h1><p>פיראטים חטפו את הקפטן של אקו ושטו איתו לאי רחוק. אקו צעק להם לחזור, אבל הם לא הבינו מילה בעברית.</p><p>כדי להציל את הקפטן צריך לחפש את המטמון באיים, לאסוף את חלקי המפה, ולהגיע אליו. בכל אי מחכות תיבות אוצר, ובכל תיבה יש עוד רמז.</p><p>ומה המפתח לכל תיבה? <b>אנגלית.</b></p>${kept?'<div class="qs-kept">✓ המסלול הישן הפך למפת אוצר, וכל ההתקדמות שלך נשמרה. איים שכבר השלמת מסומנים בסיכת זהב.</div>':''}</div><button class="btn sun" style="margin-top:16px" data-a="q:intro">${p.qintro?'חזרה למפה':'יוצאים למסע!'}</button></div>`;
 }
+/* new map (EchoAPI.nl(): the new look switch): parchment treasure map on the desk, route goes bottom → top, captain's island at the top, a parchment card with "המשך במסע" fixed at the bottom */
+const IV='1'; /* bump when img/isl changes */
+function vMap2(p){
+ const L=isl(),fr=freed(p),cur=curIsl(p),R=A.root,blocks=[];
+ const link=(i,end)=>`<div class="qs-link"><svg viewBox="0 0 100 ${end?38:34}" preserveAspectRatio="none" aria-hidden="true"><path d="${end?(L.length%2?'M65 0 C65 22 50 16 50 38':'M35 0 C35 22 50 16 50 38'):(i%2?'M65 0 C65 20 35 14 35 34':'M35 0 C35 20 65 14 65 34')}" stroke="#e03131" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div>`;
+ L.forEach((I,i)=>{
+  const[a,b]=cnt(p,i),f=a===b,o=open(p,i),c=i===cur,side=i%2?'r':'';
+  const gs=i?(A.SHIPAT||{})[i-1]:null;
+  const deco=n=>`<img class="qs-m2deco ${n%2?'l':'r'}" src="${R}img/isl/${14+n%3}.webp?v=${IV}" alt="" aria-hidden="true">`;
+ if(i)blocks.push(gs!=null?link(i).replace('class="qs-link"','class="qs-link sh"').replace('</svg>',`</svg><button class="qs-gship${(p.stk||{})[gs]?'':' gray'}" data-a="gship" data-v="${gs}" aria-label="ספינת דקדוק: ${A.esc(A.GRAM[gs].t)}">${ship()}</button>`):(i%2?link(i):link(i).replace('</svg>','</svg>'+deco(i/2|0))));
+  blocks.push(`<div class="qs-row ${side}"><div class="qs-isl${f?' done':''}${c?' cur':''}${o?'':' lock'}">${f?'<span class="qs-m2seal" aria-hidden="true">✓</span>':''}<button data-a="q:isle" data-v="${i}" aria-label="${A.esc(I.t)}${f?', הושלם':o?'':', נעול'}"><img class="qs-m2img" src="${R}img/isl/${Math.min(i+1,12)}.webp?v=${IV}" alt="">${o?'':fog()+'<span class="qs-m2lock">🔒</span>'}</button>${c?`<span class="qs-echo">${A.mascot(50,'happy')}</span>`:''}<b>${A.esc(I.t)}</b><small>${f?'✓ הושלם':o?`${a}/${b}`:'נעול'}</small></div></div>`);
+ });
+ const all=fr>=L.length;
+ blocks.push(link(0,1));
+ blocks.push(`<div class="qs-row c"><div class="qs-isl qs-capisl${all?' done':''}"><span class="qs-m2capw"><img class="qs-m2img" src="${R}img/isl/13.webp?v=${IV}" alt=""><span class="qs-m2capt"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt="">${all?'':'<i class="qs-bars"></i>'}</span></span><b>אי הקפטן</b><small>${all?'🎉 הקפטן חופשי!':'הקפטן מחכה כאן'}</small></div></div>`);
+ const pct=Math.round(fr/L.length*100);
+ let h=`<div class="qs-m2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="home" aria-label="חזרה למסך הראשי"></button><button class="qs-m2j" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${R}img/journal.webp?v=1" alt=""></button><button class="qs-m2cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן"><span class="qs-m2hw"><img src="${R}img/${all?'captain-happy-head':'captain-sad-head'}.webp?v=${CV}" alt="">${all?'':'<i class="qs-bars"></i>'}</span><span style="flex:1;min-width:0">${all?'הקפטן חופשי!':`${fr}/${L.length} איים`}<i><i style="width:${pct}%"></i></i></span></button><span class="qs-m2st"><img src="${R}img/home/buoy.webp?v=1" alt="">${p.hearts}</span><span class="qs-m2st"><img src="${R}img/home/coins.webp?v=1" alt="">${A.bal?A.bal(p):p.xp}</span></div>`;
+ h+=`<div class="qs-m2map"><div class="qs-sea">${compass()}${blocks.reverse().join('')}</div></div>`;
+ if(cur>=0){const I=L[cur],[a,b]=cnt(p,cur);
+  const dots=I.k==='u'?[0,1,2].map(li=>`<i class="${p.done[I.ui+'-'+li]?'on':''}"></i>`).join('')+'<span>שיעורים</span>':`<span>${a}/${b} שלבים</span>`;
+  h+=`<div class="qs-m2card"><h3>${A.esc(I.t)}</h3><div class="qs-m2dots">${dots}</div><button class="btn sun" data-a="q:isle" data-v="${cur}">${a?'המשך במסע':'יוצאים לאי'}</button></div>`}
+ return h+`</div>`;
+}
 function vMap(){
  const p=P();
  if(!p.qmig)migrate(p);
  if(Q.story){Q.story=0;return vStory(p)}
  if(!p.qintro)return vStory(p);
+ if(A.nl&&A.nl())return vMap2(p);
  const L=isl(),fr=freed(p),cur=curIsl(p);
  let h=A.subHead('מפת המטמון','home',`<button class="ib qs-jbtn" data-a="go" data-v="journal" aria-label="ספר המסע: יומן הקפטן"><img src="${A.root}img/journal.webp?v=1" alt="" width="38" height="38"></button><span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap">`;
  h+=`<button class="qs-cap" data-a="q:story" aria-label="לצפות שוב בסיפור של הקפטן">${captain(fr,L.length)}<div><b>${fr>=L.length?'הקפטן חופשי! 🎉':'הצילו את הקפטן'}</b><small>${fr} מתוך ${L.length} איים הושלמו</small><div class="qs-bar"><i style="width:${Math.round(fr/L.length*100)}%"></i></div></div><span class="qs-capmore">▶ הסיפור</span></button>`;
@@ -346,31 +461,32 @@ function vIsle(){
  const p=P();if(!p.qintro)return vMap();
  const L=isl();if(Q.i==null||Q.i<0||Q.i>=L.length)Q.i=curIsl(p);
  const i=Q.i,I=L[i];
- let h=A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div class="qs-ibart">${land(I.c,i,full(p,i)?'done':'')}</div><div class="qs-ibtx"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path"><span class="qs-deco" style="top:14px;right:14px">🐚</span><span class="qs-deco" style="top:46%;left:12px">⭐</span><span class="qs-deco" style="bottom:60px;right:18px">🦀</span>`;
- const X=[0,-56,0,56];
+ const nl=A.nl&&A.nl(),cn=nl?connF:conn;
+ let h=nl?`<div class="qs-i2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="qmap" aria-label="חזרה למפה"></button><h1 class="qs-i2t">${A.esc(I.t)}</h1><span class="qs-m2st"><img src="${A.root}img/home/buoy.webp?v=1" alt="">${p.hearts}</span></div><div class="wrap"><div class="qs-ib2"><img src="${A.root}img/isl/${Math.min(i+1,12)}.webp?v=${IV}" alt=""><div><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path">`:A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div class="qs-ibart">${land(I.c,i,full(p,i)?'done':'')}</div><div class="qs-ibtx"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path"><span class="qs-deco" style="top:14px;right:14px">🐚</span><span class="qs-deco" style="top:46%;left:12px">⭐</span><span class="qs-deco" style="bottom:60px;right:18px">🦀</span>`;
+ const X=nl?[0,-26,0,26]:[0,-56,0,56];
  if(I.k==='abc'){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
   SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
-   if(j)h+=conn(X[(j-1)%4],x);
+   if(j)h+=cn(X[(j-1)%4],x);
    if(S.k==='m'){h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px">${c?`<span class="qs-tag">ממשיכים כאן</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}<div class="qs-quad" role="group" aria-label="אות גדולה ואות קטנה: 4 משחקים">${MG.map((G,gi)=>{const gd=!!p.done[mkey(S.m,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:mg" data-v="${S.m}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?`<bdi>Aa</bdi>`:A.IC.lock}</i></div><span class="qs-lab">אות גדולה וקטנה <small>${MG.filter(G=>p.done[mkey(S.m,G.id)]).length}/4</small></span></div>`;return}
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
-  h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
+  h+=cn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
   const ui=I.ui,S=USEQ(ui),nx=S.findIndex(x=>!p.done[ukey(x)]),io=open(p,i);
   S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o0=d||(io&&(nx<0||j<=nx||(j>0&&!!p.done[ukey(S[j-1])]))),o=o0,xx=X[j%4];
-   if(j)h+=conn(X[(j-1)%4],xx);
+   if(j)h+=cn(X[(j-1)%4],xx);
    const tag=c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:'';
    if(x.k==='g'){const n=WG.filter(G=>p.done[wkey(ui,x.li,G.id)]).length;
     h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px">${tag}<div class="qs-quad" role="group" aria-label="משחקי מילים: 4 משחקים">${WG.map((G,gi)=>{const gd=!!p.done[wkey(ui,x.li,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:wg" data-v="${ui}:${x.li}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?'🗝️':A.IC.lock}</i></div><span class="qs-lab">משחקי מילים <small>${n}/4</small></span></div>`;return}
    if(x.k==='d'){const C=chOf(ui,x.li),o=o0||!!A.DEV;
-    h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
+    h+=`<div class="qs-node qs-dnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${I.c}">${tag}<button class="qs-st" data-a="q:dlg" data-v="${ui}:${x.li}" ${o?'':'disabled'} aria-label="שיחה עם ${C.he}${d?', הושלם':''}">${nl?chImgC(ui,x.li):chImg(ui,x.li)}${d?`<b class="qs-dck">${A.IC.check}</b>`:o?'':`<b class="qs-dck lk">${A.IC.lock}</b>`}</button><span class="qs-lab">💬 שיחה עם ${A.esc(C.he)}</span></div>`;return}
    const id=key,lab=x.k==='v'?'מילים לשיחה':A.LABS[x.li];
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${x.k==='v'?'#7048e8':I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
-  const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
-  h+=conn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
+  const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=nl?0:X[S.length%4];
+  h+=cn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
- return h+`</div></div>`;
+ return h+`</div></div>`+(nl?'</div>':'');
 }
 
 /* ---------- letters stage game ---------- */
@@ -396,7 +512,7 @@ function vLet(){
  if(g.type==='w'&&g.step!=='chest')return vWord(g);
  if(g.type==='d'&&g.step!=='chest')return vDlg(g);
  const pct=g.type!=='l'?100:Math.round(stepNo(g)/steps(g)*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div></div><div class="wrap">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',g.type!=='l'?1:stepNo(g),g.type!=='l'?1:steps(g)):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div></div>`)+`<div class="wrap">`;
  if(g.step==='learn'){
   const l=g.ls[g.k],[w,e,he]=EX[l];
   h+=`<div class="qs-card qs-parch"><div class="qs-big"><span class="qs-L">${l.toUpperCase()} ${l}</span><button class="qs-spk" data-a="q:pl" data-v="${l}" aria-label="להשמיע את האות">${A.IC.spk}</button></div><div class="qs-ex"><div class="qs-em">${e}</div><div class="qs-word">${[...w].map(ch=>ch===' '?'<span class="qs-gap"></span>':`<button class="qs-ch${ch===l?' hit':''}" data-a="q:pl" data-v="${ch}">${ch}</button>`).join('')}<button class="qs-spk sm" data-a="q:sw" data-v="${w}" aria-label="להשמיע את המילה">${A.IC.spk}</button></div><div class="qs-he">${he}</div><p class="qs-hint">לחצו על כל אות כדי לשמוע אותה, ועל הרמקול כדי לשמוע את כל המילה</p></div></div><button class="btn sun" style="margin-top:16px" data-a="q:next">${g.k<g.ls.length-1?'לאות הבאה':'לחפש את האותיות בחוף!'}</button>`;
@@ -429,7 +545,7 @@ function vMatch(g){
  if(g.id==='lock'||g.id==='bottle')pct=Math.round(g.r/g.n*100);
  if(g.id==='rope')pct=Math.round(Object.keys(g.pairs).length/5*100);
  if(g.id==='mem')pct=Math.round(g.cards.filter(c=>c.d).length/12*100);
- h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div><div class="wrap">`;
+ h=(A.nl&&A.nl()?A.seaHead('q:quit',Math.round(pct/10),10,`<span class="qs-gic" aria-hidden="true">${G.ic}</span>`):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div>`)+`<div class="wrap">`;
  if(g.id==='lock'){const R=g.rounds[g.r];
   h+=`<div class="qs-ask">איזה מפתח פותח את <bdi class="en">${UP(R.t)}</bdi>?</div><div class="qs-lockbox"><div class="qs-lchest">${A.chestSvg(false)}<span class="qs-plate"><bdi>${UP(R.t)}</bdi></span></div></div><div class="qs-keys">${R.opts.map((o,j)=>`<button class="qs-key" data-a="q:mkey" data-v="${j}" aria-label="מפתח ${o}">${keySvg(o)}</button>`).join('')}</div><p class="qs-hint" style="text-align:center">תיבה ${g.r+1} מתוך ${g.n}</p>`;
  }else if(g.id==='rope'){
@@ -499,7 +615,7 @@ function wWin(g){setTimeout(()=>{if(Q.g===g){g.step='chest';A.render(true)}},g.i
 function vWord(g){
  const G=WG.find(x=>x.id===g.id);
  const pct=g.id==='wmem'?Math.round(g.cards.filter(c=>c.d).length/g.cards.length*100):Math.round(g.r/g.n*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div><div class="wrap">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',Math.round(pct/10),10,`<span class="qs-gic" aria-hidden="true">${G.ic}</span>`):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-gic" aria-hidden="true">${G.ic}</span></div>`)+`<div class="wrap">`;
  const R=g.rounds&&g.rounds[g.r];
  if(g.id==='scope'){
   h+=`<div class="qs-ask">🔭 מה שמעתם? מצאו את זה במשקפת<button class="qs-spk" data-a="q:wsay" data-v="${A.esc(R.w.en)}" aria-label="להשמיע שוב">${A.IC.spk}</button></div><div class="qs-scope">${R.opts.map((o,j)=>`<button class="qs-lens" data-a="q:scope" data-v="${j}" aria-label="${A.esc(o.he)}"><span>${o.e}</span></button>`).join('')}</div><p class="qs-hint" style="text-align:center">סבב ${g.r+1} מתוך ${g.n}</p>`;
@@ -583,7 +699,7 @@ function footHtml(g){const j=g.k-1;
  return '';}
 function vDlg(g){
  const C=chOf(g.ui,g.li),n=g.lines.length;g.drawn=g.k;
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${Math.round(g.k/n*100)}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div><div class="wrap qs-dlgw">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',g.k,n,'<span class="qs-gic" aria-hidden="true">💬</span>'):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${Math.round(g.k/n*100)}%"></i></div><span class="qs-gic" aria-hidden="true">💬</span></div>`)+`<div class="wrap qs-dlgw">`;
  h+=`<div class="qs-dhead">${chImg(g.ui,g.li,'big')}<div><b>${A.esc(C.he)} <bdi class="en">${A.esc(C.n)}</bdi></b><small>${A.esc(C.d)}</small></div></div><div class="qs-chat">`;
  for(let j=0;j<g.k;j++)h+=msgHtml(g,j,false);
  return h+`</div><div class="qs-dfoot">${footHtml(g)}</div></div>`;
@@ -625,7 +741,7 @@ const readOk=(w,alts)=>alts.some(a=>{const t=toks(a);return t.includes(w)||(HOMO
 function vRead(g){
  if(g.step==='fail')return `<div class="wrap qs-win">${A.mascot(110,'sad')}<h1>השיעור לא הושלם</h1><p>היו ${TRIES} הקראות לא נכונות. לא נורא! אפשר לחזור לאותיות, להקשיב לצלילים, ולנסות שוב.</p><button class="btn sun" data-a="q:read" data-v="${g.r}">לנסות שוב</button><button class="btn ghost" data-a="q:back">חזרה לאי</button></div>`;
  const [w,e,he]=g.words[g.i],pct=Math.round(g.i/RN*100);
- let h=`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span></div><div class="wrap">`;
+ let h=(A.nl&&A.nl()?A.seaHead('q:quit',Math.round(pct/10),10,`<span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span>`):`<div class="ltop"><button class="x" data-a="q:quit" aria-label="יציאה">${A.IC.close}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="qs-lives" aria-label="ניסיונות שנשארו">${Array.from({length:TRIES},(_,j)=>j<TRIES-g.fails?'❤️':'🤍').join('')}</span></div>`)+`<div class="wrap">`;
  h+=`<div class="qs-card qs-parch"><p class="qs-hint" style="margin:0 0 8px">${g.ok?'נכון מאוד!':'קראו את המילה בקול'}</p>${g.ok?`<div class="qs-em">${e}</div>`:''}<div class="qs-word qs-rw">${[...w].map(ch=>`<button class="qs-ch" data-a="q:pl" data-v="${ch}">${ch}</button>`).join('')}</div>${g.ok?`<div class="qs-he">${he}</div>`:'<p class="qs-hint">נתקעתם? לחצו על אות כדי לשמוע את הצליל שלה</p>'}</div>`;
  if(g.ok)h+=`<button class="btn ok" style="margin-top:16px" data-a="q:rnext">${g.i<RN-1?'למילה הבאה':'לתיבת האוצר!'}</button>`;
  else if(g.self){
@@ -701,8 +817,22 @@ function act(a,v,b){
 function after(s,top){
  if(s==='qlet'&&top&&Q.g&&Q.g.type==='d'){const o=document.querySelector('.qs-dopts,.qs-dend')||[...document.querySelectorAll('.qs-msg')].pop();if(o)try{o.scrollIntoView({block:'end',behavior:top?'auto':'smooth'})}catch(e){}}
  if(s==='qlet')drawRopes();
- if(top&&s==='qmap'){const h=document.querySelector('.qs-isl.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
- if(top&&s==='qisle'){const h=document.querySelector('.qs-node.cur');if(h)try{h.scrollIntoView({block:'center'})}catch(e){}}
+ if(top&&(s==='qmap'||s==='qisle'))centerCur(s);
+}
+/* put the current island / station in the middle of the visible area (between the sticky top bar and the fixed bottom card),
+   and again once the pictures above it have loaded and pushed it down */
+function centerCur(s){
+ const sel=s==='qmap'?'.qs-isl.cur':'.qs-node.cur';
+ const go=()=>{const el=document.querySelector(sel);if(!el||A.V.screen!==s)return;
+  const tb=document.querySelector('.qs-m2top'),cd=document.querySelector('.qs-m2card');
+  const t=tb?tb.getBoundingClientRect().bottom:0,b=cd?cd.getBoundingClientRect().top:innerHeight;
+  const r=el.getBoundingClientRect(),mid=t+(b-t)/2;
+  window.scrollTo(0,Math.max(0,window.scrollY+r.top+r.height/2-mid))};
+ go();requestAnimationFrame(go);
+ const imgs=[...document.querySelectorAll('.qs-m2 img,.qs-i2 img')].filter(i=>!i.complete);
+ let left=imgs.length,done=false;const fin=()=>{if(!done&&--left<=0){done=true;go()}};
+ imgs.forEach(i=>{i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true})});
+ setTimeout(()=>{if(!done){done=true;go()}},1500);
 }
 function view(s){return s==='qlet'?vLet():s==='qisle'?vIsle():vMap()}
 /* admin dashboard: every island with its stages, done flags and stats (done = list of keys) */
