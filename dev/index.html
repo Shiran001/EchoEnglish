@@ -2263,7 +2263,7 @@ function vHub(){
 }
 /* ===== new home screen: the captain's desk (rollback: set HOME2DEF=false, or the settings toggle "העיצוב החדש"; it also switches the lesson screens, see seaTop) =====
    Art in img/home/ (cut from Shiran's approved AI sheet), CSS prefix hm- ("AI home" block at the end of the main <style>). The classic vHub stays untouched. */
-const HOME2DEF=DEVBUILD;      /* default design: new in /dev/, classic in production until released */
+const HOME2DEF=true;          /* default design: the new look (released echo-v22); rollback = false, or each user can switch in settings */
 const HOME2TOG=true;          /* show the classic/new switch in settings */
 const HMV='1';
 const useHome2=()=>S.home?S.home==='new':HOME2DEF;
