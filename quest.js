@@ -281,6 +281,42 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-m2 .qs-isl.lock .qs-fog{opacity:.55}
 .qs-m2deco{position:absolute;top:50%;width:64px;height:auto;transform:translateY(-50%);opacity:.95;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,60,60,.3))}.qs-m2deco.l{left:4%}.qs-m2deco.r{right:4%}
 .qs-m2 .qs-link{z-index:0}
+.qs-i2{min-height:100vh;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;padding-bottom:40px}
+.qs-i2t{flex:1;min-width:0;margin:0;color:#fff3d6;font-size:19px;text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qs-ib2{display:flex;align-items:center;gap:12px;margin:12px 0 14px;padding:12px 14px;border-radius:10px;background:#f3e2b5;color:#3b2a12;box-shadow:inset 0 0 22px rgba(138,90,43,.4),0 6px 14px rgba(0,0,0,.4)}
+.qs-ib2>img{width:118px;flex:none;height:auto;filter:drop-shadow(0 4px 3px rgba(0,0,0,.3))}
+.qs-ib2 h2{margin:0;font-size:21px}.qs-ib2 p{margin:3px 0 0;color:#7a6340;font-size:14px}
+.qs-ib2 .qs-prog{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;color:#3b2a12;background:#e0b553;border-radius:20px;padding:2px 12px}
+.qs-ib2 details{margin-top:6px}.qs-ib2 summary{font-weight:700;font-size:14px;cursor:pointer}
+.qs-i2 .qs-path{display:flex;flex-direction:column-reverse;padding:26px 0 22px;border-radius:8px;background:#ead6a6 url(img/isl/sea.webp?v=1) center top/100% auto repeat-y;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 26px rgba(110,60,15,.4),0 10px 24px rgba(0,0,0,.5)}
+.qs-i2 .qs-path .qs-deco{display:none}
+.qs-i2 .qs-conn svg{transform:scaleY(-1)}.qs-i2 .qs-conn path{stroke:#b3261e;stroke-dasharray:6 7;opacity:.85}
+.qs-i2 .qs-node>button.qs-st{width:90px;height:90px;border:0;border-radius:50%;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;box-shadow:none;color:#5c3d1e;text-shadow:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));animation:none}
+.qs-i2 .qs-node>button.qs-st svg{width:32px;height:32px}
+.qs-i2 .qs-node.done>button.qs-st{background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;color:#2f7a4a;box-shadow:none}
+.qs-i2 .qs-node.done>button.qs-st::after{content:"✓";position:absolute;top:-4px;inset-inline-end:-4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:900 16px system-ui;color:#fff7e0;background:radial-gradient(circle at 35% 30%,#f5d36b,#c98a14 70%);box-shadow:inset 0 0 0 2px rgba(120,70,0,.45),0 2px 3px rgba(0,0,0,.35)}
+.qs-i2 .qs-node.lock>button.qs-st{background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;box-shadow:none;color:#8a7350;filter:grayscale(.85) opacity(.7)}
+.qs-i2 .qs-node.cur>button.qs-st{width:104px;height:104px;background-image:url(img/isl/f-cmp.webp?v=1);color:#6b3d00;animation:qs2glow 1.8s ease-in-out infinite}
+@keyframes qs2glow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,214,90,.9)) drop-shadow(0 5px 4px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 0 16px rgba(255,214,90,1)) drop-shadow(0 5px 4px rgba(0,0,0,.35))}}
+.qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{background:url(img/isl/f-coin.webp?v=1) center/100% 100% no-repeat;padding:14%;overflow:visible}
+.qs-i2 .qs-dnode.cur>button.qs-st{background:url(img/isl/f-coin.webp?v=1) center/100% 100% no-repeat}
+.qs-i2 .qs-dnode.done>button.qs-st::after{z-index:2}
+.qs-i2 .qs-dnode .qs-av{box-shadow:inset 0 0 0 2px rgba(120,80,20,.3)}
+.qs-i2 .qs-dck{display:none}
+.qs-i2 .qs-node .qs-x{display:none}
+.qs-i2 .qs-node .qs-lab{background:rgba(246,231,193,.94);color:#3b2a12;border-radius:6px;box-shadow:0 2px 4px rgba(60,30,0,.3)}
+.qs-i2 .qs-node.lock .qs-lab{color:#8a7350}
+.qs-i2 .qs-node .qs-tag{background:#6d4520;color:#fff3d6;box-shadow:inset 0 0 0 1.5px #c99a52,0 2px 6px rgba(0,0,0,.3);top:-30px}
+.qs-i2 .qs-mnode::before{content:"";position:absolute;top:-17px;left:50%;width:146px;height:146px;margin-left:-73px;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));pointer-events:none}
+.qs-i2 .qs-mnode.cur::before{background-image:url(img/isl/f-cmp.webp?v=1);top:-21px;width:154px;height:154px;margin-left:-77px;animation:qs2glow 1.8s ease-in-out infinite}
+.qs-i2 .qs-mnode.lock::before{filter:grayscale(.85) opacity(.7)}
+.qs-i2 .qs-mnode .qs-lab{margin-top:22px}
+.qs-i2 .qs-quad{z-index:1;box-shadow:none}
+.qs-i2 .qs-quad .q0{background:#c97b3a}.qs-i2 .qs-quad .q1{background:#3f7f8c}.qs-i2 .qs-quad .q2{background:#6f8f3e}.qs-i2 .qs-quad .q3{background:#9a6a4a}
+.qs-i2 .qs-quad>button.gd{background:linear-gradient(160deg,#f5d36b,#d99a1e)}
+.qs-i2 .qs-quad>button:disabled{background:#cbbd9c;color:#8a7350}
+.qs-i2 .qs-node.chest>button.qs-st,.qs-i2 .qs-node.chest.lock>button.qs-st{width:110px;height:100px;background:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35))}.qs-i2 .qs-node.chest.lock>button.qs-st{filter:grayscale(.85) opacity(.7)}.qs-i2 .qs-node.chest>button.qs-st::after{display:none}
+.qs-i2 .qs-node .vchip{background:#f6e7c1;border-color:#b8925a;color:#3b2a12}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -408,7 +444,8 @@ function vIsle(){
  const p=P();if(!p.qintro)return vMap();
  const L=isl();if(Q.i==null||Q.i<0||Q.i>=L.length)Q.i=curIsl(p);
  const i=Q.i,I=L[i];
- let h=A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div class="qs-ibart">${land(I.c,i,full(p,i)?'done':'')}</div><div class="qs-ibtx"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path"><span class="qs-deco" style="top:14px;right:14px">🐚</span><span class="qs-deco" style="top:46%;left:12px">⭐</span><span class="qs-deco" style="bottom:60px;right:18px">🦀</span>`;
+ const nl=A.nl&&A.nl();
+ let h=nl?`<div class="qs-i2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="qmap" aria-label="חזרה למפה"></button><h1 class="qs-i2t">${A.esc(I.t)}</h1><span class="qs-m2st"><img src="${A.root}img/home/buoy.webp?v=1" alt="">${p.hearts}</span></div><div class="wrap"><div class="qs-ib2"><img src="${A.root}img/isl/${Math.min(i+1,12)}.webp?v=${IV}" alt=""><div><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path">`:A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div class="qs-ibart">${land(I.c,i,full(p,i)?'done':'')}</div><div class="qs-ibtx"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path"><span class="qs-deco" style="top:14px;right:14px">🐚</span><span class="qs-deco" style="top:46%;left:12px">⭐</span><span class="qs-deco" style="bottom:60px;right:18px">🦀</span>`;
  const X=[0,-56,0,56];
  if(I.k==='abc'){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
@@ -432,7 +469,7 @@ function vIsle(){
   const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
   h+=conn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
- return h+`</div></div>`;
+ return h+`</div></div>`+(nl?'</div>':'');
 }
 
 /* ---------- letters stage game ---------- */
