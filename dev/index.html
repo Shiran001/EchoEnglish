@@ -722,6 +722,49 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .gst-tag.sel{background:none;border-image-source:url(img/btn/tag-sel.webp?v=1)}
 .gs-play{background:url(img/btn/r-play.webp?v=1) center/contain no-repeat}.gs-play svg{opacity:0}
 .gs-play.gs-prev{background-image:url(img/btn/r-back.webp?v=1)}
+
+/* ===== AI home: the captain's desk (vHub2, prefix hm-) ===== */
+.hm{min-height:100vh;padding:10px 12px 40px;box-sizing:border-box;background:#2a190c url(img/home/desk.webp?v=1) center top/100% auto repeat-y;display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.hm-i{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.hm-top{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:linear-gradient(#6b4a22,#4a3113);box-shadow:inset 0 0 0 2px #c99a52,inset 0 0 0 4px #3a2410,0 4px 10px rgba(0,0,0,.35)}
+.hm-av{width:42px;height:42px;flex:none;border:3px solid #e2b35a;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.hm-cnt{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border:0;border-radius:10px;background:rgba(255,236,200,.14);color:#fff3d6;font:800 17px Rubik,system-ui,sans-serif;cursor:pointer}
+.hm-ico{width:30px;height:30px;object-fit:contain}
+.hm-ib{color:#ffe08a}
+.hm-row{display:flex;gap:10px;align-items:stretch}
+.hm-log{flex:1;min-width:0}
+.hm-log .daily{margin:0;background:#f6e7c1;color:#3b2a12;border-radius:6px 14px 14px 6px;box-shadow:inset 6px 0 0 #6d4520,inset 0 0 18px rgba(138,90,43,.35),0 5px 12px rgba(0,0,0,.35);border:0}
+.hm-log .daily small,.hm-log .daily .dn{color:#7a6340}
+.hm-log .ds{background:#fff8e6;color:#3b2a12;border-color:#d9bf86;box-shadow:0 2px 6px rgba(109,69,32,.25)}.hm-log .ds .den,.hm-log .ds .dw{color:#1f3a6b}.hm-log .ds .dn,.hm-log .ds .dpr{color:#7a6340}
+.hm-log .dmini{background:#f6e7c1;color:#3b2a12;border-radius:12px}
+.hm-goal{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 10px;border-radius:14px;background:rgba(20,12,4,.45);box-shadow:inset 0 0 0 1px rgba(201,154,82,.5)}
+.hm-gtx{flex:1;display:flex;flex-direction:column;gap:5px;color:#fff3d6}.hm-gtx b{font-size:16px}.hm-gtx small{color:#e9d6ac;font-size:13px}
+.hm-gbar{display:block;height:10px;border-radius:6px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(201,154,82,.6);overflow:hidden}.hm-gbar i{display:block;height:100%;background:linear-gradient(90deg,#2f9d72,#5fd3a2)}
+.hm-cmp{position:relative;flex:none;width:58px;aspect-ratio:248/300}
+.hm-cmpb{width:100%;height:100%;object-fit:contain}
+.hm-ring{position:absolute;left:50%;top:58.7%;width:84%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(#3fb98b calc(var(--p)*360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%,#000 69%,transparent 71%);mask:radial-gradient(circle,transparent 60%,#000 62%,#000 69%,transparent 71%);opacity:.9}
+.hm-ndl{position:absolute;left:50%;top:58.7%;height:52%;width:auto;transform:translate(-50%,-50%) rotate(calc(var(--p)*360deg));transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
+.hm-plate-x{min-width:70px;padding:4px 8px;text-align:center;border-radius:8px;background:linear-gradient(#ffe9a8,#e8b13a 60%,#b98113);color:#3d2400;font:800 14px Rubik,system-ui,sans-serif;box-shadow:inset 0 0 0 1px #7a5200,0 2px 4px rgba(0,0,0,.35)}
+.hm-map{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.hm-mapbg{width:100%;border-radius:10px}
+.hm-seal{position:absolute;left:50%;top:44%;width:26%;transform:translate(-50%,-50%);animation:hmseal 2.6s ease-in-out infinite}
+@keyframes hmseal{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.hm-cap{position:absolute;left:8%;right:8%;bottom:7%;display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(59,42,18,.82);color:#fff3d6;text-align:center}
+.hm-cap small{font-size:13px;color:#ffe08a}.hm-cap b{font-size:17px}
+.hm-echo{position:absolute;right:-4px;top:-26px}
+.hm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hm-tile{position:relative;aspect-ratio:1/1.12;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff3d6;font-family:Rubik,system-ui,sans-serif}
+.hm-tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.hm-tobj{position:relative;width:62%;margin-bottom:auto;margin-top:14%;transition:transform .2s}
+.hm-tile:active .hm-tobj{transform:scale(.94)}
+.hm-tile b{position:relative;font-size:14px;margin-bottom:12%;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.hm-tile small{position:absolute;top:6%;inset-inline-end:8%;font-size:11px;color:#ffe08a;font-weight:700}
+.hm-more{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm-more .btn{margin:0;font-size:15px;white-space:nowrap;border-width:0 24px;border-image-width:0 24px;padding:0 2px;display:flex;align-items:center;justify-content:center;gap:6px}
+.hm-bi{width:28px;height:28px;object-fit:contain}
+.hm-lamp{animation:hmflick 3s ease-in-out infinite}
+@keyframes hmflick{0%,100%{filter:brightness(1)}45%{filter:brightness(1.18)}55%{filter:brightness(.95)}}
+@media (prefers-reduced-motion:reduce){.hm-seal,.hm-lamp{animation:none}.hm-ndl{transition:none}}
 </style>
 </head>
 <body>
@@ -2133,6 +2176,31 @@ function vHub(){
  h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר גלגל הצלה`:'מחזיר גלגל הצלה אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button><button class="lbfab" data-a="lbopen" aria-label="טבלת המובילים" title="טבלת המובילים">🏆</button></div>`;
  return h;
 }
+/* ===== new home screen: the captain's desk (rollback: set HOME2DEF=false, or the settings toggle "עיצוב המסך הראשי") =====
+   Art in img/home/ (cut from Shiran's approved AI sheet), CSS prefix hm- ("AI home" block at the end of the main <style>). The classic vHub stays untouched. */
+const HOME2DEF=DEVBUILD;      /* default design: new in /dev/, classic in production until released */
+const HOME2TOG=true;          /* show the classic/new switch in settings */
+const HMV='1';
+const useHome2=()=>S.home?S.home==='new':HOME2DEF;
+const hmImg=(n,c='',alt='')=>`<img class="hm-i ${c}" src="img/home/${n}.webp?v=${HMV}" alt="${alt}" draggable="false">`;
+function vHub2(){
+ const p=P();refill(p);save();
+ const nx=LESSONS.find(id=>!p.done[id]),tx=todayXp(p),pct=Math.min(1,tx/GOAL),pathN=LESSONS.filter(id=>p.done[id]).length;
+ const seenN=Object.keys(p.seen).length,weakN=Object.values(p.weak).filter(n=>n>0).length;
+ let h=`<div class="hm"><div class="hm-top"><button class="av hm-av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button>
+ <button class="hm-cnt" data-a="streak" aria-label="רצף של ${streakNow(p)} ימים">${hmImg('lantern','hm-ico hm-lamp')}<b>${streakNow(p)}</b></button>
+ <span class="hm-cnt" title="גלגלי הצלה">${hmImg('buoy','hm-ico')}<b>${p.hearts}</b></span>
+ <span class="hm-cnt" title="נקודות">${hmImg('coins','hm-ico')}<b>${bal(p)}</b></span>
+ <span class="sp"></span><button class="ib hm-ib" data-a="lbopen" aria-label="טבלת המובילים">🏆</button><button class="ib hm-ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div>
+ <div class="hm-log">${vDaily(p)}</div>
+ <div class="hm-goal" role="img" aria-label="היעד היומי: ${Math.min(tx,GOAL)} מתוך ${GOAL} נקודות"><div class="hm-cmp" style="--p:${pct}">${hmImg('compass','hm-cmpb')}<i class="hm-ring"></i>${hmImg('needle','hm-ndl')}</div><div class="hm-gtx"><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span class="hm-gbar"><i style="width:${Math.round(pct*100)}%"></i></span><small>${Math.min(tx,GOAL)}/${GOAL} נקודות</small></div></div>`;
+ const nxt=nx?(()=>{const[ui,li]=nx.split('-').map(Number);return `${UNITS[ui].t} · ${LABS[li]}`})():'כל המסע הושלם!';
+ h+=`<button class="hm-map" data-a="${nx?'startnext':'go'}" ${nx?'':'data-v="qmap"'}>${hmImg('map','hm-mapbg')}<span class="hm-seal">${hmImg('seal')}</span><span class="hm-cap"><small>${pathN?'ממשיכים במסע':'המסע מתחיל כאן'}</small><b>${nxt}</b></span><span class="hm-echo">${mascot(58)}</span></button>`;
+ const t=(sc,img,lab,sub)=>`<button class="hm-tile" data-a="go" data-v="${sc}">${hmImg('tile','hm-tbg')}${hmImg(img,'hm-tobj')}<b>${lab}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+ h+=`<div class="hm-tiles">${t('abc','abc','אותיות')}${t('qmap','spyglass','המפה',`${pathN}/${LESSONS.length}`)}${t('games','dice','משחקים')}${t('store','chest','חנות')}</div>`;
+ h+=`<div class="hm-more"><button class="btn" data-a="go" data-v="gram">${hmImg('ship','hm-bi')}דקדוק</button><button class="btn" data-a="go" data-v="stories">${IC.book} סיפורים</button><button class="btn ghost" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop} ${weakN?`חזרה (${weakN})`:'חזרה'}</button><button class="btn ghost" data-a="speed">${IC.bolt} 60 שניות</button></div>`;
+ return h+`</div>`;
+}
 function vPath(){
  const p=P();refill(p);save();
  const next=LESSONS.find(id=>!p.done[id]);
@@ -2153,7 +2221,7 @@ function vPath(){
 }
 function vSettings(){
  const p=P();
- return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button><button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
+ return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button>${HOME2TOG?`<button class="tog" data-a="thome" aria-pressed="${useHome2()}">עיצוב המסך הראשי: <b>${useHome2()?'חדש (שולחן הקפטן)':'קלאסי'}</b></button>`:''}<button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
 function vAbc(){
  const p=P();
@@ -2493,7 +2561,7 @@ function chestSvg(open){
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:vHub,path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:()=>useHome2()?vHub2():vHub(),path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
@@ -2709,6 +2777,7 @@ app.addEventListener('click',ev=>{
  else if(a==='next')next();
  else if(a==='tpron'){S.pron=!S.pron;save();render()}
  else if(a==='tsnd'){S.snd=!S.snd;save();render()}
+ else if(a==='thome'){S.home=useHome2()?'classic':'new';save();render()}
 });
 app.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='remh')remHour(+ev.target.value)});
 app.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='wr'&&L){L.typed=ev.target.value;const c=app.querySelector('.foot [data-a=check]');if(c)c.disabled=!L.typed.trim()}});
