@@ -776,9 +776,14 @@ function migrate(p){
 }
 function act(a,v,b){
  const p=P();
- if(a==='intro'){p.qintro=1;Q.story=0;A.save();A.render(true);return}
+ if(a==='intro'){const first=!p.qintro;p.qintro=1;Q.story=0;A.save();
+  /* first visit: after the story go straight into the island the learner has reached (letters island for a new learner; a later island after the placement test) */
+  if(first){const nx=A.LESSONS.find(id=>!p.done[id]);const c=hasUnits(p)&&nx?1+(+nx.split('-')[0]):curIsl(p);if(c>=0){Q.i=c;A.V.screen='qisle'}}
+  A.render(true);return}
  if(a==='story'){Q.story=1;A.render(true);return}
- if(a==='isle'){const L=isl(),i=v==='auto'?null:+v;
+ if(a==='isle'){const L=isl(),i=v==='auto'||v==='cur'?null:+v;
+  /* 'cur' (home map button): the island the learner is on, letters island first for a new learner */
+  if(v==='cur'){const nx=A.LESSONS.find(id=>!p.done[id]),c=hasUnits(p)&&nx?1+(+nx.split('-')[0]):curIsl(p);Q.i=c<0?0:c;A.V.screen='qisle';A.render(true);return}
   if(i!=null&&!open(p,i)&&!A.DEV){A.toast('האי הזה ייפתח אחרי שתשלימו את האי הקודם');return}
   if(i==null){const nx=A.LESSONS.find(id=>!p.done[id]);Q.i=nx?1+(+nx.split('-')[0]):curIsl(p)}else Q.i=i;
   A.V.screen='qisle';A.render(true);return}
