@@ -317,6 +317,11 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-i2 .qs-quad>button:disabled{background:#cbbd9c;color:#8a7350}
 .qs-i2 .qs-node.chest>button.qs-st,.qs-i2 .qs-node.chest.lock>button.qs-st{width:110px;height:100px;background:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35))}.qs-i2 .qs-node.chest.lock>button.qs-st{filter:grayscale(.85) opacity(.7)}.qs-i2 .qs-node.chest>button.qs-st::after{display:none}
 .qs-i2 .qs-node .vchip{background:#f6e7c1;border-color:#b8925a;color:#3b2a12}
+.qs-i2 .qs-fp{height:46px}.qs-i2 .qs-fp svg{height:46px}
+.qs-i2 .qs-dnode .qs-av:has(img) i{display:none}
+.qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{padding:12%}
+.qs-i2 .qs-dnode .qs-av{background:#f3e2b5}
+.qs-i2 .qs-dnode .qs-av img{transform:scale(1.32);transform-origin:50% 30%;object-position:50% 8%}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -389,6 +394,11 @@ function captain(fr,tot){const free=tot&&fr>=tot;return `<span class="qs-capf${f
 function capIsland(fr,tot){const free=fr>=tot;return `<svg class="qs-land" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="124" rx="96" ry="20" fill="#bfefff" opacity=".4"/><path d="M14 122 C24 80 60 54 100 50 C140 54 176 80 186 122Z" fill="#495057"/><path d="M30 122 C40 90 70 68 100 66 C130 68 160 90 170 122Z" fill="#6c757d"/><path d="M48 92 l8 -6 6 8 M140 88 l6 -8 8 6" stroke="#343a40" stroke-width="2" fill="none"/><ellipse cx="100" cy="122" rx="84" ry="12" fill="#e9be62"/><ellipse cx="100" cy="122" rx="30" ry="5" fill="rgba(0,0,0,.25)"/><image class="qs-capimg${free?' free':''}" href="${capSrc(free?'captain-happy':'captain-sad')}" x="${free?58:66}" y="${free?6:22}" width="${free?84:68}" height="${free?114:100}" preserveAspectRatio="xMidYMax meet"/>${free?flag(160,86,'#f5b301'):cageBars(53.35,145.05,16,124,7)+`<image class="qs-capimg" href="${capSrc('captain-sad-hands')}" x="66" y="22" width="68" height="100" preserveAspectRatio="xMidYMax meet"/>`}${free?'':'<path d="M24 30 l6 -18 l4 10 l6 -14" stroke="#ffd43b" stroke-width="3" fill="none" stroke-linejoin="round" opacity=".9"/>'}</svg>`}
 function scene(){return `<svg class="qs-scene" viewBox="0 0 360 170" aria-hidden="true"><rect width="360" height="170" fill="#0b1d3a"/><circle cx="300" cy="36" r="16" fill="#fff3bf"/><circle cx="306" cy="31" r="14" fill="#0b1d3a"/><g fill="#fff" opacity=".8"><circle cx="40" cy="24" r="1.4"/><circle cx="90" cy="14" r="1"/><circle cx="150" cy="30" r="1.2"/><circle cx="230" cy="18" r="1"/><circle cx="340" cy="70" r="1.2"/></g><g fill="#334155"><ellipse cx="90" cy="46" rx="56" ry="18"/><ellipse cx="140" cy="38" rx="44" ry="20"/><ellipse cx="190" cy="50" rx="50" ry="16"/></g><path d="M150 54 l-10 22 h10 l-8 22 22 -30 h-11 l9 -14z" fill="#ffd43b"/><path d="M0 120 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V170 H0Z" fill="#0c4a6e"/><g transform="translate(232 82) rotate(12)"><path d="M28 0V40" stroke="#5c3d1e" stroke-width="3"/><path d="M29 4 Q48 14 44 34 L29 34Z" fill="#e9ecef"/><path d="M27 8 Q12 18 14 34 L27 34Z" fill="#dee2e6"/><path d="M0 38 H56 L48 52 H8Z" fill="#8b5a2b"/></g><path d="M10 132 C14 100 40 86 66 84 C92 86 116 100 120 132Z" fill="#334155"/><image href="${capSrc('captain-sad')}" x="44" y="58" width="44" height="72" preserveAspectRatio="xMidYMax meet"/>${cageBars(41.9,88.9,56,130,5)}<image href="${capSrc('captain-sad-hands')}" x="44" y="58" width="44" height="72" preserveAspectRatio="xMidYMax meet"/><path d="M0 140 q30 -14 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V170 H0Z" fill="#075985"/><path d="M20 132 q10 -6 20 0 M200 136 q12 -7 24 0 M300 128 q10 -6 20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/></svg>`}
 const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidden="true"><path d="M${x1} 0 C${x1} 16 ${x2} 14 ${x2} 30" stroke="#b07d3c" stroke-width="3.2" stroke-dasharray="1 8" stroke-linecap="round" fill="none" opacity=".75"/></svg></div>`;
+/* footprints between stations (new island look): prints along the same curve, alternating left/right, pointing to the next station */
+const connF=(x1,x2)=>{const H=46,P=(t)=>{const u=1-t;return[u*u*u*x1+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x2,3*u*t*t*(H*.5)+3*u*u*t*(H*.5)+t*t*t*H]};let f='';
+ [.14,.38,.62,.86].forEach((t,k)=>{const[a,b]=P(t),[c,d]=P(t+.02),ang=Math.atan2(d-b,c-a)*180/Math.PI-90,s=k%2?6:-6;
+  f+=`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${ang.toFixed(1)}) translate(${s} 0)"><ellipse cx="0" cy="0" rx="3.6" ry="5.6"/><ellipse cx="0" cy="7.4" rx="2.6" ry="2.4"/></g>`});
+ return `<div class="qs-conn qs-fp"><svg viewBox="-160 0 320 ${H}" aria-hidden="true"><g fill="#8a5a2b" opacity=".55">${f}</g></svg></div>`};
 
 /* ---------- views ---------- */
 function vStory(p){
@@ -444,21 +454,21 @@ function vIsle(){
  const p=P();if(!p.qintro)return vMap();
  const L=isl();if(Q.i==null||Q.i<0||Q.i>=L.length)Q.i=curIsl(p);
  const i=Q.i,I=L[i];
- const nl=A.nl&&A.nl();
+ const nl=A.nl&&A.nl(),cn=nl?connF:conn;
  let h=nl?`<div class="qs-i2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="qmap" aria-label="חזרה למפה"></button><h1 class="qs-i2t">${A.esc(I.t)}</h1><span class="qs-m2st"><img src="${A.root}img/home/buoy.webp?v=1" alt="">${p.hearts}</span></div><div class="wrap"><div class="qs-ib2"><img src="${A.root}img/isl/${Math.min(i+1,12)}.webp?v=${IV}" alt=""><div><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path">`:A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div class="qs-ibart">${land(I.c,i,full(p,i)?'done':'')}</div><div class="qs-ibtx"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path"><span class="qs-deco" style="top:14px;right:14px">🐚</span><span class="qs-deco" style="top:46%;left:12px">⭐</span><span class="qs-deco" style="bottom:60px;right:18px">🦀</span>`;
  const X=[0,-56,0,56];
  if(I.k==='abc'){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
   SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
-   if(j)h+=conn(X[(j-1)%4],x);
+   if(j)h+=cn(X[(j-1)%4],x);
    if(S.k==='m'){h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${x}px">${c?`<span class="qs-tag">ממשיכים כאן</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}<div class="qs-quad" role="group" aria-label="אות גדולה ואות קטנה: 4 משחקים">${MG.map((G,gi)=>{const gd=!!p.done[mkey(S.m,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:mg" data-v="${S.m}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?`<bdi>Aa</bdi>`:A.IC.lock}</i></div><span class="qs-lab">אות גדולה וקטנה <small>${MG.filter(G=>p.done[mkey(S.m,G.id)]).length}/4</small></span></div>`;return}
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}${rd?' rd':''}" style="--x:${x}px;--c:${rd?'#7048e8':I.c}">${c?`<span class="qs-tag">${j?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:''}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="${rd?'q:read':'q:let'}" data-v="${rd?S.r:S.s}" ${o?'':'disabled'} aria-label="${rd?'קריאת מילים':'האותיות '+ls.join(' ')}">${d?A.IC.check:!o?A.IC.lock:rd?'📖':(S.s===BOSS?'⚔️':ls.join(''))}</button><span class="qs-lab">${rd?'קריאת מילים קצרות':S.s===BOSS?'שלב בוס: b d p q':'האותיות '+`<bdi class="en">${ls.join(' ')}</bdi>`}</span></div>`});
   const all=nx<0,op=!!(p.qchest&&p.qchest[0]);
-  h+=conn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
+  h+=cn(X[(SEQ.length-1)%4],0)+`<div class="qs-node chest${all&&!op?' ready':''}${all?'':' lock'}" style="--x:0px"><button class="qs-st" data-a="q:big" data-v="0" ${all&&!op?'':'disabled'} aria-label="תיבת האי">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':all?'פתחו את תיבת האי!':'תיבת האי'}</span></div>`;
  }else{
   const ui=I.ui,S=USEQ(ui),nx=S.findIndex(x=>!p.done[ukey(x)]),io=open(p,i);
   S.forEach((x,j)=>{const key=ukey(x),d=!!p.done[key],c=io&&j===nx,o0=d||(io&&(nx<0||j<=nx||(j>0&&!!p.done[ukey(S[j-1])]))),o=o0,xx=X[j%4];
-   if(j)h+=conn(X[(j-1)%4],xx);
+   if(j)h+=cn(X[(j-1)%4],xx);
    const tag=c?`<span class="qs-tag">${Object.keys(p.done).length?'ממשיכים כאן':'מתחילים כאן'}</span><span class="qs-echo n">${A.mascot(58,'happy')}</span>`:'';
    if(x.k==='g'){const n=WG.filter(G=>p.done[wkey(ui,x.li,G.id)]).length;
     h+=`<div class="qs-node qs-mnode${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px">${tag}<div class="qs-quad" role="group" aria-label="משחקי מילים: 4 משחקים">${WG.map((G,gi)=>{const gd=!!p.done[wkey(ui,x.li,G.id)];return `<button class="q${gi}${gd?' gd':''}" data-a="q:wg" data-v="${ui}:${x.li}:${G.id}" ${o?'':'disabled'} aria-label="${G.n}${gd?', הושלם':''}"><span>${gd?`<em class="qs-qic">${G.ic}</em><b class="qs-qck">✓</b>`:G.ic}</span></button>`}).join('')}<i class="qs-quadc">${o?'🗝️':A.IC.lock}</i></div><span class="qs-lab">משחקי מילים <small>${n}/4</small></span></div>`;return}
@@ -467,7 +477,7 @@ function vIsle(){
    const id=key,lab=x.k==='v'?'מילים לשיחה':A.LABS[x.li];
    h+=`<div class="qs-node${d?' done':c?' cur':o?'':' lock'}" style="--x:${xx}px;--c:${x.k==='v'?'#7048e8':I.c}">${tag}${!d&&o?'<span class="qs-x">✕</span>':''}<button class="qs-st" data-a="start" data-v="${id}" ${o?'':'disabled'} aria-label="${lab}${d?', הושלם':o?'':', נעול'}">${d?A.IC.check:o?A.IC.star:A.IC.lock}</button><span class="qs-lab">${lab}</span><button class="vchip" data-a="vocab" data-v="${id}">${A.IC.list.replace('width="24" height="24"','width="16" height="16"')}אוצר מילים</button></div>`});
   const ud=nx<0,op=!!(p.chest&&p.chest[ui]),cx=X[S.length%4];
-  h+=conn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
+  h+=cn(X[(S.length-1)%4],cx)+`<div class="qs-node chest${ud&&!op?' ready':''}${ud||op?'':' lock'}" style="--x:${cx}px"><button class="qs-st" data-a="chest" data-v="${ui}" ${ud&&!op?'':'disabled'} aria-label="תיבת אוצר${op?', נפתחה':ud?', מוכנה לפתיחה':', נעולה'}">${A.chestSvg(op)}</button><span class="qs-lab">${op?'נפתחה':ud?'פתחו אותי!':'תיבת האוצר'}</span></div>`;
  }
  return h+`</div></div>`+(nl?'</div>':'');
 }
