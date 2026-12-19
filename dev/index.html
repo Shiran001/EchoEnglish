@@ -1380,11 +1380,20 @@ function buildReview(){
 
 /* view state */
 const V={screen:S.cur&&P()?'home':'profiles',del:null};let L=null,R=null;
-const kindOf=id=>id==='daily'?'daily':id==='review'?'review':id.startsWith('a-')?'abc':id.startsWith('g-')?'gram':id.startsWith('st-')?'story':id.startsWith('dw-')?'dw':'path';
+const kindOf=id=>id==='daily'?'daily':id==='review'?'review':id.startsWith('a-')||id.startsWith('qa-')?'abc':id.startsWith('g-')?'gram':id.startsWith('st-')?'story':id.startsWith('dw-')?'dw':'path';
 const disp=w=>w.abc&&!w.combo?`${w.en} ${w.en.toLowerCase()}`:w.en;
-function buildAbc(i){
- const g=ABC[i],ls=g.ls,ex=[],pool=i<5?ABCALL:COMBOS;
- ls.forEach(w=>{ex.push({t:'intro',w});ex.push(mcOf(w,ls,'en2he'))});
+/* letter lessons: 'a-N' = the old ABC module group N; 'qa-N' = the letters-island station before letter stage N
+   (same letters as quest.js LST[N]); 'qa-c' = the letter-combos station at the end of the island */
+function buildAbc(id){
+ let i,ls,pool;
+ if(id.startsWith('qa-')){
+  const Q=(window.QUEST&&QUEST.LST)||[],n=id.slice(3);
+  if(n==='c'){i=5;ls=COMBOS;pool=COMBOS}
+  else{i=0;const up=c=>ABCALL.find(x=>x.en===c.toUpperCase());ls=(Q[+n]||[]).map(up).filter(Boolean);
+   pool=[...new Set(Q.slice(0,+n+1).flat())].map(up).filter(Boolean);if(pool.length<4)pool=ABCALL}
+ }else{i=+id.slice(2);ls=ABC[i].ls;pool=i<5?ABCALL:COMBOS}
+ const ex=[],lp=ls.length>=4?ls:pool;
+ ls.forEach(w=>{ex.push({t:'intro',w});ex.push(mcOf(w,lp,'en2he'))});
  ex.push(...shuffle(ls.map((w,j)=>mcOf(w,pool,j%2?'he2en':'listen'))));
  if(i<5)ex.push({t:'pairs',ws:ls.map(w=>({en:w.en,he:w.en.toLowerCase()})),title:'התאימו אות גדולה לאות קטנה',ltrR:true});
  pick(ls.filter(w=>i===5||w.ex[0].toUpperCase()===w.en),3).forEach(w=>ex.push({t:'choice',h:i<5?'באיזו אות מתחילה המילה?':'איזה צירוף יש במילה?',q:`<span class="em">${w.e}</span> <span class="en">${w.ex}</span>`,sub:w.exh,speak:w.ex,o:shuffle([w.en,...pick(pool.filter(x=>x.en!==w.en),3).map(x=>x.en)]),a:w.en,ltrO:true}));
@@ -1703,7 +1712,7 @@ function buildStory(i){
 function startLesson(id){
  const p=P(),kind=kindOf(id);refill(p);
  if(kind==='path'&&p.hearts<=0){V.screen='nohearts';render(true);return}
- const ex=kind==='daily'?buildDaily():kind==='review'?buildReview():kind==='abc'?buildAbc(+id.slice(2)):kind==='gram'?buildGram(+id.slice(2)):kind==='story'?buildStory(+id.slice(3)):kind==='dw'?buildDW(id):buildLesson(id);
+ const ex=kind==='daily'?buildDaily():kind==='review'?buildReview():kind==='abc'?buildAbc(id):kind==='gram'?buildGram(+id.slice(2)):kind==='story'?buildStory(+id.slice(3)):kind==='dw'?buildDW(id):buildLesson(id);
  L={id,kind,t0:Date.now(),review:kind==='review',ex,i:0,mis:0,ok:0,combo:0,st:'ask',sel:null,built:[],pa:{l:null,r:null,m:[],bad:null},pr:''};
  V.screen='lesson';V.fx='enter';render(true);onEnter();
 }
@@ -2268,7 +2277,7 @@ function vHub(){
  let h=`<div class="top"><div class="tin"><button class="av" style="background:${esc(p.color)}" data-a="switch" aria-label="החלפת לומד">${esc(p.name.slice(0,1))}</button><b class="nm">${esc(p.name)}</b><span class="sp"></span>${statsH(p)}<button class="ib stb" data-a="go" data-v="store" aria-label="חנות">🛍️</button><button class="ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div></div><div class="wrap">${vDaily(p)}`;
  h+=`<div class="goal"><div><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span>${Math.min(tx,GOAL)}/${GOAL} נקודות</span></div><div class="bar"><i style="width:${Math.min(100,tx/GOAL*100)}%"></i></div></div>`;
  if(nx){const[ui,li]=nx.split('-').map(Number);h+=`<button class="cont" data-a="startnext"><span class="cb">${IC.play}</span><span><small>${pathN?'ממשיכים מאיפה שעצרתם':'השיעור הראשון מחכה לכם'}</small><b>${UNITS[ui].t} · ${LABS[li]}</b></span></button>`}
- const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" data-a="go" data-v="${sc}">${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
+ const T=(sc,c,g,t,d,n,N,bdg)=>`<button class="ht" style="--c:${c}" ${abcGo(sc)}>${bdg?`<span class="bdg">${bdg}</span>`:''}<span class="g">${g}</span><b>${t}</b><small>${d}</small><span class="pb"><i style="width:${N?Math.round(n/N*100):0}%"></i></span></button>`;
  h+=`<div class="hub">${T('qmap','#0369a1','🗺️','מפת המטמון',`${pathN}/${LESSONS.length} · הצילו את הקפטן`,pathN,LESSONS.length)}${T('abc','#ff6b5b','Aa','אותיות',`${abcN}/${ABC.length} · ה-ABC והצלילים`,abcN,ABC.length)}${T('gram','#0e9fb0','a/an','דקדוק',`${gN}/${GRAM.length} · כללים ובניית משפטים`,gN,GRAM.length)}${T('stories','#b5179e',IC.book,'סיפורים ושיחות',`${sN}/${STORIES.length} · להקשיב ולקרוא`,sN,STORIES.length,'רמה מתקדמת')}</div>`;
  h+=`<p class="sec">תרגול מהיר</p><div class="modes" style="margin-top:10px"><button class="mode rv" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop}<b>חזרה ותרגול</b><small>${seenN<4?'ייפתח אחרי השיעור הראשון':weakN?`${weakN} מילים לחזק · מחזיר גלגל הצלה`:'מחזיר גלגל הצלה אחד'}</small></button><button class="mode sp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div><button class="gamesb" data-a="go" data-v="games"><span class="g">🎮</span><span><b>משחקים</b><small>קניות בסופר ועוד</small></span></button><button class="lbfab" data-a="lbopen" aria-label="טבלת המובילים" title="טבלת המובילים">🏆</button></div>`;
  return h;
@@ -2299,7 +2308,7 @@ function vHub2(){
  <div class="hm-goal" role="img" aria-label="היעד היומי: ${Math.min(tx,GOAL)} מתוך ${GOAL} נקודות"><div class="hm-cmp" style="--p:${pct}">${hmImg('compass','hm-cmpb')}<i class="hm-ring"></i>${hmImg('needle','hm-ndl')}</div><div class="hm-gtx"><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span class="hm-gbar"><i style="width:${Math.round(pct*100)}%"></i></span><small>${Math.min(tx,GOAL)}/${GOAL} נקודות</small></div></div>`;
  const nxt=nx?(()=>{const[ui,li]=nx.split('-').map(Number);return `${UNITS[ui].t} · ${LABS[li]}`})():'כל המסע הושלם!';
  h+=`<button class="hm-map" data-a="${nx&&p.qintro?'q:isle':'go'}" data-v="${nx&&p.qintro?'cur':'qmap'}">${hmImg('map','hm-mapbg')}<span class="hm-seal">${hmImg('seal')}</span><span class="hm-cap"><small>${pathN?'ממשיכים במסע':'המסע מתחיל כאן'}</small><b>${nxt}</b></span><span class="hm-echo">${mascot(58)}</span></button>`;
- const t=(sc,img,lab,sub)=>`<button class="hm-tile" data-a="go" data-v="${sc}">${hmImg('tile','hm-tbg')}${hmImg(img,'hm-tobj')}<b>${lab}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+ const t=(sc,img,lab,sub)=>`<button class="hm-tile" ${abcGo(sc)}>${hmImg('tile','hm-tbg')}${hmImg(img,'hm-tobj')}<b>${lab}</b>${sub?`<small>${sub}</small>`:''}</button>`;
  h+=`<div class="hm-tiles">${t('abc','abc','אותיות')}${t('qmap','spyglass','המפה',`${pathN}/${LESSONS.length}`)}${t('games','dice','משחקים')}${t('store','chest','חנות')}</div>`;
  h+=`<div class="hm-more"><button class="btn" data-a="go" data-v="gram">${hmImg('ship','hm-bi')}דקדוק</button><button class="btn" data-a="go" data-v="stories">${IC.book} סיפורים</button><button class="btn ghost" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop} ${weakN?`חזרה (${weakN})`:'חזרה'}</button><button class="btn ghost" data-a="speed">${IC.bolt} 60 שניות</button></div>`;
  h+=`<div class="hm-log">${vDaily(p)}</div>`;
@@ -2327,6 +2336,8 @@ function vSettings(){
  const p=P();
  return subHead('הגדרות','home')+`<div class="wrap">${DEVBUILD?vDevTools():''}${vCloud()}${vRem()}<div class="set" style="margin-top:20px"><button class="tog" data-a="dlvl">רמת משפטי היום: <b>${p.dlvl?LVLN[p.dlvl-1]:`אוטומטית (${LVLN[autoLevel(p)-1]})`}</b></button><button class="tog" data-a="tpron" aria-pressed="${!!S.pron}">הגייה בעברית מתחת למילים: <b>${S.pron?'מופעלת':'כבויה'}</b></button>${HOME2TOG?`<button class="tog" data-a="thome" aria-pressed="${useHome2()}">העיצוב החדש (בית + שיעורים): <b>${useHome2()?'חדש (שולחן הקפטן)':'קלאסי'}</b></button>`:''}<button class="tog" data-a="tsnd" aria-pressed="${!!S.snd}">צלילי משוב: <b>${S.snd?'מופעלים':'כבויים'}</b></button><button class="tog" data-a="twarn" aria-pressed="${!S.noWarn}">אזהרה בכניסה לסיפורים: <b>${S.noWarn?'כבויה':'מופעלת'}</b></button><button class="tog" data-a="place">מבחן רמה: לדלג על מה שכבר יודעים</button><button class="tog" data-a="switch">החלפת לומד (עכשיו: ${esc(p.name)})</button></div><details class="inst"><summary>איך מתקינים את אקו כאפליקציה בטלפון?</summary><p><b>אייפון:</b> פותחים את הקישור ב-Safari, לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ואז על "הוספה למסך הבית".</p><p><b>אנדרואיד:</b> פותחים ב-Chrome, לוחצים על שלוש הנקודות למעלה, ואז על "התקנת אפליקציה" או "הוספה למסך הבית".</p></details><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
+/* the ABC tile now opens the letters island (the old module screen is kept but no longer linked) */
+const abcGo=sc=>sc==='abc'?(P().qintro?'data-a="q:isle" data-v="0"':'data-a="go" data-v="qmap"'):`data-a="go" data-v="${sc}"`;
 function vAbc(){
  const p=P();
  let h=subHead('אותיות','home')+`<div class="wrap"><div class="intro2">${mascot(64)}<p>איך קוראים לכל אות, איזה צליל היא עושה, ואיך היא נראית בגדול ובקטן.</p></div><button class="btn sun wrbtn" data-a="go" data-v="wrmenu">✍️ תרגול כתיבה של האותיות</button>`;
@@ -2627,7 +2638,7 @@ function vLesson(){
 function nextBtns(){
  const p=P(),k=R.kind||'path';
  if(k==='gram'&&R.ship&&R.ship.map){const sh=R.ship;return (sh.got?`<div class="stkwin"><img src="img/jsym/${JSYM[sh.n]}.webp?v=2" alt="" width="110" height="110"><b>${sh.first?'ציור חדש ביומן!':'הציור כבר ביומן שלך'}</b></div>`:`<p class="note">כדי לקבל את הציור ליומן צריך לפחות 70% תשובות נכונות. אפשר להפליג שוב מתי שרוצים.</p><button class="btn sun" data-a="gship" data-v="${sh.n}">להפליג שוב</button>`)+`<button class="btn ${sh.got?'sun':'ghost'}" data-a="go" data-v="qmap">חזרה למפה</button><button class="btn ghost" data-a="go" data-v="journal">ליומן</button>`}
- if(k==='abc'||k==='gram'){const pre=k==='abc'?'a-':'g-',arr=k==='abc'?ABC:GRAM,i=arr.findIndex((_,j)=>!p.done[pre+j]);return (i>=0?`<button class="btn sun" data-a="start" data-v="${pre}${i}">לשיעור הבא: ${arr[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="${k}">${k==='abc'?'חזרה לאותיות':'חזרה לדקדוק'}</button>`}
+ if((k==='abc'&&!String(R.id).startsWith('qa-'))||k==='gram'){const pre=k==='abc'?'a-':'g-',arr=k==='abc'?ABC:GRAM,i=arr.findIndex((_,j)=>!p.done[pre+j]);return (i>=0?`<button class="btn sun" data-a="start" data-v="${pre}${i}">לשיעור הבא: ${arr[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="${k}">${k==='abc'?'חזרה לאותיות':'חזרה לדקדוק'}</button>`}
  if(k==='story'){const i=STORIES.findIndex((_,j)=>!p.done['st-'+j]);return (i>=0?`<button class="btn sun" data-a="story" data-v="${i}">לסיפור הבא: ${STORIES[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="stories">חזרה לסיפורים</button>`}
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
  const id=LESSONS.find(x=>!p.done[x]);
@@ -2846,8 +2857,8 @@ app.addEventListener('click',ev=>{
  else if(a==='wrwatch'){render();wrWatch()}
  else if(a==='wrclear'){WRx.k=0;WRx.ink=[];WRx.bad=false;render()}
  else if(a==='wrhint'){if(WRx.stage===2){WRx.hint=true;render()}else{WRx.stage=0;render();wrWatch()}}
- else if(a==='wrnext'){if(WRx.stage===1){WRx.stage=2;WRx.k=0;WRx.ink=[];WRx.hint=false;render()}else{const gain=wrNextGlyph();if(gain)toast('+'+WR_PTS+' נקודות');if(WRx.i<WRx.list.length-1){WRx.i++;WRx.stage=0;WRx.k=0;WRx.ink=[];WRx.hint=false;render(true);wrWatch()}else{toast('✍️ סיימת את תרגול הכתיבה!');celebrate();V.screen=WRx.from==='abc'?'abc':'wrmenu';WRx=null;render(true)}}}
- else if(a==='wrquit'){V.screen=WRx&&WRx.from==='abc'?'abc':'wrmenu';WRx=null;render(true)}
+ else if(a==='wrnext'){if(WRx.stage===1){WRx.stage=2;WRx.k=0;WRx.ink=[];WRx.hint=false;render()}else{const gain=wrNextGlyph();if(gain)toast('+'+WR_PTS+' נקודות');if(WRx.i<WRx.list.length-1){WRx.i++;WRx.stage=0;WRx.k=0;WRx.ink=[];WRx.hint=false;render(true);wrWatch()}else{toast('✍️ סיימת את תרגול הכתיבה!');celebrate();V.screen=WRx.from==='abc'?'abc':WRx.from==='qisle'?'qisle':'wrmenu';WRx=null;render(true)}}}
+ else if(a==='wrquit'){V.screen=WRx&&WRx.from==='abc'?'abc':WRx&&WRx.from==='qisle'?'qisle':'wrmenu';WRx=null;render(true)}
  else if(a==='abcl'){V.abcSel=v;say(sayL(v));render()}
  else if(a==='playall')playAll();
  else if(a==='stopplay')stopPlay();
@@ -2861,12 +2872,12 @@ app.addEventListener('click',ev=>{
  else if(a==='spquit'){clearInterval(spT);seq++;stopAll();V.screen='home';render(true)}
  else if(a==='chest'){const p=P(),ui=+v;if(!p.chest)p.chest={};if(p.chest[ui])return;const[x,y]=mid(b);p.chest[ui]=1;p.xp+=10;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=10;save();beep(true);buzz([20,40,20]);burst(x,y,60,1.2);floatTxt(x,y-30,'+10');render()}
  else if(a==='flip'){if(!L||L.st!=='ask')return;const fl=app.querySelector('.flip');if(!fl)return;const on=!fl.classList.contains('on');fl.classList.toggle('on',on);if(on&&!L.flip){L.flip=true;const fb=app.querySelector('.foot .btn');if(fb){fb.textContent='הבנתי, ממשיכים';fb.dataset.a='next'}}if(!on)say(sp(L.ex[L.i].w))}
- else if(a==='quit'){gsStop();seq++;if(cur)cur.dead=true;stopAll();V.screen=L&&L.fromMap?'qmap':({path:'qisle',abc:'abc',gram:'gram',story:'read'})[L&&L.kind]||'home';L=null;render(true)}
+ else if(a==='quit'){gsStop();seq++;if(cur)cur.dead=true;stopAll();V.screen=L&&L.fromMap?'qmap':L&&/^qa-/.test(L.id)?'qisle':({path:'qisle',abc:'abc',gram:'gram',story:'read'})[L&&L.kind]||'home';L=null;render(true)}
  else if(a==='gship'){V.modal=null;startLesson('g-'+v);if(L)L.fromMap=1}
  else if(a==='start'){if(kindOf(v)==='path'&&!isOpenPath(v)&&!(V.modal&&V.modal.t==='vocab'&&V.modal.ok)){V.modal={t:'adv',id:v};render();return}V.modal=null;startLesson(v)}
  else if(a==='review')startLesson('review');
  else if(a==='place')startPlace();
- else if(a==='rchest'){if(R.opened)return;let xy=null;try{xy=mid(b)}catch(e){}R.opened=1;render(false);if(xy){burst(xy[0],xy[1],60,1.2)}beep(true);buzz([20,40,20]);const rid=String(R.id||'0-0'),isl=1+(+(/^dw-/.test(rid)?rid.split('-')[1]:rid.split('-')[0]));setTimeout(()=>{if(V.screen==='result'&&R&&R.opened)loadQuest().then(()=>QUEST.act('isle',String(isl)))},2200)}
+ else if(a==='rchest'){if(R.opened)return;let xy=null;try{xy=mid(b)}catch(e){}R.opened=1;render(false);if(xy){burst(xy[0],xy[1],60,1.2)}beep(true);buzz([20,40,20]);const rid=String(R.id||'0-0'),isl=/^qa-/.test(rid)?0:1+(+(/^dw-/.test(rid)?rid.split('-')[1]:rid.split('-')[0]));setTimeout(()=>{if(V.screen==='result'&&R&&R.opened)loadQuest().then(()=>QUEST.act('isle',String(isl)))},2200)}
  else if(a==='startnext'){const id=LESSONS.find(x=>!P().done[x]);if(id)startLesson(id)}
  else if(a==='idk'){if(L.st!=='ask')return;L.sel='\u0000';L.built=[];check()}
  else if(a==='speak')say(v);
@@ -2906,9 +2917,9 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]);if(l.length)wrStart(l,'qisle')},wrGlyphs:ls=>ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='14';
-const QV='53';
+const QV='54';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
