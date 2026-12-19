@@ -819,6 +819,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .qs-m2st,.jtop-n,.hm-cnt{background:rgba(110,70,30,.14)!important;color:#3b2a12!important;box-shadow:inset 0 0 0 1px rgba(110,70,30,.35)}
 .qs-m2cap{color:#3b2a12!important}.qs-m2cap>span>i{background:rgba(110,70,30,.22)!important}
 .hm-top .hm-ib{color:#5c3d1e!important}
+.jsub{margin-bottom:6px}.jsub h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.jsub .stat,.jsub .ib{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:10px;background:rgba(110,70,30,.14)!important;color:#3b2a12!important;box-shadow:inset 0 0 0 1px rgba(110,70,30,.35);font-weight:800}
+.jsub .stat svg,.jsub .ib svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -2216,7 +2219,7 @@ function vProfiles(){
 }
 const bal=p=>(p.xp||0)-(p.spent||0); /* points to spend = earned − spent */
 const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${bal(p)}</span><span class="stat" title="גלגלי הצלה">${IC.heart}${p.hearts}</span>`;
-const subHead=(t,back,extra='')=>`<div class="sub"><div class="tin"><button class="ib" data-a="go" data-v="${back}" aria-label="חזרה">${IC.back}</button><h1>${t}</h1>${extra}</div></div>`;
+const subHead=(t,back,extra='')=>useHome2()?`<div class="jtop jsub"><button class="jtop-x" data-a="go" data-v="${back}" aria-label="חזרה"></button><h1>${t}</h1>${extra}</div>`:`<div class="sub"><div class="tin"><button class="ib" data-a="go" data-v="${back}" aria-label="חזרה">${IC.back}</button><h1>${t}</h1>${extra}</div></div>`;
 const cntDone=(p,pre,n)=>{let c=0;for(let i=0;i<n;i++)if(p.done[pre+i])c++;return c};
 function vHub(){
  const p=P();refill(p);save();
