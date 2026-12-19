@@ -2284,7 +2284,7 @@ function vHub2(){
  <span class="sp"></span><button class="ib hm-ib" data-a="lbopen" aria-label="טבלת המובילים">🏆</button><button class="ib hm-ib" data-a="go" data-v="settings" aria-label="הגדרות">${IC.gear}</button></div>
  <div class="hm-goal" role="img" aria-label="היעד היומי: ${Math.min(tx,GOAL)} מתוך ${GOAL} נקודות"><div class="hm-cmp" style="--p:${pct}">${hmImg('compass','hm-cmpb')}<i class="hm-ring"></i>${hmImg('needle','hm-ndl')}</div><div class="hm-gtx"><b>${tx>=GOAL?'היעד היומי הושלם!':'היעד היומי'}</b><span class="hm-gbar"><i style="width:${Math.round(pct*100)}%"></i></span><small>${Math.min(tx,GOAL)}/${GOAL} נקודות</small></div></div>`;
  const nxt=nx?(()=>{const[ui,li]=nx.split('-').map(Number);return `${UNITS[ui].t} · ${LABS[li]}`})():'כל המסע הושלם!';
- h+=`<button class="hm-map" data-a="${nx?'startnext':'go'}" ${nx?'':'data-v="qmap"'}>${hmImg('map','hm-mapbg')}<span class="hm-seal">${hmImg('seal')}</span><span class="hm-cap"><small>${pathN?'ממשיכים במסע':'המסע מתחיל כאן'}</small><b>${nxt}</b></span><span class="hm-echo">${mascot(58)}</span></button>`;
+ h+=`<button class="hm-map" data-a="${nx&&p.qintro?'q:isle':'go'}" data-v="${nx&&p.qintro?'cur':'qmap'}">${hmImg('map','hm-mapbg')}<span class="hm-seal">${hmImg('seal')}</span><span class="hm-cap"><small>${pathN?'ממשיכים במסע':'המסע מתחיל כאן'}</small><b>${nxt}</b></span><span class="hm-echo">${mascot(58)}</span></button>`;
  const t=(sc,img,lab,sub)=>`<button class="hm-tile" data-a="go" data-v="${sc}">${hmImg('tile','hm-tbg')}${hmImg(img,'hm-tobj')}<b>${lab}</b>${sub?`<small>${sub}</small>`:''}</button>`;
  h+=`<div class="hm-tiles">${t('abc','abc','אותיות')}${t('qmap','spyglass','המפה',`${pathN}/${LESSONS.length}`)}${t('games','dice','משחקים')}${t('store','chest','חנות')}</div>`;
  h+=`<div class="hm-more"><button class="btn" data-a="go" data-v="gram">${hmImg('ship','hm-bi')}דקדוק</button><button class="btn" data-a="go" data-v="stories">${IC.book} סיפורים</button><button class="btn ghost" data-a="review" ${seenN>=4?'':'disabled'}>${IC.loop} ${weakN?`חזרה (${weakN})`:'חזרה'}</button><button class="btn ghost" data-a="speed">${IC.bolt} 60 שניות</button></div>`;
@@ -2894,7 +2894,7 @@ document.addEventListener('keydown',ev=>{
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
 const TRV='14';
-const QV='52';
+const QV='53';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
