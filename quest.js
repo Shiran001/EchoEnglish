@@ -288,7 +288,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-ib2 h2{margin:0;font-size:21px}.qs-ib2 p{margin:3px 0 0;color:#7a6340;font-size:14px}
 .qs-ib2 .qs-prog{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;color:#3b2a12;background:#e0b553;border-radius:20px;padding:2px 12px}
 .qs-ib2 details{margin-top:6px}.qs-ib2 summary{font-weight:700;font-size:14px;cursor:pointer}
-.qs-i2 .qs-path{display:flex;flex-direction:column-reverse;padding:26px 0 22px;border-radius:8px;background:#ead6a6 url(img/isl/sea.webp?v=1) center top/100% auto repeat-y;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 26px rgba(110,60,15,.4),0 10px 24px rgba(0,0,0,.5)}
+.qs-i2 .qs-path{display:flex;flex-direction:column-reverse;padding:26px 0 22px;border-radius:8px;background:#c9b58e url(img/isl/land.webp?v=1) center top/100% auto repeat-y;box-shadow:inset 0 0 0 2px #b8925a,inset 0 0 26px rgba(110,60,15,.4),0 10px 24px rgba(0,0,0,.5)}
 .qs-i2 .qs-path .qs-deco{display:none}
 .qs-i2 .qs-conn svg{transform:scaleY(-1)}.qs-i2 .qs-conn path{stroke:#b3261e;stroke-dasharray:6 7;opacity:.85}
 .qs-i2 .qs-node>button.qs-st{width:90px;height:90px;border:0;border-radius:50%;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;box-shadow:none;color:#5c3d1e;text-shadow:none;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));animation:none}
@@ -304,7 +304,7 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-i2 .qs-dnode .qs-av{box-shadow:inset 0 0 0 2px rgba(120,80,20,.3)}
 .qs-i2 .qs-dck{display:none}
 .qs-i2 .qs-node .qs-x{display:none}
-.qs-i2 .qs-node .qs-lab{background:rgba(246,231,193,.94);color:#3b2a12;border-radius:6px;box-shadow:0 2px 4px rgba(60,30,0,.3)}
+.qs-i2 .qs-node .qs-lab{background:rgba(246,236,210,.96);color:#3b2a12;border-radius:6px;box-shadow:0 2px 4px rgba(60,30,0,.3)}
 .qs-i2 .qs-node.lock .qs-lab{color:#8a7350}
 .qs-i2 .qs-node .qs-tag{background:#6d4520;color:#fff3d6;box-shadow:inset 0 0 0 1.5px #c99a52,0 2px 6px rgba(0,0,0,.3);top:-30px}
 .qs-i2 .qs-mnode::before{content:"";position:absolute;top:-17px;left:50%;width:146px;height:146px;margin-left:-73px;background:url(img/isl/f-rope.webp?v=1) center/100% 100% no-repeat;filter:drop-shadow(0 5px 4px rgba(0,0,0,.35));pointer-events:none}
@@ -398,7 +398,7 @@ const conn=(x1,x2)=>`<div class="qs-conn"><svg viewBox="-160 0 320 30" aria-hidd
 const connF=(x1,x2)=>{const H=46,P=(t)=>{const u=1-t;return[u*u*u*x1+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x2,3*u*t*t*(H*.5)+3*u*u*t*(H*.5)+t*t*t*H]};let f='';
  [.14,.38,.62,.86].forEach((t,k)=>{const[a,b]=P(t),[c,d]=P(t+.02),ang=Math.atan2(d-b,c-a)*180/Math.PI-90,s=k%2?6:-6;
   f+=`<g transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${ang.toFixed(1)}) translate(${s} 0)"><ellipse cx="0" cy="0" rx="3.6" ry="5.6"/><ellipse cx="0" cy="7.4" rx="2.6" ry="2.4"/></g>`});
- return `<div class="qs-conn qs-fp"><svg viewBox="-160 0 320 ${H}" aria-hidden="true"><g fill="#8a5a2b" opacity=".55">${f}</g></svg></div>`};
+ return `<div class="qs-conn qs-fp"><svg viewBox="-160 0 320 ${H}" aria-hidden="true"><g fill="#6b4422" opacity=".6">${f}</g></svg></div>`};
 
 /* ---------- views ---------- */
 function vStory(p){
@@ -456,7 +456,7 @@ function vIsle(){
  const i=Q.i,I=L[i];
  const nl=A.nl&&A.nl(),cn=nl?connF:conn;
  let h=nl?`<div class="qs-i2"><div class="qs-m2top"><button class="qs-m2x" data-a="go" data-v="qmap" aria-label="חזרה למפה"></button><h1 class="qs-i2t">${A.esc(I.t)}</h1><span class="qs-m2st"><img src="${A.root}img/home/buoy.webp?v=1" alt="">${p.hearts}</span></div><div class="wrap"><div class="qs-ib2"><img src="${A.root}img/isl/${Math.min(i+1,12)}.webp?v=${IV}" alt=""><div><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path">`:A.subHead(A.esc(I.t),'qmap',`<span class="stat" title="לבבות">${A.IC.heart}${p.hearts}</span>`)+`<div class="wrap"><div class="qs-ib" style="--c:${I.c}"><div class="qs-ibart">${land(I.c,i,full(p,i)?'done':'')}</div><div class="qs-ibtx"><h2>${A.esc(I.t)}</h2><p>${A.esc(I.d)}</p><span class="qs-prog">${cnt(p,i)[0]}/${cnt(p,i)[1]} שלבים</span>${I.tip?`<details><summary>${A.IC.bulb} טיפ לדוברי עברית</summary><p>${A.bidi(I.tip)}</p></details>`:''}</div></div><div class="qs-path"><span class="qs-deco" style="top:14px;right:14px">🐚</span><span class="qs-deco" style="top:46%;left:12px">⭐</span><span class="qs-deco" style="bottom:60px;right:18px">🦀</span>`;
- const X=[0,-56,0,56];
+ const X=nl?[0,-26,0,26]:[0,-56,0,56];
  if(I.k==='abc'){
   const nx=SEQ.findIndex(x=>!p.done[skey(x)]);
   SEQ.forEach((S,j)=>{const d=!!p.done[skey(S)],c=j===nx,o=d||j<=nx||nx<0,x=X[j%4],rd=S.k==='r',ls=rd?null:LST[S.s];
