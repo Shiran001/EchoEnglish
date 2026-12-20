@@ -50,6 +50,9 @@ Deno.serve(async (req) => {
       if (miss) return json({ error: miss }, 500);
       const { data } = await sb.from("reminder_subs").select("*").eq("endpoint", endpoint).maybeSingle();
       if (!data) return json({ error: "not subscribed" }, 404);
+      // at most one test reminder per minute per phone
+      if (data.last_test && Date.now() - new Date(data.last_test).getTime() < 60_000) return json({ error: "wait a minute" }, 429);
+      await sb.from("reminder_subs").update({ last_test: new Date().toISOString() }).eq("endpoint", endpoint);
       const res = await send(data as Row, { title: "אקו כאן! 🦜", body: "זו תזכורת לבדיקה. ככה ייראו התזכורות היומיות.", url: "./" });
       if (res === "gone") await sb.from("reminder_subs").delete().eq("endpoint", endpoint);
       return json({ result: res }, res === "sent" ? 200 : 502);

@@ -1,19 +1,27 @@
 /* Echo English service worker: keeps the app usable offline and will show reminder notifications. */
 const CACHE = 'echo-v28';
+const PFX = 'echo-v'; /* only this copy's caches are cleaned up (the /dev/ copy uses 'echo-dev-v') */
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PFX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 /* Pages: network first, so updates arrive at once; cache when offline. Other files: cache first. */
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== 'GET' || u.origin !== location.origin) return;
+  /* the /dev/ test copy has its own service worker; never mix its pages into this cache */
+  if (u.pathname.startsWith(new URL('./dev/', self.registration.scope).pathname)) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; }).catch(() => caches.match('./index.html')));
+    /* each page is cached under its own address (the privacy page must never replace the app) */
+    const app = u.pathname === new URL('./', self.registration.scope).pathname || u.pathname.endsWith('/index.html');
+    const key = app ? './index.html' : req;
+    e.respondWith(fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return r; })
+      .catch(() => caches.match(key).then(hit => hit || caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
