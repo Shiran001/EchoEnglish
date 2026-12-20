@@ -7,8 +7,8 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 - Keep replies short and practical.
 
 ## Golden rules
-1. **Work on `dev`, never directly on `main`.** `main` is production, published by GitHub Pages at https://shiran001.github.io/EchoEnglish/.
-2. **After every change, update the hidden test copy** at https://shiran001.github.io/EchoEnglish/dev/ (see "Release flow") and ask her to check it there.
+1. **Work on `dev`, never directly on `main`.** `main` is production, published by GitHub Pages at https://echoenglishapp.com/ (custom domain since Dec 20 2026; `CNAME` on `main` was added by the Pages settings, never delete it; the old https://shiran001.github.io/EchoEnglish/ redirects there). localStorage is per origin, so local-only progress from the old address did not carry over; Google sign-in backups did. Supabase Auth Redirect URLs must list the new domain (Shiran adds them).
+2. **After every change, update the hidden test copy** at https://echoenglishapp.com/dev/ (see "Release flow") and ask her to check it there.
 3. **Merge `dev` into `main` only after she explicitly approves.** That means "תעלה לפרודקשן", "תעלה", "כן תעלה" or similar. Anything under `supabase/` also deploys to the live backend from `main`, so it needs the same approval.
 4. **Secrets:**
    - Never ask for or handle Supabase service_role/secret keys, the Google OAuth client secret, or the VAPID private key.

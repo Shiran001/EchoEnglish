@@ -4,7 +4,7 @@ import webpush from "npm:web-push@3.6.7";
 
 // Public half of the VAPID key pair (also in index.html). Not secret.
 export const VAPID_PUBLIC_KEY = "BJS1qSV1avDtkqM_nveOC7K_Dy5ypWXvNTdlHx2joxrdHky5XmuHbLE5sOI_yuzvDHcL7Z2V1iAycunYPKJeWG0";
-const SUBJECT = "https://shiran001.github.io/EchoEnglish/";
+const SUBJECT = "https://echoenglishapp.com/";
 
 export const CORS = {
   "Access-Control-Allow-Origin": "*",
