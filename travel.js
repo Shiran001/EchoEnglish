@@ -59,9 +59,11 @@ const T=s=>{A.V.tr=s;A.render(true)};
 
 
 /* One local image request per ten words. I also supplies the app's 60-second challenge. */
+const artVersion={italy:2,brazil:2,'brazil-views':2};
+const artURL=name=>'img/travel/'+name+'.webp'+(artVersion[name]?'?v='+artVersion[name]:'');
 const I={};
 for(const l of LEVELS) words(l).forEach((w,i)=>{
- I[w.id]=`<svg width="100" height="100" viewBox="${(i%5)*100} ${i<5?0:100} 100 100" overflow="hidden"><image href="img/travel/${l.id}.webp" width="500" height="200"/></svg>`;
+ I[w.id]=`<svg width="100" height="100" viewBox="${(i%5)*100} ${i<5?0:100} 100 100" overflow="hidden"><image href="${artURL(l.id)}" width="500" height="200"/></svg>`;
 });
 const pic=id=>`<svg class="trv-pic" viewBox="0 0 100 100" aria-hidden="true">${I[id]}</svg>`;
 const glyphs={
@@ -84,7 +86,7 @@ function page(title,body,mode=''){
  return A.subHead(title,'games',nav)+`<div class="trv-page trv-${mode}" dir="rtl">${body}</div>`;
 }
 function viewOf(l,ci=0){
- return `<span class="trv-land" style="background-image:url(img/travel/${l.id}-views.webp);background-position:center ${ci?'bottom':'top'}" aria-hidden="true"></span>`;
+ return `<span class="trv-land" style="background-image:url(${artURL(l.id+'-views')});background-position:center ${ci?'bottom':'top'}" aria-hidden="true"></span>`;
 }
 function thumbnail(l){
  const i=LEVELS.indexOf(l);
