@@ -783,6 +783,25 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .hm-log .daily small,.hm-log .daily .dn{color:#7a6340}
 .hm-log .ds{background:#fff8e6;color:#3b2a12;border-color:#d9bf86;box-shadow:0 2px 6px rgba(109,69,32,.25)}.hm-log .ds .den,.hm-log .ds .dw{color:#1f3a6b}.hm-log .ds .dn,.hm-log .ds .dpr{color:#7a6340}
 .hm-log .dmini{background:#f6e7c1;color:#3b2a12;border-radius:12px}
+/* daily sentences on the home desk: pirate look (parchment slides, tag buttons, brass speaker) */
+.hm-log .dhd b{color:#3b2a12;font-size:21px}.hm-log .dhd .ib{color:#6d4520}
+.hm-log .dsl{gap:10px}
+.hm-log .ds{background:none;border-style:solid;border-color:transparent;border-width:12px 22px;border-radius:0;border-image:url(img/btn/parch.webp?v=1) 26 56 fill/12px 22px stretch;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(60,35,10,.35));padding:8px 2px 6px}
+.hm-log .ds .chip{background:rgba(109,69,32,.12);color:#5a3a16;border:1px solid #b08a4a;font-weight:700}
+.hm-log .ds .dh{color:#2f7a4f}
+.hm-log .ds .den,.hm-log .ds .dw{color:#2a3f6e}
+.hm-log .ds .dw{text-decoration-color:#b08a4a}.hm-log .ds .dw.on{background:#f3c95a;color:#3b2a12}
+.hm-log .ds .dpr{color:#7a6340}
+.hm-log .ds .dtr{color:#3b2a12;border-top-color:#c9a86a}
+.hm-log .dbtns{flex-wrap:nowrap;align-items:center;gap:6px}
+.hm-log .dbtns .spk{flex:none;width:48px;height:48px;background:url(img/btn/r-spk.webp?v=1) center/contain no-repeat;border:0;border-radius:50%;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.hm-log .dbtns .spk svg{opacity:0}
+.hm-log .dbtns .slow,.hm-log .dbtns .dt{flex:1 1 0;min-width:0;min-height:42px;padding:0 4px;font-size:15px;font-weight:800;color:#4a3214;background:linear-gradient(#fbf0d2,#ecd8a8);border:2px solid #a7803c;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 2px 3px rgba(60,35,10,.25)}
+.hm-log .dbtns .dt[aria-pressed=true]{background:linear-gradient(#ffe39a,#e9b54a);border-color:#8a5a1c;color:#4a2a00;box-shadow:inset 0 2px 4px rgba(120,70,10,.35)}
+.hm-log .dgl{background:rgba(255,248,226,.7);border:1px dashed #b08a4a;color:#3b2a12}.hm-log .dgl .spk{background:url(img/btn/r-spk.webp?v=1) center/contain no-repeat;border:0;box-shadow:none}.hm-log .dgl .spk svg{opacity:0}
+.hm-log .dgl .pron{color:#7a6340}
+.hm-log .ddots i{background:rgba(109,69,32,.3)}.hm-log .ddots button.on i{background:#c8902c}
+.hm-log .dft{color:#5a4423;opacity:1}
+.hm-log .dmini{box-shadow:inset 6px 0 0 #6d4520,0 4px 10px rgba(0,0,0,.3)}.hm-log .dmini b{color:#3b2a12}
 .hm-goal{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 10px;border-radius:14px;background:rgba(20,12,4,.45);box-shadow:inset 0 0 0 1px rgba(201,154,82,.5)}
 .hm-gtx{flex:1;display:flex;flex-direction:column;gap:5px;color:#fff3d6}.hm-gtx b{font-size:16px}.hm-gtx small{color:#e9d6ac;font-size:13px}
 .hm-gbar{display:block;height:10px;border-radius:6px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(201,154,82,.6);overflow:hidden}.hm-gbar i{display:block;height:100%;background:linear-gradient(90deg,#2f9d72,#5fd3a2)}
@@ -1139,9 +1158,21 @@ function toast(t){const o=document.querySelector('.tnote');if(o)o.remove();const
 const sp=w=>w.s||w.en;
 const bidi=t=>t.replace(/[A-Za-z](?:[A-Za-z'’ \/·,\-]*[A-Za-z])?/g,m=>`<bdi class="en">${m}</bdi>`);
 function altVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));return vs.find(v=>v!==voice&&/^en[-_](US|GB)/i.test(v.lang))||vs.find(v=>v!==voice)||voice}catch(e){return voice}}
-function mkUtt(t,slow,vo){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=vo==='airy'?altVoice():voice;if(v)u.voice=v;u.rate=slow?.6:.9;u.volume=1;return u}
+function mkUtt(t,slow,vo){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=vo==='airy'?altVoice():voice;if(v)u.voice=v;u.rate=slow?.5:.9;u.volume=1;return u}
 function ssSay(t,slow,vo){
  if(!hasSS){warnAudio();return}
+ /* slow: some phone voices barely honour the rate, so a sentence is also read word by word with a short pause */
+ const ws=[];if(slow)String(t).trim().split(/\s+/).forEach(w=>{const p=ws[ws.length-1];if(p&&/^[a-z][.,!?]?$/i.test(p)&&!/[.,!?]$/.test(p))ws[ws.length-1]=p+' '+w;else ws.push(w)});
+ /* a lone letter word (I, a) is read together with the next word: iPhone voices say "capital I" otherwise */
+ if(ws.length>1){try{
+  const ss=window.speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();if(!voice)pickVoice();
+  const my=seq;let i=0,started=false;
+  const next=()=>{if(my!==seq||i>=ws.length){talk(false);return}const u=mkUtt(ws[i++],true,vo);
+   u.onstart=()=>{started=true;heard=true;noAudio=false;talk(true)};
+   u.onend=()=>setTimeout(next,260);u.onerror=ev=>{if(!started&&ev.error!=='interrupted'&&ev.error!=='canceled')warnAudio();talk(false)};
+   ss.resume();ss.speak(u)};
+  next();setTimeout(()=>{if(!started&&!heard)warnAudio()},2500);
+ }catch(e){warnAudio()}return}
  try{
   const ss=window.speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();
   if(!voice)pickVoice();
@@ -1191,7 +1222,7 @@ const LNV='4',CBV='2';let LA=null;
 const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));return m?m[1].toLowerCase():null};
 function sayLetter(c,t,slow,vo,dir){
  try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
-  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/${dir||'name'}/${c}.mp3?v=${dir?CBV:LNV}`;const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
+  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/${dir||'name'}/${c}.mp3?v=${dir?CBV:LNV}`;try{LA.preservesPitch=true;LA.defaultPlaybackRate=LA.playbackRate=slow?.7:1}catch(e){}const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
 }
 function say(t,slow,vo){
  const my=++seq;
@@ -1307,7 +1338,7 @@ function jOpenFx(){
 function showStk(n,after){
  document.querySelector('.rw')?.remove();
  const el=document.createElement('div');el.className='rw';el.setAttribute('role','dialog');el.setAttribute('aria-label','ציור חדש ביומן');
- const art=`<div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=2" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=2" alt=""></div>`;
+ const art=`<div class="rw-art"><i class="rw-halo"></i><i class="rw-rays"></i><img class="rw-sk" src="img/jsym/${JSYM[n]}.webp?v=3" alt=""><img class="rw-col" src="img/jsym/${JSYM[n]}.webp?v=3" alt=""></div>`;
  el.innerHTML=`<div class="rw-vstage"><video class="rw-vid" src="video/journal.mp4?v=1" playsinline preload="auto"></video>${art}</div><div class="rw-txt"><b>ציור חדש ביומן!</b><small>${esc(GRAM[n].t)}</small><button class="btn sun">איזה יופי!</button></div>`;
  document.body.appendChild(el);
  let done=false;const tm=[];const at=(ms,f)=>tm.push(setTimeout(f,ms));
@@ -1995,7 +2026,7 @@ function admMore(p){
 }
 /* journal (ספר המסע): one symbol per grammar ship, earned with at least 70% */
 /* journal symbols: AI-drawn notebook doodles img/jsym/N.webp (white background, blended onto the lined page) */
-const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=2" alt="" width="130" height="130" draggable="false">`;
+const jDoodle=(i,got)=>`<img class="jdoo${got?' got':''}" src="img/jsym/${i}.webp?v=3" alt="" width="130" height="130" draggable="false">`;
 function vJournal(){
  const p=P(),st=p.stk||{};
  const nl=useHome2(),nGot=GRAM.filter((_,k)=>st[k]).length;
@@ -2643,7 +2674,7 @@ function vLesson(){
 }
 function nextBtns(){
  const p=P(),k=R.kind||'path';
- if(k==='gram'&&R.ship&&R.ship.map){const sh=R.ship;return (sh.got?`<div class="stkwin"><img src="img/jsym/${JSYM[sh.n]}.webp?v=2" alt="" width="110" height="110"><b>${sh.first?'ציור חדש ביומן!':'הציור כבר ביומן שלך'}</b></div>`:`<p class="note">כדי לקבל את הציור ליומן צריך לפחות 70% תשובות נכונות. אפשר להפליג שוב מתי שרוצים.</p><button class="btn sun" data-a="gship" data-v="${sh.n}">להפליג שוב</button>`)+`<button class="btn ${sh.got?'sun':'ghost'}" data-a="go" data-v="qmap">חזרה למפה</button><button class="btn ghost" data-a="go" data-v="journal">ליומן</button>`}
+ if(k==='gram'&&R.ship&&R.ship.map){const sh=R.ship;return (sh.got?`<div class="stkwin"><img src="img/jsym/${JSYM[sh.n]}.webp?v=3" alt="" width="110" height="110"><b>${sh.first?'ציור חדש ביומן!':'הציור כבר ביומן שלך'}</b></div>`:`<p class="note">כדי לקבל את הציור ליומן צריך לפחות 70% תשובות נכונות. אפשר להפליג שוב מתי שרוצים.</p><button class="btn sun" data-a="gship" data-v="${sh.n}">להפליג שוב</button>`)+`<button class="btn ${sh.got?'sun':'ghost'}" data-a="go" data-v="qmap">חזרה למפה</button><button class="btn ghost" data-a="go" data-v="journal">ליומן</button>`}
  if((k==='abc'&&!String(R.id).startsWith('qa-'))||k==='gram'){const pre=k==='abc'?'a-':'g-',arr=k==='abc'?ABC:GRAM,i=arr.findIndex((_,j)=>!p.done[pre+j]);return (i>=0?`<button class="btn sun" data-a="start" data-v="${pre}${i}">לשיעור הבא: ${arr[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="${k}">${k==='abc'?'חזרה לאותיות':'חזרה לדקדוק'}</button>`}
  if(k==='story'){const i=STORIES.findIndex((_,j)=>!p.done['st-'+j]);return (i>=0?`<button class="btn sun" data-a="story" data-v="${i}">לסיפור הבא: ${STORIES[i].t}</button>`:'')+`<button class="btn ${i>=0?'ghost':'sun'}" data-a="go" data-v="stories">חזרה לסיפורים</button>`}
  if(k==='review')return `<button class="btn sun" data-a="go" data-v="home">חזרה למסך הראשי</button>`;
