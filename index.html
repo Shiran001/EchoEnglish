@@ -1993,7 +1993,7 @@ async function adminDel(v){
 }
 async function adminLoad(){
  V.adm={busy:true};render();
- try{const t=await token(),r=await fetch(`${SB}/functions/v1/admin`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.adm={data:j,at:Date.now()}}
+ try{const t=await token(),r=await fetch(`${SB}/functions/v1/admin`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.adm={data:admClean(j),at:Date.now()}}
  catch(e){V.adm={err:String(e.message||e)}}
  if(V.screen==='admin')render();
 }
@@ -2002,6 +2002,12 @@ const daysAgo=s=>{const t=dNum(s);if(t==null)return null;const n=new Date();retu
 const agoTxt=k=>k==null?'עוד לא למד/ה':k<=0?'היום':k===1?'אתמול':`לפני ${k} ימים`;
 const pctOf=s=>s&&s.t?Math.round(100*s.o/s.t):null;
 const pcTag=s=>{const v=pctOf(s);if(v==null)return '';return `<span class="adpc ${v>=85?'g':v>=65?'m':'b'}" title="${s.o} נכונות מתוך ${s.t} · ${s.n} ניסיונות">${v}%</span>`};
+/* learners' cloud data is untrusted: keep only plain numbers/strings before the admin screen renders it */
+function admClean(j){const N=v=>{v=Number(v);return isFinite(v)?Math.round(v):0},S=(v,n)=>typeof v==='string'?v.slice(0,n||60):'';
+ const st=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.entries(o).slice(0,400))if(v&&typeof v==='object')r[S(k)]={o:N(v.o),t:N(v.t),n:N(v.n)};return r};
+ return {accounts:(Array.isArray(j&&j.accounts)?j.accounts:[]).map(a=>({id:S(a.id),email:S(a.email,120),created:S(a.created),lastSignIn:S(a.lastSignIn),synced:S(a.synced),
+  profiles:(Array.isArray(a.profiles)?a.profiles:[]).slice(0,20).map(p=>({id:S(p.id),name:S(p.name,30),color:/^#[0-9a-f]{3,8}$/i.test(p.color)?p.color:'#888',xp:N(p.xp),streak:N(p.streak),lastDay:S(p.lastDay,12),
+   done:(Array.isArray(p.done)?p.done:[]).filter(x=>typeof x==='string').slice(0,2000).map(x=>x.slice(0,40)),todayXp:N(p.todayXp),todayDate:S(p.todayDate,12),st:st(p.st),chest:{},qchest:{}}))}))}}
 function admMore(p){
  const Q=window.QUEST,st=p.st||{},open=V.admOpen===p.id;
  const isl=Q&&Q.report?Q.report(p.done,st):null;
@@ -2297,9 +2303,10 @@ function vRem(){
 }
 
 /* views */
+const MAXP=8; /* learners per phone (the cloud backup allows 12 per account) */
 function vProfiles(){
  const list=S.profiles.map(p=>`<div class="prow"><button class="pcard" data-a="pick" data-v="${esc(p.id)}"><span class="av" style="background:${esc(p.color)}">${esc(p.name.slice(0,1))}</span><span><b>${esc(p.name)}</b><small>${bal(p)} נקודות · ${Object.keys(p.done).length}/${LESSONS.length} שיעורים</small></span></button>${V.del===p.id?`<button class="mini bad" data-a="delyes" data-v="${esc(p.id)}">למחוק?</button>`:`<button class="mini" data-a="del" data-v="${esc(p.id)}" aria-label="מחיקת הפרופיל של ${esc(p.name)}">✕</button>`}</div>`).join('');
- return `<div class="wrap"><div class="hero"><img class="logo" src="img/logo.webp?v=1" alt="Echo – אקו" width="300" height="153"><h1>${S.profiles.length?'מי לומד אנגלית היום?':'היי, אני אקו!'}</h1><p>${S.profiles.length?'בחרו את הפרופיל שלכם, או הוסיפו לומד חדש.':'אני תוכי, ואני אוהב לחזור על מילים. בואו נלמד אנגלית יחד, כמה דקות ביום. מתחילים מאפס, ואין צורך לדעת כלום מראש.'}</p></div>${list}${AU?'':`<div class="cbox"><b>כבר לומדים עם אקו בטלפון אחר?</b><p>מתחברים, וכל הפרופילים וההתקדמות חוזרים מיד.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button></div><div class="orl"><span>${S.profiles.length?'או':'או שמתחילים מההתחלה'}</span></div>`}<form id="addf" class="addf"><label for="nm">${S.profiles.length?'להוסיף לומד חדש':'איך קוראים לך?'}</label><div class="row"><input id="nm" maxlength="20" placeholder="השם שלך" autocomplete="off"><button class="btn sun" type="submit">${S.profiles.length?'הוספה':'מתחילים'}</button></div></form><p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
+ return `<div class="wrap"><div class="hero"><img class="logo" src="img/logo.webp?v=1" alt="Echo – אקו" width="300" height="153"><h1>${S.profiles.length?'מי לומד אנגלית היום?':'היי, אני אקו!'}</h1><p>${S.profiles.length?'בחרו את הפרופיל שלכם, או הוסיפו לומד חדש.':'אני תוכי, ואני אוהב לחזור על מילים. בואו נלמד אנגלית יחד, כמה דקות ביום. מתחילים מאפס, ואין צורך לדעת כלום מראש.'}</p></div>${list}${AU?'':`<div class="cbox"><b>כבר לומדים עם אקו בטלפון אחר?</b><p>מתחברים, וכל הפרופילים וההתקדמות חוזרים מיד.</p><button class="btn ggl" data-a="clogin">${GG}התחברות עם Google</button></div><div class="orl"><span>${S.profiles.length?'או':'או שמתחילים מההתחלה'}</span></div>`}${S.profiles.length>=MAXP?`<p class="note" style="text-align:center">אפשר עד ${MAXP} לומדים בטלפון אחד. כדי להוסיף לומד חדש, מוחקים קודם פרופיל ישן.</p>`:`<form id="addf" class="addf"><label for="nm">${S.profiles.length?'להוסיף לומד חדש':'איך קוראים לך?'}</label><div class="row"><input id="nm" maxlength="20" placeholder="השם שלך" autocomplete="off"><button class="btn sun" type="submit">${S.profiles.length?'הוספה':'מתחילים'}</button></div></form>`}<p class="note">${AU?`☁️ מחובר/ת כ-<bdi>${esc(AU.email||'')}</bdi>. ההתקדמות נשמרת בענן.`:'בלי התחברות, ההתקדמות נשמרת רק בטלפון הזה.'}</p></div>`;
 }
 const bal=p=>(p.xp||0)-(p.spent||0); /* points to spend = earned − spent */
 const statsH=p=>`<button class="stat sbtn" data-a="streak" title="רצף ימים" aria-label="רצף של ${streakNow(p)} ימים">${streakIcon(p)}</button><span class="stat" title="נקודות">${IC.gem}${bal(p)}</span><span class="stat" title="גלגלי הצלה">${IC.heart}${p.hearts}</span>`;
@@ -2941,7 +2948,7 @@ app.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='remh')remHour(+
 app.addEventListener('input',ev=>{if(ev.target&&ev.target.id==='wr'&&L){L.typed=ev.target.value;const c=app.querySelector('.foot [data-a=check]');if(c)c.disabled=!L.typed.trim()}});
 app.addEventListener('scroll',ev=>{const n=ev.target;if(n&&n.id==='dsl'){const r=n.getBoundingClientRect(),cx=r.left+r.width/2;let i=0,bd=1e9;[...n.children].forEach((c,k)=>{const q=c.getBoundingClientRect(),dd=Math.abs(q.left+q.width/2-cx);if(dd<bd){bd=dd;i=k}});if(i!==V.dslide){V.dslide=i;app.querySelectorAll('.ddots button').forEach((x,k)=>x.classList.toggle('on',k===i));[...n.children].forEach((c,k)=>c.classList.toggle('side',k!==i))}}},true);
 app.addEventListener('submit',ev=>{
- ev.preventDefault();const inp=document.getElementById('nm'),name=(inp&&inp.value||'').trim();
+ ev.preventDefault();if(S.profiles.length>=MAXP)return;const inp=document.getElementById('nm'),name=(inp&&inp.value||'').replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,20);
  if(!name){if(inp)inp.focus();return}
  const p={id:Date.now().toString(36),name,color:COLORS[S.profiles.length%COLORS.length],xp:0,streak:0,lastDay:'',hearts:5,heartsAt:Date.now(),done:{},seen:{},weak:{},todayXp:0,todayDate:''};
  if(DEVBUILD)p.test=1; /* profiles made in the test build never appear on the leaderboard */

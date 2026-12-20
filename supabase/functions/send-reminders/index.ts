@@ -8,6 +8,12 @@ Deno.serve(async (req) => {
   const miss = initPush();
   if (miss) return json({ error: miss }, 500);
   const sb = db();
+  // Anyone can reach this URL, so do the work at most once per clock hour: extra calls only return.
+  const hourStart = new Date(); hourStart.setUTCMinutes(0, 0, 0);
+  const { data: last } = await sb.from("reminder_runs").select("ran_at").gte("ran_at", hourStart.toISOString()).limit(1).maybeSingle();
+  if (last) return json({ skipped: "already ran this hour" });
+  // phones that stopped using the app long ago (or fake entries) are dropped
+  await sb.from("reminder_subs").delete().lt("updated_at", new Date(Date.now() - 120 * 864e5).toISOString());
   const { data, error } = await sb.from("reminder_subs").select("*");
   if (error) return json({ error: error.message }, 500);
 
