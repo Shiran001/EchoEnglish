@@ -2079,7 +2079,7 @@ function vAdmin(){
 const shopArt=id=>{
  const ui=id>100, i=ui?id-101:(id-1)%25, cols=ui?4:5, rows=ui?2:5;
  const sheet=ui?'ui':Math.floor((id-1)/25)+1;
- return `<span class="shop-art" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;background-image:url('img/shop/sheet-${sheet}.webp');background-size:${cols*100}% ${rows*100}%;background-position:${(i%cols)*100/(cols-1)}% ${Math.floor(i/cols)*100/(rows-1)}%;background-repeat:no-repeat"></span>`;
+ return `<span class="shop-art" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;background-image:url('img/shop/sheet-${sheet}.webp?v=2');background-size:${cols*100}% ${rows*100}%;background-position:${(i%cols)*100/(cols-1)}% ${Math.floor(i/cols)*100/(rows-1)}%;background-repeat:no-repeat"></span>`;
 };
 const SHOP=[
  [['milk','חלב','🥛'],['bread','לחם','🍞'],['apple','תפוח','🍎'],['banana','בננה','🍌'],['egg','ביצה','🥚']],
