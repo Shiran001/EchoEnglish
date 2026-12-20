@@ -749,8 +749,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .ls2 .face .pron,.ls2 .face .hint{color:#7a6340}.ls2 .face .he,.ls2 .face .en,.ls2 .face .big{color:#3b2a12}
 .ls2 .skipa{color:#ffe08a}
 .ls2 .opts{gap:12px 10px}
-.ls2 .opt{border-style:solid;border-color:transparent;border-width:9px 20px;border-radius:0;border-image:url(img/btn/parch.webp?v=1) 26 56 fill/9px 20px stretch;background:none;box-shadow:none;padding:8px 0 4px;min-height:74px;color:#3b2a12;text-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.38));transition:transform .12s,filter .12s}
+.ls2 .opt{border-style:solid;border-color:transparent;border-width:9px 20px;border-radius:0;border-image:url(img/btn/parch.webp?v=1) 26 56 fill/9px 20px stretch;background:none;box-shadow:none;padding:8px 14px 4px;text-wrap:balance;line-height:1.2;min-height:74px;color:#3b2a12;text-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.38));transition:transform .12s,filter .12s}
 .ls2 .opt .pron{color:#7a6340}
+.opt .opar{display:block}
 .ls2 .opt.sel,.ls2 .opt.sel:active{background:none;box-shadow:none;color:#5a3200;transform:translateY(-3px);filter:drop-shadow(0 0 1.5px #f0b429) drop-shadow(0 0 1.5px #f0b429) drop-shadow(0 0 8px rgba(255,200,60,.9))}
 .ls2 .opt.good{background:none;color:#1f6b4a;filter:drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 8px rgba(60,200,120,.8))}
 .ls2 .opt.badx,.ls2 .opt.no{background:none;color:#a52a1c;filter:drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 8px rgba(230,70,60,.8))}
@@ -957,7 +958,9 @@ const ABCALL=ABCRAW.map(a=>({abc:1,en:a[0],he:a[1],p:a[2],e:a[3],ex:a[4],exh:a[5
 /* some voices read a lone letter wrongly (Y as "ee"), so letters can carry a spoken spelling */
 const SAYL={Y:'why'};ABCALL.forEach(w=>{if(SAYL[w.en])w.s=SAYL[w.en]});
 const sayL=v=>(ABCALL.find(x=>x.en===v)||{}).s||v;
-const COMBOS=COMBRAW.map(a=>({abc:1,combo:1,en:a[0],he:a[1],p:a[2],e:a[3],ex:a[4],exh:a[5],s:a[4]}));
+const COMBOS=COMBRAW.map(a=>({abc:1,combo:1,en:a[0],he:a[1],p:a[2],e:a[3],ex:a[4],exh:a[5],s:a[0]}));
+/* letter combos speak a recording (sound + example word, audio/letters/combo/X.mp3); the example word is the fallback */
+const CMBX=Object.fromEntries(COMBRAW.map(a=>[a[0],a[4]]));
 const ABC=[
  {t:'A עד E',d:'חמש האותיות הראשונות',ls:ABCALL.slice(0,5)},
  {t:'F עד J',d:'כולל G ו-J שנשמעות דומה',ls:ABCALL.slice(5,10)},
@@ -1184,17 +1187,20 @@ function hook(){
  })}catch(e){}
 }
 /* a lone letter (or the word "I") is played from a recording: iPhone voices read "A" as "capital A" */
-const LNV='4';let LA=null;
+const LNV='4',CBV='2';let LA=null;
 const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));return m?m[1].toLowerCase():null};
-function sayLetter(c,t,slow,vo){
+function sayLetter(c,t,slow,vo,dir){
  try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
-  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/name/${c}.mp3?v=${LNV}`;const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
+  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/${dir||'name'}/${c}.mp3?v=${dir?CBV:LNV}`;const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
 }
 function say(t,slow,vo){
  const my=++seq;
  if(cur)cur.dead=true;
  const did=stopAll();
  {const c=oneLetter(t);if(c){sayLetter(c,t,slow,vo);return}}
+ {const k=String(t||'').trim().toLowerCase();if(CMBX[k]){sayLetter(k,CMBX[k],slow,vo,'combo');return}
+  /* 'sh-w' = the combo's example word (the back of its flip card) */
+  const kw=k.replace(/-w$/,'');if(kw!==k&&CMBX[kw]){sayLetter(k,CMBX[kw],slow,vo,'combo');return}}
  if(ctts&&!cttsBad){hook();cur={t,slow,vo,my,id:'w'+(++idc)};const r=cur;setTimeout(()=>{if(cur===r)cSpeak(r)},did?160:0);return}
  ssSay(t,slow,vo);
 }
@@ -2456,6 +2462,8 @@ function vWrite(){
  <div class="wrfoot">${foot}</div></div>`;
 }
 /* finger / mouse drawing on the pad */
+// answer cards: put any "(…)" part on its own line
+function optPar(){document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.par)return;b.dataset.par=1;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(t=>{const m=t.nodeValue.match(/^(.*?)\s*(\([^)]*\).*)$/s);if(!m||!m[1].trim())return;const sp=document.createElement('span');sp.className='opar';sp.textContent=m[2];t.nodeValue=m[1];t.after(sp)})})}
 function wrBind(){
  const sv=document.getElementById('wrsvg');if(!sv||!WRx||WRx.stage===0)return;
  const ink=document.getElementById('wrink');let drawing=false;
@@ -2683,6 +2691,7 @@ function render(top){
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
+ try{optPar()}catch(e){}
  try{if(s[0]==='q'&&window.QUEST)QUEST.after(s,top);if(s==='write')wrBind();if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
  if(app.querySelector('.dsl.nudge'))V.nudged=true;
  V.fx=null;
@@ -2869,7 +2878,7 @@ app.addEventListener('click',ev=>{
  else if(a==='spans')spAnswer(v,b);
  else if(a==='spquit'){clearInterval(spT);seq++;stopAll();V.screen='home';render(true)}
  else if(a==='chest'){const p=P(),ui=+v;if(!p.chest)p.chest={};if(p.chest[ui])return;const[x,y]=mid(b);p.chest[ui]=1;p.xp+=10;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=10;save();beep(true);buzz([20,40,20]);burst(x,y,60,1.2);floatTxt(x,y-30,'+10');render()}
- else if(a==='flip'){if(!L||L.st!=='ask')return;const fl=app.querySelector('.flip');if(!fl)return;const on=!fl.classList.contains('on');fl.classList.toggle('on',on);if(on&&!L.flip){L.flip=true;const fb=app.querySelector('.foot .btn');if(fb){fb.textContent='הבנתי, ממשיכים';fb.dataset.a='next'}}if(!on)say(sp(L.ex[L.i].w))}
+ else if(a==='flip'){if(!L||L.st!=='ask')return;const fl=app.querySelector('.flip');if(!fl)return;const on=!fl.classList.contains('on');fl.classList.toggle('on',on);if(on&&!L.flip){L.flip=true;const fb=app.querySelector('.foot .btn');if(fb){fb.textContent='הבנתי, ממשיכים';fb.dataset.a='next'}}{const w=L.ex[L.i].w;if(!on)say(sp(w));else if(w.combo)say(w.en+'-w')}}
  else if(a==='quit'){gsStop();seq++;if(cur)cur.dead=true;stopAll();V.screen=L&&L.fromMap?'qmap':L&&/^qa-/.test(L.id)?'qisle':({path:'qisle',abc:'abc',gram:'gram',story:'read'})[L&&L.kind]||'home';L=null;render(true)}
  else if(a==='gship'){V.modal=null;startLesson('g-'+v);if(L)L.fromMap=1}
  else if(a==='start'){if(kindOf(v)==='path'&&!isOpenPath(v)&&!(V.modal&&V.modal.t==='vocab'&&V.modal.ok)){V.modal={t:'adv',id:v};render();return}V.modal=null;startLesson(v)}
