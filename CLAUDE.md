@@ -67,7 +67,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
   - Lesson path with units: new words, more words, sentences, and a vocabulary popup (`.vb`).
   - Daily sentences, review, the 60-second challenge, and a placement test.
   - Letter-writing practice (`STK` stroke paths).
-  - Supermarket game (`SHOP`, 10 levels) and the photo-trip game (`travel.js`).
+  - Supermarket game (`SHOP`, 20 levels, 100 products, watercolor sprite sheets in `img/shop/`; `shopArt(id)` maps each product and game icon) and the photo-trip game (`travel.js`).
   - Store with streak freeze and mascot outfits (`OUTFITS`/`OCATS`, incl. a pirate category), plus the streak-lost screen. Echo (with the worn outfit) stands by the current island on the map and the current stage on the island.
   - Leaderboard, reminders, and the admin dashboard.
 
