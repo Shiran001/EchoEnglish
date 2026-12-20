@@ -1,9 +1,9 @@
 // Called every hour by the database job. Sends today's reminder to every phone
 // whose chosen hour it is now (in its own time zone) and that has not studied today.
 // Safe to call any number of times: at most one reminder per phone per day.
-import { CORS, json, db, initPush, send, localNow, reminderFor, type Row } from "../_shared/push.ts";
+import { CORS, json, db, serve, initPush, send, localNow, reminderFor, type Row } from "../_shared/push.ts";
 
-Deno.serve(async (req) => {
+serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   // Once CRON_SECRET is set (same value as the Vault secret "echo_cron_secret"), only the hourly job may run this.
   const secret = Deno.env.get("CRON_SECRET");

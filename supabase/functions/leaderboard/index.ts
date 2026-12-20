@@ -1,7 +1,7 @@
 // Leaderboard for signed-in learners. Only profiles that chose to join (lb.on) are
 // listed; profiles made in the test build are left out.
 // Only name, colour, outfit, points and streak leave the server — never emails.
-import { CORS, json, db } from "../_shared/push.ts";
+import { CORS, json, db, serve } from "../_shared/push.ts";
 
 const EXCLUDE: string[] = []; // account emails to leave out entirely
 const TZ = "Asia/Jerusalem";
@@ -15,7 +15,7 @@ function dayIL(d: Date) {
 }
 const pad = (n: number) => String(n).padStart(2, "0");
 
-Deno.serve(async (req) => {
+serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "use POST" }, 405);
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");

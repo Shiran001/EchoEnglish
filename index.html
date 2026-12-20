@@ -570,6 +570,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.wrani{animation-duration:.01s}.wrst{animation:none}}
 .stb{font-size:20px}
 .trgm{display:block;width:100%;text-align:start}.trgm .gmh{margin:0}.trgo{font-size:26px}
+.trgm .trv-game-art{width:clamp(68px,22vw,106px);flex:none;height:auto;filter:drop-shadow(0 3px 2px #46210442);transform:rotate(4deg)}
 .devt{border-color:#f59e0b;border-style:dashed}.devg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.devg .btn{margin:0;font-size:14px;padding:10px 6px;min-height:0}
 .lostw{text-align:center;padding-top:20px}
 .lostf{display:flex;flex-direction:column;align-items:center;margin:10px 0 6px}
@@ -2167,7 +2168,7 @@ function vShopLevels(){
 function vGames(){
  const p=P(),sh=shopSt(p),done=Object.keys(sh.pass||{}).length;
  return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/10 ⭐`:`🔒 ${SHOP_COST}`}</span></div></button>
- <button class="gmc trgm" data-a="trgo"><div class="gmh"><span class="gme">📷</span><div><b>מצלמים את המילה</b><small>מסע מסביב לעולם: לומדים מילים בגלויות ומצלמים אותן לאלבום.</small></div><span class="trgo">✈️</span></div></button>
+ <button class="gmc trgm" data-a="trgo"><div class="gmh"><img class="trv-game-art" src="img/travel/camera.webp" alt=""><div><b>מצלמים את המילה</b><small>מגלים מילים בגלויות מרחבי העולם ומצלמים אותן לאלבום המסע.</small></div></div></button>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
 /* ===== leaderboard (Google sign-in + opt-in only) ===== */
@@ -2963,7 +2964,7 @@ document.addEventListener('keydown',ev=>{
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
 window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]);if(l.length)wrStart(l,'qisle')},wrGlyphs:ls=>ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
-const TRV='14';
+const TRV='15';
 const QV='54';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}

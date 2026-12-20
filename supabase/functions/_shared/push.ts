@@ -14,6 +14,23 @@ export const CORS = {
   "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
 };
 
+// Sites allowed to call the functions from a browser: the app, www, and the old GitHub address
+// (phones that installed the app there may still run it from that address).
+const ORIGINS = ["https://echoenglishapp.com", "https://www.echoenglishapp.com", "https://shiran001.github.io"];
+// Deno.serve wrapper: answers CORS for whichever allowed site made the request.
+export function serve(handler: (req: Request) => Response | Promise<Response>) {
+  Deno.serve(async (req) => {
+    const res = await handler(req);
+    const o = req.headers.get("origin");
+    if (o && ORIGINS.includes(o)) {
+      const h = new Headers(res.headers);
+      h.set("Access-Control-Allow-Origin", o);
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
+    return res;
+  });
+}
+
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
