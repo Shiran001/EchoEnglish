@@ -1875,7 +1875,7 @@ async function remOff(){
  S.rem.on=false;save();remMsg('התזכורות כובו.');
 }
 async function remHour(h){S.rem.hour=h;save();if(!S.rem.on)return render();V.remBusy=true;render();try{const sub=await getSub(false);if(sub)await remSave(sub);remMsg(`השעה עודכנה ל-${h}:00.`)}catch(e){remMsg('לא הצלחנו לעדכן את השעה: '+(e&&e.message||e),true)}}
-async function remTest(){V.remBusy=true;V.remMsg='שולחים…';render();try{const sub=await getSub(false);if(!sub)throw new Error('אין הרשמה בטלפון הזה');await remApi({action:'test',endpoint:sub.endpoint});remMsg('נשלחה תזכורת לבדיקה. היא אמורה להופיע תוך כמה שניות.');remStatus()}catch(e){remMsg('הבדיקה נכשלה: '+(e&&e.message||e),true)}}
+async function remTest(){V.remBusy=true;V.remMsg='שולחים…';render();try{const sub=await getSub(false);if(!sub)throw new Error('אין הרשמה בטלפון הזה');await remApi({action:'test',endpoint:sub.endpoint});remMsg('נשלחה תזכורת לבדיקה. היא אמורה להופיע תוך כמה שניות.');remStatus()}catch(e){const m=String(e&&e.message||e);remMsg(/wait a minute|429/.test(m)?'כבר נשלחה תזכורת לבדיקה. אפשר לנסות שוב בעוד דקה.':'הבדיקה נכשלה: '+m,true)}}
 async function remStatus(){
  if(!S.rem.on||!pushOK())return;
  try{const sub=await getSub(false);if(!sub){V.remStat={nosub:true};}else V.remStat=await remApi({action:'status',endpoint:sub.endpoint})}catch(e){V.remStat={err:String(e&&e.message||e)}}

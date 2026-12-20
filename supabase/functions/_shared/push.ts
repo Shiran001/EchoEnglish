@@ -1,5 +1,5 @@
 // Shared helpers for Echo English reminders.
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 import webpush from "npm:web-push@3.6.7";
 
 // Public half of the VAPID key pair (also in index.html). Not secret.
@@ -7,7 +7,9 @@ export const VAPID_PUBLIC_KEY = "BJS1qSV1avDtkqM_nveOC7K_Dy5ypWXvNTdlHx2joxrdHky
 const SUBJECT = "https://echoenglishapp.com/";
 
 export const CORS = {
-  "Access-Control-Allow-Origin": "*",
+  // only the app's own site may call these from a browser (the server still checks every request)
+  "Access-Control-Allow-Origin": "https://echoenglishapp.com",
+  "Vary": "Origin",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
 };

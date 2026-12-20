@@ -5,6 +5,9 @@ import { CORS, json, db, initPush, send, localNow, reminderFor, type Row } from 
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  // Once CRON_SECRET is set (same value as the Vault secret "echo_cron_secret"), only the hourly job may run this.
+  const secret = Deno.env.get("CRON_SECRET");
+  if (secret && req.headers.get("x-cron-key") !== secret) return json({ error: "forbidden" }, 403);
   const miss = initPush();
   if (miss) return json({ error: miss }, 500);
   const sb = db();

@@ -8,7 +8,7 @@ Usage (from anywhere):
 <main_checkout_dir> a checkout (or worktree) of `main`; the result is written to its dev/ folder
 
 The test copy differs from production only in: its own localStorage key (angli.dev1),
-DEVBUILD=true (extra admin/dev tools), ../ asset paths, noindex, and a red "גרסת בדיקה" badge.
+DEVBUILD=true (extra admin/dev tools), ../ asset paths, its own service worker dev/sw.js (cache 'echo-dev-v…'), noindex, and a red "גרסת בדיקה" badge.
 """
 import os, shutil, sys
 
@@ -20,7 +20,6 @@ R = [
     ('href="icons/', 'href="../icons/', 2),
     ('href="manifest.webmanifest"', 'href="../manifest.webmanifest"', 1),
     ('href="privacy.html"', 'href="../privacy.html"', 1),
-    ("register('./sw.js')", "register('../sw.js')", 1),
     ("<title>אקו – לומדים אנגלית</title>", '<title>אקו – גרסת בדיקה</title>\n<meta name="robots" content="noindex">', 1),
     ("<body>", '<body>\n<div style="position:fixed;bottom:6px;left:6px;z-index:50;background:#e5484d;color:#fff;font:700 12px system-ui;padding:3px 8px;border-radius:8px;pointer-events:none">גרסת בדיקה</div>', 1),
 ]
@@ -42,4 +41,13 @@ adst = os.path.join(dst, 'dev', 'audio')
 if os.path.isdir(adst):
     shutil.rmtree(adst)
 shutil.copytree(os.path.join(src, 'audio'), adst)
+# its own service worker (scope /dev/) with its own cache names, so it never touches production's cache
+w = open(os.path.join(src, 'sw.js'), encoding='utf-8').read()
+for a, b in (("const CACHE = 'echo-v", "const CACHE = 'echo-dev-v"), ("const PFX = 'echo-v'", "const PFX = 'echo-dev-v'"),
+             ("'./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png'",
+              "'../manifest.webmanifest', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/apple-touch-icon.png', '../icons/badge-96.png'"),
+             ("icon: 'icons/icon-192.png'", "icon: '../icons/icon-192.png'"), ("badge: 'icons/badge-96.png'", "badge: '../icons/badge-96.png'")):
+    assert w.count(a) == 1, f"sw.js changed - update tools/mkdev.py ({a!r})"
+    w = w.replace(a, b)
+open(os.path.join(dst, 'dev', 'sw.js'), 'w', encoding='utf-8').write(w)
 print('dev/ test copy written to', os.path.join(dst, 'dev'))
