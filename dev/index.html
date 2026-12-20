@@ -2330,9 +2330,9 @@ function vHub(){
 /* ===== new home screen: the captain's desk (rollback: set HOME2DEF=false, or the settings toggle "העיצוב החדש"; it also switches the lesson screens, see seaTop) =====
    Art in img/home/ (cut from Shiran's approved AI sheet), CSS prefix hm- ("AI home" block at the end of the main <style>). The classic vHub stays untouched. */
 const HOME2DEF=true;          /* default design: the new look (released echo-v22); rollback = false, or each user can switch in settings */
-const HOME2TOG=true;          /* show the classic/new switch in settings */
+const HOME2TOG=false;         /* settings switch removed by Shiran (Dec 20 2026): everyone gets the new look */
 const HMV='2';
-const useHome2=()=>S.home?S.home==='new':HOME2DEF;
+const useHome2=()=>HOME2TOG&&S.home?S.home==='new':HOME2DEF; /* without the switch an old 'classic' choice is ignored */
 /* new lesson look (same switch as the new home): the top progress bar becomes a ship sailing buoy to buoy toward an island; CSS block "AI lessons" (prefix ls-) */
 const ISLE='<svg viewBox="0 0 48 34" aria-hidden="true"><ellipse cx="24" cy="28" rx="22" ry="6" fill="#e9c77f"/><ellipse cx="24" cy="26.5" rx="17" ry="4.2" fill="#f4dca0"/><path d="M22 26 q1-10 5-17" stroke="#7a4a1f" stroke-width="2.4" fill="none"/><path d="M27 9 q-8-3-13 2 q6-1 13-2zM27 9 q8-4 13 1 q-7-1-13-1zM27 9 q-3 7-9 9 q4-5 9-9zM27 9 q5 6 4 11 q-1-6-4-11z" fill="#3f9b4a"/><path d="M30 22l5 5M35 22l-5 5" stroke="#d63031" stroke-width="2.4" stroke-linecap="round"/></svg>';
 /* the same ship progress strip for games and other step-by-step screens (new look only) */
