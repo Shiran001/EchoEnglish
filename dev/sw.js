@@ -1,5 +1,5 @@
 /* Echo English service worker: keeps the app usable offline and will show reminder notifications. */
-const CACHE = 'echo-dev-v29';
+const CACHE = 'echo-dev-v30';
 const PFX = 'echo-dev-v'; /* only this copy's caches are cleaned up (the /dev/ copy uses 'echo-dev-v') */
 const SHELL = ['./', './index.html', '../manifest.webmanifest', '../icons/icon-192.png', '../icons/icon-512.png', '../icons/apple-touch-icon.png', '../icons/badge-96.png'];
 
