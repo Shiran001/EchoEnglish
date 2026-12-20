@@ -3,6 +3,15 @@
 import { CORS, json, db } from "../_shared/push.ts";
 
 const ADMINS = ["shiranswisa94@gmail.com"];
+const num = (v: unknown) => { const n = Number(v); return Number.isFinite(n) ? Math.round(n) : 0; };
+const str = (v: unknown, n = 60) => (typeof v === "string" ? v.slice(0, n) : "");
+function stats(o: unknown) {
+  const r: Record<string, { o: number; t: number; n: number }> = {};
+  if (o && typeof o === "object") for (const [k, v] of Object.entries(o).slice(0, 400)) {
+    if (v && typeof v === "object") { const x = v as Record<string, unknown>; r[k.slice(0, 40)] = { o: num(x.o), t: num(x.t), n: num(x.n) }; }
+  }
+  return r;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -12,7 +21,9 @@ Deno.serve(async (req) => {
   const sb = db();
   const { data: me, error } = await sb.auth.getUser(token);
   if (error || !me?.user) return json({ error: "not signed in" }, 401);
-  if (!ADMINS.includes((me.user.email ?? "").toLowerCase())) return json({ error: "forbidden" }, 403);
+  // the email must be the admin's AND confirmed through Google, so an email/password sign-up with the same address cannot pass
+  const viaGoogle = (me.user.identities ?? []).some((i) => i.provider === "google" && (i.identity_data?.email ?? "").toLowerCase() === (me.user.email ?? "").toLowerCase());
+  if (!ADMINS.includes((me.user.email ?? "").toLowerCase()) || !me.user.email_confirmed_at || !viaGoogle) return json({ error: "forbidden" }, 403);
 
   let b: Record<string, unknown> = {};
   try { b = await req.json(); } catch { /* empty body = overview */ }
@@ -53,9 +64,10 @@ Deno.serve(async (req) => {
         lastSignIn: u.last_sign_in_at ?? null,
         synced: r?.updated_at ?? null,
         profiles: (r?.data?.profiles ?? []).map((p: Record<string, unknown>) => ({
-          id: p.id, name: p.name, color: p.color, xp: p.xp ?? 0, streak: p.streak ?? 0, lastDay: p.lastDay ?? null,
-          done: Object.keys((p.done as Record<string, unknown>) ?? {}), todayXp: p.todayXp ?? 0, todayDate: p.todayDate ?? null,
-          st: p.st ?? {}, chest: p.chest ?? {}, qchest: p.qchest ?? {},
+          // learners' data is untrusted: send only plain strings and numbers
+          id: str(p.id), name: str(p.name, 30), color: str(p.color, 12), xp: num(p.xp), streak: num(p.streak), lastDay: str(p.lastDay, 12) || null,
+          done: Object.keys((p.done && typeof p.done === "object" ? p.done : {}) as Record<string, unknown>).slice(0, 2000).map((k) => k.slice(0, 40)),
+          todayXp: num(p.todayXp), todayDate: str(p.todayDate, 12) || null, st: stats(p.st),
         })),
       };
     }),

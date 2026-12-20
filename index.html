@@ -1993,7 +1993,7 @@ async function adminDel(v){
 }
 async function adminLoad(){
  V.adm={busy:true};render();
- try{const t=await token(),r=await fetch(`${SB}/functions/v1/admin`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.adm={data:j,at:Date.now()}}
+ try{const t=await token(),r=await fetch(`${SB}/functions/v1/admin`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);V.adm={data:admClean(j),at:Date.now()}}
  catch(e){V.adm={err:String(e.message||e)}}
  if(V.screen==='admin')render();
 }
@@ -2002,6 +2002,12 @@ const daysAgo=s=>{const t=dNum(s);if(t==null)return null;const n=new Date();retu
 const agoTxt=k=>k==null?'עוד לא למד/ה':k<=0?'היום':k===1?'אתמול':`לפני ${k} ימים`;
 const pctOf=s=>s&&s.t?Math.round(100*s.o/s.t):null;
 const pcTag=s=>{const v=pctOf(s);if(v==null)return '';return `<span class="adpc ${v>=85?'g':v>=65?'m':'b'}" title="${s.o} נכונות מתוך ${s.t} · ${s.n} ניסיונות">${v}%</span>`};
+/* learners' cloud data is untrusted: keep only plain numbers/strings before the admin screen renders it */
+function admClean(j){const N=v=>{v=Number(v);return isFinite(v)?Math.round(v):0},S=(v,n)=>typeof v==='string'?v.slice(0,n||60):'';
+ const st=o=>{const r={};if(o&&typeof o==='object')for(const[k,v]of Object.entries(o).slice(0,400))if(v&&typeof v==='object')r[S(k)]={o:N(v.o),t:N(v.t),n:N(v.n)};return r};
+ return {accounts:(Array.isArray(j&&j.accounts)?j.accounts:[]).map(a=>({id:S(a.id),email:S(a.email,120),created:S(a.created),lastSignIn:S(a.lastSignIn),synced:S(a.synced),
+  profiles:(Array.isArray(a.profiles)?a.profiles:[]).slice(0,20).map(p=>({id:S(p.id),name:S(p.name,30),color:/^#[0-9a-f]{3,8}$/i.test(p.color)?p.color:'#888',xp:N(p.xp),streak:N(p.streak),lastDay:S(p.lastDay,12),
+   done:(Array.isArray(p.done)?p.done:[]).filter(x=>typeof x==='string').slice(0,2000).map(x=>x.slice(0,40)),todayXp:N(p.todayXp),todayDate:S(p.todayDate,12),st:st(p.st),chest:{},qchest:{}}))}))}}
 function admMore(p){
  const Q=window.QUEST,st=p.st||{},open=V.admOpen===p.id;
  const isl=Q&&Q.report?Q.report(p.done,st):null;

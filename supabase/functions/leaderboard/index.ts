@@ -51,10 +51,10 @@ Deno.serve(async (req) => {
     if (skip.has(r.user_id)) continue;
     for (const p of ((r.data?.profiles ?? []) as P[])) {
       if (!p?.lb?.on || p.test) continue;
-      const xp = Number(p.xp ?? 0);
-      const wk = p.wk && p.wk.k === week ? Math.max(0, xp - Number(p.wk.base ?? xp)) : 0;
-      const st = p.lastDay === today || p.lastDay === yday ? Number(p.streak ?? 0) : 0;
-      list.push({ name: String(p.name ?? "").slice(0, 20), color: String(p.color ?? "#888"), outfit: p.outfit ?? null,
+      const xp = Math.max(0, Math.min(1e6, Number(p.xp ?? 0) || 0));
+      const wk = p.wk && p.wk.k === week ? Math.max(0, xp - (Number(p.wk.base ?? xp) || 0)) : 0;
+      const st = p.lastDay === today || p.lastDay === yday ? Math.max(0, Math.min(5000, Number(p.streak ?? 0) || 0)) : 0;
+      list.push({ name: String(p.name ?? "").slice(0, 20), color: String(p.color ?? "#888").slice(0, 12), outfit: typeof p.outfit === "string" ? p.outfit.slice(0, 30) : null,
         total: xp, week: wk, streak: st, me: r.user_id === me.user.id });
     }
   }

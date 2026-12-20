@@ -85,6 +85,8 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 **Slow playback ("לאט"):** phone voices (e.g. Samsung) barely honour `utterance.rate`, so `ssSay(t,true)` reads a sentence word by word (rate .5, 260 ms pause; a one-letter word like I/a is joined to the next word) and recorded letter clips play at `playbackRate` .7. A new `say` stops the chain (`seq`).
 
+**Security (Dec 20 2026 review):** learners' cloud data is untrusted. The admin screen renders only what `admClean()` keeps (numbers coerced, strings cut, colour must be `#hex`), and the `admin` function also sends only plain strings/numbers and requires the admin email to come from a confirmed Google identity. `progress.data` is capped at 1 MB (constraint `progress_data_size`), `reminder_subs` at 5000 rows (trigger), `send-reminders` runs at most once per clock hour (extra calls return `skipped`) and drops phones not updated for 120 days; the leaderboard clamps xp/streak. Never interpolate a value from another user's data into HTML without `esc()` or `Number()`.
+
 **Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app, and a reused `.qs-card` (memory cards) once broke the letter-learning card. Before adding a class, grep that the name is not already used.
 
 ## Testing
