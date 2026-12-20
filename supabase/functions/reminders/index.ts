@@ -1,5 +1,5 @@
 // Called by the app: turn reminders on/off, report a lesson done today, or send a test.
-import { CORS, json, db, initPush, send, type Row } from "../_shared/push.ts";
+import { CORS, json, db, serve, initPush, send, type Row } from "../_shared/push.ts";
 
 const PUSH_HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "updates.push.services.mozilla.com", "notify.windows.com", "push.services.mozilla.com"];
 const isDate = (s: unknown) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
@@ -12,7 +12,7 @@ function okEndpoint(ep: unknown): ep is string {
   } catch { return false; }
 }
 
-Deno.serve(async (req) => {
+serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "use POST" }, 405);
   let b: Record<string, unknown>;

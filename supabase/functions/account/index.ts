@@ -1,8 +1,8 @@
 // Called by the app with the signed-in user's token: deletes that user's account.
 // The progress row goes with it (on delete cascade).
-import { CORS, json, db } from "../_shared/push.ts";
+import { CORS, json, db, serve } from "../_shared/push.ts";
 
-Deno.serve(async (req) => {
+serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "use POST" }, 405);
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");

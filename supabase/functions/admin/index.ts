@@ -1,6 +1,6 @@
 // Learner overview for the app's admin only. The caller's Google sign-in is checked
 // on the server; anyone else gets 403.
-import { CORS, json, db } from "../_shared/push.ts";
+import { CORS, json, db, serve } from "../_shared/push.ts";
 
 const ADMINS = ["shiranswisa94@gmail.com"];
 const num = (v: unknown) => { const n = Number(v); return Number.isFinite(n) ? Math.round(n) : 0; };
@@ -13,7 +13,7 @@ function stats(o: unknown) {
   return r;
 }
 
-Deno.serve(async (req) => {
+serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "use POST" }, 405);
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
