@@ -1186,7 +1186,7 @@ function hook(){
  })}catch(e){}
 }
 /* a lone letter (or the word "I") is played from a recording: iPhone voices read "A" as "capital A" */
-const LNV='4',CBV='1';let LA=null;
+const LNV='4',CBV='2';let LA=null;
 const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));return m?m[1].toLowerCase():null};
 function sayLetter(c,t,slow,vo,dir){
  try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
@@ -1197,7 +1197,9 @@ function say(t,slow,vo){
  if(cur)cur.dead=true;
  const did=stopAll();
  {const c=oneLetter(t);if(c){sayLetter(c,t,slow,vo);return}}
- {const k=String(t||'').trim().toLowerCase();if(CMBX[k]){sayLetter(k,CMBX[k],slow,vo,'combo');return}}
+ {const k=String(t||'').trim().toLowerCase();if(CMBX[k]){sayLetter(k,CMBX[k],slow,vo,'combo');return}
+  /* 'sh-w' = the combo's example word (the back of its flip card) */
+  const kw=k.replace(/-w$/,'');if(kw!==k&&CMBX[kw]){sayLetter(k,CMBX[kw],slow,vo,'combo');return}}
  if(ctts&&!cttsBad){hook();cur={t,slow,vo,my,id:'w'+(++idc)};const r=cur;setTimeout(()=>{if(cur===r)cSpeak(r)},did?160:0);return}
  ssSay(t,slow,vo);
 }
@@ -2872,7 +2874,7 @@ app.addEventListener('click',ev=>{
  else if(a==='spans')spAnswer(v,b);
  else if(a==='spquit'){clearInterval(spT);seq++;stopAll();V.screen='home';render(true)}
  else if(a==='chest'){const p=P(),ui=+v;if(!p.chest)p.chest={};if(p.chest[ui])return;const[x,y]=mid(b);p.chest[ui]=1;p.xp+=10;if(p.todayDate!==day()){p.todayDate=day();p.todayXp=0}p.todayXp+=10;save();beep(true);buzz([20,40,20]);burst(x,y,60,1.2);floatTxt(x,y-30,'+10');render()}
- else if(a==='flip'){if(!L||L.st!=='ask')return;const fl=app.querySelector('.flip');if(!fl)return;const on=!fl.classList.contains('on');fl.classList.toggle('on',on);if(on&&!L.flip){L.flip=true;const fb=app.querySelector('.foot .btn');if(fb){fb.textContent='הבנתי, ממשיכים';fb.dataset.a='next'}}if(!on)say(sp(L.ex[L.i].w))}
+ else if(a==='flip'){if(!L||L.st!=='ask')return;const fl=app.querySelector('.flip');if(!fl)return;const on=!fl.classList.contains('on');fl.classList.toggle('on',on);if(on&&!L.flip){L.flip=true;const fb=app.querySelector('.foot .btn');if(fb){fb.textContent='הבנתי, ממשיכים';fb.dataset.a='next'}}{const w=L.ex[L.i].w;if(!on)say(sp(w));else if(w.combo)say(w.en+'-w')}}
  else if(a==='quit'){gsStop();seq++;if(cur)cur.dead=true;stopAll();V.screen=L&&L.fromMap?'qmap':L&&/^qa-/.test(L.id)?'qisle':({path:'qisle',abc:'abc',gram:'gram',story:'read'})[L&&L.kind]||'home';L=null;render(true)}
  else if(a==='gship'){V.modal=null;startLesson('g-'+v);if(L)L.fromMap=1}
  else if(a==='start'){if(kindOf(v)==='path'&&!isOpenPath(v)&&!(V.modal&&V.modal.t==='vocab'&&V.modal.ok)){V.modal={t:'adv',id:v};render();return}V.modal=null;startLesson(v)}
