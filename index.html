@@ -1158,9 +1158,21 @@ function toast(t){const o=document.querySelector('.tnote');if(o)o.remove();const
 const sp=w=>w.s||w.en;
 const bidi=t=>t.replace(/[A-Za-z](?:[A-Za-z'’ \/·,\-]*[A-Za-z])?/g,m=>`<bdi class="en">${m}</bdi>`);
 function altVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));return vs.find(v=>v!==voice&&/^en[-_](US|GB)/i.test(v.lang))||vs.find(v=>v!==voice)||voice}catch(e){return voice}}
-function mkUtt(t,slow,vo){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=vo==='airy'?altVoice():voice;if(v)u.voice=v;u.rate=slow?.6:.9;u.volume=1;return u}
+function mkUtt(t,slow,vo){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const v=vo==='airy'?altVoice():voice;if(v)u.voice=v;u.rate=slow?.5:.9;u.volume=1;return u}
 function ssSay(t,slow,vo){
  if(!hasSS){warnAudio();return}
+ /* slow: some phone voices barely honour the rate, so a sentence is also read word by word with a short pause */
+ const ws=[];if(slow)String(t).trim().split(/\s+/).forEach(w=>{const p=ws[ws.length-1];if(p&&/^[a-z][.,!?]?$/i.test(p)&&!/[.,!?]$/.test(p))ws[ws.length-1]=p+' '+w;else ws.push(w)});
+ /* a lone letter word (I, a) is read together with the next word: iPhone voices say "capital I" otherwise */
+ if(ws.length>1){try{
+  const ss=window.speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();if(!voice)pickVoice();
+  const my=seq;let i=0,started=false;
+  const next=()=>{if(my!==seq||i>=ws.length){talk(false);return}const u=mkUtt(ws[i++],true,vo);
+   u.onstart=()=>{started=true;heard=true;noAudio=false;talk(true)};
+   u.onend=()=>setTimeout(next,260);u.onerror=ev=>{if(!started&&ev.error!=='interrupted'&&ev.error!=='canceled')warnAudio();talk(false)};
+   ss.resume();ss.speak(u)};
+  next();setTimeout(()=>{if(!started&&!heard)warnAudio()},2500);
+ }catch(e){warnAudio()}return}
  try{
   const ss=window.speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();
   if(!voice)pickVoice();
@@ -1210,7 +1222,7 @@ const LNV='4',CBV='2';let LA=null;
 const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));return m?m[1].toLowerCase():null};
 function sayLetter(c,t,slow,vo,dir){
  try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
-  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/${dir||'name'}/${c}.mp3?v=${dir?CBV:LNV}`;const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
+  LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/${dir||'name'}/${c}.mp3?v=${dir?CBV:LNV}`;try{LA.preservesPitch=true;LA.defaultPlaybackRate=LA.playbackRate=slow?.7:1}catch(e){}const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
 }
 function say(t,slow,vo){
  const my=++seq;

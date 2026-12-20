@@ -83,6 +83,8 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 **List/menu screens (new look):** `render` adds `body.nl` for the screens in `NLS` (games, store, settings, grammar, letters, stories, path, leaderboard, writing, shop, travel, admin, quest games `qlet`, profiles, streak-lost, story reader, start, no-hearts): desk background, the `.wrap` page becomes a parchment sheet, and the colour variables are switched to parchment/ink (block "new look for list/menu screens" at the end of the main `<style>`), the same in light and dark mode.
 
+**Slow playback ("לאט"):** phone voices (e.g. Samsung) barely honour `utterance.rate`, so `ssSay(t,true)` reads a sentence word by word (rate .5, 260 ms pause; a one-letter word like I/a is joined to the next word) and recorded letter clips play at `playbackRate` .7. A new `say` stops the chain (`seq`).
+
 **Pitfall: global CSS collisions.** `travel.js` and `quest.js` inject global CSS. Prefix every class they style (`tr…` in travel.js, `qs-…` in quest.js). A bare `.vf` once broke the vocabulary popup footer across the whole app, and a reused `.qs-card` (memory cards) once broke the letter-learning card. Before adding a class, grep that the name is not already used.
 
 ## Testing
