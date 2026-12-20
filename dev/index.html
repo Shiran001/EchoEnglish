@@ -752,6 +752,7 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .ls2 .opts{gap:12px 10px}
 .ls2 .opt{border-style:solid;border-color:transparent;border-width:9px 20px;border-radius:0;border-image:url(img/btn/parch.webp?v=1) 26 56 fill/9px 20px stretch;background:none;box-shadow:none;padding:8px 14px 4px;text-wrap:balance;line-height:1.2;min-height:74px;color:#3b2a12;text-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.38));transition:transform .12s,filter .12s}
 .ls2 .opt .pron{color:#7a6340}
+.opt .opar{display:block}
 .ls2 .opt.sel,.ls2 .opt.sel:active{background:none;box-shadow:none;color:#5a3200;transform:translateY(-3px);filter:drop-shadow(0 0 1.5px #f0b429) drop-shadow(0 0 1.5px #f0b429) drop-shadow(0 0 8px rgba(255,200,60,.9))}
 .ls2 .opt.good{background:none;color:#1f6b4a;filter:drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 1.5px #2f9e64) drop-shadow(0 0 8px rgba(60,200,120,.8))}
 .ls2 .opt.badx,.ls2 .opt.no{background:none;color:#a52a1c;filter:drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 1.5px #d63031) drop-shadow(0 0 8px rgba(230,70,60,.8))}
@@ -2463,6 +2464,8 @@ function vWrite(){
  <div class="wrfoot">${foot}</div></div>`;
 }
 /* finger / mouse drawing on the pad */
+// answer cards: put any "(…)" part on its own line
+function optPar(){document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.par)return;b.dataset.par=1;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(t=>{const m=t.nodeValue.match(/^(.*?)\s*(\([^)]*\).*)$/s);if(!m||!m[1].trim())return;const sp=document.createElement('span');sp.className='opar';sp.textContent=m[2];t.nodeValue=m[1];t.after(sp)})})}
 function wrBind(){
  const sv=document.getElementById('wrsvg');if(!sv||!WRx||WRx.stage===0)return;
  const ink=document.getElementById('wrink');let drawing=false;
@@ -2690,6 +2693,7 @@ function render(top){
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
  if(s==='lost'&&!V.lostSaid){V.lostSaid=true;setTimeout(()=>{if(V.screen==='lost')say(LOST_EN)},900)}
+ try{optPar()}catch(e){}
  try{if(s[0]==='q'&&window.QUEST)QUEST.after(s,top);if(s==='write')wrBind();if(s==='path')drawRoads();if(s==='result')countUp();if(V.sk&&V.sk.anim)skAnim()}catch(e){}
  if(app.querySelector('.dsl.nudge'))V.nudged=true;
  V.fx=null;
