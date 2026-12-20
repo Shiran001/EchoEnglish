@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
   const list: { name: string; color: string; outfit: string | null; total: number; week: number; streak: number; me: boolean }[] = [];
   for (const r of rows ?? []) {
     if (skip.has(r.user_id)) continue;
-    for (const p of ((r.data?.profiles ?? []) as P[])) {
+    for (const p of ((Array.isArray(r.data?.profiles) ? r.data.profiles : []) as P[]).slice(0, 12)) {
       if (!p?.lb?.on || p.test) continue;
       const xp = Math.max(0, Math.min(1e6, Number(p.xp ?? 0) || 0));
       const wk = p.wk && p.wk.k === week ? Math.max(0, xp - (Number(p.wk.base ?? xp) || 0)) : 0;

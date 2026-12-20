@@ -18,3 +18,8 @@ revoke all on function public.reminder_subs_cap() from public, anon, authenticat
 drop trigger if exists reminder_subs_cap on public.reminder_subs;
 create trigger reminder_subs_cap before insert on public.reminder_subs
   for each row execute function public.reminder_subs_cap();
+
+-- 3) At most 12 learner profiles per account backup (phones allow 8 each).
+alter table public.progress drop constraint if exists progress_profiles_max;
+alter table public.progress add constraint progress_profiles_max
+  check (jsonb_typeof(data->'profiles') is distinct from 'array' or jsonb_array_length(data->'profiles') <= 12) not valid;

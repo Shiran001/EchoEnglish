@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
         created: u.created_at,
         lastSignIn: u.last_sign_in_at ?? null,
         synced: r?.updated_at ?? null,
-        profiles: (r?.data?.profiles ?? []).map((p: Record<string, unknown>) => ({
+        profiles: (Array.isArray(r?.data?.profiles) ? r.data.profiles : []).slice(0, 12).map((p: Record<string, unknown>) => ({
           // learners' data is untrusted: send only plain strings and numbers
           id: str(p.id), name: str(p.name, 30), color: str(p.color, 12), xp: num(p.xp), streak: num(p.streak), lastDay: str(p.lastDay, 12) || null,
           done: Object.keys((p.done && typeof p.done === "object" ? p.done : {}) as Record<string, unknown>).slice(0, 2000).map((k) => k.slice(0, 40)),
