@@ -6,6 +6,13 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 - Write in Hebrew and address her in the feminine.
 - Keep replies short and practical.
 
+## Checking and recording changes
+
+- To find out what changed, read only the newest entries in [CHANGELOG.md](CHANGELOG.md) on `dev`. Stop at the most recent entry you have already reviewed. If you have no previous checkpoint, start with the entries relevant to the task. If everything is familiar, do not reopen application files or scan the repository or commit history.
+- For an unfamiliar change, use the paths and feature names in its entry. Read only the relevant diff, function, or section if needed. In a large file such as `index.html`, search for the named symbol first. If a known edit is missing from the log, inspect just that edit and add the missing entry.
+- Record **every change** in the root `CHANGELOG.md` in the same `dev` commit, including fixes, artwork, copy, data, configuration, documentation and reverts. Prepend a short Hebrew entry under the date (`YYYY-MM-DD`, newest first). Include the time (`HH:mm`, Asia/Jerusalem), scope, what changed, and the affected paths or symbols. Group related edits together and preserve older entries. The log entry covers its own update.
+- Distinguish work on `dev` from a release to `main`. Include the version in the release preparation entry. Record a successful production deployment only after GitHub Pages confirms it. Never include secrets or personal data in the log.
+
 ## Golden rules
 1. **Work on `dev`, never directly on `main`.** `main` is production, published by GitHub Pages at https://echoenglishapp.com/ (custom domain since Dec 20 2026; `CNAME` on `main` was added by the Pages settings, never delete it; the old https://shiran001.github.io/EchoEnglish/ redirects there). localStorage is per origin, so local-only progress from the old address did not carry over; Google sign-in backups did. Supabase Auth Redirect URLs must list the new domain (Shiran adds them).
 2. **After every change, update the hidden test copy** at https://echoenglishapp.com/dev/ (see "Release flow") and ask her to check it there.
@@ -20,6 +27,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 ## Files
 | File | What it is |
 |---|---|
+| [CHANGELOG.md](CHANGELOG.md) | Read first for changes. Update it with every edit on `dev`. |
 | `index.html` | The whole app in one file: CSS, HTML and vanilla JS. The main script is wrapped in a `{ … }` block, so its consts are **not** global. |
 | `travel.js` | Photo-trip game (מסע צילומים). Loaded lazily by `loadTravel()` as `travel.js?v=TRV`, and injects its own CSS. It talks to the app through `window.EchoAPI` and exposes `window.TRAVEL` = {view, act, LEVELS, I, words}. Actions use the `tr:*` prefix. |
 | `quest.js` | Treasure-hunt map (מפת המטמון) that replaced the lesson path: islands = letters island + one per unit, pins, captain progress bar, letters-island games (learn → dig → chest). Loaded lazily by `loadQuest()` as `quest.js?v=QV`. Screens `qmap`/`qisle`/`qlet`, actions `q:*`. Letter stages are stored as `p.done['ql-N']`, short-word reading stages (speech recognition, 3 tries) as `p.done['qr-N']`, upper/lower-case matching stages (4 games in any order: lock, rope, bottle, mem; node is a circle split into 4) as `p.done['qm-N-game']` and `p.done['qm-N']` when all 4 are done; stage order is `SEQ`; `p.qintro`, `p.qmig`, `p.qchest` are its flags. **The old ABC module lives inside the letters island (Dec 2026):** before every letter stage N there is a lesson station `qa-N` (SEQ `k:'a'`; flip cards, listen/choose, upper/lower pairs, first letter; built by index.html `buildAbc('qa-N')` from `QUEST.LST[N]`, kind `abc`, its result chest returns to island 0), and a combos station `qa-c` (sh ch th ee oo ph, SEQ `k:'c'`) before the island chest. Each letter stage has an optional ✍️ bonus button `.qs-wr` (`q:wr`, `EchoAPI.wrLet`) that runs the writing practice for its letters and returns to the island (`WRx.from='qisle'`); it never blocks progress. `qaFix` marks `qa-N` done when `ql-N` or the old `a-i` groups are done, and once (`p.qmig2`) marks `qa-c` done for learners who had already finished the old island. The home ABC tile opens the letters island (`abcGo`); `vAbc` is no longer linked. The first time the map is opened the story screen shows; its button (`q:intro`) then opens the learner's current island directly (letters island for a new learner via `curIsl`; after a placement test the island of the first undone lesson, like the "continue" button). |
@@ -59,7 +67,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
   - Lesson path with units: new words, more words, sentences, and a vocabulary popup (`.vb`).
   - Daily sentences, review, the 60-second challenge, and a placement test.
   - Letter-writing practice (`STK` stroke paths).
-  - Supermarket game (`SHOP`, 10 levels) and the photo-trip game (`travel.js`).
+  - Supermarket game (`SHOP`, 20 levels, 100 products, watercolor sprite sheets in `img/shop/`; `shopArt(id)` maps each product and game icon) and the photo-trip game (`travel.js`).
   - Store with streak freeze and mascot outfits (`OUTFITS`/`OCATS`, incl. a pirate category), plus the streak-lost screen. Echo (with the worn outfit) stands by the current island on the map and the current stage on the island.
   - Leaderboard, reminders, and the admin dashboard.
 
@@ -104,7 +112,7 @@ Use Playwright with `/usr/bin/google-chrome` (`--no-sandbox`). Start the server 
 
 ## Release flow
 ```bash
-# 1. commit on dev and push
+# 1. include a CHANGELOG.md entry with the change on dev, then commit and push
 git checkout dev && git add -A && git commit -m "..." && git -c push.negotiate=true push origin dev
 
 # 2. refresh the /dev/ test copy on main (no app change reaches production this way)
@@ -112,7 +120,7 @@ git fetch origin main && git worktree add /tmp/wm origin/main
 python3 tools/mkdev.py . /tmp/wm
 cd /tmp/wm && git add dev && git commit -m "Update /dev/ test copy" && git -c push.negotiate=true push origin HEAD:main
 
-# 3. ONLY after Shiran approves: bump sw.js CACHE (+ TRV if travel.js changed) on dev, then
+# 3. ONLY after Shiran approves: bump sw.js CACHE (+ TRV if travel.js changed) and log the version on dev, then
 cd /tmp/wm && git merge dev -m "Release: ..." && git -c push.negotiate=true push origin HEAD:main
 
 # 4. confirm the Pages deploy
