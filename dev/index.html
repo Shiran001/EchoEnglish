@@ -2074,9 +2074,15 @@ function vAdmin(){
  }
  return subHead('לוח בקרה','settings')+`<div class="wrap">${b}</div>`;
 }
-/* ===== game: shopping at the supermarket (10 levels × 5 products) =====
+/* ===== game: shopping at the supermarket (20 levels × 5 products) =====
    part 1: 5 flashcards (English word + sound → flip → picture)
    part 2: shopping in English only, in list order, 3 lives; "check out" ends the game */
+/* Watercolor sprite sheets, each cell is a separate product or game icon. */
+const shopArt=id=>{
+ const ui=id>100, i=ui?id-101:(id-1)%25, cols=ui?4:5, rows=ui?2:5;
+ const sheet=ui?'ui':Math.floor((id-1)/25)+1;
+ return `<span class="shop-art" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;background-image:url('img/shop/sheet-${sheet}.webp');background-size:${cols*100}% ${rows*100}%;background-position:${(i%cols)*100/(cols-1)}% ${Math.floor(i/cols)*100/(rows-1)}%;background-repeat:no-repeat"></span>`;
+};
 const SHOP=[
  [['milk','חלב','🥛'],['bread','לחם','🍞'],['apple','תפוח','🍎'],['banana','בננה','🍌'],['egg','ביצה','🥚']],
  [['carrot','גזר','🥕'],['tomato','עגבנייה','🍅'],['potato','תפוח אדמה','🥔'],['cucumber','מלפפון','🥒'],['onion','בצל','🧅']],
@@ -2087,13 +2093,24 @@ const SHOP=[
  [['chicken','עוף','🍗'],['meat','בשר','🥩'],['fish','דג','🐟'],['hamburger','המבורגר','🍔'],['hot dog','נקניקייה','🌭']],
  [['corn','תירס','🌽'],['broccoli','ברוקולי','🥦'],['lettuce','חסה','🥬'],['garlic','שום','🧄'],['mushroom','פטרייה','🍄']],
  [['pear','אגס','🍐'],['kiwi','קיווי','🥝'],['cherries','דובדבנים','🍒'],['pineapple','אננס','🍍'],['avocado','אבוקדו','🥑']],
- [['soap','סבון','🧼'],['sponge','ספוג','🧽'],['toilet paper','נייר טואלט','🧻'],['flowers','פרחים','💐'],['candle','נר','🕯️']]
-].flatMap((lv,li)=>lv.map(([en,he,e],k)=>({id:li*5+k+1,en,he,e,lvl:li+1})));
-const SHOPN=['בסיס','ירקות','פירות','חלב ומאפה','מזווה','שתייה ומתוקים','בשר ודגים','עוד ירקות','עוד פירות','בית וניקיון'];
+ [['soap','סבון','🧼'],['sponge','ספוג','🧽'],['toilet paper','נייר טואלט','🧻'],['flowers','פרחים','💐'],['candle','נר','🕯️']],
+ [["bell pepper","פלפל"],["eggplant","חציל"],["zucchini","קישוא"],["cabbage","כרוב"],["pumpkin","דלעת"]],
+ [["peach","אפרסק"],["plum","שזיף"],["mango","מנגו"],["melon","מלון"],["blueberries","אוכמניות"]],
+ [["yogurt","יוגורט"],["sour cream","שמנת חמוצה"],["cream","שמנת"],["mozzarella","מוצרלה"],["ice cream","גלידה"]],
+ [["baguette","באגט"],["pita","פיתה"],["bagel","בייגל"],["cracker","קרקר"],["muffin","מאפין"]],
+ [["flour","קמח"],["sugar","סוכר"],["oil","שמן"],["vinegar","חומץ"],["jam","ריבה"]],
+ [["lentils","עדשים"],["chickpeas","גרגירי חומוס"],["beans","שעועית"],["peas","אפונה"],["oats","שיבולת שועל"]],
+ [["popcorn","פופקורן"],["potato chips","צ׳יפס בשקית"],["pretzels","בייגלה"],["nuts","אגוזים"],["raisins","צימוקים"]],
+ [["water","מים"],["lemonade","לימונדה"],["soda","משקה מוגז"],["hot chocolate","שוקו חם"],["smoothie","שייק פירות"]],
+ [["shampoo","שמפו"],["toothpaste","משחת שיניים"],["toothbrush","מברשת שיניים"],["tissues","ממחטות נייר"],["deodorant","דאודורנט"]],
+ [["dish soap","נוזל כלים"],["laundry detergent","חומר כביסה"],["trash bags","שקיות אשפה"],["paper towels","מגבות נייר"],["broom","מטאטא"]]
+].flatMap((lv,li)=>lv.map(([en,he],k)=>({id:li*5+k+1,en,he,e:shopArt(li*5+k+1),lvl:li+1})));
+const SHOPN=['בסיס','ירקות','פירות','חלב ומאפה','מזווה','שתייה ומתוקים','בשר ודגים','עוד ירקות','עוד פירות','בית וניקיון','עוד ירקות','עוד פירות','מוצרי חלב','מאפייה','מוצרי מזווה','קטניות ודגנים','חטיפים','משקאות','טיפוח והיגיינה','ניקיון הבית'];
+const SHOP_LEVELS=SHOPN.length;
 const SHOP_PTS=2,SHOP_LIVES=3; /* 2 = what the app gives for a correct answer in practice */
 const shopP=id=>SHOP.find(x=>x.id===id);
 const SHOP_COST=40;
-function shopSt(p){if(!p.shop||p.shop.v!==2)p.shop={v:2,paid:p.shop&&p.shop.paid||0,top:p.shop&&p.shop.top||1,pass:p.shop&&p.shop.pass||{},cur:null};return p.shop}
+function shopSt(p){if(!p.shop||p.shop.v!==2)p.shop={v:2,paid:p.shop&&p.shop.paid||0,top:p.shop&&p.shop.top||1,pass:p.shop&&p.shop.pass||{},cur:null};const sh=p.shop;if(sh.top===10&&sh.pass&&sh.pass[10])sh.top=11;return sh}
 function shopBuy(btn){const p=P(),sh=shopSt(p);if(sh.paid)return;if(bal(p)<SHOP_COST){toast(`חסרות עוד ${SHOP_COST-bal(p)} נקודות`);return}
  p.spent=(p.spent||0)+SHOP_COST;sh.paid=1;V.shbuy=false;save();render();try{const c=app.querySelector('.gmc');if(c){const[x,y]=mid(c);burst(x,y,30,1);floatTxt(x,y-40,'-'+SHOP_COST)}}catch(e){}toast('המשחק נפתח! בהצלחה 🛒')}
 function shopNew(p,L,skipCards){
@@ -2132,7 +2149,7 @@ let shopT2=0;
 function shopCheckout(){
  const p=P(),sh=shopSt(p),c=sh.cur;if(!c||c.stage!=='checkout')return;
  c.stage='done';c.ok=c.got.length===c.list.length;
- const was=sh.top;if(c.ok){sh.pass[c.L]=1;if(sh.top===c.L&&sh.top<10)sh.top++}c.unl=sh.top>was;
+ const was=sh.top;if(c.ok){sh.pass[c.L]=1;if(sh.top===c.L&&sh.top<SHOP_LEVELS)sh.top++}c.unl=sh.top>was;
  if(c.got.length)bumpStreak(p);
  save();render(true);
 }
@@ -2143,33 +2160,33 @@ function vShop(){
   const x=shopP(c.cards[c.ci]);
   return head+`<div class="wrap shw">${useHome2()?seaBar(c.ci,c.cards.length):`<div class="shdots">${c.cards.map((_,i)=>`<i class="${i<c.ci?'d':i===c.ci?'on':''}"></i>`).join('')}</div>`}<h3 class="shh">מילה חדשה · ${c.ci+1}/5</h3>
   <div class="flip${c.flip?' on':''}" data-a="shflip" role="button" tabindex="0" aria-label="הפכו את הכרטיס כדי לראות את המוצר"><div class="face front"><div class="big en">${esc(x.en)}</div><div class="row2">${spkB(x.en)}${slowB(x.en)}</div><div class="hint">הקישו על הכרטיס כדי לראות את המוצר</div></div><div class="face back"><div class="emo" style="font-size:110px">${x.e}</div><div class="big en" style="font-size:34px">${esc(x.en)}</div><div class="pron">${esc(x.he)}</div></div></div>
-  <div class="shfoot">${c.flip?`<button class="btn sun" data-a="shnext">${c.ci<4?'לקלף הבא':'לקניות! 🛒'}</button>`:`<button class="btn sun" data-a="shflip">הפכו את הכרטיס</button>`}<button class="lnk" data-a="shskip">כבר מכיר/ה את המילים · ישר לקניות</button></div></div>`;
+  <div class="shfoot">${c.flip?`<button class="btn sun" data-a="shnext">${c.ci<4?'לקלף הבא':`לקניות! ${shopArt(101)}`}</button>`:`<button class="btn sun" data-a="shflip">הפכו את הכרטיס</button>`}<button class="lnk" data-a="shskip">כבר מכיר/ה את המילים · ישר לקניות</button></div></div>`;
  }
- if(c.stage==='fail')return head+`<div class="wrap" style="text-align:center"><div style="font-size:72px;margin-top:30px">🛒💔</div><h2>נגמרו הניסיונות</h2><p class="note">צריך לאסוף את המוצרים לפי הסדר ברשימה. אספת ${c.got.length} מתוך ${c.list.length}.</p><button class="btn sun" data-a="shretry">לנסות שוב</button><button class="btn ghost" data-a="shcards">לחזור לכרטיסים</button></div>`;
+ if(c.stage==='fail')return head+`<div class="wrap" style="text-align:center"><div style="font-size:72px;margin-top:30px">${shopArt(101)}${shopArt(107)}</div><h2>נגמרו הניסיונות</h2><p class="note">צריך לאסוף את המוצרים לפי הסדר ברשימה. אספת ${c.got.length} מתוך ${c.list.length}.</p><button class="btn sun" data-a="shretry">לנסות שוב</button><button class="btn ghost" data-a="shcards">לחזור לכרטיסים</button></div>`;
  if(c.stage==='done'){
   const rows=c.got.map(id=>{const x=shopP(id);return `<div class="rcr"><span class="rce">${x.e}</span><b>${esc(x.he)}</b><span class="en">${esc(x.en)}</span></div>`}).join('')||'<p class="rcd">העגלה ריקה</p>';
-  return head+`<div class="wrap"><div class="rcpt"><div class="rch">🧾 קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
-  ${c.ok?(c.unl?`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center;font-weight:700">🎉 כל המוצרים נאספו!</p>`):`<p class="note" style="text-align:center">נאספו ${c.got.length} מתוך ${c.list.length} מוצרים. ${sh.top>c.L?'':'כדי לפתוח את הרמה הבאה, צריך לאסוף את כל המוצרים ברשימה.'}</p>`}
-  ${sh.top>c.L&&c.L<10?`<button class="btn sun" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1} ←</button><button class="btn ghost" data-a="shnew">קנייה חדשה ברמה ${c.L}</button>`:`<button class="btn sun" data-a="shnew">קנייה חדשה</button>`}<button class="btn ghost" data-a="go" data-v="shopl">לכל השלבים</button></div>`;
+  return head+`<div class="wrap"><div class="rcpt"><div class="rch">${shopArt(102)} קבלה · סופר אקו</div><small class="rcd">רמה ${c.L} · ${SHOPN[c.L-1]}</small>${rows}<div class="rct"><span>סה״כ נקודות</span><b>${c.pts}</b></div><small class="rcd">תודה ולהתראות! · Thank you!</small></div>
+  ${c.ok?(c.unl?`<p class="note" style="text-align:center;font-weight:700">${shopArt(108)} כל המוצרים נאספו! רמה ${c.L+1} נפתחה.</p>`:`<p class="note" style="text-align:center;font-weight:700">${shopArt(108)} כל המוצרים נאספו!</p>`):`<p class="note" style="text-align:center">נאספו ${c.got.length} מתוך ${c.list.length} מוצרים. ${sh.top>c.L?'':'כדי לפתוח את הרמה הבאה, צריך לאסוף את כל המוצרים ברשימה.'}</p>`}
+  ${sh.top>c.L&&c.L<SHOP_LEVELS?`<button class="btn sun" data-a="shlvl" data-v="${c.L+1}">לרמה ${c.L+1} ←</button><button class="btn ghost" data-a="shnew">קנייה חדשה ברמה ${c.L}</button>`:`<button class="btn sun" data-a="shnew">קנייה חדשה</button>`}<button class="btn ghost" data-a="go" data-v="shopl">לכל השלבים</button></div>`;
  }
  const nxt=c.got.length;
  const list=c.list.map((id,i)=>{const x=shopP(id),ok=c.got.includes(id);return `<li class="${ok?'ok':i===nxt?'nx':''}"><span class="chk">${ok?'✓':i+1}</span><span class="en">${esc(x.en)}</span></li>`}).join('');
  const shelf=c.shelf.map(id=>{const x=shopP(id),inC=c.got.includes(id);return `<button class="shi${inC?' in':''}${c.bad===id?' bad':''}" data-a="shtap" data-v="${id}" aria-label="מוצר"><span class="she">${x.e}</span><span class="shl en">${inC?esc(x.en):''}</span>${inC?'<span class="shok">✓</span>':''}</button>`}).join('');
- const hearts=Array.from({length:SHOP_LIVES},(_,i)=>`<span class="${i<c.lives?'':'lost'}">❤️</span>`).join('');
+ const hearts=Array.from({length:SHOP_LIVES},(_,i)=>`<span class="${i<c.lives?'':'lost'}">${shopArt(103)}</span>`).join('');
  const done=c.stage==='checkout';
- return head+`<div class="wrap shw"><div class="shtop"><div class="shlist"><b>Shopping list</b><ul>${list}</ul></div><div class="shside"><div class="shcart" aria-label="בעגלה ${nxt} מתוך ${c.list.length}">🛒<b>${nxt}/${c.list.length}</b></div><div class="shlives" aria-label="נשארו ${c.lives} ניסיונות">${hearts}</div></div></div>
+ return head+`<div class="wrap shw"><div class="shtop"><div class="shlist"><b>Shopping list</b><ul>${list}</ul></div><div class="shside"><div class="shcart" aria-label="בעגלה ${nxt} מתוך ${c.list.length}">${shopArt(101)}<b>${nxt}/${c.list.length}</b></div><div class="shlives" aria-label="נשארו ${c.lives} ניסיונות">${hearts}</div></div></div>
  <p class="shtip">${done?'הכול בעגלה!':'אספו את המוצרים <b>לפי הסדר</b> ברשימה. טעות מורידה לב.'}</p><div class="shelf">${shelf}</div></div>
- ${done?`<div class="shgo" role="status"><div class="shgoc">${echoFly(96)}<div class="shbub"><b class="en">Let's go to the checkout!</b><small>הולכים לקופה 🧾</small></div></div></div>`:''}`;
+ ${done?`<div class="shgo" role="status"><div class="shgoc">${echoFly(96)}<div class="shbub"><b class="en">Let's go to the checkout!</b><small>הולכים לקופה ${shopArt(102)}</small></div></div></div>`:''}`;
 }
 function vShopLevels(){
  const p=P(),sh=shopSt(p);
- const lv=Array.from({length:10},(_,i)=>{const L=i+1,ok=sh.pass[L],lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${ok?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?'🔒':ok?'⭐':L}</b><small>${SHOPN[i]}</small></button>`}).join('');
+ const lv=Array.from({length:SHOP_LEVELS},(_,i)=>{const L=i+1,ok=sh.pass[L],lock=L>sh.top;return `<button class="shlv${lock?' lock':''}${ok?' done':''}" data-a="shlvl" data-v="${L}" ${lock?'disabled':''} aria-label="רמה ${L}"><b>${lock?shopArt(105):ok?shopArt(104):L}</b><small>${SHOPN[i]}</small></button>`}).join('');
  const res=sh.cur&&['cards','shop','checkout'].includes(sh.cur.stage)?`<button class="btn sun" data-a="shlvl" data-v="${sh.cur.L}">להמשיך את הקנייה ברמה ${sh.cur.L}</button>`:'';
- return subHead('🛒 קניות בסופר','games')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>🔒 פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div></div>`;
+ return subHead(`${shopArt(101)} קניות בסופר`,'games')+`<div class="wrap"><div class="gmc"><div class="gmh"><span class="gme">${shopArt(101)}</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div></div>${sh.paid?`${res}<div class="shlvs">${lv}</div><small class="note">כדי לפתוח רמה חדשה, אוספים את כל המוצרים ברשימה לפי הסדר ומגיעים לקופה.</small>`:`<div class="gmlock"><b>${shopArt(105)} פתיחת המשחק: ${SHOP_COST} נקודות</b><small>משלמים פעם אחת, ומשם כל משחק רק צובר נקודות. יש לך ${bal(p)} נקודות.</small>${V.shbuy?`<p>לפתוח את המשחק ב-${SHOP_COST} נקודות?</p><div class="two eq"><button class="btn ghost" data-a="shbuyn">ביטול</button><button class="btn sun" data-a="shbuyy">כן, לפתוח</button></div>`:bal(p)>=SHOP_COST?`<button class="btn sun" data-a="shbuy">לפתוח ב-${SHOP_COST} ${IC.gem}</button>`:`<button class="btn" disabled>חסרות עוד ${SHOP_COST-bal(p)} נקודות</button><small>צוברים נקודות בשיעורים, בתרגול ובמשפטי היום.</small>`}</div>`}</div></div>`;
 }
 function vGames(){
  const p=P(),sh=shopSt(p),done=Object.keys(sh.pass||{}).length;
- return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">🛒</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/10 ⭐`:`🔒 ${SHOP_COST}`}</span></div></button>
+ return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">${shopArt(101)}</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/${SHOP_LEVELS} ${shopArt(104)}`:`${shopArt(105)} ${SHOP_COST}`}</span></div></button>
  <button class="gmc trgm" data-a="trgo"><div class="gmh"><img class="trv-game-art" src="img/travel/camera.webp" alt=""><div><b>מצלמים את המילה</b><small>מגלים מילים בגלויות מרחבי העולם ומצלמים אותן לאלבום המסע.</small></div></div></button>
  <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
 }
@@ -2877,7 +2894,7 @@ app.addEventListener('click',ev=>{
  else if(a==='shbuyy')shopBuy(b);
  else if(a==='shtap')shopTap(+v);
  else if(a==='shflip'){const c=shopSt(P()).cur;if(!c||c.stage!=='cards')return;const fl=app.querySelector('.flip');if(!fl)return;c.flip=!fl.classList.contains('on');fl.classList.toggle('on',c.flip);save();
-  const fb=app.querySelector('.shfoot .btn');if(fb&&c.flip){fb.textContent=c.ci<4?'לקלף הבא':'לקניות! 🛒';fb.dataset.a='shnext'}
+  const fb=app.querySelector('.shfoot .btn');if(fb&&c.flip){fb.innerHTML=c.ci<4?'לקלף הבא':`לקניות! ${shopArt(101)}`;fb.dataset.a='shnext'}
   if(!c.flip)say(shopP(c.cards[c.ci]).en)}
  else if(a==='shnext'){const c=shopSt(P()).cur;if(!c||c.stage!=='cards')return;if(c.ci<4){c.ci++;c.flip=false}else c.stage='shop';save();render(true);shopEnter()}
  else if(a==='shskip'){const c=shopSt(P()).cur;if(c){c.stage='shop';save();render(true)}}
