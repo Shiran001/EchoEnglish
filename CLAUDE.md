@@ -155,6 +155,40 @@ gh api repos/Shiran001/EchoEnglish/actions/runs --jq '.workflow_runs[0:2][]|[.he
 ```
 After a release, tell Shiran that phones may need the app closed and reopened once or twice to pick up the new version.
 
+## Restaurant game "מזמינים במסעדה" (approved plan, Dec 28 2026; being built)
+A third game on the games screen, built like the supermarket game. **Every level opens with word cards** (as in the supermarket), then the level's activity.
+- **Words:** 20 levels × 5 words, all new, checked against every word already in the app. Kosher: no pork or seafood, and never meat with dairy in the same order (no cheeseburger, no milkshake with schnitzel).
+- **Arrival levels (1–5) and the closing levels (18–20):** a new waiter character presents and says the words. The waiter's look is being chosen (an AI sheet of 4 options, flow CiKowYs0ireqafLwXMr3).
+- **Food levels (6–17): the kitchen.**
+  - An order ticket in English hangs in the kitchen, and the waiter reads it aloud.
+  - The learner assembles it from pictures. Tapping an item marks it with a red X for "without"; a second tap adds an "×2" badge for "extra".
+  - Size: pick one of three sizes of the same cup or plate.
+  - A lot / a little: a fill bar on the sauce bottle or ladle (short press = a little, long press = a lot).
+  - Hot / cold: drag the dish to the stove (steam) or the ice box (frost).
+  - The kitchen bell sends the order. If it's right, the waiter takes it to the customer; if not, the chef points at what is off.
+- **Levels:**
+  1. waiter, guest, reservation, seat, welcome
+  2. plate, glass, fork, knife, spoon
+  3. napkin, bowl, mug, tray, straw
+  4. chef, kitchen, dish, starter, dessert
+  5. without, extra, large, half, portion
+  6. ketchup, mustard, mayonnaise, pickle, olive
+  7. soup, salad, hummus, tahini, falafel
+  8. fries, toast, sandwich, tortilla, nachos
+  9. schnitzel, meatballs, kebab, shawarma, steak
+  10. burger, wings, nuggets, grill, sauce
+  11. salmon, tuna, sushi, ginger, parsley
+  12. spaghetti, noodles, ravioli, couscous, quinoa
+  13. omelette, pancakes, waffles, cereal, granola
+  14. syrup, whipped cream, cinnamon, vanilla, sprinkles
+  15. brownie, cupcake, cheesecake, pudding, sorbet
+  16. milkshake, ice, latte, espresso, refill
+  17. spicy, sweet, sour, salty, crispy
+  18. delicious, tasty, thirsty, full, enjoy
+  19. tip, receipt, cash, change, cashier
+  20. takeaway, leftovers, goodbye, cheers, excuse me
+- Already-taught words (big, small, hot, cold, with, many, a little…) are used in the orders.
+
 ## Future idea (not started): an app for adults
 Shiran (Dec 19 2026) wants, some day, a **separate app for adults**: a full copy in a new repo (e.g. `EchoEnglishPro`), not a mode of this app, because the islands, captain story and journal can't simply be reworded. Ideas we discussed:
 - Real-life topics: work and job interviews, emails, phone calls to customer service, doctor, airport and hotel, bank, renting.
