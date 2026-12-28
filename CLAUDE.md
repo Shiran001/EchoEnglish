@@ -175,7 +175,7 @@ A third game on the games screen, built like the supermarket game. **Every level
   3. napkin, bowl, mug, tray, straw
   4. chef, kitchen, dish, starter, dessert
   5. without, extra, large, half, portion
-  6. ketchup, mustard, mayonnaise, pickle, olive
+  6. ketchup, mustard, mayonnaise, pickle, salsa (olive is already taught; `img/rest/olive.webp` stays as an order item)
   7. soup, salad, hummus, tahini, falafel
   8. fries, toast, sandwich, tortilla, nachos
   9. schnitzel, meatballs, kebab, shawarma, steak
@@ -189,7 +189,7 @@ A third game on the games screen, built like the supermarket game. **Every level
   17. spicy, sweet, sour, salty, crispy
   18. delicious, tasty, thirsty, full, enjoy
   19. tip, receipt, cash, change, cashier
-  20. takeaway, leftovers, goodbye, cheers, excuse me
+  20. takeaway, leftovers, see you, cheers, excuse me
 - Already-taught words (big, small, hot, cold, with, many, a little…) are used in the orders.
 
 ## Future idea (not started): an app for adults

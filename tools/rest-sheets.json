@@ -72,7 +72,7 @@
    "grill",
    "sauce",
    "salmon",
-   "tuna",
+   "-tuna (replaced by fix sheet)",
    "sushi",
    "ginger",
    "parsley"
@@ -133,9 +133,9 @@
    "cashier",
    "takeaway",
    "leftovers",
-   "goodbye",
+   "see you",
    "cheers",
-   "excuse me",
+   "-excuse me (replaced by fix sheet)",
    "stove",
    "icebox",
    "bell"
@@ -145,5 +145,18 @@
   "node": "RQvkC81oSV5ggP9LLVAW",
   "file": "img/rest/kitchen-bg.webp"
  },
- "_todo": "fix sheet pending approval: toothpick (level 12), tuna redo, excuse-me hand redo, salsa if approved"
+ "fix": {
+  "grid": [
+   2,
+   2
+  ],
+  "node": "hTpZVlfV7CqiLxCriwwQ",
+  "cells": [
+   "salsa",
+   "toothpick",
+   "tuna",
+   "excuse me"
+  ],
+  "note": "16:9 sheet, 655 credits, approved by Shiran Dec 28 2026"
+ }
 }
