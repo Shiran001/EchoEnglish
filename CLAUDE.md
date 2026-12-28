@@ -170,7 +170,7 @@ A third game on the games screen, built like the supermarket game. **Every level
   - Hot / cold: drag the dish to the stove (steam) or the ice box (frost).
   - The kitchen bell sends the order. If it's right, the waiter takes it to the customer; if not, the chef points at what is off.
 - **Levels:**
-  1. waiter, guest, reservation, seat, welcome
+  1. waiter, guest, reservation, bench, welcome
   2. plate, glass, fork, knife, spoon
   3. napkin, bowl, mug, tray, straw
   4. chef, kitchen, dish, starter, dessert
