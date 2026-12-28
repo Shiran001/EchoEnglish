@@ -158,7 +158,10 @@ After a release, tell Shiran that phones may need the app closed and reopened on
 ## Restaurant game "מזמינים במסעדה" (approved plan, Dec 28 2026; being built)
 A third game on the games screen, built like the supermarket game. **Every level opens with word cards** (as in the supermarket), then the level's activity.
 - **Words:** 20 levels × 5 words, all new, checked against every word already in the app. Kosher: no pork or seafood, and never meat with dairy in the same order (no cheeseburger, no milkshake with schnitzel).
-- **Arrival levels (1–5) and the closing levels (18–20):** a new waiter character presents and says the words. The waiter's look is being chosen (an AI sheet of 4 options, flow CiKowYs0ireqafLwXMr3).
+- **Arrival levels (1–5) and the closing levels (18–20):** a new waiter character presents and says the words.
+  - **Look:** option 1 of Shiran's approved AI sheet (flow CiKowYs0ireqafLwXMr3): bow tie, black vest, tray with a glass, towel over his arm. Cut to `img/rest/waiter.webp` (full body, 600px high) and `img/rest/waiter-h.webp` (head crop for circles).
+  - **Voice:** Jann Claire `plxNiwANRiRPS7u3yrCm` (warm British, eleven_v4), approved Dec 28 2026.
+- **Food art:** watercolor style like the supermarket. Shiran approved the sample sheet (ketchup, mustard, mayonnaise, pickle, olives, plate; gpt-image-2 with `img/shop/sheet-1.webp` as the style reference, node `nbaktA2VlCPD9dnpd96k` in the same flow).
 - **Food levels (6–17): the kitchen.**
   - An order ticket in English hangs in the kitchen, and the waiter reads it aloud.
   - The learner assembles it from pictures. Tapping an item marks it with a red X for "without"; a second tap adds an "×2" badge for "extra".
