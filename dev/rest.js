@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 const A=window.EchoAPI;
-const PTS=2,ORDER_PTS=5,LIVES=3,AV='1',IMV='1';
+const PTS=2,ORDER_PTS=5,LIVES=3,AV='1',IMV='2';
 /* flags: m = main dish, a = side/extra (with / without / extra), s = sauce (also a little / a lot),
    Z = has sizes, T = hot / cold, G = can come from the grill, M = meat, D = dairy, P = plural, N = no article, J = taste word */
 const RAW=[
@@ -288,7 +288,7 @@ const css=`
 .rst-rep svg{width:22px;height:22px}
 .rst-qimg{width:120px;height:120px;object-fit:contain;display:block}
 .rst-card .flip{height:330px}
-.rst-cimg{width:62%;max-height:170px;object-fit:contain;filter:drop-shadow(0 4px 4px #0002)}
+.rst-cimg{width:150px;height:150px;object-fit:contain;background:#fffaf0;border-radius:20px;padding:10px;box-shadow:inset 0 0 0 2px #e4d3b0}
 .rst-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 .rst-lives{display:flex;gap:2px;font-size:22px}.rst-lives .lost{opacity:.25;filter:grayscale(1)}
 .rst-ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
