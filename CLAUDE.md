@@ -6,6 +6,26 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 - Write in Hebrew and address her in the feminine.
 - Keep replies short and practical.
 
+## Repositories and the interim mode (read first, Dec 28 2026)
+
+Since Dec 22 2026 Shiran is building an **automation** that will run all development from Telegram. It is not ready yet, so **until she says otherwise, work continues here, manually, with the flow in this file** (`dev` → `/dev/` test copy → `main` only after her approval). Shiran confirmed this on Dec 28 2026.
+
+- **`Shiran001/EchoEnglish` (this repo):** production at https://echoenglishapp.com/ and, for now, the place for all manual work. The old `/dev/` test copy (`tools/mkdev.py`) stays in use during the interim.
+- **`Shiran001/EchoEnglish-Dev`:** the automation's isolated DEV environment.
+  - Branch `source` was created from this repo's `b3173db` and carries its own `CLAUDE.md` (rules for the automation worker: patch only, no push), `PROJECT_PREFERENCES.md` and `CHANGELOG.md`.
+  - Branch `main` is the built site at https://dev.echoenglishapp.com/, with its own Supabase project and Google OAuth. Reminders and account deletion are off there.
+  - Only the automation's trusted publisher pushes there. **Never push to, build or edit EchoEnglish-Dev from a manual chat.**
+- **`Shiran001/EchoEnglish-Tasks`:** private repo where the automation opens an Issue for each Telegram task. Don't create or edit Issues there from a manual chat.
+- **Automation docs** live on Shiran's Windows PC, not in any repo: `C:\Users\shira\Documents\Codex\2026-12-23`.
+  - Start with `Echo-Codex/HANDOFF.md` and the skill `Echo-Codex/.agents/skills/echo-automation` (architecture, workflow contracts, plan revisions, operations).
+  - The latest plan is in `new-chat/` (`Echo-Next-Steps.md`, `Echo-Automation-Plan-2026-12-26.html`).
+  - The automation runs n8n, PostgreSQL, a Telegram poller and a DEV publisher on an Ubuntu VM. Claude Code plans and drafts there, with Codex as fallback, and every DEV push needs two approvals. Production promotion from the automation is not built yet.
+  - Don't touch the VM, n8n or the automation unless she asks.
+- **Keeping the two in sync:**
+  - `EchoEnglish-Dev/source` has drifted from this repo. Tasks #14–#24 added only test HTML comments, except task #23 (Dec 25), a home-screen SVG filter (`hmKeyM`/`hmKeyT` on `.hm-mapbg`/`.hm-tbg`) that is not in this repo.
+  - Everything done here during the interim is listed in this repo's `CHANGELOG.md`.
+  - When the automation goes live, `source` must first be brought up to date with this repo's latest released `main`, so neither side loses work. Ask Shiran before doing that.
+
 ## Checking and recording changes
 
 - To find out what changed, read only the newest entries in [CHANGELOG.md](CHANGELOG.md) on `dev`. Stop at the most recent entry you have already reviewed. If you have no previous checkpoint, start with the entries relevant to the task. If everything is familiar, do not reopen application files or scan the repository or commit history.
