@@ -1,60 +1,79 @@
-import json,cv2,numpy as np,sys,os
+"""Cut a white-background illustration sheet into transparent item images.
+Items are found on the whole sheet (so nothing is clipped at cell edges), grouped by proximity,
+and matched to grid cells by centre. Alpha: solid inside the drawing, 'colour-to-alpha' against
+white outside it, so edges and drop shadows fade smoothly instead of leaving grey halos."""
+import cv2,numpy as np,sys,json
 from PIL import Image
-U='/mnt/user-data/uploads/';R='/home/claude/echoenglish/'
-F={'sF':'6dfea55e','sE':'c1f87ea2','sB':'f90f2d09','sC':'8d916238','sD':'ff926202','sA':'8f79d2d8','s0':'3fc0a863'}
-d=json.load(open(R+'tools/rest-sheets.json'))
-out=R+'img/rest/';os.makedirs(out,exist_ok=True)
-def cut(cell,keep=None,fill=False):
-    h,w=cell.shape[:2]
-    mn=cell.min(2).astype(int);mx=cell.max(2).astype(int)
-    white=((mn>228)&(mx-mn<22)).astype(np.uint8)
-    ff=white.copy();mask=np.zeros((h+2,w+2),np.uint8)
-    bg=np.zeros((h,w),np.uint8)
-    for x in range(w):
-        for y in (0,h-1):
-            if white[y,x] and not bg[y,x]:
-                m=np.zeros((h+2,w+2),np.uint8);cv2.floodFill(ff,m,(x,y),2);
-    for y in range(h):
-        for x in (0,w-1):
-            if ff[y,x]==1: cv2.floodFill(ff,np.zeros((h+2,w+2),np.uint8),(x,y),2)
-    bg=(ff==2)
-    fg=(~bg).astype(np.uint8)
-    if fill:
-        P=30;pf=cv2.copyMakeBorder(fg*255,P,P,P,P,cv2.BORDER_CONSTANT,0)
-        cl=cv2.morphologyEx(pf,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25)))
-        inv=(cl==0).astype(np.uint8);m=np.zeros((inv.shape[0]+2,inv.shape[1]+2),np.uint8);cv2.floodFill(inv,m,(0,0),2)
-        fg=np.where(inv[P:-P,P:-P]==2,0,1).astype(np.uint8)|fg
-    # enclosed big white holes -> bg too (only very pure white, big)
-    n,lab,st,_=cv2.connectedComponentsWithStats(fg,8)
-    areas=st[1:,4];big=areas.max()
-    comps=sorted(range(1,n),key=lambda i:-st[i,4])
-    if keep is not None: sel=[comps[keep]]
-    else:
-        sel=[i for i in comps if st[i,4]>=big*0.012]
-        sel=[i for i in sel if not(st[i,4]<big*0.5 and (st[i,0]==0 or st[i,1]==0 or st[i,0]+st[i,2]>=w or st[i,1]+st[i,3]>=h))]
-    fg=np.isin(lab,sel).astype(np.uint8)*255
-    fg=cv2.erode(fg,np.ones((3,3),np.uint8))
-    a=cv2.GaussianBlur(fg,(0,0),0.9).astype(float)
-    # soften whitish edge pixels
-    near=cv2.dilate(255-fg,np.ones((7,7),np.uint8))>0
-    lum=cell.mean(2)
-    soft=np.clip((255-lum)/40*255,0,255)
-    a=np.where(near&(fg>0),np.minimum(a,np.maximum(soft,a*0.35)),a)
-    rgba=np.dstack([cell,a.astype(np.uint8)])
-    ys,xs=np.where(a>8);y0,y1,x0,x1=max(ys.min()-6,0),min(ys.max()+7,h),max(xs.min()-6,0),min(xs.max()+7,w)
-    im=Image.fromarray(rgba[y0:y1,x0:x1],'RGBA')
-    s=300/max(im.size)
-    if s<1: im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
-    return im
-names={}
-for k,f in F.items():
-    img=np.array(Image.open(U+f+'-image.png').convert('RGB'))
-    cols,rows=d[k].get('grid',[4,4]);H,W=img.shape[:2]
-    for idx,word in enumerate(d[k]['cells']):
-        r,c=divmod(idx,cols)
-        cell=img[r*H//rows:(r+1)*H//rows,c*W//cols:(c+1)*W//cols].copy()
-        fn=word.replace(' ','-')
-        cut(cell,fill=word in('plate','chef')).save(out+fn+'.webp',quality=88)
-        names[fn]=1
-Image.open(U+'91867b06-image.png').convert('RGB').save(out+'kitchen-bg.webp',quality=84)
-print(len(names))
+WHITE={'plate','chef','full','bowl','napkin','receipt','whipped cream','tahini','tip','mug','espresso','sauce','dish','enjoy','soup','omelette','mayonnaise'}
+def items(path,cols,rows,names,outdir,maxside=360,report=None):
+    im=np.array(Image.open(path).convert('RGB'));H,W=im.shape[:2]
+    f=im.astype(np.int16);mn=f.min(2);mx=f.max(2);sat=mx-mn
+    # clearly drawn pixels: coloured, or darker than paper shadow
+    ink=((sat>28)|(mn<175)).astype(np.uint8)
+    ink=cv2.morphologyEx(ink,cv2.MORPH_OPEN,np.ones((2,2),np.uint8))
+    # group strokes of one item
+    grp=cv2.dilate(ink,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+    n,lab,st,cen=cv2.connectedComponentsWithStats(grp,8)
+    cells={}
+    for i in range(1,n):
+        if st[i,4]<60:continue
+        cx,cy=cen[i];c=int(cx//(W/cols));r=int(cy//(H/rows));k=r*cols+c
+        cells.setdefault(k,[]).append(i)
+    out={}
+    for k,name in enumerate(names):
+        if name is None or k not in cells: 
+            if name: print('MISSING',name)
+            continue
+        cs=sorted(cells[k],key=lambda i:-st[i,4]);m=cs[0]
+        def gap(i):
+            ax0,ay0,ax1,ay1=st[m,0],st[m,1],st[m,0]+st[m,2],st[m,1]+st[m,3]
+            bx0,by0,bx1,by1=st[i,0],st[i,1],st[i,0]+st[i,2],st[i,1]+st[i,3]
+            return max(ax0-bx1,bx0-ax1,ay0-by1,by0-ay1,0)
+        cells[k]=[i for i in cs if i==m or st[i,4]>=st[m,4]*.08 or gap(i)<28]
+        reg=np.isin(lab,cells[k])
+        x0,y0=st[cells[k],0].min(),st[cells[k],1].min();x1=max(st[i,0]+st[i,2] for i in cells[k]);y1=max(st[i,1]+st[i,3] for i in cells[k])
+        if (x1-x0)>W/cols*1.25 or (y1-y0)>H/rows*1.25:print('WIDE',name,x1-x0,y1-y0)
+        core=(ink.astype(bool)&reg).astype(np.uint8)*255
+        # close gaps and fill enclosed white (plates, cream, hats)
+        cl=cv2.morphologyEx(core,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(15,15)))
+        P=20;pf=cv2.copyMakeBorder(cl,P,P,P,P,cv2.BORDER_CONSTANT,0);ff=pf.copy();cv2.floodFill(ff,None,(0,0),128)
+        solid=(ff[P:-P,P:-P]!=128)
+        if name in WHITE:
+            lt=(((mn<238)|(sat>12))&cv2.dilate(reg.astype(np.uint8),np.ones((15,15),np.uint8)).astype(bool)).astype(np.uint8)*255
+            lt=cv2.morphologyEx(lt,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(21,21)))
+            pf=cv2.copyMakeBorder(lt,P,P,P,P,cv2.BORDER_CONSTANT,0);ff=pf.copy();cv2.floodFill(ff,None,(0,0),128)
+            solid|=cv2.erode((ff[P:-P,P:-P]!=128).astype(np.uint8),np.ones((5,5),np.uint8)).astype(bool)
+            if name in ('plate','tip','chef'):
+                src=lt.copy()
+                if name=='chef':src[sat>30]=0
+                n2,l2,s2,_=cv2.connectedComponentsWithStats(src,8);big=1+int(np.argmax(s2[1:,4]))
+                pts=cv2.findNonZero(src if name=='plate' else (l2==big).astype(np.uint8));hull=cv2.convexHull(pts)
+                hm=np.zeros_like(src);cv2.fillConvexPoly(hm,hull,255)
+                solid|=cv2.erode(hm,np.ones((7,7),np.uint8)).astype(bool)
+        solid=cv2.erode(solid.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
+        # colour-to-alpha against white for everything else in this item's area
+        fl=im.astype(np.float32)
+        a=np.clip((255-fl.min(2))/255*1.6,0,1)   # light grey shadow -> faint, edges -> smooth
+        near=cv2.dilate(reg.astype(np.uint8),np.ones((9,9),np.uint8)).astype(bool)
+        a=np.where(solid,1.0,np.where(near,a,0))
+        sm=cv2.GaussianBlur(solid.astype(np.float32),(0,0),1.0)
+        a=np.maximum(a,sm)
+        # un-mix white from the semi-transparent pixels
+        aa=np.maximum(a,1e-3)[...,None]
+        rgb=np.clip((fl-(1-aa)*255)/aa,0,255)
+        rgb=np.where((a>=.999)[...,None],fl,rgb)
+        A8=(a*255).astype(np.uint8);A8[A8<6]=0
+        ys,xs=np.where(A8>0);pad=8
+        X0,X1,Y0,Y1=max(xs.min()-pad,0),min(xs.max()+pad+1,W),max(ys.min()-pad,0),min(ys.max()+pad+1,H)
+        rgba=np.dstack([rgb.astype(np.uint8),A8])[Y0:Y1,X0:X1]
+        img=Image.fromarray(rgba,'RGBA');s=maxside/max(img.size)
+        if s<1:img=img.resize((round(img.width*s),round(img.height*s)),Image.LANCZOS)
+        img.save(f'{outdir}/{name.replace(" ","-")}.webp',quality=90);out[name]=img.size
+    return out
+
+if __name__=='__main__':
+    # usage: python3 tools/rest-cut.py <sheet image> <sheet key in tools/rest-sheets.json>
+    import os
+    here=os.path.dirname(os.path.abspath(__file__));d=json.load(open(os.path.join(here,'rest-sheets.json')))
+    path,key=sys.argv[1],sys.argv[2];cols,rows=d[key].get('grid',[4,4])
+    print(items(path,cols,rows,[None if c.startswith('-') else c for c in d[key]['cells']],os.path.join(here,'..','img','rest')))
