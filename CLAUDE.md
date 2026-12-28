@@ -181,7 +181,7 @@ A third game on the games screen, built like the supermarket game. **Every level
   9. schnitzel, meatballs, kebab, shawarma, steak
   10. burger, wings, nuggets, grill, sauce
   11. salmon, tuna, sushi, ginger, parsley
-  12. spaghetti, noodles, ravioli, couscous, quinoa
+  12. spaghetti, noodles, ravioli, couscous, toothpick
   13. omelette, pancakes, waffles, cereal, granola
   14. syrup, whipped cream, cinnamon, vanilla, sprinkles
   15. brownie, cupcake, cheesecake, pudding, sorbet

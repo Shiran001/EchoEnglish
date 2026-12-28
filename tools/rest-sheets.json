@@ -1,11 +1,149 @@
 {
-  "_note": "Restaurant game art: 4x4 sheets from ElevenLabs flow CiKowYs0ireqafLwXMr3 (gpt-image-2, Dec 28 2026), cells in row-major order. s0 is the approved 3x2 sample. Cut each cell into img/rest/<word>.webp.",
-  "s0": {"grid":[3,2],"node":"FHI9eJgv7yWtkGsWVVBJ","cells":["ketchup","mustard","mayonnaise","pickle","olive","plate"]},
-  "sA": {"node":"LovJtevC9bRvCplXuvYg","cells":["guest","reservation","bench","welcome","glass","fork","knife","spoon","napkin","bowl","mug","tray","straw","chef","kitchen","dish"]},
-  "sB": {"node":"bbydBnSkM321cc4D5UOJ","cells":["starter","dessert","without","extra","large","half","portion","soup","salad","hummus","tahini","falafel","fries","toast","sandwich","tortilla"]},
-  "sC": {"node":"mX3kdfh112t93yAPNPCo","cells":["nachos","schnitzel","meatballs","kebab","shawarma","steak","burger","wings","nuggets","grill","sauce","salmon","tuna","sushi","ginger","parsley"]},
-  "sD": {"node":"fOTUE4ZmqWJR4suej1F1","cells":["spaghetti","noodles","ravioli","couscous","quinoa","omelette","pancakes","waffles","cereal","granola","syrup","whipped cream","cinnamon","vanilla","sprinkles","brownie"]},
-  "sE": {"node":"EKdPrwgbhBdzkBgnXkhq","cells":["cupcake","cheesecake","pudding","sorbet","milkshake","ice","latte","espresso","refill","spicy","sweet","sour","salty","crispy","delicious","tasty"]},
-  "sF": {"node":"bW3EylFiWomRJVpMKLJb","cells":["thirsty","full","enjoy","tip","receipt","cash","change","cashier","takeaway","leftovers","goodbye","cheers","excuse me","stove","icebox","bell"]},
-  "bg": {"node":"RQvkC81oSV5ggP9LLVAW","file":"img/rest/kitchen-bg.webp"}
+ "_note": "Restaurant game art: 4x4 sheets from ElevenLabs flow CiKowYs0ireqafLwXMr3 (gpt-image-2, Dec 28 2026), cells in row-major order. s0 is the approved 3x2 sample. Cut each cell into img/rest/<word>.webp.",
+ "s0": {
+  "grid": [
+   3,
+   2
+  ],
+  "node": "FHI9eJgv7yWtkGsWVVBJ",
+  "cells": [
+   "ketchup",
+   "mustard",
+   "mayonnaise",
+   "pickle",
+   "olive",
+   "plate"
+  ]
+ },
+ "sA": {
+  "node": "LovJtevC9bRvCplXuvYg",
+  "cells": [
+   "guest",
+   "reservation",
+   "bench",
+   "welcome",
+   "glass",
+   "fork",
+   "knife",
+   "spoon",
+   "napkin",
+   "bowl",
+   "mug",
+   "tray",
+   "straw",
+   "chef",
+   "kitchen",
+   "dish"
+  ]
+ },
+ "sB": {
+  "node": "bbydBnSkM321cc4D5UOJ",
+  "cells": [
+   "starter",
+   "dessert",
+   "without",
+   "extra",
+   "large",
+   "half",
+   "portion",
+   "soup",
+   "salad",
+   "hummus",
+   "tahini",
+   "falafel",
+   "fries",
+   "toast",
+   "sandwich",
+   "tortilla"
+  ]
+ },
+ "sC": {
+  "node": "mX3kdfh112t93yAPNPCo",
+  "cells": [
+   "nachos",
+   "schnitzel",
+   "meatballs",
+   "kebab",
+   "shawarma",
+   "steak",
+   "burger",
+   "wings",
+   "nuggets",
+   "grill",
+   "sauce",
+   "salmon",
+   "tuna",
+   "sushi",
+   "ginger",
+   "parsley"
+  ]
+ },
+ "sD": {
+  "node": "fOTUE4ZmqWJR4suej1F1",
+  "cells": [
+   "spaghetti",
+   "noodles",
+   "ravioli",
+   "couscous",
+   "-quinoa (dropped: looks like couscous; replaced by toothpick)",
+   "omelette",
+   "pancakes",
+   "waffles",
+   "cereal",
+   "granola",
+   "syrup",
+   "whipped cream",
+   "cinnamon",
+   "vanilla",
+   "sprinkles",
+   "brownie"
+  ]
+ },
+ "sE": {
+  "node": "EKdPrwgbhBdzkBgnXkhq",
+  "cells": [
+   "cupcake",
+   "cheesecake",
+   "pudding",
+   "sorbet",
+   "milkshake",
+   "ice",
+   "latte",
+   "espresso",
+   "refill",
+   "spicy",
+   "sweet",
+   "sour",
+   "salty",
+   "crispy",
+   "delicious",
+   "tasty"
+  ]
+ },
+ "sF": {
+  "node": "bW3EylFiWomRJVpMKLJb",
+  "cells": [
+   "thirsty",
+   "full",
+   "enjoy",
+   "tip",
+   "receipt",
+   "cash",
+   "change",
+   "cashier",
+   "takeaway",
+   "leftovers",
+   "goodbye",
+   "cheers",
+   "excuse me",
+   "stove",
+   "icebox",
+   "bell"
+  ]
+ },
+ "bg": {
+  "node": "RQvkC81oSV5ggP9LLVAW",
+  "file": "img/rest/kitchen-bg.webp"
+ },
+ "_todo": "fix sheet pending approval: toothpick (level 12), tuna redo, excuse-me hand redo, salsa if approved"
 }
