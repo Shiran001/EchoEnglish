@@ -14,12 +14,12 @@ Since Dec 22 2026 Shiran is building an **automation** that will run all develop
 - **`Shiran001/EchoEnglish-Dev`:** the automation's isolated DEV environment.
   - Branch `source` was created from this repo's `b3173db` and carries its own `CLAUDE.md` (rules for the automation worker: patch only, no push), `PROJECT_PREFERENCES.md` and `CHANGELOG.md`.
   - Branch `main` is the built site at https://dev.echoenglishapp.com/, with its own Supabase project and Google OAuth. Reminders and account deletion are off there.
-  - Normally only the automation's trusted publisher pushes there. **Exception (Shiran, Dec 28 2026): she wants manual fixes visible on the new DEV site too.** When she asks for that, mirror the same change by hand. First attach the repo with `add_repo` `EchoEnglish-Dev` (`push` access).
+  - Normally only the automation's trusted publisher pushes there. **Exception (Shiran, Dec 28 2026): she wants manual fixes visible on the new DEV site too, for every fix from now on.** Mirror the same change by hand. First attach the repo with `add_repo` `EchoEnglish-Dev` (`push` access).
     1. On `source`: apply the same edit and assets, and add a `CHANGELOG.md` entry in that file's style, marked as manual.
     2. On `main` (the built site): apply the same edits by exact string replacement. **Never copy `index.html` from this repo**: the built file has DEV-only config (Supabase `apwemdphcziwwfzhtqvx`, `angli.dev1`, `DEVBUILD=true`, reminders/account deletion off, the red badge, noindex).
     3. On `main`, set `sw.js` `CACHE` to `echo-dev-v<first 12 chars of the new source sha>-isolated1` and `DEV_BUILD.json` `source_commit` to the new source sha.
     4. Test offline with all non-localhost requests blocked and `angli.dev1` in localStorage.
-    5. Push `source`, then `main`. Check the Pages run with `gh api repos/Shiran001/EchoEnglish-Dev/actions/runs`.
+    5. Push `source`, then `main`. Check the Pages run with `gh api repos/Shiran001/EchoEnglish-Dev/actions/runs`. Its `head_sha` must equal the new `main`. Pages once skipped the build when both pushes came close together. If that happens, push an empty commit to `main`; the API rebuild endpoint is blocked here.
     - A manual push moves `source`, so an automation task planned on the older base will refuse to publish (base mismatch). That is expected; tell her.
     - First done for the home image fringe fix (source `9de89cd`, build `890ea66`).
 - **`Shiran001/EchoEnglish-Tasks`:** private repo where the automation opens an Issue for each Telegram task. Don't create or edit Issues there from a manual chat.
