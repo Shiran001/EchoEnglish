@@ -2187,8 +2187,7 @@ function vShopLevels(){
 function vGames(){
  const p=P(),sh=shopSt(p),done=Object.keys(sh.pass||{}).length;
  return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">${shopArt(101)}</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/${SHOP_LEVELS} ${shopArt(104)}`:`${shopArt(105)} ${SHOP_COST}`}</span></div></button>
- <button class="gmc trgm" data-a="trgo"><div class="gmh"><img class="trv-game-art" src="img/travel/camera.webp" alt=""><div><b>מצלמים את המילה</b><small>מגלים מילים בגלויות מרחבי העולם ומצלמים אותן לאלבום המסע.</small></div></div></button>
- <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
+ <button class="gmc trgm" data-a="trgo"><div class="gmh"><img class="trv-game-art" src="img/travel/camera.webp" alt=""><div><b>מצלמים את המילה</b><small>מגלים מילים בגלויות מרחבי העולם ומצלמים אותן לאלבום המסע.</small></div></div></button></div>`;
 }
 /* ===== leaderboard (Google sign-in + opt-in only) ===== */
 const pad2=n=>String(n).padStart(2,'0');
