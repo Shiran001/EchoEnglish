@@ -60,7 +60,7 @@ const kosherOk=ids=>fits(ids)&&!(ids.some(i=>has(W(i),'M'))&&ids.some(i=>has(W(i
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 /* which changes an item can take in this level */
 function modsFor(id,L){
- const w=W(id),m=[];if(UTENS.includes(id))return m;
+ const w=W(id),m=[];if(UTENS.includes(id)||id==='toothpick')return m;
  if(has(w,'s'))m.push('little','lot','extra','without');
  else if(has(w,'a'))m.push('extra','without');
  else{if(has(w,'Z'))m.push('small','large');if(has(w,'T'))m.push('hot','cold');if(has(w,'G')&&L>=10)m.push('grill')}
@@ -85,16 +85,17 @@ function makeOrders(L){
    if(m==='little')r.amt=1;else if(m==='lot')r.amt=2;else if(m==='extra')r.x=2;else if(m==='without')r.x=1;
    else if(m==='small')r.sz=0;else if(m==='large')r.sz=2;else r.tp=m;
   });
-  return{req,text:orderText(req)};
+  const mt=orderText(req);return{req,text:plain(mt),html:tHtml(mt)};
  });
 }
-const art=(w,adj)=>{const t=(adj?adj+' ':'')+w.en;if(has(w,'P')||has(w,'N'))return t;return(/^[aeiou]/i.test(t)?'an ':'a ')+t};
+const MK=e=>'\u27e6'+e+'\u27e7';
+const art=(w,adj)=>{const t=(adj?adj+' ':'')+w.en,m=(adj?adj+' ':'')+MK(w.en);if(has(w,'P')||has(w,'N'))return m;return(/^[aeiou]/i.test(t)?'an ':'a ')+m};
 function phrase(r){
  const w=W(r.id);
- if(has(w,'J'))return 'something '+w.en;
- if(r.amt===1)return 'a little '+w.en;
- if(r.amt===2)return 'a lot of '+w.en;
- if(r.x===2)return 'extra '+w.en;
+ if(has(w,'J'))return 'something '+MK(w.en);
+ if(r.amt===1)return 'a little '+MK(w.en);
+ if(r.amt===2)return 'a lot of '+MK(w.en);
+ if(r.x===2)return 'extra '+MK(w.en);
  const adj=[r.sz===0?'small':r.sz===2?'large':'',r.tp==='hot'||r.tp==='cold'?r.tp:''].filter(Boolean).join(' ');
  return art(w,adj)+(r.tp==='grill'?' from the grill':'');
 }
@@ -103,10 +104,15 @@ function orderText(req){
  const mains=req.filter(r=>has(W(r.id),'m')&&r.x!==1),sides=req.filter(r=>!has(W(r.id),'m')&&r.x!==1),no=req.filter(r=>r.x===1);
  let t=join(mains.map(phrase));
  if(sides.length)t+=' with '+join(sides.map(phrase));
- if(no.length)t+=', without '+join(no.map(r=>W(r.id).en));
+ if(no.length)t+=', without '+join(no.map(r=>MK(W(r.id).en)));
  t+=', please.';
- return t.charAt(0).toUpperCase()+t.slice(1);
+ t=t.charAt(0).toUpperCase()+t.slice(1);
+ if(t.charAt(0)==='\u27e6')t='\u27e6'+t.charAt(1).toUpperCase()+t.slice(2);
+ return t;
 }
+/* plain text for the voice, and the ticket HTML with the items to add in bold */
+const plain=t=>t.replace(/[\u27e6\u27e7]/g,'');
+const tHtml=t=>esc(t).replace(/\u27e6([^\u27e7]*)\u27e7/g,'<b class="rst-iw">$1</b>');
 /* the first thing that is wrong on the counter, in Hebrew, for the chef */
 const nm=id=>{const w=W(id);return `<b>${esc(w.he)}</b> (<span class="en">${esc(w.en)}</span>)`};
 function check(o,tray){
@@ -185,7 +191,7 @@ function act(a,v){
  if(a==='pans'&&G.mode==='prac'){pracAns(v);return}
  if(a==='spk'){sayW(W(v));return}
  if(a==='slow'){sayW(W(v),true);return}
- if(a==='flip'&&G.stage==='cards'){G.flip=!G.flip;const f=document.querySelector('.rst-card .flip');if(f)f.classList.toggle('on',G.flip);if(G.flip)sayW(G.cards[G.ci]);const fb=document.querySelector('.rst-foot .btn');if(fb&&G.flip){fb.textContent=G.ci<4?'לקלף הבא':(WAITER(G.L)?'למשחק!':'למטבח!');fb.dataset.a='rs:next'}return}
+ if(a==='flip'&&G.stage==='cards'){G.flip=!G.flip;const f=document.querySelector('.rst-card .flip');if(f)f.classList.toggle('on',G.flip);const fb=document.querySelector('.rst-foot .btn');if(fb&&G.flip){fb.textContent=G.ci<4?'לקלף הבא':(WAITER(G.L)?'למשחק!':'למטבח!');fb.dataset.a='rs:next'}return}
  if(a==='next'&&G.stage==='cards'){if(G.ci<4){G.ci++;G.flip=false}else G.stage='play';A.render(true);enter();return}
  if(a==='skip'&&G.stage==='cards'){G.stage='play';A.render(true);enter();return}
  if(a==='again'){start(G.L,true);return}
@@ -260,7 +266,7 @@ function vRound(){
  const o=r.opts.map(id=>{const x=W(id),cls=`${G.ok===id?' ok':''}${G.bad===id?' bad':''}`;
   return r.k==='pic'?`<button class="rst-op rst-pic${cls}" data-a="rs:pick" data-v="${id}" aria-label="תמונה"><img src="${img(id)}" alt=""></button>`:`<button class="rst-op rst-wd en${cls}" data-a="rs:pick" data-v="${id}">${esc(x.en)}</button>`}).join('');
  return `<div class="wrap rst-w"><div class="rst-hd"><b>${r.k==='pic'?'המלצר אומר מילה. מה הוא אמר?':'מה המילה באנגלית?'}</b>${lives()}</div>
- <div class="rst-wt sm"><img src="img/rest/waiter.webp" alt="המלצר">${r.k==='pic'?`<button class="rst-bub rst-rep" data-a="rs:spk" data-v="${w.id}" aria-label="להשמיע שוב">${A.IC.spk} שוב</button>`:`<div class="rst-bub"><img class="rst-qimg" src="${img(w.id)}" alt=""></div>`}</div>
+ <div class="rst-wt sm"><img src="img/rest/waiter.webp" alt="המלצר">${r.k==='pic'?`<button class="rst-bub rst-rep" data-a="rs:spk" data-v="${w.id}" aria-label="להשמיע שוב">${A.IC.spk}</button>`:`<div class="rst-bub"><img class="rst-qimg" src="${img(w.id)}" alt=""></div>`}</div>
  <div class="rst-ops ${r.k}">${o}</div></div>`;
 }
 const SZL=['קטן','רגיל','גדול'];
@@ -276,7 +282,7 @@ function vKitchen(){
  const o=G.orders[G.oi];
  const pan=G.pan.map(id=>{const on=G.tray.some(t=>t.id===id);return `<button class="rst-pi${on?' on':''}" data-a="rs:add" data-v="${id}" aria-label="${esc(W(id).he)}"><img src="${img(id)}" alt="">${on?'<span class="rst-ok">✓</span>':''}</button>`}).join('');
  return `<div class="wrap rst-w rst-k"><div class="rst-hd"><b>הזמנה ${G.oi+1} מתוך ${G.orders.length}</b>${lives()}</div>
- <div class="rst-ticket"><span class="rst-pin"></span><small>ORDER #${G.oi+1}</small><p class="en">${esc(o.text)}</p><div class="row2"><button class="spk" data-a="rs:order" aria-label="המלצר מקריא">${A.IC.spk}</button><button class="slow" data-a="rs:slowo">לאט</button></div></div>
+ <div class="rst-ticket"><span class="rst-pin"></span><small>ORDER #${G.oi+1}</small><p class="en">${o.html}</p><div class="row2"><button class="spk" data-a="rs:order" aria-label="המלצר מקריא">${A.IC.spk}</button><button class="slow" data-a="rs:slowo">לאט</button></div></div>
  <div class="rst-counter${G.served?' go':''}"><div class="rst-tray">${G.tray.length?G.tray.map(card).join(''):'<p class="rst-empty">הקישו על מה שהוזמן מהמדף למטה</p>'}</div>${G.served?'<img class="rst-serve" src="img/rest/waiter.webp" alt="">':''}</div>
  ${G.msg?`<div class="rst-chef" role="status"><img src="${img('chef')}" alt="השף"><p>${G.msg}</p></div>`:`<p class="rst-tip">הקשה על פריט על הדלפק: <b>✕</b> = בלי, הקשה נוספת: <b>×2</b> = תוספת.</p>`}
  <div class="rst-shelf">${pan}</div>
@@ -295,7 +301,7 @@ function vPrac(){
  const q=G.qs[G.qi],m=G.mark,cls=id=>`${m&&m.good===id?' ok':''}${m&&m.bad===id?' bad':''}`;
  const prompt=q.d==='en2he'?`<img class="rst-qimg" src="${img(q.w.id)}" alt=""><div class="rst-pw en">${esc(q.w.en)}</div><button class="spk" data-a="rs:spk" data-v="${q.w.id}" aria-label="השמעה">${A.IC.spk}</button>`
   :q.d==='he2en'?`<img class="rst-qimg" src="${img(q.w.id)}" alt=""><div class="rst-pw">${esc(q.w.he)}</div>`
-  :`<button class="rst-bub rst-rep" data-a="rs:spk" data-v="${q.w.id}" aria-label="להשמיע שוב">${A.IC.spk} שוב</button>`;
+  :`<button class="rst-bub rst-rep" data-a="rs:spk" data-v="${q.w.id}" aria-label="להשמיע שוב">${A.IC.spk}</button>`;
  const ops=q.o.map(o=>q.d==='pic'?`<button class="rst-op rst-pic${cls(o.id)}" data-a="rs:pans" data-v="${o.id}" ${m?'disabled':''} aria-label="תמונה"><img src="${img(o.id)}" alt=""></button>`
   :`<button class="rst-op rst-wd${q.d==='he2en'?' en':' rst-he'}${cls(o.id)}" data-a="rs:pans" data-v="${o.id}" ${m?'disabled':''}>${esc(q.d==='he2en'?o.en:o.he)}</button>`).join('');
  return `<div class="wrap rst-w"><div class="rst-hd"><b>${q.d==='en2he'?'מה זה בעברית?':q.d==='he2en'?'איך אומרים באנגלית?':'מה שמעת?'}</b><span class="rst-sc">✓ ${G.ok}</span></div><div class="rst-pq">${prompt}</div><div class="rst-ops ${q.d==='pic'?'pic':'word'}">${ops}</div></div>`;
@@ -327,7 +333,7 @@ const css=`
 .rst-bub{position:relative;background:#fffaf0;color:#3b2a14;border:2px solid #c9a46a;border-radius:16px;padding:10px 14px;font-weight:800;font-size:20px;margin-bottom:60px;box-shadow:0 3px 8px #0002}
 .rst-bub::before{content:"";position:absolute;right:-9px;bottom:14px;border:8px solid transparent;border-left-color:#c9a46a;border-right:0}
 .rst-rep{cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
-.rst-rep svg{width:22px;height:22px}
+.rst-rep{padding:10px 16px}.rst-rep svg{width:30px;height:30px}
 .rst-qimg{width:120px;height:120px;object-fit:contain;display:block}
 .rst-card .flip{height:330px}
 .rst-cimg{width:150px;height:150px;object-fit:contain;background:#fffaf0;border-radius:20px;padding:10px;box-shadow:inset 0 0 0 2px #e4d3b0}
@@ -348,6 +354,7 @@ const css=`
 .rst-ticket small{font-weight:800;letter-spacing:2px;color:#a3753a}
 .rst-ticket p{font-size:20px;font-weight:700;line-height:28px;margin:6px 0;direction:ltr}
 .rst-ticket .row2{justify-content:center}
+.rst-iw{color:#b8401f;font-weight:900;background:linear-gradient(transparent 62%,#ffd98a 62%);padding:0 2px;border-radius:2px}
 .rst-pin{position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8b04a,#8a5a14);box-shadow:0 2px 3px #0005}
 .rst-counter{position:relative;min-height:150px;background:linear-gradient(#b98a52,#9b6d3a);border-radius:14px;padding:10px 6px;box-shadow:inset 0 3px 0 #d9ad73,0 5px 10px #0003;overflow:hidden}
 .rst-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -418,5 +425,5 @@ const css=`
 `;
 try{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}catch(e){}
 
-window.REST={view,act:act2,LEVELS,words:ALL,check,makeOrders,orderText,G:()=>G};
+window.REST={view,act:act2,LEVELS,words:ALL,check,makeOrders,orderText,plain,G:()=>G};
 })();
