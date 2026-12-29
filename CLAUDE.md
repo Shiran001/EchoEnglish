@@ -8,9 +8,11 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 ## Repositories and the interim mode (read first, Dec 28 2026)
 
-Since Dec 22 2026 Shiran is building an **automation** that will run all development from Telegram. It is not ready yet, so **until she says otherwise, work continues here, manually, with the flow in this file** (`dev` → `/dev/` test copy → `main` only after her approval). Shiran confirmed this on Dec 28 2026.
+Since Dec 22 2026 Shiran is building an **automation** that will run all development from Telegram. It is not ready yet, so **until she says otherwise, work continues here, manually, with the flow in this file** (`dev` → the new DEV site → `main` only after her approval). Shiran confirmed this on Dec 28 2026.
 
-- **`Shiran001/EchoEnglish` (this repo):** production at https://echoenglishapp.com/ and, for now, the place for all manual work. The old `/dev/` test copy (`tools/mkdev.py`) stays in use during the interim.
+**Since Dec 29 2026 (Shiran): do NOT update the old `/dev/` test copy any more** (no `tools/mkdev.py`, no `dev/` commits on `main`). Every change goes to `dev` here and is mirrored to the new DEV (`EchoEnglish-Dev`, https://dev.echoenglishapp.com/) only; ask her to check it there.
+
+- **`Shiran001/EchoEnglish` (this repo):** production at https://echoenglishapp.com/ and, for now, the place for all manual work. The old `/dev/` test copy (`tools/mkdev.py`) is no longer updated (Shiran, Dec 29 2026); what is on `main` under `dev/` is stale.
 - **`Shiran001/EchoEnglish-Dev`:** the automation's isolated DEV environment.
   - Branch `source` was created from this repo's `b3173db` and carries its own `CLAUDE.md` (rules for the automation worker: patch only, no push), `PROJECT_PREFERENCES.md` and `CHANGELOG.md`.
   - Branch `main` is the built site at https://dev.echoenglishapp.com/, with its own Supabase project and Google OAuth. Reminders and account deletion are off there.
@@ -42,7 +44,7 @@ Since Dec 22 2026 Shiran is building an **automation** that will run all develop
 
 ## Golden rules
 1. **Work on `dev`, never directly on `main`.** `main` is production, published by GitHub Pages at https://echoenglishapp.com/ (custom domain since Dec 20 2026; `CNAME` on `main` was added by the Pages settings, never delete it; the old https://shiran001.github.io/EchoEnglish/ redirects there). localStorage is per origin, so local-only progress from the old address did not carry over; Google sign-in backups did. Supabase Auth Redirect URLs must list the new domain (Shiran adds them).
-2. **After every change, update the hidden test copy** at https://echoenglishapp.com/dev/ (see "Release flow") and ask her to check it there.
+2. **After every change, mirror it to the new DEV site** https://dev.echoenglishapp.com/ (see "Repositories and the interim mode") and ask her to check it there. **Do not update the old `/dev/` copy** (Shiran, Dec 29 2026).
 3. **Merge `dev` into `main` only after she explicitly approves.** That means "תעלה לפרודקשן", "תעלה", "כן תעלה" or similar. Anything under `supabase/` also deploys to the live backend from `main`, so it needs the same approval.
 4. **Secrets:**
    - Never ask for or handle Supabase service_role/secret keys, the Google OAuth client secret, or the VAPID private key.
@@ -142,7 +144,7 @@ Use Playwright with `/usr/bin/google-chrome` (`--no-sandbox`). Start the server 
 # 1. include a CHANGELOG.md entry with the change on dev, then commit and push
 git checkout dev && git add -A && git commit -m "..." && git -c push.negotiate=true push origin dev
 
-# 2. refresh the /dev/ test copy on main (no app change reaches production this way)
+# 2. (no longer done since Dec 29 2026: the old /dev/ copy is not updated; mirror to EchoEnglish-Dev instead)
 git fetch origin main && git worktree add /tmp/wm origin/main
 python3 tools/mkdev.py . /tmp/wm
 cd /tmp/wm && git add dev && git commit -m "Update /dev/ test copy" && git -c push.negotiate=true push origin HEAD:main
