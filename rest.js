@@ -110,9 +110,40 @@ function orderText(req){
  if(t.charAt(0)==='\u27e6')t='\u27e6'+t.charAt(1).toUpperCase()+t.slice(2);
  return t;
 }
+/* lesson 2 of a kitchen level: single items with one change word (extra, without, a little, a lot of,
+   small, large, hot, cold, from the grill), the change word highlighted, before full sentences */
+const DRILL_N=6;
+const MODHE={extra:'תוספת',without:'בלי',little:'קצת',lot:'הרבה',small:'קטן',large:'גדול',hot:'חם',cold:'קר',grill:'על הגריל'};
+const MW=e=>'\u27ea'+e+'\u27eb';
+function dPhrase(r){
+ const w=W(r.id),n=MK(w.en),bare=has(w,'P')||has(w,'N'),a=x=>bare?'':(/^[aeiou]/i.test(x)?'an ':'a ');
+ let t;
+ if(r.m==='without')t=MW('without')+' '+n;
+ else if(r.m==='extra')t=MW('extra')+' '+n;
+ else if(r.m==='little')t=MW('a little')+' '+n;
+ else if(r.m==='lot')t=MW('a lot of')+' '+n;
+ else if(r.m==='grill')t=a(w.en)+n+' '+MW('from the grill');
+ else t=a(r.m)+MW(r.m)+' '+n;
+ t+=', please.';
+ const i=t.charAt(0)==='\u27e6'||t.charAt(0)==='\u27ea'?1:0;return t.slice(0,i)+t.charAt(i).toUpperCase()+t.slice(i+1);
+}
+function makeDrill(L){
+ const lw=LEVELS[L-1].w.filter(w=>w.id!=='grill').map(w=>w.id),pl=pool(L);
+ const opts=[];lw.concat(pl).forEach((id,i)=>modsFor(id,L).forEach(m=>opts.push({id,m,own:i<lw.length})));
+ const types=A.shuffle([...new Set(opts.map(o=>o.m))]);if(L===10&&types.includes('grill')){types.splice(types.indexOf('grill'),1);types.unshift('grill')}
+ const out=[],used=new Set();let k=0,guard=0;
+ while(out.length<DRILL_N&&guard++<200&&types.length){
+  const m=types[k++%types.length],c=A.shuffle(opts.filter(o=>o.m===m&&!used.has(o.id)));
+  const o=c.find(x=>x.own)||c[0];if(!o)continue;used.add(o.id);out.push(o);
+ }
+ return out.map(o=>{const r={id:o.id,x:0,sz:null,amt:null,tp:null,m:o.m};
+  if(o.m==='without')r.x=1;else if(o.m==='extra')r.x=2;else if(o.m==='little')r.amt=1;else if(o.m==='lot')r.amt=2;
+  else if(o.m==='small')r.sz=0;else if(o.m==='large')r.sz=2;else r.tp=o.m;
+  const t=dPhrase(r);return{req:[r],text:plain(t),html:tHtml(t),m:o.m}});
+}
 /* plain text for the voice, and the ticket HTML with the items to add in bold */
-const plain=t=>t.replace(/[\u27e6\u27e7]/g,'');
-const tHtml=t=>esc(t).replace(/\u27e6([^\u27e7]*)\u27e7/g,'<b class="rst-iw">$1</b>');
+const plain=t=>t.replace(/[\u27e6\u27e7\u27ea\u27eb]/g,'');
+const tHtml=t=>esc(t).replace(/\u27e6([^\u27e7]*)\u27e7/g,'<b class="rst-iw">$1</b>').replace(/\u27ea([^\u27eb]*)\u27eb/g,'<b class="rst-mw">$1</b>');
 /* the first thing that is wrong on the counter, in Hebrew, for the chef */
 const nm=id=>{const w=W(id);return `<b>${esc(w.he)}</b> (<span class="en">${esc(w.en)}</span>)`};
 function check(o,tray){
@@ -132,7 +163,7 @@ function start(L,skip){
  const lv=LEVELS[L-1];
  G={gid:Date.now().toString(36),L,stage:skip?'play':'cards',ci:0,flip:false,cards:A.shuffle(lv.w.slice()),lives:LIVES,pts:0,bad:null,msg:''};
  if(WAITER(L)){const ws=A.shuffle(lv.w.slice());G.rounds=ws.map(w=>({k:'pic',id:w.id})).concat(A.shuffle(ws.slice()).map(w=>({k:'word',id:w.id})));G.ri=0;G.rounds.forEach(r=>r.opts=opts(L,r.id))}
- else{G.orders=makeOrders(L);G.oi=0;G.tray=[];G.pan=pantry(G.orders[0],L)}
+ else{G.orders=makeOrders(L);G.oi=0;G.drill=makeDrill(L);G.di=0;G.tray=[];if(skip&&G.drill.length)G.stage='drill';G.pan=pantry(G.stage==='play'?G.orders[0]:G.drill[0]||G.orders[0],L);if(!G.drill.length&&G.stage==='drill')G.stage='play'}
  A.V.screen='restp';A.render(true);enter();
 }
 function opts(L,id){
@@ -144,11 +175,14 @@ function pantry(o,L){
  const more=A.shuffle([...new Set(pl)].filter(i=>!ids.includes(i))).slice(0,Math.max(2,7-ids.length));
  return A.shuffle(ids.concat(more));
 }
+const KST=()=>G.orders&&(G.stage==='drill'||G.stage==='play');
+const cur=()=>G.stage==='drill'?G.drill[G.di]:G.orders[G.oi];
+function afterCards(){G.stage=G.orders&&G.drill.length?'drill':'play';if(G.orders){G.tray=[];G.pan=pantry(cur(),G.L)}}
 function enter(){
  if(!G)return;
  if(G.stage==='cards'&&!G.flip)setTimeout(()=>{if(G&&G.stage==='cards')sayW(G.cards[G.ci])},250);
  else if(G.stage==='play'&&G.rounds){const r=G.rounds[G.ri];if(r&&r.k==='pic')setTimeout(()=>{if(G&&G.rounds[G.ri]===r)sayW(W(r.id))},350)}
- else if(G.stage==='play'&&G.orders)setTimeout(()=>{if(G&&G.stage==='play')A.say(G.orders[G.oi].text)},450);
+ else if(KST()){const o=cur();setTimeout(()=>{if(G&&KST()&&cur()===o)A.say(o.text)},450)}
 }
 function gain(n){const p=A.P();p.xp+=n;if(p.todayDate!==A.day()){p.todayDate=A.day();p.todayXp=0}p.todayXp=(p.todayXp||0)+n;G.pts+=n}
 function finish(ok){
@@ -192,12 +226,12 @@ function act(a,v){
  if(a==='spk'){sayW(W(v));return}
  if(a==='slow'){sayW(W(v),true);return}
  if(a==='flip'&&G.stage==='cards'){G.flip=!G.flip;const f=document.querySelector('.rst-card .flip');if(f)f.classList.toggle('on',G.flip);const fb=document.querySelector('.rst-foot .btn');if(fb&&G.flip){fb.textContent=G.ci<4?'לקלף הבא':(WAITER(G.L)?'למשחק!':'למטבח!');fb.dataset.a='rs:next'}return}
- if(a==='next'&&G.stage==='cards'){if(G.ci<4){G.ci++;G.flip=false}else G.stage='play';A.render(true);enter();return}
- if(a==='skip'&&G.stage==='cards'){G.stage='play';A.render(true);enter();return}
+ if(a==='next'&&G.stage==='cards'){if(G.ci<4){G.ci++;G.flip=false}else afterCards();A.render(true);enter();return}
+ if(a==='skip'&&G.stage==='cards'){afterCards();A.render(true);enter();return}
  if(a==='again'){start(G.L,true);return}
  if(a==='cards'){start(G.L);return}
- if(a==='order'){if(G.orders)A.say(G.orders[G.oi].text);return}
- if(a==='slowo'){if(G.orders)A.say(G.orders[G.oi].text,true);return}
+ if(a==='order'){if(KST())A.say(cur().text);return}
+ if(a==='slowo'){if(KST())A.say(cur().text,true);return}
  /* waiter rounds */
  if(a==='pick'&&G.stage==='play'&&G.rounds){
   const r=G.rounds[G.ri];if(!r||G.lock)return;
@@ -213,7 +247,7 @@ function act(a,v){
   return;
  }
  /* kitchen */
- if(G.stage!=='play'||!G.orders||G.lock)return;
+ if(!KST()||G.lock)return;
  if(a==='add'){
   const i=G.tray.findIndex(t=>t.id===v);
   if(i>=0)G.tray.splice(i,1);else{G.tray.push({id:v,x:0,sz:1,amt:0,tp:''});A.say(W(v).en)}
@@ -222,10 +256,12 @@ function act(a,v){
  const t=G.tray.find(x=>x.id===v);
  if(a==='mark'&&t){t.x=(t.x+1)%3;G.msg='';A.render();fx(`.rst-tray [data-v="${v}"]`,'in');return}
  if(a==='bell'){
-  const o=G.orders[G.oi],err=check(o,G.tray);
+  const o=cur(),err=check(o,G.tray),dr=G.stage==='drill',pts=dr?PTS:ORDER_PTS;
   if(!err){
-   A.beep(true);gain(ORDER_PTS);G.lock=true;G.served=true;G.msg='';A.render();pop('.rst-bell','+'+ORDER_PTS);
-   setTimeout(()=>{if(!G)return;G.served=false;G.lock=false;G.oi++;if(G.oi>=G.orders.length){finish(true);return}G.tray=[];G.pan=pantry(G.orders[G.oi],G.L);A.render(true);enter()},1900);
+   A.beep(true);gain(pts);G.lock=true;G.served=true;G.msg='';A.render();pop('.rst-bell','+'+pts);
+   setTimeout(()=>{if(!G)return;G.served=false;G.lock=false;
+    if(dr){G.di++;if(G.di>=G.drill.length){G.stage='play';G.lives=LIVES;G.intro=true}}else{G.oi++;if(G.oi>=G.orders.length){finish(true);return}}
+    G.tray=[];G.pan=pantry(cur(),G.L);A.render(true);enter()},dr?1300:1900);
   }else{
    A.beep(false);G.lives--;G.msg=err;
    if(G.lives<=0){finish(false);return}
@@ -236,7 +272,7 @@ function act(a,v){
 }
 function act2(a,v,b){
  /* controls that carry two values: "id:value" */
- if(G&&G.stage==='play'&&G.orders&&!G.lock&&['size','amt','temp'].includes(a)){
+ if(G&&KST()&&!G.lock&&['size','amt','temp'].includes(a)){
   const[id,val]=String(v).split(':'),t=G.tray.find(x=>x.id===id);if(!t)return;
   if(a==='size')t.sz=+val;
   if(a==='amt')t.amt=t.amt===+val?0:+val;
@@ -279,12 +315,13 @@ function card(t){
  return `<div class="rst-it${t.tp?' tp-'+t.tp:''}"><button class="rst-ib" data-a="rs:mark" data-v="${t.id}" aria-label="${esc(w.he)}: הקישו לסמן בלי או תוספת"><img src="${img(t.id)}" alt="" style="transform:scale(${[.72,.88,1.04][t.sz]})">${t.x===1?'<span class="rst-x">✕</span>':t.x===2?'<span class="rst-2">×2</span>':''}</button><span class="rst-nm en">${esc(w.en)}</span>${c.join('')}</div>`;
 }
 function vKitchen(){
- const o=G.orders[G.oi];
+ const o=cur(),dr=G.stage==='drill';
  const pan=G.pan.map(id=>{const on=G.tray.some(t=>t.id===id);return `<button class="rst-pi${on?' on':''}" data-a="rs:add" data-v="${id}" aria-label="${esc(W(id).he)}"><img src="${img(id)}" alt="">${on?'<span class="rst-ok">✓</span>':''}</button>`}).join('');
- return `<div class="wrap rst-w rst-k"><div class="rst-hd"><b>הזמנה ${G.oi+1} מתוך ${G.orders.length}</b>${lives()}</div>
- <div class="rst-ticket"><span class="rst-pin"></span><small>ORDER #${G.oi+1}</small><p class="en">${o.html}</p><div class="row2"><button class="spk" data-a="rs:order" aria-label="המלצר מקריא">${A.IC.spk}</button><button class="slow" data-a="rs:slowo">לאט</button></div></div>
+ return `<div class="wrap rst-w rst-k"><div class="rst-steps" aria-label="שיעור ${dr?2:3} מתוך 3"><span class="done">1 · כרטיסיות</span><span class="${dr?'on':'done'}">2 · מילות הזמנה</span><span class="${dr?'':'on'}">3 · משפטים</span></div>
+ <div class="rst-hd"><b>${dr?`מילת הזמנה ${G.di+1} מתוך ${G.drill.length}`:`הזמנה ${G.oi+1} מתוך ${G.orders.length}`}</b>${lives()}</div>
+ <div class="rst-ticket${dr?' sm':''}"><span class="rst-pin"></span><small>${dr?'KITCHEN NOTE':'ORDER #'+(G.oi+1)}</small><p class="en">${o.html}</p>${dr?`<div class="rst-mh2"><b class="en">${esc(o.m==='little'?'a little':o.m==='lot'?'a lot of':o.m==='grill'?'from the grill':o.m)}</b> = ${MODHE[o.m]}</div>`:''}<div class="row2"><button class="spk" data-a="rs:order" aria-label="המלצר מקריא">${A.IC.spk}</button><button class="slow" data-a="rs:slowo">לאט</button></div></div>
  <div class="rst-counter${G.served?' go':''}"><div class="rst-tray">${G.tray.length?G.tray.map(card).join(''):'<p class="rst-empty">הקישו על מה שהוזמן מהמדף למטה</p>'}</div>${G.served?'<img class="rst-serve" src="img/rest/waiter.webp" alt="">':''}</div>
- ${G.msg?`<div class="rst-chef" role="status"><img src="${img('chef')}" alt="השף"><p>${G.msg}</p></div>`:`<p class="rst-tip">הקשה על פריט על הדלפק: <b>✕</b> = בלי, הקשה נוספת: <b>×2</b> = תוספת.</p>`}
+ ${G.msg?`<div class="rst-chef" role="status"><img src="${img('chef')}" alt="השף"><p>${G.msg}</p></div>`:`<p class="rst-tip">${dr&&G.intro!==false&&G.di===0?'שיעור 2: מתרגלים את מילות ההזמנה, כל פעם פריט אחד. ':''}${!dr&&G.intro&&G.oi===0?'שיעור 3: עכשיו הזמנות שלמות! ':''}הקשה על פריט על הדלפק: <b>✕</b> = בלי, הקשה נוספת: <b>×2</b> = תוספת.</p>`}
  <div class="rst-shelf">${pan}</div>
  <button class="rst-bell" data-a="rs:bell" aria-label="לצלצל בפעמון ולשלוח את ההזמנה" ${G.tray.length?'':'disabled'}><img src="${img('bell')}" alt=""><span>שולחים!</span></button></div>`;
 }
@@ -354,6 +391,10 @@ const css=`
 .rst-ticket small{font-weight:800;letter-spacing:2px;color:#a3753a}
 .rst-ticket p{font-size:20px;font-weight:700;line-height:28px;margin:6px 0;direction:ltr}
 .rst-ticket .row2{justify-content:center}
+.rst-mw{color:#1f5fa8;font-weight:900;background:linear-gradient(transparent 62%,#bfe0ff 62%);padding:0 2px;border-radius:2px}
+.rst-ticket.sm p{font-size:24px}
+.rst-mh2{display:inline-block;margin:2px 0 4px;background:#eaf4ff;border:1px solid #9cc6f0;border-radius:10px;padding:2px 10px;font-size:15px;color:#1f3f63}.rst-mh2 b{color:#1f5fa8}
+.rst-steps{display:flex;gap:4px;justify-content:center;margin:2px 0 4px}.rst-steps span{font-size:12px;font-weight:800;background:#fffaf0cc;color:#8a6a3f;border-radius:10px;padding:2px 8px;border:1px solid #e4d3b0}.rst-steps .on{background:#ffe9a8;color:#3b2a14;border-color:#c58a1e}.rst-steps .done{opacity:.7}
 .rst-iw{color:#b8401f;font-weight:900;background:linear-gradient(transparent 62%,#ffd98a 62%);padding:0 2px;border-radius:2px}
 .rst-pin{position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8b04a,#8a5a14);box-shadow:0 2px 3px #0005}
 .rst-counter{position:relative;min-height:150px;background:linear-gradient(#b98a52,#9b6d3a);border-radius:14px;padding:10px 6px;box-shadow:inset 0 3px 0 #d9ad73,0 5px 10px #0003;overflow:hidden}
@@ -425,5 +466,5 @@ const css=`
 `;
 try{const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}catch(e){}
 
-window.REST={view,act:act2,LEVELS,words:ALL,check,makeOrders,orderText,plain,G:()=>G};
+window.REST={view,act:act2,LEVELS,words:ALL,check,makeOrders,makeDrill,orderText,plain,G:()=>G};
 })();
