@@ -77,3 +77,26 @@ if __name__=='__main__':
     here=os.path.dirname(os.path.abspath(__file__));d=json.load(open(os.path.join(here,'rest-sheets.json')))
     path,key=sys.argv[1],sys.argv[2];cols,rows=d[key].get('grid',[4,4])
     print(items(path,cols,rows,[None if c.startswith('-') else c for c in d[key]['cells']],os.path.join(here,'..','img','rest')))
+
+def cut_hull(path,cols,rows,idx,outfile,thr=250,pad=60):
+    """For pale, round items (plate, glass): the item nearest the cell centre, searched with a margin
+    around the cell so nothing is clipped, filled solid inside its outline (convex hull of every pixel
+    darker than `thr`), with only the shadow outside faded to transparent.
+    Used Dec 29 2026: plate = s0 cell 5, glass = sA cell 4."""
+    im=np.array(Image.open(path).convert('RGB'));H,W=im.shape[:2]
+    r,c=divmod(idx,cols);y0,y1,x0,x1=max(r*H//rows-pad,0),min((r+1)*H//rows+pad,H),max(c*W//cols-pad,0),min((c+1)*W//cols+pad,W)
+    cell=im[y0:y1,x0:x1].astype(np.float32);mn=cell.min(2)
+    m=cv2.morphologyEx((mn<thr).astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+    n,l,st,cen=cv2.connectedComponentsWithStats(cv2.dilate(m,np.ones((9,9),np.uint8)),8)
+    cy,cx=(y1-y0)/2,(x1-x0)/2
+    big=min([i for i in range(1,n) if st[i,4]>2000],key=lambda i:(cen[i][0]-cx)**2+(cen[i][1]-cy)**2);m=m*(l==big)
+    hm=np.zeros(m.shape,np.uint8);cv2.fillConvexPoly(hm,cv2.convexHull(cv2.findNonZero(m)),255)
+    soft=cv2.GaussianBlur(hm.astype(np.float32)/255,(0,0),1.2)
+    a=np.maximum(np.clip((255-mn)/255*1.6,0,1)*(cv2.dilate(hm,np.ones((25,25),np.uint8))>0),soft)
+    aa=np.maximum(a,1e-3)[...,None];rgb=np.where((soft>=.99)[...,None],cell,np.clip((cell-(1-aa)*255)/aa,0,255))
+    A8=(a*255).astype(np.uint8);A8[A8<6]=0
+    ys,xs=np.where(A8>0);p=8
+    img=Image.fromarray(np.dstack([rgb.astype(np.uint8),A8])[max(ys.min()-p,0):ys.max()+p+1,max(xs.min()-p,0):xs.max()+p+1],'RGBA')
+    s=360/max(img.size)
+    if s<1:img=img.resize((round(img.width*s),round(img.height*s)),Image.LANCZOS)
+    img.save(outfile,quality=90)
