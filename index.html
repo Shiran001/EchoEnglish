@@ -819,9 +819,9 @@ body.talking .mouth{animation:talk .15s ease-in-out infinite alternate}
 .hm-cap small{font-size:13px;color:#ffe08a}.hm-cap b{font-size:17px}
 .hm-echo{position:absolute;right:-4px;top:-26px}
 .hm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.hm-tile{position:relative;aspect-ratio:1/1.12;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff3d6;font-family:Rubik,system-ui,sans-serif}
+.hm-tile{position:relative;aspect-ratio:1/1.155;overflow:hidden;padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff3d6;font-family:Rubik,system-ui,sans-serif}
 .hm-tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-.hm-tobj{position:relative;width:62%;margin-bottom:auto;margin-top:14%;transition:transform .2s}
+.hm-tobj{position:relative;width:62%;height:57%;object-fit:contain;flex:none;margin-bottom:auto;margin-top:14%;transition:transform .2s}
 .hm-tile:active .hm-tobj{transform:scale(.94)}
 .hm-tile b{position:relative;font-size:14px;margin-bottom:12%;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 .hm-tile small{position:absolute;top:6%;inset-inline-end:8%;font-size:11px;color:#ffe08a;font-weight:700}
@@ -1224,6 +1224,12 @@ const oneLetter=t=>{const m=/^\s*([A-Za-z])\s*[.!?]?\s*$/.exec(String(t||''));re
 function sayLetter(c,t,slow,vo,dir){
  try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
   LA.onerror=()=>{talk(false);ssSay(t,slow,vo)};LA.src=`audio/letters/${dir||'name'}/${c}.mp3?v=${dir?CBV:LNV}`;try{LA.preservesPitch=true;LA.defaultPlaybackRate=LA.playbackRate=slow?.7:1}catch(e){}const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow,vo)}
+}
+/* a recorded clip (e.g. the restaurant waiter's words); falls back to the app voice */
+function sayClip(src,t,slow){
+ ++seq;if(cur)cur.dead=true;stopAll();
+ try{LA=LA||new Audio();LA.onplay=()=>{heard=true;noAudio=false;talk(true)};LA.onended=()=>talk(false);
+  LA.onerror=()=>{talk(false);ssSay(t,slow)};LA.src=src;try{LA.preservesPitch=true;LA.defaultPlaybackRate=LA.playbackRate=slow?.7:1}catch(e){}const p=LA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){ssSay(t,slow)}
 }
 function say(t,slow,vo){
  const my=++seq;
@@ -1932,6 +1938,7 @@ function mergeP(a,b){
  if(a.wk||b.wk){const x=a.wk,y=b.wk;m.wk=!x?y:!y?x:x.k===y.k?{k:x.k,base:Math.min(x.base,y.base)}:(x.k>y.k?x:y)}
  if(a.lb||b.lb)m.lb=(a.lb&&b.lb)?((a.lb.at||0)>=(b.lb.at||0)?a.lb:b.lb):(a.lb||b.lb);m.owned={...(a.owned||{}),...(b.owned||{})};
  {const fb={...(a.frzBuys||{})};for(const[k,v]of Object.entries(b.frzBuys||{}))fb[k]=Math.max(v,fb[k]||0);m.frzBuys=fb}
+ if(a.rest||b.rest){const x=a.rest||{},y=b.rest||{};m.rest={top:Math.max(x.top||1,y.top||1),pass:{...(x.pass||{}),...(y.pass||{})}}}
  if(a.shop||b.shop){const x=a.shop||{},y=b.shop||{};m.shop={...(m.shop||{}),paid:x.paid||y.paid?1:0,top:Math.max(x.top||1,y.top||1),pass:{...(x.pass||{}),...(y.pass||{})}}}m.mt=Math.max(a.mt||0,b.mt||0);
  return m;
 }
@@ -2186,7 +2193,7 @@ function vGames(){
  const p=P(),sh=shopSt(p),done=Object.keys(sh.pass||{}).length;
  return subHead('משחקים','home')+`<div class="wrap"><button class="gmc trgm" data-a="go" data-v="shopl"><div class="gmh"><span class="gme">${shopArt(101)}</span><div><b>קניות בסופר</b><small>לומדים 5 מוצרים בכרטיסים, ואז קונים לפי רשימה באנגלית.</small></div><span class="trgo">${sh.paid?`${done}/${SHOP_LEVELS} ${shopArt(104)}`:`${shopArt(105)} ${SHOP_COST}`}</span></div></button>
  <button class="gmc trgm" data-a="trgo"><div class="gmh"><img class="trv-game-art" src="img/travel/camera.webp" alt=""><div><b>מצלמים את המילה</b><small>מגלים מילים בגלויות מרחבי העולם ומצלמים אותן לאלבום המסע.</small></div></div></button>
- <button class="mode sp gmsp" data-a="speed">${IC.bolt}<b>אתגר 60 שניות</b><small>${p.best?`השיא שלך: ${p.best}`:'כמה מילים תספיקו?'}</small></button></div>`;
+ <button class="gmc trgm" data-a="rs:open"><div class="gmh"><img class="trv-game-art" src="img/rest/waiter-h.webp" alt="" style="border-radius:50%;transform:none"><div><b>מזמינים במסעדה</b><small>המלצר מלמד מילים, ובמטבח מכינים הזמנות באנגלית: בלי, תוספת, גדול, קטן, חם וקר.</small></div><span class="trgo">${Object.keys((p.rest||{}).pass||{}).length}/20 ${shopArt(104)}</span></div></button></div>`;
 }
 /* ===== leaderboard (Google sign-in + opt-in only) ===== */
 const pad2=n=>String(n).padStart(2,'0');
@@ -2346,7 +2353,7 @@ function vHub(){
    Art in img/home/ (cut from Shiran's approved AI sheet), CSS prefix hm- ("AI home" block at the end of the main <style>). The classic vHub stays untouched. */
 const HOME2DEF=true;          /* default design: the new look (released echo-v22); rollback = false, or each user can switch in settings */
 const HOME2TOG=false;         /* settings switch removed by Shiran (Dec 20 2026): everyone gets the new look */
-const HMV='2';
+const HMV='3';
 const useHome2=()=>HOME2TOG&&S.home?S.home==='new':HOME2DEF; /* without the switch an old 'classic' choice is ignored */
 /* new lesson look (same switch as the new home): the top progress bar becomes a ship sailing buoy to buoy toward an island; CSS block "AI lessons" (prefix ls-) */
 const ISLE='<svg viewBox="0 0 48 34" aria-hidden="true"><ellipse cx="24" cy="28" rx="22" ry="6" fill="#e9c77f"/><ellipse cx="24" cy="26.5" rx="17" ry="4.2" fill="#f4dca0"/><path d="M22 26 q1-10 5-17" stroke="#7a4a1f" stroke-width="2.4" fill="none"/><path d="M27 9 q-8-3-13 2 q6-1 13-2zM27 9 q8-4 13 1 q-7-1-13-1zM27 9 q-3 7-9 9 q4-5 9-9zM27 9 q5 6 4 11 q-1-6-4-11z" fill="#3f9b4a"/><path d="M30 22l5 5M35 22l-5 5" stroke="#d63031" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -2738,11 +2745,11 @@ function chestSvg(open){
  return `<svg viewBox="0 0 120 110" aria-hidden="true">${open?`<g class="chglow"><circle cx="60" cy="50" r="40" fill="#fff3bf" opacity=".6"/><g fill="#ffe066" opacity=".55">${[0,40,80,120,160,200,240,280,320].map(ray).join('')}</g></g>`:''}<ellipse cx="60" cy="102" rx="46" ry="6" fill="rgba(0,0,0,.18)"/>${open?'<path d="M16 54 L24 18 Q60 6 96 18 L104 54Z" fill="#5c3a1a"/><path d="M20 30 Q60 18 100 30" stroke="#d4a017" stroke-width="4" fill="none"/><path d="M24 18 Q60 6 96 18" stroke="#8b5a2b" stroke-width="3" fill="none"/>':''}<rect x="12" y="52" width="96" height="46" rx="6" fill="#8b5a2b"/><path d="M14 68h92M14 84h92" stroke="#6b4423" stroke-width="2"/>${open?'<g stroke="#e0a800" stroke-width="2"><circle cx="34" cy="50" r="9" fill="#ffd43b"/><circle cx="50" cy="45" r="9" fill="#ffe066"/><circle cx="68" cy="44" r="9" fill="#ffd43b"/><circle cx="84" cy="48" r="9" fill="#ffe066"/><circle cx="58" cy="52" r="9" fill="#fcc419"/></g><path d="M74 36 l6 -7 6 7 -6 8z" fill="#4dabf7" stroke="#1c7ed6" stroke-width="1.5"/><path d="M40 40 l4 -5 4 5 -4 5z" fill="#ff6b6b" stroke="#c92a2a" stroke-width="1.5"/>':'<path d="M12 54 Q12 22 60 20 Q108 22 108 54Z" fill="#a0672f"/><path d="M18 46 Q22 28 60 26" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none" stroke-linecap="round"/>'}<rect x="24" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="87" y="${open?52:31}" width="9" height="${open?46:67}" fill="#d4a017"/><rect x="12" y="50" width="96" height="7" fill="#6b4423"/>${open?'':'<rect x="50" y="44" width="20" height="22" rx="4" fill="#ffd43b" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="53" r="3" fill="#5c3a1a"/><rect x="58.8" y="54" width="2.4" height="6" fill="#5c3a1a"/>'}</svg>`;
 }
 /* screens that get the desk + parchment look in the new design (the others draw their own backgrounds) */
-const NLS=['games','store','settings','gram','abc','stories','path','lb','wrmenu','write','shopl','shop','travel','admin','qlet','profiles','lost','read','start','nohearts'];
+const NLS=['games','store','settings','gram','abc','stories','path','lb','wrmenu','write','shopl','shop','rest','restp','travel','admin','qlet','profiles','lost','read','start','nohearts'];
 function render(top){
  if(V.screen==='home'&&P()){const k=P().id+'|'+day();if(V.skc!==k){V.skc=k;streakCheck(P())}}
  const s=V.screen;
- const VIEWS={profiles:vProfiles,home:()=>useHome2()?vHub2():vHub(),path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
+ const VIEWS={profiles:vProfiles,home:()=>useHome2()?vHub2():vHub(),path:vPath,settings:vSettings,admin:vAdmin,games:vGames,shopl:vShopLevels,write:vWrite,wrmenu:vWriteMenu,shop:vShop,store:vStore,lost:vLost,lb:vLb,journal:vJournal,rest:()=>window.REST?REST.view():subHead('מזמינים במסעדה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',restp:()=>window.REST?REST.view():vGames(),travel:()=>window.TRAVEL?TRAVEL.view():subHead('מצלמים את המילה','games')+'<div class="wrap"><p class="note" style="text-align:center;margin-top:40px">טוענים את המשחק…</p></div>',qmap:vQuest,qisle:vQuest,qlet:vQuest,abc:vAbc,gram:vGram,stories:vStories,read:vRead,lesson:vLesson,speed:vSpeed,start:vStart,nohearts:vNoHearts,result:()=>R&&R.speed?vSpeedRes():vResult()};
  document.body.classList.toggle('nl',useHome2()&&NLS.includes(s));document.body.classList.toggle('nlx',useHome2());
  app.innerHTML=(VIEWS[s]||vHub)()+(V.modal&&['path','qisle','abc','gram','stories'].includes(s)?vModal():'')+(V.sk&&['result','home','path','qmap'].includes(s)?vStreak():'');
  if(top){window.scrollTo(0,0);const h=s==='path'&&app.querySelector('.here');if(h&&Object.keys(P().done).length)try{h.scrollIntoView({block:'center'})}catch(e){}}
@@ -2836,6 +2843,7 @@ function spAnswer(v,btn){
 app.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
  const a=b.dataset.a,v=b.dataset.v;
+ if(a.startsWith('rs:')){loadRest().then(()=>{REST.act(a.slice(3),v,b);if(a==='rs:open')render(true)}).catch(()=>toast('המשחק לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.'));return}
  if(a.startsWith('tr:')){if(window.TRAVEL)TRAVEL.act(a.slice(3),v,b);return}
  if(a.startsWith('q:')){V.modal=null;loadQuest().then(()=>QUEST.act(a.slice(2),v,b));return}
  if(a==='pick'){S.cur=v;V.del=null;save();V.screen='home';render(true)}
@@ -2980,10 +2988,12 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]);if(l.length)wrStart(l,'qisle')},wrGlyphs:ls=>ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg};
+window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]);if(l.length)wrStart(l,'qisle')},wrGlyphs:ls=>ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg,sayClip:(s,t,sl)=>sayClip(s,t,sl),shopArt:i=>shopArt(i)};
 const TRV='16';
-const QV='54';
+const QV='55';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+const RSV='6';
+function loadRest(){return window.REST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='rest.js?v='+RSV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
 cloudBack().then(()=>{if(AU&&!syncing)cloudSync()});

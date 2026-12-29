@@ -6,6 +6,35 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 - Write in Hebrew and address her in the feminine.
 - Keep replies short and practical.
 
+## Repositories and the interim mode (read first, Dec 28 2026)
+
+Since Dec 22 2026 Shiran is building an **automation** that will run all development from Telegram. It is not ready yet, so **until she says otherwise, work continues here, manually, with the flow in this file** (`dev` → the new DEV site → `main` only after her approval). Shiran confirmed this on Dec 28 2026.
+
+**Since Dec 29 2026 (Shiran): do NOT update the old `/dev/` test copy any more** (no `tools/mkdev.py`, no `dev/` commits on `main`). Every change goes to `dev` here and is mirrored to the new DEV (`EchoEnglish-Dev`, https://dev.echoenglishapp.com/) only; ask her to check it there.
+
+- **`Shiran001/EchoEnglish` (this repo):** production at https://echoenglishapp.com/ and, for now, the place for all manual work. The old `/dev/` test copy (`tools/mkdev.py`) is no longer updated (Shiran, Dec 29 2026); what is on `main` under `dev/` is stale.
+- **`Shiran001/EchoEnglish-Dev`:** the automation's isolated DEV environment.
+  - Branch `source` was created from this repo's `b3173db` and carries its own `CLAUDE.md` (rules for the automation worker: patch only, no push), `PROJECT_PREFERENCES.md` and `CHANGELOG.md`.
+  - Branch `main` is the built site at https://dev.echoenglishapp.com/, with its own Supabase project and Google OAuth. Reminders and account deletion are off there.
+  - Normally only the automation's trusted publisher pushes there. **Exception (Shiran, Dec 28 2026): she wants manual fixes visible on the new DEV site too, for every fix from now on.** Mirror the same change by hand. First attach the repo with `add_repo` `EchoEnglish-Dev` (`push` access).
+    1. On `source`: apply the same edit and assets, and add a `CHANGELOG.md` entry in that file's style, marked as manual.
+    2. On `main` (the built site): apply the same edits by exact string replacement. **Never copy `index.html` from this repo**: the built file has DEV-only config (Supabase `apwemdphcziwwfzhtqvx`, `angli.dev1`, `DEVBUILD=true`, reminders/account deletion off, the red badge, noindex).
+    3. On `main`, set `sw.js` `CACHE` to `echo-dev-v<first 12 chars of the new source sha>-isolated1` and `DEV_BUILD.json` `source_commit` to the new source sha.
+    4. Test offline with all non-localhost requests blocked and `angli.dev1` in localStorage.
+    5. Push `source`, then `main`. Check the Pages run with `gh api repos/Shiran001/EchoEnglish-Dev/actions/runs`. Its `head_sha` must equal the new `main`. Pages once skipped the build when both pushes came close together. If that happens, push an empty commit to `main`; the API rebuild endpoint is blocked here.
+    - A manual push moves `source`, so an automation task planned on the older base will refuse to publish (base mismatch). That is expected; tell her.
+    - First done for the home image fringe fix (source `9de89cd`, build `890ea66`).
+- **`Shiran001/EchoEnglish-Tasks`:** private repo where the automation opens an Issue for each Telegram task. Don't create or edit Issues there from a manual chat.
+- **Automation docs** live on Shiran's Windows PC, not in any repo: `C:\Users\shira\Documents\Codex\2026-12-23`.
+  - Start with `Echo-Codex/HANDOFF.md` and the skill `Echo-Codex/.agents/skills/echo-automation` (architecture, workflow contracts, plan revisions, operations).
+  - The latest plan is in `new-chat/` (`Echo-Next-Steps.md`, `Echo-Automation-Plan-2026-12-26.html`).
+  - The automation runs n8n, PostgreSQL, a Telegram poller and a DEV publisher on an Ubuntu VM. Claude Code plans and drafts there, with Codex as fallback, and every DEV push needs two approvals. Production promotion from the automation is not built yet.
+  - Don't touch the VM, n8n or the automation unless she asks.
+- **Keeping the two in sync:**
+  - `EchoEnglish-Dev/source` has drifted from this repo. Tasks #14–#24 added only test HTML comments, plus task #23 (Dec 25), a home-screen SVG filter (`hmKeyM`/`hmKeyT`) that did not work. The filter was removed on Dec 28 when the image fix was mirrored there.
+  - Everything done here during the interim is listed in this repo's `CHANGELOG.md`.
+  - When the automation goes live, `source` must first be brought up to date with this repo's latest released `main`, so neither side loses work. Ask Shiran before doing that.
+
 ## Checking and recording changes
 
 - To find out what changed, read only the newest entries in [CHANGELOG.md](CHANGELOG.md) on `dev`. Stop at the most recent entry you have already reviewed. If you have no previous checkpoint, start with the entries relevant to the task. If everything is familiar, do not reopen application files or scan the repository or commit history.
@@ -15,7 +44,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 ## Golden rules
 1. **Work on `dev`, never directly on `main`.** `main` is production, published by GitHub Pages at https://echoenglishapp.com/ (custom domain since Dec 20 2026; `CNAME` on `main` was added by the Pages settings, never delete it; the old https://shiran001.github.io/EchoEnglish/ redirects there). localStorage is per origin, so local-only progress from the old address did not carry over; Google sign-in backups did. Supabase Auth Redirect URLs must list the new domain (Shiran adds them).
-2. **After every change, update the hidden test copy** at https://echoenglishapp.com/dev/ (see "Release flow") and ask her to check it there.
+2. **After every change, mirror it to the new DEV site** https://dev.echoenglishapp.com/ (see "Repositories and the interim mode") and ask her to check it there. **Do not update the old `/dev/` copy** (Shiran, Dec 29 2026).
 3. **Merge `dev` into `main` only after she explicitly approves.** That means "תעלה לפרודקשן", "תעלה", "כן תעלה" or similar. Anything under `supabase/` also deploys to the live backend from `main`, so it needs the same approval.
 4. **Secrets:**
    - Never ask for or handle Supabase service_role/secret keys, the Google OAuth client secret, or the VAPID private key.
@@ -85,7 +114,7 @@ Shiran owns this app. She built it for her siblings: a Duolingo-style app for le
 
 **New map look** (Dec 2026, same `useHome2()` switch via `EchoAPI.nl()`): quest.js `vMap2` draws the treasure map as a parchment map on the desk (`.qs-m2`), the route goes bottom → top (blocks built in order then reversed, link SVGs flipped with `scaleY(-1)`), captain's island at the top. Brass top bar: r-x back, journal, captain head + freed-islands bar (tap = story), lifebuoys, coins (`EchoAPI.bal`). Done island = gold seal ✓, current = golden glow + ship + Echo, locked = fog + 🔒. Fixed parchment card at the bottom: current island name, 3 dots = its core lessons `U-0..2` (letters island: a/b), brass button "המשך במסע". Islands and sea are AI art (`img/isl/N.webp`, cut from Shiran's approved 4×4 sheet: 1 = letters island, 2–12 = units 0–10, 13 = captain's island (the captain's head `qs-m2capt` sits in its cage, with CSS bars `.qs-bars` over it; the top-bar head has the same bars until he is freed), 14–16 = small decoration islands on plain links; `img/isl/sea.webp` = the AI sea chart, cross-faded top/bottom so it repeats; bump `IV` in quest.js). No ship by the current island (Shiran: only grammar ships on the route, other ships confuse). The classic `vMap` is untouched.
 
-**New island path look** (Dec 2026, same switch): `vIsle` with `A.nl()` wraps in `.qs-i2`: brass top bar (r-x back to the map, island title, lifebuoys), parchment card with the island's AI picture (shown below the path, at its start: `.qs-i2 .wrap` is a flex column and `.qs-ib2` has order 2), and the path on the AI sea chart going bottom → top (`.qs-path` is `flex-direction:column-reverse`, `.qs-conn` SVGs flipped). Background = `img/isl/land.webp` (Shiran's approved AI island seen from above with a sand trail; made seamless by cross-fading its bottom into its top, never by mirroring, which turned palm trees upside down; `sea.webp` the same); footprints `connF` between stations (sole ahead, small heel behind, so after the flip they point up); zigzag narrowed to ±26px so stations stay on the trail. Stations keep their circles inside AI frames cut from Shiran's approved sheet: `img/isl/f-rope.webp` (rope ring = every station), `f-cmp.webp` (compass bezel = the current station, glowing), `f-coin.webp` (gold coin = dialogues, character head inside: `img/ch/N-c.webp`, a whole-head crop centred from the full-body art by `chImgC`). Done = gold seal ✓ on the rim, locked = greyed. The 4-game circles get the rope/compass ring via `.qs-mnode::before` and muted colours.
+**New island path look** (Dec 2026, same switch): `vIsle` with `A.nl()` wraps in `.qs-i2`: brass top bar (r-x back to the map, island title, lifebuoys), parchment card with the island's AI picture (shown below the path, at its start: `.qs-i2 .wrap` is a flex column and `.qs-ib2` has order 2), and the path on the AI sea chart going bottom → top (`.qs-path` is `flex-direction:column-reverse`, `.qs-conn` SVGs flipped). Background = `img/isl/land.webp` (Shiran's approved AI island seen from above with a sand trail; made seamless by cross-fading its bottom into its top, never by mirroring, which turned palm trees upside down; `sea.webp` the same); footprints `connF` between stations (sole ahead, small heel behind, so after the flip they point up); zigzag narrowed to ±26px so stations stay on the trail. Stations keep their circles inside AI frames cut from Shiran's approved sheet: `img/isl/f-rope.webp` (rope ring = every station), `f-cmp.webp` (compass bezel = the current station, glowing), `f-coin.webp` (gold coin = dialogues, character head inside: `img/ch/N-c.webp`, a whole-head crop centred from the full-body art by `chImgC`; since Dec 28 the coin is drawn as `f-coin-o.webp`, the same coin with its centre cut out, laid over the head via `::before`, so the head sits inside the rim). Done = gold seal ✓ on the rim, locked = greyed. The 4-game circles get the rope/compass ring via `.qs-mnode::before` and muted colours.
 
 **Headers (new look):** Shiran dislikes the brass bars. `.hm-top`, `.qs-m2top`, `.jtop` and every `subHead` (it returns `.jtop.jsub` in the new look, so all list/menu screens and travel.js get it) are drawn as a torn strip of old map paper (block "torn map-paper headers" at the end of the main `<style>`: parchment in `::before` clipped by an SVG torn-edge mask, drop-shadow on the element, dark ink text, parchment chips). Wherever these notes say "brass top bar" it now looks like this.
 
@@ -115,7 +144,7 @@ Use Playwright with `/usr/bin/google-chrome` (`--no-sandbox`). Start the server 
 # 1. include a CHANGELOG.md entry with the change on dev, then commit and push
 git checkout dev && git add -A && git commit -m "..." && git -c push.negotiate=true push origin dev
 
-# 2. refresh the /dev/ test copy on main (no app change reaches production this way)
+# 2. (no longer done since Dec 29 2026: the old /dev/ copy is not updated; mirror to EchoEnglish-Dev instead)
 git fetch origin main && git worktree add /tmp/wm origin/main
 python3 tools/mkdev.py . /tmp/wm
 cd /tmp/wm && git add dev && git commit -m "Update /dev/ test copy" && git -c push.negotiate=true push origin HEAD:main
@@ -127,6 +156,44 @@ cd /tmp/wm && git merge dev -m "Release: ..." && git -c push.negotiate=true push
 gh api repos/Shiran001/EchoEnglish/actions/runs --jq '.workflow_runs[0:2][]|[.head_sha[0:7],.status,.conclusion]|@tsv'
 ```
 After a release, tell Shiran that phones may need the app closed and reopened once or twice to pick up the new version.
+
+## Restaurant game "מזמינים במסעדה" (approved plan, Dec 28 2026; built on dev Dec 28)
+**Code:** `rest.js`, loaded lazily by `loadRest()` as `rest.js?v=RSV` (bump `RSV` in index.html when it changes). Screens `rest` (levels) and `restp` (playing), actions `rs:*`, classes `rst-*`. Progress `p.rest={top,pass}` (merged in `mergeP`); the running level is kept in memory only. Free (no unlock cost). Waiter words play from `audio/rest/<word>.mp3` through `EchoAPI.sayClip` (index.html `sayClip`); kitchen orders use the app voice. Order tickets are generated by `makeOrders(L)`: 3 orders per level (no change / one change / two changes), level-10 orders use the grill, kosher check (no meat with dairy) and no sweet with savoury (`swt`). The chef's message is the first problem found by `check()`. Controls: tap a pantry tile to put it on the counter (tap again to remove), tap the item on the counter for ✕ then ×2, size dots, קצת/הרבה for sauces, stove/icebox/grill chips (a deliberate simplification of the plan's long press and drag). Pictures: `img/rest/<word>.webp` (spaces → `-`), cut by `tools/rest-cut.py` from the sheets listed in `tools/rest-sheets.json`; kitchen background `img/rest/kitchen-bg.webp`. No ship progress bar anywhere in this game (Shiran: not relevant). Under the levels: **תרגול** (`startPrac`, 15 questions from the words of passed levels, opens after 3 passed levels (`PRAC_MIN`), no clock, no progress bar, 1 point per right answer; question kinds en→he, he→en, hear→picture) and **תפריט** (`vMenu`: all words of passed levels on a restaurant menu card with dotted leaders, tap = hear; locked levels show `?` rows). Hull-filled white items in `tools/rest-cut.py`: plate, tip, chef, glass. **Kitchen levels have 3 lessons** (Shiran, Dec 29 2026): 1 word cards → 2 order words (`makeDrill`, `G.stage='drill'`, 6 single items each with one change word: extra / without / a little / a lot of / small / large / hot / cold / from the grill; the change word is highlighted in blue `.rst-mw` with its Hebrew under the ticket, same counter controls) → 3 sentences (`makeOrders`; lives reset to 3). A step strip `.rst-steps` shows 1·2·3 (not a progress bar). In the sentence tickets the items to add are highlighted in orange (`.rst-iw`); the voice reads the plain text. Cards play the word only on the English side (not when flipped); the waiter's bubble is a speaker icon only. Waiter levels keep 2 lessons (cards → quiz).
+A third game on the games screen, built like the supermarket game. **Every level opens with word cards** (as in the supermarket), then the level's activity.
+- **Words:** 20 levels × 5 words, all new, checked against every word already in the app. Kosher: no pork or seafood, and never meat with dairy in the same order (no cheeseburger, no milkshake with schnitzel).
+- **Arrival levels (1–5) and the closing levels (18–20):** a new waiter character presents and says the words.
+  - **Look:** option 1 of Shiran's approved AI sheet (flow CiKowYs0ireqafLwXMr3): bow tie, black vest, tray with a glass, towel over his arm. Cut to `img/rest/waiter.webp` (full body, 600px high) and `img/rest/waiter-h.webp` (head crop for circles).
+  - **Voice:** Jann Claire `plxNiwANRiRPS7u3yrCm` (warm British, eleven_v4), approved Dec 28 2026.
+- **Food art:** watercolor style like the supermarket. Shiran approved the sample sheet (ketchup, mustard, mayonnaise, pickle, olives, plate; gpt-image-2 with `img/shop/sheet-1.webp` as the style reference, node `nbaktA2VlCPD9dnpd96k` in the same flow).
+- **Food levels (6–17): the kitchen.**
+  - An order ticket in English hangs in the kitchen, and the waiter reads it aloud.
+  - The learner assembles it from pictures. Tapping an item marks it with a red X for "without"; a second tap adds an "×2" badge for "extra".
+  - Size: pick one of three sizes of the same cup or plate.
+  - A lot / a little: a fill bar on the sauce bottle or ladle (short press = a little, long press = a lot).
+  - Hot / cold: drag the dish to the stove (steam) or the ice box (frost).
+  - The kitchen bell sends the order. If it's right, the waiter takes it to the customer; if not, the chef points at what is off.
+- **Levels:**
+  1. waiter, guest, reservation, bench, welcome
+  2. plate, glass, fork, knife, spoon
+  3. napkin, bowl, mug, tray, straw
+  4. chef, kitchen, dish, starter, dessert
+  5. without, extra, large, half, portion
+  6. ketchup, mustard, mayonnaise, pickle, salsa (olive is already taught; `img/rest/olive.webp` stays as an order item)
+  7. soup, salad, hummus, tahini, falafel
+  8. fries, toast, sandwich, tortilla, nachos
+  9. schnitzel, meatballs, kebab, shawarma, steak
+  10. burger, wings, nuggets, grill, sauce
+  11. salmon, tuna, sushi, ginger, parsley
+  12. spaghetti, noodles, ravioli, couscous, toothpick
+  13. omelette, pancakes, waffles, cereal, granola
+  14. syrup, whipped cream, cinnamon, vanilla, sprinkles
+  15. brownie, cupcake, cheesecake, pudding, sorbet
+  16. milkshake, ice, latte, espresso, refill
+  17. spicy, sweet, sour, salty, crispy
+  18. delicious, tasty, thirsty, full, enjoy
+  19. tip, receipt, cash, change, cashier
+  20. takeaway, leftovers, see you, cheers, excuse me
+- Already-taught words (big, small, hot, cold, with, many, a little…) are used in the orders.
 
 ## Future idea (not started): an app for adults
 Shiran (Dec 19 2026) wants, some day, a **separate app for adults**: a full copy in a new repo (e.g. `EchoEnglishPro`), not a mode of this app, because the islands, captain story and journal can't simply be reworded. Ideas we discussed:

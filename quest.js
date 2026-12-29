@@ -322,6 +322,10 @@ button.qs-cap{width:100%;font:inherit;text-align:inherit;cursor:pointer}
 .qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st{padding:11px}.qs-i2 .qs-dnode.cur>button.qs-st{padding:13px}
 .qs-i2 .qs-dnode .qs-av{background:#f3e2b5}
 .qs-i2 .qs-dnode .qs-av img{object-fit:cover;object-position:50% 50%}
+/* dialogue coins: the character sits inside the coin; the coin (with its centre cut out, f-coin-o) is laid over it */
+.qs-i2 .qs-dnode>button.qs-st,.qs-i2 .qs-dnode.done>button.qs-st,.qs-i2 .qs-dnode.lock>button.qs-st,.qs-i2 .qs-dnode.cur>button.qs-st{background:none;padding:0;position:relative}
+.qs-i2 .qs-dnode>button.qs-st::before{content:"";position:absolute;inset:0;background:url(img/isl/f-coin-o.webp?v=1) center/100% 100% no-repeat;pointer-events:none;z-index:1}
+.qs-i2 .qs-dnode .qs-av{position:absolute;inset:15%;width:auto;height:auto}
 .qs-m2hw{position:relative;display:block;width:34px;height:34px;flex:none}.qs-m2hw img{width:34px;height:34px;object-fit:contain}
 .qs-bars{position:absolute;inset:-2px -1px;pointer-events:none;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
 .qs-m2cap .qs-bars{display:block;height:auto;margin:0;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 5px,#3b3b3b 5px 7.5px,#8d8d8d 7.5px 8.5px,transparent 8.5px 11px);box-shadow:inset 0 3px 0 #444,inset 0 -3px 0 #444}
