@@ -4,7 +4,7 @@ and matched to grid cells by centre. Alpha: solid inside the drawing, 'colour-to
 white outside it, so edges and drop shadows fade smoothly instead of leaving grey halos."""
 import cv2,numpy as np,sys,json
 from PIL import Image
-WHITE={'plate','chef','full','bowl','napkin','receipt','whipped cream','tahini','tip','mug','espresso','sauce','dish','enjoy','soup','omelette','mayonnaise'}
+WHITE={'glass','plate','chef','full','bowl','napkin','receipt','whipped cream','tahini','tip','mug','espresso','sauce','dish','enjoy','soup','omelette','mayonnaise'}
 def items(path,cols,rows,names,outdir,maxside=360,report=None):
     im=np.array(Image.open(path).convert('RGB'));H,W=im.shape[:2]
     f=im.astype(np.int16);mn=f.min(2);mx=f.max(2);sat=mx-mn
@@ -43,13 +43,13 @@ def items(path,cols,rows,names,outdir,maxside=360,report=None):
             lt=cv2.morphologyEx(lt,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(21,21)))
             pf=cv2.copyMakeBorder(lt,P,P,P,P,cv2.BORDER_CONSTANT,0);ff=pf.copy();cv2.floodFill(ff,None,(0,0),128)
             solid|=cv2.erode((ff[P:-P,P:-P]!=128).astype(np.uint8),np.ones((5,5),np.uint8)).astype(bool)
-            if name in ('plate','tip','chef'):
-                src=lt.copy()
+            if name in ('plate','tip','chef','glass'):
+                src=lt.copy() if name in ('plate','tip') else ((((mn<248)|(sat>12))&cv2.dilate(reg.astype(np.uint8),np.ones((15,15),np.uint8)).astype(bool)).astype(np.uint8)*255)
                 if name=='chef':src[sat>30]=0
                 n2,l2,s2,_=cv2.connectedComponentsWithStats(src,8);big=1+int(np.argmax(s2[1:,4]))
-                pts=cv2.findNonZero(src if name=='plate' else (l2==big).astype(np.uint8));hull=cv2.convexHull(pts)
+                pts=cv2.findNonZero(src if name in ('plate','glass') else (l2==big).astype(np.uint8));hull=cv2.convexHull(pts)
                 hm=np.zeros_like(src);cv2.fillConvexPoly(hm,hull,255)
-                solid|=cv2.erode(hm,np.ones((7,7),np.uint8)).astype(bool)
+                solid|=cv2.erode(hm,np.ones((3,3) if name=='chef' else (7,7),np.uint8)).astype(bool)
         solid=cv2.erode(solid.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
         # colour-to-alpha against white for everything else in this item's area
         fl=im.astype(np.float32)

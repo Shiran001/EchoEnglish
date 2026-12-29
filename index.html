@@ -2992,7 +2992,7 @@ window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).
 const TRV='16';
 const QV='55';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
-const RSV='2';
+const RSV='3';
 function loadRest(){return window.REST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='rest.js?v='+RSV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();
