@@ -2988,11 +2988,11 @@ document.addEventListener('keydown',ev=>{
  const b=app.querySelector('.foot [data-a=check]:not(:disabled),.foot [data-a=next]')||(ev.target.id==='wr'?null:app.querySelector('.foot .btn:not(:disabled)'));if(b){ev.preventDefault();b.click()}
 });
 /* the travel photo game lives in travel.js and reaches the app through this small API */
-window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]);if(l.length)wrStart(l,'qisle')},wrGlyphs:ls=>ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:t=>say(t),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg,sayClip:(s,t,sl)=>sayClip(s,t,sl),shopArt:i=>shopArt(i)};
+window.EchoAPI={P:()=>P(),wrLet:ls=>{const l=ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]);if(l.length)wrStart(l,'qisle')},wrGlyphs:ls=>ls.flatMap(c=>[c.toUpperCase(),c]).filter(g=>STK[g]),nl:()=>useHome2(),seaHead:(q,i,n,x)=>seaHead(q,i,n,x),seaBar:(i,n)=>seaBar(i,n),bal:p=>bal(p),SHIPAT,GRAM,shipImg:(f,c)=>shipImg(f,c),save:()=>save(),say:(t,sl)=>say(t,sl),render:top=>render(top),V,subHead:(t,b,x)=>subHead(t,b,x),shuffle,bumpStreak:p=>bumpStreak(p),stat,day:()=>day(),mid,floatTxt,toast:t=>toast(t),UNITS,LABS,LESSONS,DLG,CHARS,DWORDS,DEV:DEVBUILD,IC,mascot,esc,bidi,beep,burst,buzz,root:'',chestSvg,sayClip:(s,t,sl)=>sayClip(s,t,sl),shopArt:i=>shopArt(i)};
 const TRV='16';
 const QV='55';
 function loadQuest(){return window.QUEST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='quest.js?v='+QV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
-const RSV='6';
+const RSV='9';
 function loadRest(){return window.REST?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='rest.js?v='+RSV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 function loadTravel(){return window.TRAVEL?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='travel.js?v='+TRV;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 render();

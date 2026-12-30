@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 const A=window.EchoAPI;
-const PTS=2,ORDER_PTS=5,LIVES=3,AV='1',IMV='4';
+const PTS=2,ORDER_PTS=5,LIVES=3,AV='1',IMV='6';
 /* flags: m = main dish, a = side/extra (with / without / extra), s = sauce (also a little / a lot),
    Z = has sizes, T = hot / cold, G = can come from the grill, M = meat, D = dairy, P = plural, N = no article, J = taste word */
 const RAW=[
@@ -48,7 +48,7 @@ function st(){const p=A.P();if(!p.rest)p.rest={top:1,pass:{}};return p.rest}
 let G=null; /* the running level (kept in memory only) */
 
 /* ---------- audio ---------- */
-const sayW=(w,slow)=>{if(WAITER(w.L))A.sayClip(`audio/rest/${w.id}.mp3?v=${AV}`,w.en,slow);else A.say(w.en)};
+const sayW=(w,slow)=>{if(WAITER(w.L))A.sayClip(`audio/rest/${w.id}.mp3?v=${AV}`,w.en,slow);else A.say(w.en,slow)};
 
 /* ---------- orders (kitchen levels 6-17) ---------- */
 const UTENS=['plate','bowl','glass','mug','fork','spoon','knife','napkin','straw'];
@@ -311,7 +311,7 @@ function card(t){
  if(has(w,'Z'))c.push(`<div class="rst-sz" role="group" aria-label="גודל">${[0,1,2].map(s=>`<button class="${t.sz===s?'on':''}" data-a="rs:size" data-v="${t.id}:${s}" aria-label="${SZL[s]}"><i style="--s:${.55+s*.25}"></i></button>`).join('')}</div>`);
  if(has(w,'s'))c.push(`<div class="rst-amt" role="group" aria-label="כמות"><button class="${t.amt===1?'on':''}" data-a="rs:amt" data-v="${t.id}:1">קצת</button><button class="${t.amt===2?'on':''}" data-a="rs:amt" data-v="${t.id}:2">הרבה</button><span class="rst-fill" style="--f:${[0,.35,1][t.amt]}"></span></div>`);
  const tps=[];if(has(w,'T'))tps.push('hot','cold');if(has(w,'G')&&G.L>=10)tps.push('grill');
- if(tps.length)c.push(`<div class="rst-tp">${tps.map(x=>`<button class="${t.tp===x?'on':''}" data-a="rs:temp" data-v="${t.id}:${x}" aria-label="${x==='hot'?'לחמם על הכיריים':x==='cold'?'לקרר בתיבת הקרח':'לצלות על הגריל'}"><img src="${img(x==='hot'?'stove':x==='cold'?'icebox':'grill')}" alt=""></button>`).join('')}</div>`);
+ if(tps.length)c.push(`<div class="rst-tp">${tps.map(x=>`<button class="${t.tp===x?'on':''}" data-a="rs:temp" data-v="${t.id}:${x}" aria-label="${x==='hot'?'לחמם על הכיריים':x==='cold'?'לקרר בתיבת הקרח':'לצלות על הגריל'}"><img src="${img(x==='hot'?'stove':x==='cold'?'icebox':'grill')}" alt=""><span>${x==='hot'?'חם':x==='cold'?'קר':'גריל'}</span></button>`).join('')}</div>`);
  return `<div class="rst-it${t.tp?' tp-'+t.tp:''}"><button class="rst-ib" data-a="rs:mark" data-v="${t.id}" aria-label="${esc(w.he)}: הקישו לסמן בלי או תוספת"><img src="${img(t.id)}" alt="" style="transform:scale(${[.72,.88,1.04][t.sz]})">${t.x===1?'<span class="rst-x">✕</span>':t.x===2?'<span class="rst-2">×2</span>':''}</button><span class="rst-nm en">${esc(w.en)}</span>${c.join('')}</div>`;
 }
 function vKitchen(){
@@ -400,7 +400,7 @@ const css=`
 .rst-counter{position:relative;min-height:150px;background:linear-gradient(#b98a52,#9b6d3a);border-radius:14px;padding:10px 6px;box-shadow:inset 0 3px 0 #d9ad73,0 5px 10px #0003;overflow:hidden}
 .rst-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .rst-empty{color:#fff6e6;font-weight:700;text-align:center;margin:44px 8px}
-.rst-it{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;background:#fffaf0;border-radius:14px;padding:6px 4px 7px;box-shadow:0 3px 6px #0003}
+.rst-it{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:104px;background:#fffaf0;border-radius:14px;padding:6px 4px 7px;box-shadow:0 3px 6px #0003}
 .rst-it.in,.rst-ib.in{animation:rstIn .3s}
 @keyframes rstIn{0%{transform:scale(.8)}70%{transform:scale(1.06)}100%{transform:none}}
 .rst-ib{position:relative;width:84px;height:84px;border:0;background:none;padding:0;cursor:pointer}
@@ -409,10 +409,12 @@ const css=`
 .rst-2{direction:ltr;position:absolute;top:-4px;left:-4px;background:linear-gradient(#f4c64e,#c58a1e);color:#3b2a14;border-radius:12px;padding:1px 7px;font-weight:900;font-size:17px;box-shadow:0 2px 3px #0004}
 .rst-nm{font-weight:800;font-size:14px;color:#3b2a14}
 .rst-sz{display:flex;gap:3px}
-.rst-sz button,.rst-tp button{width:28px;height:28px;border-radius:8px;border:2px solid #d9c49c;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:2px}
+.rst-sz button{width:28px;height:28px;border-radius:8px;border:2px solid #d9c49c;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:2px}
+.rst-tp button{width:46px;height:58px;border-radius:10px;border:2px solid #d9c49c;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:3px 2px;font-family:inherit}
+.rst-tp button span{font-size:11px;font-weight:800;color:#3b2a14;line-height:1}
 .rst-sz i{display:block;width:calc(20px*var(--s));height:calc(20px*var(--s));border-radius:50%;background:#a3753a}
 .rst-sz .on,.rst-tp .on,.rst-amt .on{border-color:#c58a1e;background:#ffe9a8;box-shadow:0 0 0 2px #f1c24a88}
-.rst-tp{display:flex;gap:4px}.rst-tp img{width:100%;height:100%;object-fit:contain}
+.rst-tp{display:flex;gap:4px;justify-content:center}.rst-tp img{width:36px;height:36px;object-fit:contain}
 .rst-amt{position:relative;display:flex;gap:3px}
 .rst-amt button{font-family:inherit;font-size:12px;font-weight:800;border:2px solid #d9c49c;background:#fff;border-radius:8px;padding:2px 6px;color:#3b2a14;cursor:pointer}
 .rst-fill{position:absolute;left:4px;right:4px;bottom:-5px;height:3px;border-radius:2px;background:linear-gradient(90deg,#c0392b calc(var(--f)*100%),#0000 0)}

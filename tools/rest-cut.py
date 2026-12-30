@@ -71,13 +71,6 @@ def items(path,cols,rows,names,outdir,maxside=360,report=None):
         img.save(f'{outdir}/{name.replace(" ","-")}.webp',quality=90);out[name]=img.size
     return out
 
-if __name__=='__main__':
-    # usage: python3 tools/rest-cut.py <sheet image> <sheet key in tools/rest-sheets.json>
-    import os
-    here=os.path.dirname(os.path.abspath(__file__));d=json.load(open(os.path.join(here,'rest-sheets.json')))
-    path,key=sys.argv[1],sys.argv[2];cols,rows=d[key].get('grid',[4,4])
-    print(items(path,cols,rows,[None if c.startswith('-') else c for c in d[key]['cells']],os.path.join(here,'..','img','rest')))
-
 def cut_hull(path,cols,rows,idx,outfile,thr=250,pad=60):
     """For pale, round items (plate, glass): the item nearest the cell centre, searched with a margin
     around the cell so nothing is clipped, filled solid inside its outline (convex hull of every pixel
@@ -100,3 +93,44 @@ def cut_hull(path,cols,rows,idx,outfile,thr=250,pad=60):
     s=360/max(img.size)
     if s<1:img=img.resize((round(img.width*s),round(img.height*s)),Image.LANCZOS)
     img.save(outfile,quality=90)
+
+def cut_solid(path,cols,rows,idx,outfile,thr=250,pad=60,close=15):
+    """Pale-edged items: everything darker than `thr` (or slightly coloured) that belongs to the item
+    nearest the cell centre is kept solid (gaps closed, holes filled); only pure-white paper fades out."""
+    im=np.array(Image.open(path).convert('RGB'));H,W=im.shape[:2]
+    r,c=divmod(idx,cols);y0,y1,x0,x1=max(r*H//rows-pad,0),min((r+1)*H//rows+pad,H),max(c*W//cols-pad,0),min((c+1)*W//cols+pad,W)
+    cell=im[y0:y1,x0:x1].astype(np.float32);mn=cell.min(2);sat=cell.max(2)-mn
+    m=((mn<thr)|(sat>10)).astype(np.uint8)
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((2,2),np.uint8))
+    n,l,st,cen=cv2.connectedComponentsWithStats(cv2.dilate(m,np.ones((7,7),np.uint8)),8)
+    cy,cx=(y1-y0)/2,(x1-x0)/2
+    cand=[i for i in range(1,n) if st[i,4]>1500]
+    main=min(cand,key=lambda i:(cen[i][0]-cx)**2+(cen[i][1]-cy)**2)
+    keep=[main]+[i for i in cand if i!=main and abs(cen[i][0]-cen[main][0])<(W/cols)*.45 and abs(cen[i][1]-cen[main][1])<(H/rows)*.45]
+    m=(m*np.isin(l,keep)).astype(np.uint8)*255
+    cl=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(close,close)))
+    P=10;pf=cv2.copyMakeBorder(cl,P,P,P,P,cv2.BORDER_CONSTANT,0);ff=pf.copy();cv2.floodFill(ff,None,(0,0),128)
+    filled=(ff[P:-P,P:-P]!=128)
+    # holes inside the outline that are bare white paper (e.g. inside a cup handle) stay see-through
+    holes=(filled&(cl==0)).astype(np.uint8);hn,hl=cv2.connectedComponents(holes,8)
+    for h in range(1,hn):
+        hm=hl==h
+        if mn[hm].mean()>248.5 and hm.sum()>30: filled[hm]=False
+    solid=filled.astype(np.uint8)*255
+    soft=cv2.GaussianBlur(solid.astype(np.float32)/255,(0,0),1.0)
+    a=soft
+    A8=(np.clip(a,0,1)*255).astype(np.uint8);A8[A8<6]=0
+    ys,xs=np.where(A8>0);p=6
+    rgba=np.dstack([cell.astype(np.uint8),A8])[max(ys.min()-p,0):ys.max()+p+1,max(xs.min()-p,0):xs.max()+p+1]
+    img=Image.fromarray(rgba,'RGBA');s=360/max(img.size)
+    if s<1:img=img.resize((round(img.width*s),round(img.height*s)),Image.LANCZOS)
+    img.save(outfile,quality=90)
+
+if __name__=='__main__':
+    # usage: python3 tools/rest-cut.py <sheet image> <sheet key in tools/rest-sheets.json>
+    # Since Dec 30 2026 every item is cut with cut_solid (whole item, pale rims kept, only bare paper removed).
+    import os,sys,json
+    here=os.path.dirname(os.path.abspath(__file__));d=json.load(open(os.path.join(here,'rest-sheets.json')))
+    path,key=sys.argv[1],sys.argv[2];cols,rows=d[key].get('grid',[4,4])
+    for i,c in enumerate(d[key]['cells']):
+        if not c.startswith('-'):cut_solid(path,cols,rows,i,os.path.join(here,'..','img','rest',c.replace(' ','-')+'.webp'))
