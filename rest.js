@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 const A=window.EchoAPI;
-const PTS=2,ORDER_PTS=5,LIVES=3,AV='1',IMV='5';
+const PTS=2,ORDER_PTS=5,LIVES=3,AV='1',IMV='6';
 /* flags: m = main dish, a = side/extra (with / without / extra), s = sauce (also a little / a lot),
    Z = has sizes, T = hot / cold, G = can come from the grill, M = meat, D = dairy, P = plural, N = no article, J = taste word */
 const RAW=[
