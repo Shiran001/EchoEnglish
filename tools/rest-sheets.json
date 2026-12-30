@@ -167,12 +167,23 @@
   "node": "fpfOWwWHXRMygjA4vlpY",
   "cells": [
    "full",
-   "delicious",
+   "-delicious (replaced by g18d, a man)",
    "tasty",
    "thirsty",
    "enjoy",
    "-empty"
   ],
   "note": "level 18 gestures, 16:9, 655 credits, approved by Shiran Dec 30 2026"
+ },
+ "g18d": {
+  "grid": [
+   1,
+   1
+  ],
+  "node": "SPJ63TqToOrmhKqlISrj",
+  "cells": [
+   "delicious"
+  ],
+  "note": "man doing the chef's kiss, 420 credits, approved by Shiran Dec 30 2026"
  }
 }
