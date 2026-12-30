@@ -195,6 +195,16 @@ A third game on the games screen, built like the supermarket game. **Every level
   20. takeaway, leftovers, see you, cheers, excuse me
 - Already-taught words (big, small, hot, cold, with, many, a little…) are used in the orders.
 
+## Future idea (not started): talking with an AI Captain Ruby
+Shiran (Dec 30 2026) asked for an AI character that asks questions and the learner answers by voice, then chose to keep it as an idea for now. The spec below is Claude's proposal; she has not approved its details.
+- **Character and place:** Captain Ruby. A card on the home screen under the map, open after the first island (שלום!). Later maybe each island's own character at its end.
+- **Topics:** picked from islands the learner finished (greetings, family, food, numbers and colours, home, daily actions), using mostly taught words. Ruby never asks for identifying details (surname, address, phone, school).
+- **Flow:** 5 questions. Ruby asks (voice + text, "לאט", translation) → the learner speaks (`SpeechRecognition`) or types → she reacts, corrects at most one mistake, asks on. Hint button. Ends with a captain's-log summary, one sentence to improve and 10 points; mistakes cost no lifebuoys.
+- **Limits:** 1 talk a day per learner, 3 per account, 300 a month for the whole app; Google sign-in required; counted on the server (Supabase edge function, AI key kept in Supabase secrets, pasted by Shiran).
+- **Cost estimate (Dec 2026 prices, 150 talks a month, ~600 spoken characters each):** AI text about $0.5; ElevenLabs Turbo about $3.6 or v4 about $7.2; device voice free. Pre-recorded questions could halve the voice cost.
+- **Before building:** choose an AI provider whose terms allow an app also used by children, and update `privacy.html`. Don't store the talks, only the count.
+- **Stages:** trial on the DEV site (one topic, device voice) → all topics + Ruby's recorded voice → production after approval.
+
 ## Future idea (not started): an app for adults
 Shiran (Dec 19 2026) wants, some day, a **separate app for adults**: a full copy in a new repo (e.g. `EchoEnglishPro`), not a mode of this app, because the islands, captain story and journal can't simply be reworded. Ideas we discussed:
 - Real-life topics: work and job interviews, emails, phone calls to customer service, doctor, airport and hotel, bank, renting.
